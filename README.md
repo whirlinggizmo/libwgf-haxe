@@ -1,4 +1,14 @@
-# wgf: libwgf for Haxe
+# libwgf-haxe
+
+libwgf's [Haxe](https://haxe.org) binding: [libwgf](https://github.com/whirlinggizmo/libwgf) from Haxe, in a repository of its own. libwgf knows nothing of it; this binding is the bridge. It is the haxelib `libwgf`, and its package is `wgf` (`-lib libwgf`, `import wgf.*`):
+
+```sh
+haxelib git libwgf https://github.com/whirlinggizmo/libwgf-haxe    # or: haxelib dev libwgf <this checkout>
+```
+
+Split from libwgf with its history (2026-11-30). What is here: the binding (`src/`, `project/`, `test/`), its examples (`examples/`), a project to start from (`template/`), the Haxe games (`games/`: Asteroids, the racer, Wardens), the game rung (`examples/game-rung/`), and libwgf's generator as it was (`tools/`), to be cut down to this binding's own: read the pinned `libwgf-api.json` and compare its `api_digest` with a staged libwgf's (`share/wgf/libwgf-api.json`). Until then, paths below that point into libwgf (`../../docs`, `../../wgf`) are libwgf's.
+
+## The binding
 
 Games in Haxe on libwgf: on the web, Haxe's JS against libwgf's prebuilt wasm host; on the desktop, hxcpp linking libwgf's staged archive. The API is generated from libwgf's headers, one member per C call; how it maps them is [docs/BINDINGS.md](../../docs/BINDINGS.md).
 
