@@ -1,6 +1,6 @@
 wgf-autopilot 1
 # The lap (lap.autopilot) with its track streaming in: `log streaming` where the race
-# starts, what tools/check_racer_stream.py (libwgf's) measures the frames from, on a slow
+# starts, what libwgf's tools/check_racer_stream.py measured the frames from, on a slow
 # network and from the cache; sections still to come then, and each ready before the car
 # reaches it. Written by tools/drive.py with the lap: write it again when the lap is.
 seed 1592614023

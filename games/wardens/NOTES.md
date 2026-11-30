@@ -1,5 +1,7 @@
 # Wardens on libwgf: notes
 
+> A record from when this game lived in libwgf (before 2026-11-30). The paths, tools, and `wgf` commands it names are libwgf's as they were then.
+
 Helix's engine trial (`../helix/docs/trials/templates/wardens/`: `spec.md` and its assets, unchanged), written in Haxe on
 libwgf's public API through its binding, as the trial's entrants were asked to write it: from the API's headers and docs,
 no private header, the program run from its directory naming `assets/...`, taking `--enemies=N --seed=N`, and ending

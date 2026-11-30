@@ -4,6 +4,7 @@
 // first and the JS binding attached to it, then left at globalThis.wgfJs, where the Haxe
 // binding finds it. Each directory given is copied into the host's own storage at its path
 // first (a headless host's files are the wasm's, so a program's ../assets is /assets).
+// When LIBWGF_AUTOPILOT names an autopilot file, the host flies it, as a native build does.
 // The binding's check (tools/Check.hx) runs it.
 import { pathToFileURL } from 'node:url';
 import { resolve, join, relative } from 'node:path';
@@ -11,7 +12,16 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 
 const [hostPath, bindingPath, programPath, ...mounts] = process.argv.slice(2);
 const createWgfHost = (await import(pathToFileURL(resolve(hostPath)).href)).default;
-const host = await createWgfHost();
+// the headless host reads LIBWGF_AUTOPILOT from its own environment, set before it starts
+const autopilot = process.env.LIBWGF_AUTOPILOT;
+const host = await createWgfHost({
+    preRun: [(module) => {
+        if (autopilot) {
+            module["FS"].writeFile("/wgf.autopilot", readFileSync(autopilot));
+            module["ENV"]["LIBWGF_AUTOPILOT"] = "/wgf.autopilot";
+        }
+    }],
+});
 for (const mount of mounts) {
     const [from, to] = mount.split('=');
     const walk = (dir) => {

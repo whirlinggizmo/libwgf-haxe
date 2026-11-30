@@ -9,7 +9,7 @@ import wgf.*;
 	finds the overlaps; the behaviors only set intent -- the ship's turn, thrust, and fire
 	from the input, a rock's split when a bullet meets it -- and keep the score. The title
 	and game-over screens are libwgf's UI; the HUD is drawn text. Sounds are generated
-	(tools/gen_sounds.py) and committed.
+	(libwgf's tools/gen_sounds.py) and committed.
 
 	Its probes, for its autopilot playthrough (autopilot/playthrough.autopilot):
 	asteroids.ready (1 once its scene has loaded), asteroids.state (0 title, 1 playing,

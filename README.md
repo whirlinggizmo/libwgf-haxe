@@ -71,8 +71,9 @@ class Main {
 ### Building by hand
 
 - **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full -D wgf_out=<libwgf>/out/wasm32/debug --macro wgf.macro.Stage.files()`.
-  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, and `assets/`. It writes
-  `index.html` the first time; after that the page is yours. The page makes the host,
+  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, and `assets/`. A
+  program's `web/` folder, when it has one, is its page and is copied in too. Without one,
+  `index.html` is written the first time. The page makes the host,
   attaches the JS binding, and loads the program, which finds the binding at `globalThis.wgfJs`.
 - **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64 -D wgf_out=<libwgf>/out/<platform>/<variant>`.
   The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC).
@@ -96,7 +97,9 @@ They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or fro
   checks that the generated files are current and the pin is the variants' API. It runs the
   binding's test (`test/`) and the feature test (`examples/feature-test/`, which reaches
   every call) under node and on hxcpp. It writes a project with `init` and builds it both ways.
-  Builds go in `build/check/`, with a haxelib repository of their own there.
+  It builds every example and game with its `build.hxml` and `native.hxml`, and flies its
+  playthrough under node and natively. The binding's own builds go in `build/check/`, with a
+  haxelib repository of their own there. The projects build into their own `bin/`.
 - `init`: above.
 
 ## Moving to a new libwgf
@@ -117,6 +120,12 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
   `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Stage`,
   and the web page it writes).
 - `project/Build.xml`: hxcpp's link of the staged archive.
-- `test/`: the binding's test. `examples/`: examples, the feature test among them. `games/`:
-  Asteroids, the racer, and Wardens, the binding's showcase. `template/`: what `init` writes.
+- `test/`: the binding's test, and `node.mjs`, which runs a program built for JS under node.
+- `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
+  the racer, and Wardens, the binding's showcase. Each builds with
+  `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` and
+  `haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>`. The racer's and Wardens'
+  `tools/` (Python) make their assets: the track, and the shaders, packed with libwgf's
+  `pack_shader.py` from a staged variant. The assets they make are committed.
+- `template/`: what `init` writes.
 - `Run.hx`, `tools/`: the binding's tools.

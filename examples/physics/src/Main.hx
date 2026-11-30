@@ -17,7 +17,9 @@ import wgf.*;
 	- R puts the pile back where it started.
 	- Escape quits, where quitting means anything (not in a browser).
 
-	This is the JS example `physics`, written the Haxe way. Run it with `wgf serve` or `wgf run`.
+	This is libwgf's JS example `physics`, written the Haxe way.
+	Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	// Each body's layer. The pile meets everything; the floor and the sensor meet only the pile.

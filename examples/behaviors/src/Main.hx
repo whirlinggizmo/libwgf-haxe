@@ -18,7 +18,8 @@ import wgf.*;
 	Its probes, for autopilot/smoke.autopilot: behaviors.hits, behaviors.balls, and
 	behaviors.actors (every simulated actor).
 
-	Run it with `wgf serve` or `wgf run` from this folder.
+	Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	public static inline var WIDTH = 800;

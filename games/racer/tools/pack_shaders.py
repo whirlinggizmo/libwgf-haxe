@@ -7,10 +7,9 @@ assets gen_track.py writes are: building and exporting never run this.
     python3 tools/pack_shaders.py            # pack them all again
     python3 tools/pack_shaders.py --check    # fail if a packed file is stale
 
-libwgf's pack_shader.py is found from --libwgf, else $LIBWGF, else a libwgf checkout beside
-this repository's (../../libwgf from game/): its tools/pack_shader.py, or a staged
-variant's share/wgf/tools/pack_shader.py. The same source packs to the same bytes from
-either, so --check holds against a given libwgf.
+libwgf's pack_shader.py is a staged libwgf variant's share/wgf/tools/pack_shader.py (or a
+libwgf checkout's tools/pack_shader.py): --libwgf names it, else $LIBWGF. The same source
+packs to the same bytes from either, so --check holds against a given libwgf.
 """
 import argparse
 import os
@@ -24,7 +23,7 @@ OUT = os.path.join(GAME, 'assets', 'shaders')
 
 
 def pack_tool(libwgf):
-    for root in [libwgf, os.environ.get('LIBWGF'), os.path.join(GAME, '..', '..', 'libwgf')]:
+    for root in [libwgf, os.environ.get('LIBWGF')]:
         if not root:
             continue
         for rel in ['tools/pack_shader.py', 'share/wgf/tools/pack_shader.py']:
@@ -37,7 +36,7 @@ def pack_tool(libwgf):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true', help='fail if a packed shader is stale')
-    parser.add_argument('--libwgf', help="libwgf's checkout or a staged variant")
+    parser.add_argument('--libwgf', help="a staged libwgf variant, or libwgf's checkout")
     args = parser.parse_args()
     tool = pack_tool(args.libwgf)
     names = sorted(f[:-5] for f in os.listdir(SOURCES) if f.endswith('.glsl'))

@@ -1,5 +1,7 @@
 # Example assets
 
+Copied from libwgf's `examples/assets/` (its CREDITS.md, as it is): only the files this program loads are here. The `tools/` named below are libwgf's.
+
 The files the C and Haxe examples, and some tests, load. Each one not made in this repository says where it came from and its license.
 
 ## Third party

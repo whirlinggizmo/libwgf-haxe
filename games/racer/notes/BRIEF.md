@@ -1,5 +1,7 @@
 # Brief: the racer, on libwgf, as a game developer
 
+> A record from when this game lived in libwgf (before 2026-11-30). The paths, tools, and `wgf` commands it names are libwgf's as they were then.
+
 You are a game developer using libwgf, a game framework, as an SDK. You are not one of its developers. Build the drivable slice of a chase-camera racing game with it.
 
 ## The slice (now)

@@ -11,7 +11,8 @@ import wgf.*;
 	- Typing shows what was typed. Backspace removes the last character.
 	- Escape quits, where quitting means anything (not in a browser).
 
-	Run it with `wgf serve` or `wgf run` from this folder.
+	Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	static var typed = "";

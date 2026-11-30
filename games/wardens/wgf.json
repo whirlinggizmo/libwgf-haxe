@@ -1,8 +1,0 @@
-{
-	"name": "wardens",
-	"title": "Wardens",
-	"main": "Main",
-	"source": "src",
-	"assets": "assets",
-	"autopilot": "autopilot"
-}

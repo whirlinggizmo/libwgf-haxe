@@ -1,5 +1,5 @@
 wgf-autopilot 1
-# a smoke run (wgf export): loaded and on the grid, the throttle starting the countdown,
+# a smoke run: loaded and on the grid, the throttle starting the countdown,
 # then racing
 seed 1
 at 1 wait racer.state >= 1

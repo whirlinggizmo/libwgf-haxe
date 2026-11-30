@@ -16,11 +16,11 @@ for: the build stops when it isn't the libwgf the binding is made from.
 (`Presentation.set`; libwgf's `wgf_presentation.h` has the other modes). Draw in those
 coordinates, whatever the window's size.
 
-`bin/web/index.html` is written the first time the web build runs. After that it is the
-game's own to change. `<body data-start="tap">` puts a tap to start over the game: its title,
-then "Tap to start" once loaded. That tap starts its sound, and grants a fullscreen asked for
-at start (`Window.requestFullscreen` before `Runtime.run`). The tap lands on that layer, not
-on the game.
+The web build writes `bin/web/index.html` the first time, the binding's page. To make the page
+the game's own, copy it into `web/`: from then on `web/` is copied beside the program instead.
+`<body data-start="tap">` puts a tap to start over the game: its title, then "Tap to start"
+once loaded. That tap starts its sound, and grants a fullscreen asked for at start
+(`Window.requestFullscreen` before `Runtime.run`). The tap lands on that layer, not on the game.
 
 ## An autopilot run
 

@@ -1,5 +1,7 @@
 # FRICTION: the racer slice on libwgf, as a game developer
 
+> A record from when this game lived in libwgf (before 2026-11-30). The paths, tools, and `wgf` commands it names are libwgf's as they were then.
+
 The racer's drivable slice (`game/`), built on libwgf 0.1.0 as an SDK, from its public docs, headers, Haxe binding, `wgf` tool, template, and asteroids. 2026-10-07, about 4 hours.
 
 Eight parts:

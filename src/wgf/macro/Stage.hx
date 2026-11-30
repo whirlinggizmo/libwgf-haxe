@@ -12,18 +12,19 @@ import sys.io.File;
 	Puts what a program runs with beside it, once Haxe has written it: `haxe build.hxml` gives
 	a folder that runs as it is.
 
-	    --macro wgf.macro.Stage.files()            assets/ copied beside the program
-	    --macro wgf.macro.Stage.files("data")      another folder as its assets/
+	    --macro wgf.macro.Stage.files()                assets/ copied beside the program
+	    --macro wgf.macro.Stage.files("data", "page")  other folders as its assets/ and its page's
 
 	On the web it also copies the staged host (wgf-host.js and .wasm) and libwgf's JS binding
-	(wgf.js) from the variant `-D wgf_out` names (its share/wgf/web/), and writes index.html,
-	the page that loads them and the program, when there is none: after that the page is the
-	program's own to change. A file is copied only when it is new or changed.
+	(wgf.js) from the variant `-D wgf_out` names (its share/wgf/web/). The page is the
+	program's web/ folder, copied in, when it has one. Otherwise index.html is written the
+	first time, the binding's page for the program, and it is the program's own after that.
+	A file is copied only when it is new or changed.
 **/
 @:noCompletion
 class Stage {
 	#if macro
-	public static function files(assets = "assets"):Void {
+	public static function files(assets = "assets", page = "web"):Void {
 		Context.onAfterGenerate(() -> {
 			final out = Compiler.getOutput();
 			final js = Context.defined("js");
@@ -44,10 +45,13 @@ class Stage {
 					Context.fatalError('libwgf: $wgf has no share/wgf/web/$name: is it a staged web variant?', Context.currentPos());
 				copy(from, Path.join([dir, name]));
 			}
-			final page = Path.join([dir, "index.html"]);
-			if (!FileSystem.exists(page)) {
+			// the program's own page and what goes with it (web/), when it has one
+			if (FileSystem.exists(page) && FileSystem.isDirectory(page))
+				copy(page, dir);
+			final index = Path.join([dir, "index.html"]);
+			if (!FileSystem.exists(index)) {
 				final program = Path.withoutExtension(Path.withoutDirectory(out));
-				File.saveContent(page, File.getContent(Context.resolvePath("wgf/macro/page.html")).split("@WGF_PROGRAM@").join(program));
+				File.saveContent(index, File.getContent(Context.resolvePath("wgf/macro/page.html")).split("@WGF_PROGRAM@").join(program));
 			}
 		});
 	}

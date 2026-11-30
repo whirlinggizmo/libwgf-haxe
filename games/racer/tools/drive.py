@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Drive a lap of the racer by keyboard, for `wgf autopilot --record`, when no hand is at
-the keys: run under an X display (xvfb-run), it starts the recording, reads the record
+"""Drive a lap of the racer by keyboard, for a recording build (-D wgf_record), when no hand is at
+the keys: run under an X display (xvfb-run), it builds and starts the recording, reads the record
 build's telemetry from its log (Main.telemetry: the track's centerline once, then the car
 each frame), and presses and releases the arrow keys in the game's window with xdotool,
 as a player would. The recorder writes what reached the game; this only types.
@@ -19,7 +19,9 @@ import sys
 import time
 
 LAPS = int(os.environ.get('RACER_LAPS', '1'))  # 3 drives the whole race, to its results (no expectations then)
-WGF = os.path.expanduser('~/projects/github/whirlinggizmo/libwgf/wgf')
+# the staged libwgf variant the record build links: a desktop one, not headless (WGF_OUT)
+WGF_OUT = os.environ.get('WGF_OUT')
+GAME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # what the car can do, for the speed a corner allows: its tires' sideways grip and its
 # brakes, in m/s² (the vehicle's, felt out by driving; RACER_GRIP and RACER_BRAKE override)
@@ -64,8 +66,13 @@ class Keys:
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'autopilot/lap.autopilot'
-    run = subprocess.Popen([sys.executable, WGF, 'autopilot', '--record', out], stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, text=True, bufsize=1)
+    if not WGF_OUT:
+        sys.exit('drive.py: WGF_OUT names the staged libwgf variant to build against (<libwgf>/out/<platform>/debug)')
+    # the record build (native.hxml, -D wgf_record), which writes what reached it to LIBWGF_AUTOPILOT_RECORD
+    subprocess.run(['haxe', 'native.hxml', '-D', f'wgf_out={WGF_OUT}', '-D', 'wgf_record'], cwd=GAME, check=True)
+    program = os.path.join(GAME, 'bin', 'native', 'Main.exe' if os.name == 'nt' else 'Main')
+    run = subprocess.Popen([program], cwd=GAME, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+                           env=dict(os.environ, LIBWGF_AUTOPILOT_RECORD=os.path.abspath(out)))
     track = []
     keys = None
     hint = 0
@@ -228,7 +235,7 @@ def expect(path, passes, pressed_at, ready_at):
         elif line.startswith('#   ') or 'the probes as the recording ended' in line:
             tail.append(line)
         elif line.startswith('# recorded by hand'):
-            head += ['# One lap, recorded by `wgf autopilot --record`: the keys typed into the record',
+            head += ['# One lap, recorded by a -D wgf_record build (LIBWGF_AUTOPILOT_RECORD): the keys typed into the record',
                      "# build's window by tools/drive.py (under Xvfb), every input as it reached the game.",
                      '# Then (drive.py, expect): a wait for the load, the driver\'s Escape taken out, and',
                      '# the expectations. Pad lines are the machine\'s own pad, as the recorder found it.']
@@ -394,7 +401,7 @@ def race(recorded, dest):
     about the recorder's own), a screenshot of them, and Race again by Enter."""
     lines = open(recorded, encoding='utf-8').read().splitlines()
     head = ['wgf-autopilot 1',
-            '# The whole race, three laps, recorded by `wgf autopilot --record` (tools/drive.py',
+            '# The whole race, three laps, recorded by a -D wgf_record build (tools/drive.py',
             "# typing into the record build's window: RACER_LAPS=3), then the results and Race",
             '# again by Enter (`drive.py --race RECORDING autopilot/race.autopilot`). Long: in a',
             '# browser its default timeout grows with its frames.']

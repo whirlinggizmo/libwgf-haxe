@@ -19,8 +19,8 @@ import wgf.*;
 	- sprites.x, sprites.y: the player's position, in pixels.
 	- sprites.front: 1 while the player is drawn on top.
 
-	This is the JS example `sprites`, written the Haxe way. Run it with `wgf serve` or
-	`wgf run` from this folder.
+	This is libwgf's JS example `sprites`, written the Haxe way. Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	public static inline var WIDTH = 800;

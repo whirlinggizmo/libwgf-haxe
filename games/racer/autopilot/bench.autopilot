@@ -1,5 +1,5 @@
 wgf-autopilot 1
-# The benchmark run for frame timing (tools/bench/measure_frames.py flies it): the lap
+# The benchmark run for frame timing: the lap
 # (lap.autopilot) cut at frame 600, the start and the first two checkpoints. Of the lap's
 # stretches the start is within 15% of the busiest (the one at checkpoints 4 and 5, 1,300
 # frames in), which a software renderer can't reach within the frames step's time.

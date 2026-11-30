@@ -11,7 +11,7 @@ import wgf.*;
 	- sound effects (WAV) and music (Ogg, streamed);
 	- the keyboard, the mouse, a pad, and touch; a ray from the pointer to the ground;
 	- a save kept and read back; collisions; fullscreen and the window's size.
-	Measured by tools/measure_sizes.py as a game's web export is (`game:game-rung`); run only by its smoke autopilot.
+	libwgf measures its JS port by size. Here it is checked by its smoke autopilot.
 **/
 class Main {
 	static var world:Stage3d;

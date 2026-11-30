@@ -1,7 +1,7 @@
 import wgf.*;
 
 /**
-	The game's sounds (tools/gen_sounds.py made them, Ogg Vorbis; assets/sounds/), and voices to play
+	The game's sounds (libwgf's tools/gen_sounds.py made them, Ogg Vorbis; assets/sounds/), and voices to play
 	them: a few per sound, taken in turn, so a quick second shot doesn't cut off the
 	first; the thrust's own, looping, played while the ship thrusts.
 **/

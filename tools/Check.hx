@@ -23,6 +23,9 @@ using StringTools;
 	  features-hxcpp  the same, built by hxcpp, run beside its assets
 	  init            `haxelib run libwgf init` writes a project, and its build.hxml builds it
 	                  for both targets
+	  examples        each of examples/ (but the feature test) built by its build.hxml and
+	                  native.hxml, its playthrough flown under node and natively
+	  games           the same for each of games/
 
 	--wgf-home is a libwgf's out/: the variants are <platform>/debug-headless and
 	wasm32/debug-headless in it (WGF_HOME from the environment when it isn't given).
@@ -34,7 +37,10 @@ using StringTools;
 	From a checkout, `haxe --run tools.Check ...` is the same.
 **/
 class Check {
-	static final STEPS = ['generated', 'binding-node', 'binding-hxcpp', 'features-node', 'features-hxcpp', 'init'];
+	static final STEPS = ['generated', 'binding-node', 'binding-hxcpp', 'features-node', 'features-hxcpp', 'init', 'examples', 'games'];
+
+	/** The autopilot a project is checked by, where it isn't autopilot/playthrough.autopilot or, without one, smoke.autopilot. **/
+	static final PLAYTHROUGHS = ['racer' => 'lap.autopilot'];
 	static inline final TAIL = 40; // lines of a failure's output shown
 
 	final root:String;
@@ -248,6 +254,75 @@ class Check {
 		return ok;
 	}
 
+	/** A project's playthrough, or null when it has none. **/
+	static function playthrough(dir:String):Null<String> {
+		final name = Path.withoutDirectory(dir);
+		for (file in [PLAYTHROUGHS[name], 'playthrough.autopilot', 'smoke.autopilot'])
+			if (file != null && FileSystem.exists(Path.join([dir, 'autopilot', file])))
+				return Path.join([dir, 'autopilot', file]);
+		return null;
+	}
+
+	static function flown(output:String):Bool {
+		final v = verdict(output, 'wgf_autopilot: ');
+		return v != null && v.startsWith('PASS');
+	}
+
+	/** Each project in `folder`: built for the web and the desktop as its user builds it, its playthrough flown on each. **/
+	function stepProjects(folder:String):Bool {
+		var ok = true;
+		final base = Path.join([root, folder]);
+		final names = FileSystem.readDirectory(base);
+		names.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		for (name in names) {
+			final dir = Path.join([base, name]);
+			if (!FileSystem.exists(Path.join([dir, 'build.hxml'])))
+				continue;
+			final label = '$folder/$name';
+			final autopilot = playthrough(dir);
+			if (autopilot == null) {
+				ok = show('$label (no autopilot/ to fly)', false) && ok;
+				continue;
+			}
+			final what = Path.withoutDirectory(autopilot);
+			final why = needs(label, 'node');
+			if (why != null)
+				skip('$label (web)', why);
+			else {
+				final built = Tool.run('haxe', ['build.hxml', '-D', 'wgf_out=$web'], dir);
+				if (!show('$label (web: built)', built.code == 0, built.output))
+					ok = false;
+				else {
+					final share = Path.join([web, 'share', 'wgf', 'web']);
+					final program = Path.join([dir, 'bin', 'web', '$name.js']);
+					Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
+					final run = Tool.run('node', [
+						Path.join([root, 'test', 'node.mjs']), Path.join([share, 'wgf-host.js']), Path.join([share, 'wgf.js']), program,
+						Path.join([dir, 'assets']) + '=/assets'
+					], dir);
+					Sys.putEnv('LIBWGF_AUTOPILOT', '');
+					ok = show('$label (web: $what flown under node)', run.code == 0 && flown(run.output), run.output) && ok;
+				}
+			}
+			final why = needs(label, 'hxcpp');
+			if (why != null)
+				skip('$label (desktop)', why);
+			else {
+				final built = Tool.run('haxe', ['native.hxml', '-D', 'wgf_out=$native', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
+				if (!show('$label (desktop: built)', built.code == 0, built.output))
+					ok = false;
+				else {
+					final exe = Path.join([dir, 'bin', 'native', Sys.systemName() == 'Windows' ? 'Main.exe' : 'Main']);
+					Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
+					final run = Tool.run(exe, [], dir);
+					Sys.putEnv('LIBWGF_AUTOPILOT', '');
+					ok = show('$label (desktop: $what flown)', run.code == 0 && flown(run.output), run.output) && ok;
+				}
+			}
+		}
+		return ok;
+	}
+
 	function step(name:String):Bool {
 		final test = Path.join([root, 'test']);
 		final features = Path.join([root, 'examples', 'feature-test']);
@@ -259,6 +334,8 @@ class Check {
 			case 'features-node': program(name, 'node', features, 'feature test: ', ['wgf_reach'], assets);
 			case 'features-hxcpp': program(name, 'hxcpp', features, 'feature test: ', ['wgf_reach'], assets);
 			case 'init': stepInit();
+			case 'examples': stepProjects('examples');
+			case 'games': stepProjects('games');
 			case _: throw new ToolError('check: no step $name (there are ${STEPS.join(', ')})');
 		}
 	}

@@ -40,7 +40,7 @@ class Main {
 	static inline var SUN_Y = 0.4226; // sin 25
 	static inline var SUN_Z = -0.6943; // -cos 25 cos 40
 	// the rear-view mirror and the speed effect, each switched off to measure what it costs
-	// (tools/frames.py; FRICTION part 8)
+	// (notes/FRICTION.md, part 8)
 	static inline var MIRROR = true;
 	static inline var EFFECT = true;
 

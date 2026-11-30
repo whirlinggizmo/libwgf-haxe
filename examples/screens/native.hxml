@@ -1,0 +1,8 @@
+# libwgf screens (Haxe), on the desktop: `haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>` writes
+# bin/native/Main, its assets beside it (add -D wgf_headless for a headless variant).
+-lib libwgf
+-cp src
+--main Main
+-D HXCPP_M64
+--cpp bin/native
+--macro wgf.macro.Stage.files()
