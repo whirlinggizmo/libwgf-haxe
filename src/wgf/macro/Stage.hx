@@ -9,7 +9,7 @@ import sys.io.File;
 #end
 
 /**
-	Puts what a program runs with beside it, once Haxe has written it: `haxe build.hxml` gives
+	Puts what a program runs with beside it, once Haxe has written it: `haxe build.web.hxml` gives
 	a folder that runs as it is.
 
 	    --macro wgf.macro.Stage.files()                assets/ copied beside the program

@@ -1,0 +1,5 @@
+# libwgf game rung: what every build of it shares.
+-lib libwgf
+-cp src
+--main Main
+--macro wgf.macro.Stage.files()

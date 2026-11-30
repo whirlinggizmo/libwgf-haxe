@@ -1,8 +1,8 @@
 import wgf.*;
 
 /**
-	@NAME@, a libwgf game. `haxe build.hxml` builds it for the web (bin/web/), and
-	`haxe native.hxml` for the desktop (bin/native/).
+	@NAME@, a libwgf game. `haxe build.web.hxml` builds it for the web (bin/web/), and
+	`haxe build.native.hxml` for the desktop (bin/native/).
 **/
 class Main {
 	static var frames = 0;

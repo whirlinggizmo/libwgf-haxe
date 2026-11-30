@@ -4,12 +4,13 @@ A game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe, through it
 [libwgf-haxe](https://github.com/whirlinggizmo/libwgf-haxe) (`-lib libwgf`).
 
 ```sh
-haxe build.hxml      # the web: bin/web/, served by any static server (index.html)
-haxe native.hxml     # the desktop: bin/native/Main (Main.exe on Windows)
+haxe build.web.hxml       # the web: bin/web/, served by any static server (index.html)
+haxe build.native.hxml     # the desktop: bin/native/Main (Main.exe on Windows)
 ```
 
 Each build puts `assets/` beside the program, and the web build libwgf's host and JS binding
-too (`wgf.macro.Stage`). `-D wgf_out` in each `.hxml` names the staged libwgf variant it is
+too (`wgf.macro.Stage`). `common.hxml` holds what both builds share, and each
+`build.<platform>.hxml` includes it. `-D wgf_out` in each build file names the staged libwgf variant it is
 for: the build stops when it isn't the libwgf the binding is made from.
 
 `src/Main.hx` sets an 800 by 600 design, fitted to any window or screen with bars
@@ -29,7 +30,7 @@ checked. Its format is libwgf's (its `BUILDING.md`, "Autopilot files"). A build 
 `-D wgf_autopilot` flies the file named by `LIBWGF_AUTOPILOT`:
 
 ```sh
-haxe native.hxml -D wgf_autopilot
+haxe build.native.hxml -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main
 ```
 

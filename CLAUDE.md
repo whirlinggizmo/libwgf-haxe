@@ -20,7 +20,21 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
   separators, nothing assumed beyond Haxe and the compilers the build needs (hxcpp's C++
   toolchain, node for the JS checks).
 - A few small tools only (a generator, a check, a way to start a project), never a build
-  tool: a Haxe program builds with `haxe build.hxml`.
+  tool: a Haxe program builds with `haxe build.web.hxml`.
+
+## hxml files
+
+A program's builds are `.hxml` files named `<action>.<platform>.hxml`: `build.web.hxml`,
+`build.native.hxml`. The platforms are `web` (JS on libwgf's web host) and `native` (hxcpp).
+
+- `common.hxml` holds what every file shares: `-lib libwgf`, `-cp src`, `--main`, the
+  staging macro. Each file includes it on a line of its own.
+- `<action>.common.hxml` holds what one action's platforms share, when they share something
+  more (`build.common.hxml`). That action's files include it in place of `common.hxml`, and
+  it includes `common.hxml`.
+- What belongs to one platform stays in its own file: the target and its output, `-D wgf_out`,
+  `-dce`, `js-es`, and native links such as `-D wgf_emitters`.
+- The template, the examples, and the games all follow this. `init` writes it.
 
 ## Conventions
 

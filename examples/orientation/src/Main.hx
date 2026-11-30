@@ -20,8 +20,8 @@ import wgf.*;
 	- P, or the Pause button: pause or resume.
 	- Escape: quit, where quitting means anything (not in a browser).
 
-	Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
-	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
+	Build it with `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	static var stage:Stage3d;

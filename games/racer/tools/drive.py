@@ -68,8 +68,8 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'autopilot/lap.autopilot'
     if not WGF_OUT:
         sys.exit('drive.py: WGF_OUT names the staged libwgf variant to build against (<libwgf>/out/<platform>/debug)')
-    # the record build (native.hxml, -D wgf_record), which writes what reached it to LIBWGF_AUTOPILOT_RECORD
-    subprocess.run(['haxe', 'native.hxml', '-D', f'wgf_out={WGF_OUT}', '-D', 'wgf_record'], cwd=GAME, check=True)
+    # the record build (build.native.hxml, -D wgf_record), which writes what reached it to LIBWGF_AUTOPILOT_RECORD
+    subprocess.run(['haxe', 'build.native.hxml', '-D', f'wgf_out={WGF_OUT}', '-D', 'wgf_record'], cwd=GAME, check=True)
     program = os.path.join(GAME, 'bin', 'native', 'Main.exe' if os.name == 'nt' else 'Main')
     run = subprocess.Popen([program], cwd=GAME, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
                            env=dict(os.environ, LIBWGF_AUTOPILOT_RECORD=os.path.abspath(out)))

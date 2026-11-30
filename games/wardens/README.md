@@ -3,9 +3,9 @@
 Helix's engine trial on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a warden in a walled arena holding out against waves of enemies, wearing the gear she finds. The game is helix's `docs/trials/templates/wardens/spec.md`, unchanged, and so are its assets (`assets/CREDITS.md`); it is graded on that trial's `grading.md`. WASD or the arrows (a pad's left stick, or a finger anywhere on the play area) move her; her weapons strike on their own; Q (a shoulder button, or the bottom-right button on a touch screen) switches them once she has both; Escape or P (Start, the top-right button) pauses. Its JS port is libwgf's (`games/wardens/js/` there).
 
 ```sh
-haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug              # the web: bin/web/, served by any static server
-haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug         # the desktop: bin/native/Main
-haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug-headless -D wgf_headless -D wgf_autopilot
+haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug              # the web: bin/web/, served by any static server
+haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug         # the desktop: bin/native/Main
+haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug-headless -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main   # the playthrough, headless
 ```
 

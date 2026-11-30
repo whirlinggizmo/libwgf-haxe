@@ -13,12 +13,13 @@ using StringTools;
 	    haxelib run libwgf init <dir> --wgf-home <libwgf>/out [--name NAME]
 	    haxelib run libwgf init <dir> --native <variant> --web <variant> [--name NAME]
 
-	It writes build.hxml (the web: bin/web/, a folder any static server serves), native.hxml
-	(the desktop: bin/native/), src/Main.hx, assets/, and an autopilot file. Both builds take
-	the binding with -lib libwgf. --wgf-home is a libwgf's out/, where its variants are staged:
+	It writes common.hxml (what every build shares), build.web.hxml (the web: bin/web/, a folder
+	any static server serves), build.native.hxml (the desktop: bin/native/), src/Main.hx,
+	assets/, and an autopilot file. Each build file includes common.hxml, which takes the
+	binding with -lib libwgf. --wgf-home is a libwgf's out/, where its variants are staged:
 	the project builds against <platform>/debug and wasm32/debug in it (WGF_HOME from the
 	environment when it isn't given); --native and --web name the variants instead. Each is
-	a -D wgf_out line in an .hxml, the project's to change.
+	a -D wgf_out line in a build file, the project's to change.
 **/
 class Init {
 	static function nativePlatform():String {
@@ -82,8 +83,8 @@ class Init {
 				throw new ToolError('init: $variant has no share/wgf/libwgf-api.json: is it a staged libwgf variant?');
 		final values = ['@NAME@' => name, '@WGF_NATIVE@' => slashes(native), '@WGF_WEB@' => slashes(web)];
 		write(Path.join([Gen.root(), 'template']), dest, values);
-		Sys.println('init: $name made in $dest. In it, `haxe build.hxml` builds it for the web (bin/web/), '
-			+ '`haxe native.hxml` for the desktop (bin/native/); its README says more.');
+		Sys.println('init: $name made in $dest. In it, `haxe build.web.hxml` builds it for the web (bin/web/), '
+			+ '`haxe build.native.hxml` for the desktop (bin/native/); its README says more.');
 		return 0;
 	}
 

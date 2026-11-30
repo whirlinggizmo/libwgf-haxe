@@ -1,9 +1,0 @@
-# libwgf screens (Haxe), for the web: `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` writes bin/web/,
-# a folder any static server serves.
--lib libwgf
--cp src
---main Main
--D js-es=6
--dce full
---js bin/web/screens.js
---macro wgf.macro.Stage.files()

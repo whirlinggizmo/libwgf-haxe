@@ -33,12 +33,13 @@ lists no dependency: the desktop build needs hxcpp, and you choose which.
 ```sh
 haxelib run libwgf init mygame --wgf-home <libwgf>/out
 cd mygame
-haxe build.hxml       # the web: bin/web/, served by any static server
-haxe native.hxml      # the desktop: bin/native/Main
+haxe build.web.hxml       # the web: bin/web/, served by any static server
+haxe build.native.hxml    # the desktop: bin/native/Main
 ```
 
-`init` writes `build.hxml`, `native.hxml`, `src/Main.hx`, `assets/`, and a smoke autopilot
-file, from `template/`. `--wgf-home` is a libwgf's `out/`: the project builds against
+`init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `src/Main.hx`, `assets/`,
+and a smoke autopilot file, from `template/`. Build files are named `<action>.<platform>.hxml`,
+and each includes `common.hxml`, which holds what they share. `--wgf-home` is a libwgf's `out/`: the project builds against
 `<platform>/debug` and `wasm32/debug` in it. `--native` and `--web` name other variants.
 
 A program:
@@ -97,7 +98,7 @@ They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or fro
   checks that the generated files are current and the pin is the variants' API. It runs the
   binding's test (`test/`) and the feature test (`examples/feature-test/`, which reaches
   every call) under node and on hxcpp. It writes a project with `init` and builds it both ways.
-  It builds every example and game with its `build.hxml` and `native.hxml`, and flies its
+  It builds every example and game with its `build.web.hxml` and `build.native.hxml`, and flies its
   playthrough under node and natively. The binding's own builds go in `build/check/`, with a
   haxelib repository of their own there. The projects build into their own `bin/`.
 - `init`: above.
@@ -123,8 +124,8 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
 - `test/`: the binding's test, and `node.mjs`, which runs a program built for JS under node.
 - `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
   the racer, and Wardens, the binding's showcase. Each builds with
-  `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` and
-  `haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>`. The racer's and Wardens'
+  `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` and
+  `haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>`. The racer's and Wardens'
   `tools/` (Python) make their assets: the track, and the shaders, packed with libwgf's
   `pack_shader.py` from a staged variant. The assets they make are committed.
 - `template/`: what `init` writes.

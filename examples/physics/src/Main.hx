@@ -18,8 +18,8 @@ import wgf.*;
 	- Escape quits, where quitting means anything (not in a browser).
 
 	This is libwgf's JS example `physics`, written the Haxe way.
-	Build it with `haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
-	`haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
+	Build it with `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
+	`haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
 **/
 class Main {
 	// Each body's layer. The pile meets everything; the floor and the sensor meet only the pile.

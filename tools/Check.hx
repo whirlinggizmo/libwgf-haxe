@@ -21,10 +21,10 @@ using StringTools;
 	  features-node   the feature test (examples/feature-test/), built with -D wgf_reach so
 	                  every C call counts itself, run under node, its assets in the host's storage
 	  features-hxcpp  the same, built by hxcpp, run beside its assets
-	  init            `haxelib run libwgf init` writes a project, and its build.hxml builds it
+	  init            `haxelib run libwgf init` writes a project, and its build.web.hxml builds it
 	                  for both targets
-	  examples        each of examples/ (but the feature test) built by its build.hxml and
-	                  native.hxml, its playthrough flown under node and natively
+	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
+	                  build.native.hxml, its playthrough flown under node and natively
 	  games           the same for each of games/
 
 	--wgf-home is a libwgf's out/: the variants are <platform>/debug-headless and
@@ -227,21 +227,21 @@ class Check {
 		if (!show('init (written)', made.code == 0, made.output))
 			return false;
 		var ok = true;
-		// the project as its user builds it: `haxe build.hxml`, -lib libwgf from the check's repository
+		// the project as its user builds it: `haxe build.web.hxml`, -lib libwgf from the check's repository
 		final why = needs('init', 'node');
 		if (why != null)
 			skip('init (web)', why);
 		else {
-			final js = Tool.run('haxe', ['build.hxml'], dir);
+			final js = Tool.run('haxe', ['build.web.hxml'], dir);
 			final page = Path.join([dir, 'bin', 'web', 'index.html']);
-			ok = show('init (web: haxe build.hxml, its page written)', js.code == 0 && FileSystem.exists(page), js.output) && ok;
+			ok = show('init (web: haxe build.web.hxml, its page written)', js.code == 0 && FileSystem.exists(page), js.output) && ok;
 		}
 		final why = needs('init', 'hxcpp');
 		if (why != null)
 			skip('init (desktop)', why);
 		else {
-			final cpp = Tool.run('haxe', ['native.hxml', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
-			if (!show('init (desktop: haxe native.hxml)', cpp.code == 0, cpp.output))
+			final cpp = Tool.run('haxe', ['build.native.hxml', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
+			if (!show('init (desktop: haxe build.native.hxml)', cpp.code == 0, cpp.output))
 				return false;
 			// its smoke autopilot flown, as its README says
 			final exe = Path.join([dir, 'bin', 'native', Sys.systemName() == 'Windows' ? 'Main.exe' : 'Main']);
@@ -276,7 +276,7 @@ class Check {
 		names.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
 		for (name in names) {
 			final dir = Path.join([base, name]);
-			if (!FileSystem.exists(Path.join([dir, 'build.hxml'])))
+			if (!FileSystem.exists(Path.join([dir, 'build.web.hxml'])))
 				continue;
 			final label = '$folder/$name';
 			final autopilot = playthrough(dir);
@@ -289,7 +289,7 @@ class Check {
 			if (why != null)
 				skip('$label (web)', why);
 			else {
-				final built = Tool.run('haxe', ['build.hxml', '-D', 'wgf_out=$web'], dir);
+				final built = Tool.run('haxe', ['build.web.hxml', '-D', 'wgf_out=$web'], dir);
 				if (!show('$label (web: built)', built.code == 0, built.output))
 					ok = false;
 				else {
@@ -308,7 +308,7 @@ class Check {
 			if (why != null)
 				skip('$label (desktop)', why);
 			else {
-				final built = Tool.run('haxe', ['native.hxml', '-D', 'wgf_out=$native', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
+				final built = Tool.run('haxe', ['build.native.hxml', '-D', 'wgf_out=$native', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
 				if (!show('$label (desktop: built)', built.code == 0, built.output))
 					ok = false;
 				else {

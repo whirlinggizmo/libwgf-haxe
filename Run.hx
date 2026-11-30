@@ -4,7 +4,7 @@ import tools.Tool;
 /**
 	libwgf-haxe's tools, as `haxelib run libwgf <command>`:
 
-	    init <dir> --wgf-home <libwgf>/out   a new project: build.hxml (the web), native.hxml (the desktop), src/Main.hx
+	    init <dir> --wgf-home <libwgf>/out   a new project: build.web.hxml (the web), build.native.hxml (the desktop), src/Main.hx
 	    gen [--wgf <variant>] [--check]      the binding's generated files, from the pinned libwgf-api.json
 	    check --wgf-home <libwgf>/out        the binding's check: its test and the feature test, on node and hxcpp
 

@@ -3,9 +3,9 @@
 The drivable slice of a chase-camera racing game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a box car on a circuit of Kenney's Racing Kit pieces, driven on physics (physics3d's Jolt wheeled vehicle), three laps of checkpoints in order, lap times, a HUD. Up (W, a pad's right trigger or south button) starts the race and drives, Left and Right (A and D, the left stick) steer, Down (S, left trigger) brakes, Space (east) is the handbrake, T or Backspace (Back) puts the car back on the track at the last checkpoint, R (Start) puts it back on the grid, and B shows the physics bodies. Its JS port is libwgf's (`games/racer/js/` there).
 
 ```sh
-haxe build.hxml -D wgf_out=<libwgf>/out/wasm32/debug              # the web: bin/web/, served by any static server
-haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug         # the desktop: bin/native/Main
-haxe native.hxml -D wgf_out=<libwgf>/out/<platform>/debug-headless -D wgf_headless -D wgf_autopilot
+haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug              # the web: bin/web/, served by any static server
+haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug         # the desktop: bin/native/Main
+haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug-headless -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/lap.autopilot bin/native/Main   # the recorded lap, headless
 ```
 

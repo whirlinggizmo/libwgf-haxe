@@ -1,0 +1,8 @@
+# Racer, on the desktop: `haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>` writes
+# bin/native/Main, its assets beside it (add -D wgf_headless for a headless variant).
+common.hxml
+-D HXCPP_M64
+-D wgf_gltf
+-D wgf_emitters
+-D wgf_vehicles
+--cpp bin/native

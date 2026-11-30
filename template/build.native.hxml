@@ -1,0 +1,7 @@
+# @NAME@ on the desktop: `haxe build.native.hxml` writes bin/native/Main (Main.exe on Windows),
+# assets/ beside it. hxcpp builds it, with the C++ toolchain libwgf's variant was built by.
+common.hxml
+-D HXCPP_M64
+# the staged libwgf variant it links (add -D wgf_headless for a headless one)
+-D wgf_out=@WGF_NATIVE@
+--cpp bin/native
