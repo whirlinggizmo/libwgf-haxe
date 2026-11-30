@@ -10,33 +10,15 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
   build on this machine. Read its staged variants (`out/<platform>/<variant>`) only.
 - Call this a **binding**, never an add-on.
 
-## Tools
-
-- A binding's tools are written in the binding's own language: Haxe here, run on eval
-  (`haxe --run`, or `haxelib run libwgf`). A Haxe user has Haxe, maybe not Python.
-- Python is the fallback, only where Haxe can't do the job. A tool that falls back says why
-  in its header.
-- Every tool works on Windows, macOS, and Linux: no shell scripts, no hard-coded path
-  separators, nothing assumed beyond Haxe and the compilers the build needs (hxcpp's C++
-  toolchain, node for the JS checks).
-- A few small tools only (a generator, a check, a way to start a project), never a build
-  tool: a Haxe program builds with `haxe build.web.hxml`.
-
-## hxml files
-
-A program's builds are `.hxml` files named `<action>.<platform>.hxml`: `build.web.hxml`,
-`build.native.hxml`. The platforms are `web` (JS on libwgf's web host) and `native` (hxcpp).
-
-- `common.hxml` holds what every file shares: `-lib libwgf`, `-cp src`, `--main`, the
-  staging macro. Each file includes it on a line of its own.
-- `<action>.common.hxml` holds what one action's platforms share, when they share something
-  more (`build.common.hxml`). That action's files include it in place of `common.hxml`, and
-  it includes `common.hxml`.
-- What belongs to one platform stays in its own file: the target and its output, `-D wgf_out`,
-  `-dce`, `js-es`, and native links such as `-D wgf_emitters`.
-- The template, the examples, and the games all follow this. `init` writes it.
-
 ## Conventions
 
+`docs/CONVENTIONS.md` is the full text, with the reasons. In short:
+
+- The binding's tools are Haxe, run on eval (`haxelib run libwgf`, `haxe --run Run`). Python
+  is the fallback only where Haxe can't do the job, and such a tool's header says why. Every
+  tool works on Windows, macOS, and Linux: no shell scripts, nothing assumed beyond Haxe and
+  the build's compilers.
+- hxml files are `<action>.<platform>.hxml` (`build.web.hxml`, `build.native.hxml`). Each
+  includes `common.hxml`, or `<action>.common.hxml` when an action's platforms share more.
 - Plain, short sentences in docs and comments.
 - Commits carry no attribution lines.

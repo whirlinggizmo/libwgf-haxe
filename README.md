@@ -130,3 +130,4 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
   `pack_shader.py` from a staged variant. The assets they make are committed.
 - `template/`: what `init` writes.
 - `Run.hx`, `tools/`: the binding's tools.
+- `docs/CONVENTIONS.md`: how this repository is written: its tools, its hxml files.
