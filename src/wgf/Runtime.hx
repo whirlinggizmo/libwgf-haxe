@@ -5,7 +5,7 @@ import wgf.impl.Raw;
 
 /**
 	Running a program: `Runtime.run(init, tick, frame, shutdown)` is libwgf's `wgf_app_run`
-	for Haxe, the one call that takes callbacks (docs/BINDINGS.md). It checks the library
+	for Haxe, the one call that takes callbacks (libwgf's docs/BINDINGS.md). It checks the library
 	is the version the binding was made for, then hands C four trampolines, installed once
 	(on the web, the JS binding's run installs them): each reads the handler statics below
 	when it fires, so a handler changed later -- by the program, or by a hot reload
@@ -70,12 +70,12 @@ class Runtime {
 		return Raw.binding["wgf_app_run"](() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
 		#elseif cpp
 		#if wgf_record
-		// a build made to record a run by hand (`wgf autopilot --record`): never a shipped one
+		// a build made to record a run by hand (-D wgf_record): never a shipped one
 		untyped __cpp__("wgf_app_priv_record_install()");
 		#end
 		#if wgf_autopilot
-		// a build an autopilot may fly (`wgf build`, `run`, and the checks pass -D wgf_autopilot);
-		// a shipped one (`wgf export`) links none of the runner
+		// a build an autopilot may fly (-D wgf_autopilot);
+		// a shipped build links none of the runner
 		App.enableAutopilot();
 		#end
 		#if wgf_reload
@@ -89,7 +89,7 @@ class Runtime {
 
 	#if (js && hotreload)
 	/**
-		`wgf serve`'s assets: hotreload-hx's reloader asks the server for the files saved (a long
+		A page served by hotreload-hx (-D hotreload): its reloader asks the server for the files saved (a long
 		poll of its own) and tells this, which loads each again in place (Asset.reload). One
 		that can't be (Asset.canReload: a file nothing is made from) loads the page
 		again. The server names each

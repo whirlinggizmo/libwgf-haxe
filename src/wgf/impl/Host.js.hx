@@ -1,7 +1,7 @@
 package wgf.impl;
 
 /**
-	What Raw.js.hx needs besides the JS binding (bindings/js/wgf.js), which does the
+	What Raw.js.hx needs besides libwgf's JS binding (the staged wgf.js), which does the
 	crossing into the wasm host for every JS program: Haxe's JS target never reaches the
 	host itself. What is left is Haxe's own: finding the binding, a vector read into a Vec
 	through one kept array (by index, which no minifier can rename), Bytes to and from the

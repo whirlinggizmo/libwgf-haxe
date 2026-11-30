@@ -1,8 +1,8 @@
 import wgf.*;
 
 /**
-	@NAME@, a libwgf game. `wgf serve` runs it in a browser and reloads it as you save,
-	keeping its state; `wgf export` makes its web folder and desktop build.
+	@NAME@, a libwgf game. `haxe build.hxml` builds it for the web (bin/web/), and
+	`haxe native.hxml` for the desktop (bin/native/).
 **/
 class Main {
 	static var frames = 0;
@@ -41,7 +41,7 @@ class Main {
 		}
 		Probe.setValue("frames", frames); // probes: what an autopilot expects on
 		Probe.setValue("flips", flips);
-		if (frames % 60 == 0) // save a change here while `wgf serve` runs: the next line logged is the new code's
+		if (frames % 60 == 0)
 			Log.message(LogLevel.INFO, 'hello, frame $frames');
 		world.draw();
 		Draw.text(0, "@NAME@", 12, 12, 20, Color.get(ColorStock.WHITE));

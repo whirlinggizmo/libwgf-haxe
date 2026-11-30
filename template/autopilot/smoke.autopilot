@@ -1,6 +1,6 @@
 wgf-autopilot 1
-# a smoke run (wgf autopilot, wgf export): two seconds of frames, a key pressed, and the
-# game's probes expected on. The format is BUILDING.md's, "Autopilot files".
+# a smoke run: two seconds of frames, a key pressed, and the game's probes expected on.
+# The format is libwgf's (its BUILDING.md, "Autopilot files").
 at 60 key tap space
 at 61 expect flips == 1
 at 120 expect frames >= 120

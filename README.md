@@ -1,21 +1,52 @@
 # libwgf-haxe
 
-libwgf's [Haxe](https://haxe.org) binding: [libwgf](https://github.com/whirlinggizmo/libwgf) from Haxe, in a repository of its own. libwgf knows nothing of it; this binding is the bridge. It is the haxelib `libwgf`, and its package is `wgf` (`-lib libwgf`, `import wgf.*`):
+libwgf's [Haxe](https://haxe.org) binding: games in Haxe on [libwgf](https://github.com/whirlinggizmo/libwgf).
+libwgf knows nothing of it; this binding is the bridge. It is the haxelib `libwgf`, and its
+package is `wgf` (`-lib libwgf`, `import wgf.*`).
+
+- **On the web**, Haxe compiles to JS, which calls libwgf's JS binding (`wgf.js`) on libwgf's
+  web host (`wgf-host.js` and `.wasm`).
+- **On the desktop**, hxcpp links libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC).
+
+Both come from a staged libwgf variant, made by libwgf's `tools/stage_variant.py`:
+`<libwgf>/out/<platform>/<variant>`, with the web's files in `share/wgf/web/`.
+
+## The libwgf it targets
+
+`libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
+libwgf 0.1.0, **api_digest `0e15c5d4c764dd45`** (libwgf `main` at 3f9b753). `api_digest` is
+the fingerprint of everything a binding can bind. A build given `-D wgf_out=<variant>` stops
+when the variant's `share/wgf/libwgf-api.json` has another one, and says what to run.
+
+## Install
 
 ```sh
 haxelib git libwgf https://github.com/whirlinggizmo/libwgf-haxe    # or: haxelib dev libwgf <this checkout>
 ```
 
-Split from libwgf with its history (2026-11-30). What is here: the binding (`src/`, `project/`, `test/`), its examples (`examples/`), a project to start from (`template/`), the Haxe games (`games/`: Asteroids, the racer, Wardens), the game rung (`examples/game-rung/`), and libwgf's generator as it was (`tools/`), to be cut down to this binding's own: read the pinned `libwgf-api.json` and compare its `api_digest` with a staged libwgf's (`share/wgf/libwgf-api.json`). Until then, paths below that point into libwgf (`../../docs`, `../../wgf`) are libwgf's.
+Tested with Haxe 4.3.7, haxelib 4.2, and hxcpp 4.3.2. hxcpp releases from 4.3.106 on break
+`haxe.zip.Uncompress` past 64 KiB of output (HaxeFoundation/hxcpp#1422). `haxelib.json`
+lists no dependency: the desktop build needs hxcpp, and you choose which.
 
-## The binding
+## A project
 
-Games in Haxe on libwgf: on the web, Haxe's JS against libwgf's prebuilt wasm host; on the desktop, hxcpp linking libwgf's staged archive. The API is generated from libwgf's headers, one member per C call; how it maps them is [docs/BINDINGS.md](../../docs/BINDINGS.md).
+```sh
+haxelib run libwgf init mygame --wgf-home <libwgf>/out
+cd mygame
+haxe build.hxml       # the web: bin/web/, served by any static server
+haxe native.hxml      # the desktop: bin/native/Main
+```
+
+`init` writes `build.hxml`, `native.hxml`, `src/Main.hx`, `assets/`, and a smoke autopilot
+file, from `template/`. `--wgf-home` is a libwgf's `out/`: the project builds against
+`<platform>/debug` and `wasm32/debug` in it. `--native` and `--web` name other variants.
+
+A program:
 
 ```haxe
 import wgf.*;
 
-class Game {
+class Main {
 	static var world:Stage2d;
 	static var ship:Shape2d;
 
@@ -37,21 +68,55 @@ class Game {
 }
 ```
 
-## Using it
+### Building by hand
 
-- **Install:** `haxelib dev wgf <libwgf>/bindings/haxe` (or `haxelib git wgf https://github.com/whirlinggizmo/libwgf main bindings/haxe`).
-- **The web:** `haxe -lib wgf --main Game --js game.js -D js-es=6 -dce full`, beside a host (`tools/build_host.py`, which writes `wgf-host.js` and `.wasm`, and the JS binding, `wgf.js`, beside them) and a page from `hosts/web/page.html`. The page makes the host, attaches the JS binding to it, and loads the program, which finds the binding at `globalThis.wgfJs`: every call the program makes goes through it ([the JS binding](../js/README.md)).
-- **The desktop:** `haxe -lib wgf --main Game --cpp build -D HXCPP_M64 -D wgf_out=<libwgf>/out/<platform>/<variant>`, against a variant staged by `tools/stage_variant.py` and built by the toolchain hxcpp uses (the MSVC presets for MSVC). Add `-D wgf_headless` for a headless variant. Add `-D wgf_autopilot` for a build an autopilot flies (`App.enableAutopilot`); one without it links none of the runner.
-- **Defines:** `haxe --help-user-defines` lists the binding's, each with what it does (`wgf.macro.Defines`, registered by `extraParams.hxml`).
-- **Behaviors:** a class extending `wgf.Behavior`, registered by its behavior's name (`Behavior.register("Rock", Rock.new)`), is made for each behavior of that name on an actor (an actor may have several), told of its actor's triggers, and ended with it or its actor.
+- **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full -D wgf_out=<libwgf>/out/wasm32/debug --macro wgf.macro.Stage.files()`.
+  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, and `assets/`. It writes
+  `index.html` the first time; after that the page is yours. The page makes the host,
+  attaches the JS binding, and loads the program, which finds the binding at `globalThis.wgfJs`.
+- **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64 -D wgf_out=<libwgf>/out/<platform>/<variant>`.
+  The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC).
+  Add `-D wgf_headless` for a headless variant.
+- **Defines:** `haxe --help-user-defines` lists the binding's, each with what it does
+  (`wgf.macro.Defines`, registered by `extraParams.hxml`). `-D wgf_autopilot` makes a build an
+  autopilot can fly: natively it flies the file `LIBWGF_AUTOPILOT` names.
+- **Behaviors:** a class extending `wgf.Behavior`, registered by its behavior's name
+  (`Behavior.register("Rock", Rock.new)`), is made for each behavior of that name on an actor
+  (an actor may have several), told of its actor's triggers, and ended with it or its actor.
+
+## The binding's tools
+
+They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or from a checkout
+`haxe --run Run <command>`.
+
+- `gen [--wgf <variant>] [--check]`: writes `src/wgf/`'s generated files from `libwgf-api.json`
+  (`tools/Gen.hx`, `tools/Mapping.hx`). With `--wgf`, it first pins that variant's API.
+- `check --wgf-home <libwgf>/out [--only STEPS] [--hxcpp <dir>]`: the binding's check
+  (`tools/Check.hx`), against `<platform>/debug-headless` and `wasm32/debug-headless`. It
+  checks that the generated files are current and the pin is the variants' API. It runs the
+  binding's test (`test/`) and the feature test (`examples/feature-test/`, which reaches
+  every call) under node and on hxcpp. It writes a project with `init` and builds it both ways.
+  Builds go in `build/check/`, with a haxelib repository of their own there.
+- `init`: above.
+
+## Moving to a new libwgf
+
+```sh
+haxelib run libwgf gen --wgf <libwgf>/out/linux-x64/debug-headless
+haxelib run libwgf check --wgf-home <libwgf>/out
+```
+
+Then commit `libwgf-api.json` and `src/wgf/` together.
 
 ## What's here
 
-- `src/wgf/*.hx`, except the files below: the API, generated by `tools/gen_binding.py` (each says so at its top; edit the headers or the generator, never them).
-- `src/wgf/impl/Raw.js.hx`, `Raw.cpp.hx`, `BuiltVersion.hx`: the C calls for each target (on JS, the JS binding's), and the version the binding was made from, generated too.
-- `src/wgf/Runtime.hx`, `Behavior.hx`, `Vec2.hx`, `Vec3.hx`, `Vec4.hx`, `impl/Host.js.hx`, `impl/Host.cpp.hx`: the runtime, written by hand.
-- `src/wgf/macro/Defines.hx`, `extraParams.hxml`: the binding's defines, registered with Haxe for a build that takes it as a library (`-lib wgf`); libwgf's tools pass the same `--macro` (`tools/binding.py`'s `MACROS`).
+- `src/wgf/*.hx`: the API, generated by `tools/Gen.hx`, one member per C call (each file says
+  so at its top: edit the generator, never them). `impl/Raw.js.hx` and `impl/Raw.cpp.hx` are
+  the C calls for each target. `impl/BuiltVersion.hx` is the libwgf the binding was made from.
+- Written by hand: `src/wgf/Runtime.hx`, `Behavior.hx`, `Vec2.hx`, `Vec3.hx`, `Vec4.hx`,
+  `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Stage`,
+  and the web page it writes).
 - `project/Build.xml`: hxcpp's link of the staged archive.
-- `test/`: the binding's test, run by `tools/check_binding.py` on hxcpp, under node, and in a browser.
-
-Tested with Haxe 4.3.7 and hxcpp 4.3.2. `haxelib.json` lists no dependency: hxcpp is the native toolchain, as Haxe is: libwgf's tools pin it (`tools/hxcpp.py`, a haxelib folder of their own), and a project using the binding elsewhere chooses its own.
+- `test/`: the binding's test. `examples/`: examples, the feature test among them. `games/`:
+  Asteroids, the racer, and Wardens, the binding's showcase. `template/`: what `init` writes.
+- `Run.hx`, `tools/`: the binding's tools.

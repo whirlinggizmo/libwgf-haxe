@@ -1,9 +1,10 @@
-// Run a Haxe program built for the JS target under node, on a headless web host:
+// Run a Haxe program built for the JS target under node, on a staged libwgf web host:
 //   node node.mjs <wgf-host.js> <wgf.js> <program.js> [<directory>=<path in the host> ...]
-// The host is made first and the JS binding (bindings/js/wgf.js) attached to it, then
-// left at globalThis.wgfJs, where the Haxe binding finds it; each directory given is
-// copied into the host's own storage at its path first (a headless host's files are the
-// wasm's, so a program's ../assets is /assets).
+// The host and the JS binding are a staged web variant's (share/wgf/web/). The host is made
+// first and the JS binding attached to it, then left at globalThis.wgfJs, where the Haxe
+// binding finds it. Each directory given is copied into the host's own storage at its path
+// first (a headless host's files are the wasm's, so a program's ../assets is /assets).
+// The binding's check (tools/Check.hx) runs it.
 import { pathToFileURL } from 'node:url';
 import { resolve, join, relative } from 'node:path';
 import { readdirSync, readFileSync, statSync } from 'node:fs';

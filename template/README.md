@@ -1,16 +1,39 @@
 # @NAME@
 
-A game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe.
+A game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe, through its binding
+[libwgf-haxe](https://github.com/whirlinggizmo/libwgf-haxe) (`-lib libwgf`).
 
 ```sh
-wgf serve                   # in a browser, reloading as you save its code or an asset, its state kept
-wgf run                     # on the desktop
-wgf autopilot autopilot/smoke.autopilot   # an autopilot run, headless (its format: libwgf's BUILDING.md, "Autopilot files")
-wgf export                  # export/web (a static folder, its assets' manifests written) and export/desktop, each smoke-tested
+haxe build.hxml      # the web: bin/web/, served by any static server (index.html)
+haxe native.hxml     # the desktop: bin/native/Main (Main.exe on Windows)
 ```
 
-`src/Main.hx` sets an 800 by 600 design, fitted to any window or screen with bars (`Presentation.set`; libwgf's `wgf_presentation.h` has the other modes): draw in those coordinates whatever the window's size.
+Each build puts `assets/` beside the program, and the web build libwgf's host and JS binding
+too (`wgf.macro.Stage`). `-D wgf_out` in each `.hxml` names the staged libwgf variant it is
+for: the build stops when it isn't the libwgf the binding is made from.
 
-`web/index.html` is the game's page, written from libwgf's the first time it builds for the web, and the game's to change: `<body data-start="tap">` puts a tap to start over it (its title, then "Tap to start" once loaded), a tap before play that starts its sound and grants a fullscreen asked for at start (`Window.requestFullscreen` before `Runtime.run`), landing on the layer, not the game.
+`src/Main.hx` sets an 800 by 600 design, fitted to any window or screen with bars
+(`Presentation.set`; libwgf's `wgf_presentation.h` has the other modes). Draw in those
+coordinates, whatever the window's size.
 
-`wgf.json` is the game's: its name, its title (its page's), its main class, where its sources, assets, and autopilot files are, the optional parts its data needs and its code never names (`features`: `"gltf"` for a scene's `model path=`, `"emitters"` for its emitter lines, `"characters"` for a body of type character, `"vehicles"` for a vehicle component, each in code or a scene, `"bitmap_fonts"` for a font made from a `.fnt` or an image of glyphs; a program that meets one it didn't declare says which, and an export's smoke run fails on it), a web size budget if it wants one (`web_budget_kb`, gzipped, which `wgf export` then holds it to; none by default), and `defines`, if it has any: names (or name=value) given to every build of it as Haxe's `-D` (a bot or a telemetry build, read with `#if`), and `playthrough`, the autopilot file a game in libwgf's own `games/` is checked by (`playthrough.autopilot` by default). Its frame times are measured on `autopilot/bench.autopilot` when it has one (a few hundred frames of its busiest play, short enough for a software renderer), else on its playthrough: `python3 <libwgf>/tools/bench/measure_frames.py <this folder>`.
+`bin/web/index.html` is written the first time the web build runs. After that it is the
+game's own to change. `<body data-start="tap">` puts a tap to start over the game: its title,
+then "Tap to start" once loaded. That tap starts its sound, and grants a fullscreen asked for
+at start (`Window.requestFullscreen` before `Runtime.run`). The tap lands on that layer, not
+on the game.
+
+## An autopilot run
+
+`autopilot/smoke.autopilot` is two seconds of frames, a key pressed, and the game's probes
+checked. Its format is libwgf's (its `BUILDING.md`, "Autopilot files"). A build made with
+`-D wgf_autopilot` flies the file named by `LIBWGF_AUTOPILOT`:
+
+```sh
+haxe native.hxml -D wgf_autopilot
+LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main
+```
+
+## Shipping
+
+Build against libwgf's release variants (`-D wgf_out=<libwgf>/out/<platform>/release`, and
+`wasm32/release` for the web), without `-D wgf_autopilot`.

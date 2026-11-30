@@ -7,7 +7,7 @@ import wgf.*;
 	is a group of calls with what it can check where the answer is the same everywhere; a
 	call whose answer is the platform's (a window's position headless, a pad that isn't
 	there) is made and its answer left alone. Built with -D wgf_reach, the binding counts
-	every call, and the run fails naming any it never made (tools/check_features.py).
+	every call, and the run fails naming any it never made (the binding's check, tools/Check.hx).
 **/
 class Rock extends Behavior {
 	public static var made = 0;

@@ -161,7 +161,7 @@ class Main {
 
 	/**
 		The trigonometry (wgf_trig.h) over the sweep wgf_math_test hashes, to the same hash: C's
-		natively, the JS binding's own on the web (bindings/js/src/local.js), the same bits.
+		natively, the JS binding's own on the web (it works the trig in JS), the same bits.
 	**/
 	static function trigonometry():Void {
 		var hash:haxe.Int32 = cast 0x811C9DC5;

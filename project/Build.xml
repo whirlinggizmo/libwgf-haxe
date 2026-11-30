@@ -1,6 +1,6 @@
 <xml>
 	<!-- The binding on hxcpp: libwgf's staged archive linked, never compiled here
-	     (docs/BINDINGS.md). -D wgf_out=<a staged variant, out/<platform>/<variant>> names
+	     (libwgf's docs/BINDINGS.md). -D wgf_out=<a staged variant, out/<platform>/<variant>> names
 	     it, built by the same toolchain hxcpp uses (the MSVC presets for MSVC); add
 	     -D wgf_headless for a headless variant, which needs no window or audio device. -->
 	<error value="wgf: -D wgf_out=<libwgf's staged variant, out/<platform>/<variant>> is needed" unless="wgf_out"/>
