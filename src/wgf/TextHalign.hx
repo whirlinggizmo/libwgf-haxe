@@ -5,11 +5,11 @@ package wgf;
     A text actor: a string drawn in a font.
 
     - On a 2D stage it is flat on the screen.
-    - On a 3D stage it is a block in the world, facing as it is told (wgf_text_set_facing).
+    - On a 3D stage it is a block in the world, facing as it is set (wgf_text_set_facing).
       It is depth tested, and sorted with the other see-through drawing.
     - Its actor's position is where its block of lines sits, by its alignment. The actor
       turns and scales it like any other.
-    - It holds a reference to its font (0: the default font).
+    - It retains a reference to its font (0: the default font).
 
     Text is an actor (wgf_actor.h): place, parent, and destroy it with the actor calls.
 **/

@@ -12,15 +12,15 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a white light of intensity 1, with no range limit, and a spot cone of pi/6 to pi/4.
+	    Creates a white light of intensity 1, without a range limit, and a spot cone of pi/6 to pi/4.
 
-	    Returns 0 if `type` isn't a light type, or if there is no room for another actor.
+	    Returns 0 if `type` isn't a light type, or if there isn't room for another actor.
 	**/
 	public static inline function create(type:LightType):Light
 		return ((Raw.wgf_light_create(type) : Actor) : Light);
 
 	/**
-	    Creates a white light of intensity 1, with no range limit, and a spot cone of pi/6 to pi/4.
+	    Creates a white light of intensity 1, without a range limit, and a spot cone of pi/6 to pi/4.
 
 	    See Light.create for the rest.
 	**/
@@ -75,7 +75,7 @@ import wgf.impl.Raw;
 	    Sets or gets a spot light's cone, in radians from its direction.
 
 	    - Inside `inner`, the light is full.
-	    - Past `outer`, there is none.
+	    - Past `outer`, there isn't any.
 	    - Between them, it fades smoothly.
 
 	    These are glTF's innerConeAngle and outerConeAngle. `outer` is clamped to 0..pi/2, and
@@ -108,9 +108,10 @@ import wgf.impl.Raw;
 	    memory.
 
 	    - Models cast and receive shadows (wgf_model_set_shadow_casting and
-	      wgf_model_set_shadow_receiving; both on by default). Their see-through parts cast nothing.
+	      wgf_model_set_shadow_receiving; both on by default). Their see-through parts don't cast
+	      anything.
 	    - Directional and spot lights cast. A point light doesn't: turning it on is refused (returns
-	      false, warned), since it would need six maps, one each way.
+	      false, warned), since it would require six maps, one each way.
 	    - Up to 4 lights cast at once: the first ones a stage's draw finds in its tree. Past that, a
 	      light lights the stage without shadowing it.
 	    - Shadows fall on the frame's first stage drawn with a casting light. A stage drawn after it
@@ -132,11 +133,11 @@ import wgf.impl.Raw;
 	    Sets or gets how far the light's shadows reach, in units (default: 50).
 
 	    - A directional light covers that much of what the camera sees. It uses one map, fitted
-	      around the view and snapped to its texels (no cascades). So a shorter distance gives a
+	      around the view and snapped to its texels (no cascades). So a shorter distance yields a
 	      sharper shadow.
 	    - A spot light covers its cone out to this distance or its range, whichever is nearer.
 
-	    set_shadow_distance returns false, and changes nothing, for a distance of 0 or less.
+	    set_shadow_distance returns false, and doesn't change anything, for a distance of 0 or less.
 	**/
 	public inline function setShadowDistance(distance:Float):Bool
 		return Raw.wgf_light_set_shadow_distance(this, distance);
@@ -153,8 +154,8 @@ import wgf.impl.Raw;
 	    Sets or gets the size of the light's shadow map, in pixels each way (default: 2048).
 
 	    The size is clamped to 256..4096 and rounded down to a power of two. Bigger is sharper and
-	    slower. The casting lights share one map, so they all get the largest size any of them asked
-	    for. get_shadow_map_size returns the size the GPU gets.
+	    slower. The casting lights share one map, so they all receive the largest size any of them
+	    requested. get_shadow_map_size returns the size the GPU allocates.
 
 	    set_shadow_map_size returns false for a size below 1.
 	**/
@@ -211,7 +212,7 @@ import wgf.impl.Raw;
 	    Too little bias and lit surfaces stripe ("shadow acne"). Too much, and a shadow creeps away
 	    from its caster.
 
-	    set_shadow_bias returns false, and changes nothing, if either is negative.
+	    set_shadow_bias returns false, and doesn't change anything, if either is negative.
 	**/
 	public inline function setShadowBias(constant:Float, slope:Float):Bool
 		return Raw.wgf_light_set_shadow_bias(this, constant, slope);

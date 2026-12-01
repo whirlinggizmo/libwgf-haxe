@@ -9,7 +9,7 @@ import wgf.impl.Raw;
     Actors: everything placed in a scene tree.
 
     A plain actor is only a transform, used as a group or a pivot. The other kinds are actors
-    with content: 2D stages, sprites, shapes, text, particle emitters, and cameras. Each is made
+    with content: 2D stages, sprites, shapes, text, particle emitters, and cameras. Each is created
     by its own create call, and every actor call below works on any of them.
 
     - An actor's transform is relative to its parent, so moving a parent moves every actor
@@ -17,31 +17,32 @@ import wgf.impl.Raw;
     - On a 2D stage, an actor uses x and y, and rotates about z.
 
     An actor is an object. Whoever created it owns it, and ends it with wgf_actor_destroy (see
-    docs/ARCHITECTURE.md, "Resources and objects"). Every call on a handle that isn't an actor
-    does nothing, and returns false or 0.
+    "Resources and objects" in
+    https://github.com/whirlinggizmo/libwgf/blob/main/docs/ARCHITECTURE.md). Every call on a handle
+    that isn't an actor doesn't do anything, and returns false or 0.
 
     Behaviors: your game's own code on an actor, named here and written in your game's
     language.
 
     An actor can have any number of behaviors, several with the same name too, each with its
-    own parameters. libwgf keeps each behavior's name and parameters, from a scene file or set
+    own parameters. libwgf stores each behavior's name and parameters, from a scene file or set
     in code. It raises the behavior's lifecycle as events (wgf_world.h):
     - CREATED when the behavior is added.
     - DESTROYED when it is removed, or its actor is destroyed.
     - The triggers of its actor's colliders.
 
     Your game's binding pops those events and calls its behaviors' create, destroy, trigger
-    enter, and trigger exit. It calls their tick and frame from its own tick and frame. Nothing
-    in C calls a behavior.
+    enter, and trigger exit. It calls their tick and frame from its own tick and frame. Code
+    in C doesn't call a behavior.
 
     A behavior whose actor is paused in the tree (wgf_actor_is_paused_in_tree: it, or one above
-    it, paused; or the game suspended and the actor suspendable) gets no tick and no frame until
-    the actor runs again. A runtime sets wgf_loop_set_tick_while_suspended, so the behaviors on
+    it, paused; or the game suspended and the actor suspendable) doesn't receive a tick or a frame
+    until the actor runs again. A runtime sets wgf_loop_set_tick_while_suspended, so the behaviors on
     actors that aren't suspendable tick while the game is suspended, and skips the game's own
     tick then (wgf_loop_is_suspended_now).
 
-    A behavior is named by its actor and its id. The id is a number from 1 that the actor gives
-    it when it is added. The behavior keeps it until it is removed, and the actor never gives it
+    A behavior is named by its actor and its id. The id is a number from 1 that the actor assigns
+    it when it is added. The behavior retains it until it is removed, and the actor never assigns it
     to another of its behaviors.
 
     Limits:
@@ -63,9 +64,9 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 		return (this : Handle).isAlive();
 
 	/**
-	    Creates a plain actor: a transform, with no parent.
+	    Creates a plain actor: a transform, without a parent.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Actor
 		return Raw.wgf_actor_create();
@@ -73,14 +74,14 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	/**
 	    Destroys an actor of any kind, at once.
 
-	    The resources it held are released, never destroyed. For example, a sprite drops its
+	    The resources it referenced are released, never destroyed. For example, a sprite drops its
 	    reference to its texture.
 	**/
 	public inline function destroy(children:ActorDestroy):Void
 		Raw.wgf_actor_destroy(this, children);
 
 	/**
-	    Returns the actor's kind (a sprite, a model, a stage), which says which calls it takes.
+	    Returns the actor's kind (a sprite, a model, a stage), which determines which calls accept it.
 
 	    Returns NONE if `actor` isn't an actor, or is gone.
 	**/
@@ -90,7 +91,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	/**
 	    Sets or gets the actor's parent, and reads its children.
 
-	    set_parent puts `actor` under `parent`, last among its children. The actor keeps its own
+	    set_parent places `actor` under `parent`, last among its children. The actor retains its own
 	    transform, so it moves to where that transform places it relative to the new parent.
 	    A `parent` of 0 detaches it, and a detached actor is not drawn.
 
@@ -119,7 +120,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_actor_get_child_count(this);
 
 	/**
-	    Returns the child at `index`, 0 first. Returns 0 if there is none.
+	    Returns the child at `index`, 0 first. Returns 0 if there isn't one.
 	**/
 	public inline function getChild(index:Int):Actor
 		return Raw.wgf_actor_get_child(this, index);
@@ -130,7 +131,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    On a 2D stage this is the drawing order: later children draw over earlier ones. An index
 	    past either end is clamped to that end, so a large index moves the actor to the front.
 
-	    set_index returns false if the actor has no parent.
+	    set_index returns false if the actor doesn't have a parent.
 	**/
 	public inline function setIndex(index:Int):Bool
 		return Raw.wgf_actor_set_index(this, index);
@@ -147,7 +148,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    Moves `actor` to the last place among its parent's children, or the first.
 
 	    On a 2D stage the last child draws over the others (the front), and the first under them
-	    (the back). Each returns false if the actor has no parent.
+	    (the back). Each returns false if the actor doesn't have a parent.
 	**/
 	public inline function moveToFront():Bool
 		return Raw.wgf_actor_move_to_front(this);
@@ -164,7 +165,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    Sets or gets the actor's transform, relative to its parent.
 
 	    - Rotation is three angles in radians, about x, then y, then z (see wgf_quat_from_euler).
-	      It is kept as the rotation those angles make. get_rotation returns angles for the same
+	      It is stored as the rotation those angles make. get_rotation returns angles for the same
 	      rotation, which may not be the ones given (past a half turn, for example).
 	    - Scale 1 is the actor's own size.
 	**/
@@ -224,9 +225,9 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    wgf_component.h) moves at the tick rate. Its transform is the simulation's. Each frame it is
 	    drawn between its last two ticks' transforms, at the frame's tick fraction, so it moves
 	    smoothly at any frame rate. A change made in a tick is smoothed into the frames after it.
-	    Snap ends that smoothing: an actor put somewhere new isn't seen sweeping there.
+	    Snap ends that smoothing: an actor placed somewhere new isn't seen sweeping there.
 
-	    Returns false if `actor` isn't an actor. Returns true, and does nothing, for an actor that
+	    Returns false if `actor` isn't an actor. Returns true, and doesn't do anything, for an actor that
 	    isn't simulated.
 	**/
 	public inline function snap():Bool
@@ -257,7 +258,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	/**
 	    Turns a direction in the actor's own space into its tree's root's space, at unit length.
 
-	    For example, (0, 0, -1) gives the actor's heading in the world, with no angles to read back
+	    For example, (0, 0, -1) yields the actor's heading in the world, without angles to read back
 	    (get_rotation's angles may not be the ones set). The world direction is the simulation's,
 	    and the drawn direction is this frame's, as with the positions above.
 
@@ -315,9 +316,9 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 
 	    A path is child names joined by '/'. So "wheel_rl/smoke" is the child "smoke" of the child
 	    "wheel_rl". Each step looks only among one actor's children, never through the tree, and
-	    takes the first child so named, in order.
+	    selects the first child so named, in order.
 
-	    Returns 0 if no actor is found, if a step is empty ("a//b"), or if `path` is empty or
+	    Returns 0 if an actor isn't found, if a step is empty ("a//b"), or if `path` is empty or
 	    NULL.
 	**/
 	public inline function find(path:String):Actor
@@ -331,11 +332,11 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	      enabled   off: the actor and every actor under it are skipped altogether, by drawing and
 	                by every update, as if they weren't in the tree. An emitter under it isn't
 	                moved on. Use it to switch off a part of the game for now. Their own flags are
-	                kept, so enabling the actor again brings each back as it was set.
+	                retained, so enabling the actor again restores each as it was set.
 	      visible   off: the actor's own output is off. A sprite, shape, text, or emitter isn't
 	                drawn. The actor is still placed, and its children are as they are. A glTF
-	                file's root (wgf_model.h) draws nothing itself, and stands for its file:
-	                hidden, its file's nodes aren't drawn or picked either. Actors a game put under
+	                file's root (wgf_model.h) doesn't draw anything itself, and stands for its file:
+	                hidden, its file's nodes aren't drawn or picked either. Actors a game placed under
 	                those nodes are as they are. To hide a whole tree, turn enabled off.
 	      paused    on: the actor and every actor under it are stopped, but still drawn. Their
 	                behaviors don't tick. Their components' systems (motion, arcade bodies, bounds,
@@ -345,9 +346,9 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	                colliders still meet as triggers.
 	      pickable  off: a pick (wgf_stage2d_pick, wgf_stage3d_pick) and the pointer
 	                (wgf_pointer.h) pass through the actor to what is under it. Its children can
-	                still be hit, as a panel that isn't clickable can hold buttons that are. Only
+	                still be hit, as a panel that isn't clickable can contain buttons that are. Only
 	                actors with a surface to hit are ever picked: a sprite, a 2D shape, a text, a
-	                model, or a 3D shape. For any other kind this flag changes nothing.
+	                model, or a 3D shape. For any other kind this flag doesn't change anything.
 
 	    Defaults: enabled, visible, not paused, pickable.
 	**/
@@ -386,7 +387,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    - wgf_actor_is_enabled_in_tree: the actor and every actor above it are enabled.
 	    - wgf_actor_is_paused_in_tree: the actor is stopped. It, or an actor above it, is paused;
 	      or the game is suspended (wgf_loop_set_suspended, or by libwgf) and the actor is
-	      suspendable. A behavior gets no tick or frame while this is true.
+	      suspendable. A behavior doesn't receive a tick or frame while this is true.
 
 	    Both return false for a handle that isn't an actor.
 	**/
@@ -461,7 +462,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    Adds, removes, or checks for a component on an actor.
 
 	    - add_component adds one with its defaults, which each component's header lists. Adding a
-	      component the actor already has keeps it as it is.
+	      component the actor already has preserves it as it is.
 	    - remove_component ends it. A voice is stopped and destroyed.
 
 	    Returns false for a handle that isn't an actor, or a component that isn't one.
@@ -505,8 +506,8 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 
 	    An actor's age is when its first component or behavior was added. find_with_component fills
 	    `out` with as many as fit in `count`, and returns how many it filled. count_with_component
-	    returns how many there are, to size `out`. Each component is indexed, so neither call looks
-	    at every actor. NONE, or a value that isn't a component, finds none.
+	    returns how many there are, to size `out`. Each component is indexed, so the calls don't look
+	    at every actor. NONE, or a value that isn't a component, doesn't find any.
 
 	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
@@ -567,7 +568,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    An actor's age is when its first component or behavior was added. find_with_behavior fills
 	    `out` with as many as fit in `count`, and returns how many it filled. count_with_behavior
 	    returns how many there are, to size `out`. An actor with two behaviors of that name counts
-	    once. Each name is indexed, so neither call looks at every actor.
+	    once. Each name is indexed, so the calls don't look at every actor.
 
 	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
@@ -583,9 +584,9 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_actor_count_with_behavior(name);
 
 	/**
-	    Returns how many actors have a component or a behavior: the simulated ones. An actor with
-	    neither, such as a text or a sprite that only draws, isn't counted. For the actors a scene
-	    file holds, see wgf_scene_get_actor_count.
+	    Returns how many actors have a component or a behavior: the simulated ones. An actor without
+	    either, such as a text or a sprite that only draws, isn't counted. For the actors a scene
+	    file contains, see wgf_scene_get_actor_count.
 	**/
 	public static inline function getCount():Int
 		return Raw.wgf_actor_get_count();

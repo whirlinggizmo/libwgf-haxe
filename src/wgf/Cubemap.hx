@@ -29,10 +29,10 @@ import wgf.impl.Raw;
     with wgf_srgb_to_linear in the shader.
 
     A cubemap loads again in place (wgf_asset_reload) when its file is saved, or any of its six:
-    - It keeps its handle, and is shown as it was until the new file is in.
+    - It retains its handle, and is shown as it was until the new file is in.
     - One image's layout is read again from its shape, as AUTO reads it.
-    - Six files are all read again, and made a cube once they are all in.
-    - A file that doesn't load, or faces of two sizes, keep what it had, with one error logged.
+    - Six files are all read again, and assembled into a cube once they are all in.
+    - A file that doesn't load, or faces of two sizes, retain what it had, with one error logged.
 
     A handle of kind wgf_cubemap_t (libwgf/gfx/include/wgf_cubemap.h): 0 is none.
 **/
@@ -49,13 +49,13 @@ abstract Cubemap(Int) from Int to Int to wgf.Handle {
 	    Creates a cubemap from the image file at `path`: PNG, JPEG, BMP, TGA, or GIF's first frame.
 
 	    - The faces are laid out by `layout`. With AUTO, they are laid out by the image's shape.
-	    - Creating the same path again gives the same cubemap, with one more reference. It keeps
-	      the layout the first create gave. Another layout is warned about.
+	    - Creating the same path again returns the same cubemap, with one more reference. It retains
+	      the layout the first create specified. Another layout is warned about.
 	    - An image whose shape isn't exactly the layout's (such as a 6 by 1 row of square faces)
 	      FAILS.
-	    - AUTO also FAILS for a shape that is none of the layouts.
+	    - AUTO also FAILS for a shape that isn't any of the layouts.
 
-	    Returns 0 for a `layout` that isn't a layout or is FACES (logged), or if there is no room
+	    Returns 0 for a `layout` that isn't a layout or is FACES (logged), or if there isn't room
 	    for another cubemap.
 	**/
 	public static inline function create(path:String, layout:CubemapLayout):Cubemap
@@ -66,10 +66,10 @@ abstract Cubemap(Int) from Int to Int to wgf.Handle {
 
 	    - The faces must be square and all the same size, or the cubemap FAILS (logged, naming
 	      the face).
-	    - Each call makes a new cubemap, never shared.
-	    - wgf_resource_get_path gives +X's file.
+	    - Each call creates a new cubemap, never shared.
+	    - wgf_resource_get_path returns +X's file.
 
-	    Returns 0 for a NULL path, or if there is no room for another cubemap.
+	    Returns 0 for a NULL path, or if there isn't room for another cubemap.
 	**/
 	public static inline function createFaces(positive_x:String, negative_x:String, positive_y:String, negative_y:String, positive_z:String, negative_z:String):Cubemap
 		return Raw.wgf_cubemap_create_faces(positive_x, negative_x, positive_y, negative_y, positive_z, negative_z);

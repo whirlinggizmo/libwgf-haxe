@@ -8,7 +8,7 @@ import wgf.impl.Raw;
 
     A message below the current level is dropped. The level starts at INFO. Text is UTF-8.
 
-    The exported calls take finished text, so a binding formats in its own language and
+    The exported calls accept finished text, so a binding formats in its own language and
     passes one string. C code formats with the wgf_log_<level> macros, such as wgf_log_debug,
     from wgf_log.h.
 **/
@@ -18,7 +18,7 @@ class Log {
 
 	    A message below the current level is dropped. The level starts at INFO. Text is UTF-8.
 
-	    The exported calls take finished text, so a binding formats in its own language and
+	    The exported calls accept finished text, so a binding formats in its own language and
 	    passes one string. C code formats with the wgf_log_<level> macros, such as wgf_log_debug,
 	    from wgf_log.h.
 	**/
@@ -30,7 +30,7 @@ class Log {
 
 	    A message below the current level is dropped. The level starts at INFO. Text is UTF-8.
 
-	    The exported calls take finished text, so a binding formats in its own language and
+	    The exported calls accept finished text, so a binding formats in its own language and
 	    passes one string. C code formats with the wgf_log_<level> macros, such as wgf_log_debug,
 	    from wgf_log.h.
 	**/
@@ -38,24 +38,24 @@ class Log {
 		return Raw.wgf_log_get_level();
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
-	    - set_history keeps the last `count` lines, at most 1024 (default: 0, none). It forgets
-	      the lines already kept. It returns false for a count outside 0 to 1024.
+	    - set_history retains the last `count` lines, at most 1024 (default: 0, none). It discards
+	      the lines already retained. It returns false for a count outside 0 to 1024.
 	    - get_history_line returns a line as the console shows it, without its level, such as
 	      "file.c:12: text" (255 bytes at most). Index 0 is the oldest.
 	    - get_history_level returns that line's level.
-	    - For an index outside the lines kept, they return "" and TRACE.
+	    - For an index outside the lines retained, they return "" and TRACE.
 
-	    A line read is a copy, valid until the next read. Lines below the level aren't kept,
+	    A line read is a copy, valid until the next read. Lines below the level aren't retained,
 	    just as they aren't shown.
 	**/
 	public static inline function setHistory(count:Int):Bool
 		return Raw.wgf_log_set_history(count);
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
 	    See Log.setHistory for the rest.
@@ -64,7 +64,7 @@ class Log {
 		return Raw.wgf_log_get_history();
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
 	    See Log.setHistory for the rest.
@@ -73,7 +73,7 @@ class Log {
 		return Raw.wgf_log_get_history_count();
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
 	    See Log.setHistory for the rest.
@@ -82,7 +82,7 @@ class Log {
 		return Raw.wgf_log_get_history_line(index);
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
 	    See Log.setHistory for the rest.
@@ -91,7 +91,7 @@ class Log {
 		return Raw.wgf_log_get_history_level(index);
 
 	/**
-	    Keeps the last lines logged for the program to read, such as for a game's console or a
+	    Keeps the last lines logged for the application to read, such as for a game's console or a
 	    bug report.
 
 	    See Log.setHistory for the rest.

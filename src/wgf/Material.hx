@@ -7,20 +7,20 @@ import wgf.impl.Raw;
     A material: how a surface is shaded.
 
     A material is a resource (wgf_resource.h). It is shared and reference counted, and it
-    is always made in code, never loaded from a file.
+    is always created in code, never loaded from a file.
 
     - A mesh comes with its own materials, one for each slot (wgf_mesh_get_material). Every
       model of that mesh shares them, so changing one changes all of those models. To
-      change a single model, create a material and give it to that model
+      change a single model, create a material and assign it to that model
       (wgf_model_set_material).
     - wgf_material_create returns a material with glTF's defaults: white, fully metallic,
-      fully rough, opaque, and single sided. You hold one reference to it. Models take their
+      fully rough, opaque, and single sided. You hold one reference to it. Models acquire their
       own, so release yours when you are done with it (see wgf_resource_release).
     - Shading follows glTF's metallic-roughness model, lit in linear color space.
     - Colors given as wgf_color_t are sRGB, and so are color textures (base color and
       emissive). Both are converted to linear.
     - Numeric colors (vec3 and vec4 values) are already linear, as glTF's factors are.
-    - Metallic-roughness, normal, and occlusion textures hold linear data.
+    - Metallic-roughness, normal, and occlusion textures contain linear data.
 
     Parameters are set by name. A setter returns false for an unknown name, or for a value
     of the wrong kind (logged). A getter returns 0 in either case.
@@ -49,7 +49,7 @@ import wgf.impl.Raw;
     counterclockwise in texture space.
 
     Textures repeat, sample smoothly, and use their mipmaps, unless
-    wgf_material_set_texture_sampling says otherwise. A texture that is still loading draws
+    wgf_material_set_texture_sampling specifies otherwise. A texture that is still loading draws
     as if it weren't set. The one exception is a base color texture that has FAILED: it
     draws the placeholder checker, as a sprite does.
 
@@ -59,12 +59,13 @@ import wgf.impl.Raw;
     - Its parameters and textures are the ones that shader declares. The names above don't
       apply.
     - They are set with the same calls, by the shader's names: float, int, vec2, vec3, and
-      vec4. set_color sets a vec3 or vec4, and set_int takes any int.
-    - Values set while the shader is still loading are kept, and checked once it is READY.
+      vec4. set_color sets a vec3 or vec4, and set_int accepts any int.
+    - Values set while the shader is still loading are retained, and checked once it is READY.
       A name the shader doesn't have, or a value of another type, is then dropped with a
       warning.
     - Its alpha mode, cutoff, and double-sided setting work as they do for any material.
-    - It draws nothing until its shader is READY, and nothing at all if the shader FAILED.
+    - It doesn't draw anything until its shader is READY, or anything at all if the shader
+      FAILED.
       That failure is warned about once.
 
     A handle of kind wgf_material_t (libwgf/gfx/include/wgf_material.h): 0 is none.
@@ -81,7 +82,7 @@ abstract Material(Int) from Int to Int to wgf.Handle {
 	/**
 	    Creates a material with glTF's defaults.
 
-	    Returns 0 if `shading` isn't PBR or UNLIT (logged), or if there is no room for another
+	    Returns 0 if `shading` isn't PBR or UNLIT (logged), or if there isn't room for another
 	    material.
 	**/
 	public static inline function create(shading:MaterialShading):Material
@@ -89,13 +90,13 @@ abstract Material(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Creates a material drawn by `shader` (wgf_shader_create), which may still be loading.
-	    The material holds its own reference to the shader.
+	    The material retains its own reference to the shader.
 
 	    - With a surface shader, the material draws a stage's models.
 	    - With a screen effect's shader, the material is added to the frame's effects
 	      (wgf_render_add_effect).
 
-	    Returns 0 if `shader` isn't a shader (logged), or if there is no room for another
+	    Returns 0 if `shader` isn't a shader (logged), or if there isn't room for another
 	    material.
 	**/
 	public static inline function createCustom(shader:Shader):Material
@@ -163,7 +164,7 @@ abstract Material(Int) from Int to Int to wgf.Handle {
 	    Sets or gets a parameter by name, from the table above.
 
 	    - set_int refuses a texture coordinate set other than 0 or 1.
-	    - set_color takes an sRGB color for a vec3 or vec4 parameter and stores it as linear.
+	    - set_color accepts an sRGB color for a vec3 or vec4 parameter and stores it as linear.
 	      Its alpha is stored unchanged. Read it back with get_vec3 or get_vec4.
 	**/
 	public inline function setInt(name:String, value:Int):Bool
@@ -265,12 +266,12 @@ abstract Material(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Sets or gets a custom material's cubemap (wgf_cubemap.h): its shader's textureCube
-	    `name`, sampled as a samplerCube (wgf.glsl). The material holds its own reference to the
+	    `name`, sampled as a samplerCube (wgf.glsl). The material retains its own reference to the
 	    cubemap, and 0 clears it.
 
 	    Returns false for a material with built-in shading, a handle that isn't a cubemap, or a
 	    name that is one of the shader's texture2Ds (set those with wgf_material_set_texture).
-	    If the shader is still loading, the cubemap is kept and checked once the shader is
+	    If the shader is still loading, the cubemap is retained and checked once the shader is
 	    READY. A wrong name is then dropped with a warning.
 
 	    set_texture refuses a textureCube's name in the same way, and each getter returns 0 for
@@ -281,7 +282,7 @@ abstract Material(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Sets or gets a custom material's cubemap (wgf_cubemap.h): its shader's textureCube
-	    `name`, sampled as a samplerCube (wgf.glsl). The material holds its own reference to the
+	    `name`, sampled as a samplerCube (wgf.glsl). The material retains its own reference to the
 	    cubemap, and 0 clears it.
 
 	    See Material.setCubemap for the rest.

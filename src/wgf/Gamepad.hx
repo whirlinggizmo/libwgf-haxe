@@ -9,11 +9,11 @@ import wgf.impl.Raw;
     A read reports what changed since the previous tick, or the previous frame.
 
     - Up to 4 pads at once, numbered 0 to 3.
-    - A pad keeps its number while it is connected. A new pad takes the lowest free number, so
+    - A pad retains its number while it is connected. A new pad receives the lowest free number, so
       pad 0 stays player one until it is unplugged.
     - Pads are read once a frame, before its ticks. Reading starts with the first call that
-      reaches the pads: any call here, a pad binding, or the UI's. A program that never makes
-      one links none of the pads' code.
+      reaches the pads: any call here, a pad binding, or the UI's. An application that never makes
+      one doesn't link any of the pads' code.
 
     Each platform reads pads its own way:
     - Linux: evdev, the kernel's input devices, checked for new pads every couple of seconds.
@@ -32,7 +32,7 @@ class Gamepad {
 	/**
 	    Returns the platform's name for the pad, such as "Microsoft X-Box 360 pad".
 
-	    Returns "" if no pad is there.
+	    Returns "" if a pad isn't there.
 	**/
 	public static inline function getName(pad:Int):String
 		return Raw.wgf_gamepad_get_name(pad);
@@ -74,7 +74,7 @@ class Gamepad {
 	    Returns the button of `pad` pressed in this frame (in a tick, in that tick).
 
 	    When several were pressed, returns the lowest-numbered. Returns WGF_GAMEPAD_BUTTON_NONE if
-	    none was, or if `pad` is out of range. A rebinding screen's "press a button" uses it, beside
+	    one wasn't, or if `pad` is out of range. A rebinding screen's "press a button" uses it, beside
 	    wgf_keyboard_get_last_pressed.
 	**/
 	public static inline function getLastPressed(pad:Int):GamepadButton
@@ -96,7 +96,7 @@ class Gamepad {
 		return Raw.wgf_gamepad_get_trigger(pad, trigger);
 
 	/**
-	    Returns one axis, as get_stick and get_trigger give it. Returns 0 for a pad or axis that
+	    Returns one axis, as get_stick and get_trigger return it. Returns 0 for a pad or axis that
 	    isn't one.
 	**/
 	public static inline function getAxis(pad:Int, axis:GamepadAxis):Float
@@ -130,7 +130,7 @@ class Gamepad {
 	    - Linux: evdev's FF_RUMBLE, where the pad's device could be opened for writing.
 	    - Windows: XInput.
 	    - Web: the Gamepad API's vibration actuator ("dual-rumble"), or a haptic actuator's pulse,
-	      where the browser has one. Firefox has neither.
+	      where the browser has one. Firefox doesn't have either.
 
 	    Returns false for a pad that isn't connected or can't rumble, or if `seconds` isn't above 0.
 	    The first such refusal in a run is warned about.
@@ -161,25 +161,26 @@ class Gamepad {
 		return Raw.wgf_gamepad_can_rumble(pad);
 
 	/**
-	    Adds mappings for pads libwgf doesn't know, in the format of SDL's game controller database.
+	    Adds mappings for pads libwgf doesn't recognize, in the format of SDL's game controller database.
 
-	    `text` holds one mapping a line, such as `GUID,name,a:b0,b:b1,leftx:a0,...,platform:Linux,`.
+	    `text` contains one mapping a line, such as `GUID,name,a:b0,b:b1,leftx:a0,...,platform:Linux,`.
 	    - Buttons, axes (`+a2`, `-a2`, `a2~`), and hats (`h0.4`) use SDL's numbering. A target's
 	      halves (`+leftx:b3`) are read too.
 	    - A line for another platform and a comment (`#`) are left out.
-	    - A target libwgf has no place for (misc1, the paddles, the touchpad) is left out.
-	    - A line that isn't a mapping is skipped, with a warning giving its line number.
+	    - A target libwgf doesn't have a place for (misc1, the paddles, the touchpad) is left out.
+	    - A line that isn't a mapping is skipped, with a warning naming its line number.
 	    - A GUID given again replaces its mapping.
 
 	    From the next frame, a pad whose GUID has a mapping is read through it, in place of libwgf's
 	    own reading. So SDL's community database (gamecontrollerdb.txt, read with wgf_fs) maps the
-	    pads it knows.
+	    pads it recognizes.
 
-	    Returns how many of this call's mappings were kept. Only this platform's mappings are kept.
+	    Returns how many of this call's mappings were retained. Only this platform's mappings
+	    are retained.
 
 	    Mappings apply on Linux, where pads are read raw. Windows' pads are XInput's, and the web's
-	    use the browser's standard mapping, both already in libwgf's order. There a mapping is kept
-	    but drives no pad.
+	    use the browser's standard mapping, both already in libwgf's order. There a mapping is retained
+	    but doesn't drive a pad.
 	**/
 	public static inline function addMappings(text:String):Int
 		return Raw.wgf_gamepad_add_mappings(text);
@@ -187,7 +188,8 @@ class Gamepad {
 	/**
 	    Returns pad `pad`'s GUID as SDL writes it, 32 hex digits, for writing a mapping of its own.
 
-	    Returns "" if there is no pad, and where the platform makes no GUID (Windows, the web).
+	    Returns "" if there isn't a pad, and where the platform doesn't provide a GUID (Windows, the
+	    web).
 	**/
 	public static inline function getGuid(pad:Int):String
 		return Raw.wgf_gamepad_get_guid(pad);

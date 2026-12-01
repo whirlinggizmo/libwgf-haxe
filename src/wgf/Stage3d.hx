@@ -9,14 +9,14 @@ import wgf.impl.Raw;
     It is lit by its lights (wgf_light.h) and its ambient light. It isn't called a scene,
     since a scene is the ecs's data file (wgf_scene.h).
 
-    It draws when asked, in order with the frame's other draws. For example: a backdrop 2D
+    It draws when requested, in order with the frame's other draws. For example: a backdrop 2D
     stage, then this stage, then a HUD 2D stage over it. It draws into the presentation's
     visible area (wgf_presentation.h), under the clip.
 
     A 3D stage is an actor (wgf_actor.h). Its own transform moves every actor in it. It is
     always a root, and wgf_actor_destroy ends it. Space is right-handed, with y up.
 
-    Nothing is lit implicitly. A new stage has no lights and no ambient light, so its lit
+    Lighting isn't implicit. A new stage doesn't have lights or ambient light, so its lit
     models are black until it has some. Lighting happens in linear space, and is tone mapped
     to the screen.
 
@@ -28,10 +28,10 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a 3D stage, with no camera, no ambient light, and NEUTRAL tone mapping at an
-	    exposure of 0.
+	    Creates a 3D stage, without a camera or ambient light, and with NEUTRAL tone mapping
+	    at an exposure of 0.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Stage3d
 		return ((Raw.wgf_stage3d_create() : Actor) : Stage3d);
@@ -48,7 +48,7 @@ import wgf.impl.Raw;
 	    All are depth tested against each other, and against the frame's 3D drawn before them. Each
 	    model is lit by the up to 8 lights that reach it most.
 
-	    Outside a frame, or with no camera, it does nothing.
+	    Outside a frame, or without a camera, it doesn't do anything.
 	**/
 	public inline function draw():Void
 		Raw.wgf_stage3d_draw(this);
@@ -62,16 +62,16 @@ import wgf.impl.Raw;
 	    The frame's shadows are fit around one view: the first drawn on the screen, or else the
 	    first drawn. The stage's other views are shaded with those shadows where they reach.
 
-	    Does nothing if `camera` isn't a 3D camera, or outside a frame.
+	    Doesn't do anything if `camera` isn't a 3D camera, or outside a frame.
 	**/
 	public inline function drawWith(camera:Actor):Void
 		Raw.wgf_stage3d_draw_with(this, camera);
 
 	/**
-	    Sets or gets the camera the stage is seen through (default: 0, none, so nothing is drawn).
+	    Sets or gets the camera the stage is seen through (default: 0, none, so the stage isn't drawn).
 
 	    It can be a 3D camera anywhere, on this stage or not. A camera that is destroyed leaves the
-	    stage with none.
+	    stage without one.
 
 	    set_camera returns false if `camera` isn't a 3D camera.
 	**/
@@ -79,7 +79,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_stage3d_set_camera(this, camera);
 
 	/**
-	    Sets or gets the camera the stage is seen through (default: 0, none, so nothing is drawn).
+	    Sets or gets the camera the stage is seen through (default: 0, none, so the stage isn't drawn).
 
 	    See Stage3d.setCamera for the rest.
 	**/
@@ -91,8 +91,8 @@ import wgf.impl.Raw;
 
 	    It looks the name up in an index, never by walking the tree.
 
-	    Returns 0 if no actor has that name, if `stage` isn't a 3D stage, or if the name is shared
-	    (warned).
+	    Returns 0 if there isn't an actor with that name, if `stage` isn't a 3D stage, or if the name
+	    is shared (warned).
 	**/
 	public inline function find(name:String):Actor
 		return Raw.wgf_stage3d_find(this, name);
@@ -101,20 +101,20 @@ import wgf.impl.Raw;
 	    Returns the nearest actor on this stage that a ray meets.
 
 	    - pick casts the ray from the screen's point (x, y), in logical pixels (where the pointer
-	      is, wgf_mouse.h), through the stage's camera. It makes the ray as
+	      is, wgf_mouse.h), through the stage's camera. It constructs the ray as
 	      wgf_camera3d_screen_to_origin and wgf_camera3d_screen_to_direction do.
 	    - pick_ray casts any ray, from its origin along its direction. The direction need not be a
 	      unit vector.
 
 	    What can be hit:
 	    - A model, by its triangles as it is drawn now. Its box is tested first. A skinned model is
-	      tested in its pose this frame, with no box test first.
+	      tested in its pose this frame, without a box test first.
 	    - A glTF file's node, which is reported as its file's root (the model wgf_model_create
-	      made).
+	      created).
 	    - A 3D shape's cube or sphere.
 
 	    An actor that isn't enabled isn't hit, and neither is any actor under it. An actor that
-	    isn't visible, or isn't pickable (wgf_actor_set_pickable), lets the ray through. Its
+	    isn't visible, or isn't pickable (wgf_actor_set_pickable), allows the ray through. Its
 	    children can still be hit. A MASK or BLEND part is hit wherever it is drawn at all,
 	    including its see-through texels.
 
@@ -129,9 +129,9 @@ import wgf.impl.Raw;
 	    All values are 0 after a miss.
 
 	    Returns the actor hit. Returns 0 if:
-	    - Nothing is hit.
+	    - The ray doesn't hit anything.
 	    - `stage` isn't a 3D stage.
-	    - The stage has no camera (pick only).
+	    - The stage doesn't have a camera (pick only).
 	    - The direction is 0, or not finite (pick_ray only).
 
 	    It works outside a frame, with the stage as it is placed now.
@@ -211,7 +211,7 @@ import wgf.impl.Raw;
 	    Sets or gets an environment (wgf_environment.h) that lights the stage's PBR models (default:
 	    none).
 
-	    It lights them as well as the stage's lights and ambient light. It gives soft light from all
+	    It lights them as well as the stage's lights and ambient light. It provides soft light from all
 	    around, and reflections that are sharp or blurred by each surface's roughness, darkened by
 	    its occlusion.
 
@@ -219,8 +219,8 @@ import wgf.impl.Raw;
 	    - `rotation` turns it about +y, in radians.
 	    - An `environment` of 0 removes it.
 
-	    The stage holds a reference of its own. An environment that isn't READY lights nothing
-	    until it is.
+	    The stage retains a reference of its own. An environment that isn't READY doesn't light
+	    anything until it is.
 
 	    set_environment returns false if `environment` isn't an environment.
 	**/
@@ -258,7 +258,7 @@ import wgf.impl.Raw;
 	    Sets or gets an environment drawn behind everything the stage draws, as a sky (default:
 	    none).
 
-	    It is drawn before the stage's models, where nothing drawn before it in the frame's 3D is
+	    It is drawn before the stage's models, where the frame's 3D drawn before it isn't
 	    nearer. It is tone mapped as the stage is.
 
 	    - If it is the same environment as the stage's, it uses the stage's environment intensity
@@ -266,8 +266,8 @@ import wgf.impl.Raw;
 	    - `blur` runs from 0, sharp, to 1, fully blurred (clamped).
 	    - An `environment` of 0 removes it.
 
-	    The stage holds a reference of its own. An environment that isn't READY draws nothing until
-	    it is.
+	    The stage retains a reference of its own. An environment that isn't READY doesn't draw anything
+	    until it is.
 
 	    set_background returns false if `environment` isn't an environment.
 	**/

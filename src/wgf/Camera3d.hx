@@ -9,12 +9,12 @@ import wgf.impl.Raw;
     - It looks down its -z, with +y up.
     - Place and aim it with the actor calls (wgf_actor_look_at), or parent it to the actor it
       should follow. Its scale is ignored.
-    - It sees in perspective by default. It can instead see orthographically, with no shrinking
+    - It sees in perspective by default. It can instead see orthographically, without shrinking
       with distance, for a plan view or an editor.
     - What it sees fills the presentation's visible area (wgf_presentation.h). The horizontal
       field of view follows from that area's shape.
     - Space is right-handed, with y up.
-    - It draws nothing itself.
+    - It doesn't draw anything itself.
 
     Camera3d's calls, on a Actor: `var x:Camera3d = handle` provides them, and a Camera3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -27,7 +27,7 @@ import wgf.impl.Raw;
 	    Creates a 3D camera with a 60 degree vertical field of view, seeing from 0.1 to 1000 units
 	    in front of it.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Camera3d
 		return ((Raw.wgf_camera3d_create() : Actor) : Camera3d);

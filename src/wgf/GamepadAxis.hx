@@ -4,7 +4,7 @@ package wgf;
 /**
     Every axis of a pad, each read as one number.
 
-    - A stick's axes read as wgf_gamepad_get_stick gives them: -1 to 1, y down, past the dead
+    - A stick's axes read as wgf_gamepad_get_stick returns them: -1 to 1, y down, past the dead
       zone.
     - A trigger reads 0 to 1.
 

@@ -3,42 +3,42 @@ package wgf;
 
 /**
     Screens and scene flow: a game as a stack of screens, such as a title, play, a pause menu,
-    and game over. Nothing is called back.
+    and game over. There isn't a callback.
 
     A screen is an actor, and your game's behaviors for it go on it. Its stages, 2D and 3D, are
     added to it in the order they draw. Stages are always roots: they belong to the screen
     without being its children. Every other actor of the screen hangs under its stages.
 
     The stack:
-    - push puts a screen on top.
-    - pop takes the top screen off.
+    - push places a screen on top.
+    - pop removes the top screen.
     - replace swaps the top screen for another.
 
     The top screen runs. The screens under it run or pause:
     - A screen under one that pauses (the default) is paused, with its stages
       (wgf_actor_set_paused: drawn, but stopped).
     - A screen under one that doesn't pause, such as a HUD laid over play, runs on.
-    - What a paused screen's stages hold waits with them: their actors' motion, behaviors, and
-      tweens. A number's tween (wgf_tween_create) belongs to no stage, and runs on.
+    - What a paused screen's stages contain waits with them: their actors' motion, behaviors, and
+      tweens. A number's tween (wgf_tween_create) doesn't belong to a stage, and runs on.
     - A screen off the stack is switched off and paused, with its stages (wgf_actor_set_enabled:
-      not drawn, and nothing under them moving). It is kept for your game to push again or
+      not drawn, and nothing under them moving). It is retained for your game to push again or
       destroy.
 
     wgf_screen_draw draws what is shown. It draws from the bottom up, each screen's stages in
-    their order, but no screen under an opaque one (the default). It then draws the
+    their order, but not a screen under an opaque one (the default). It then draws the
     transition's cover.
 
     A change runs through the transition that is set (none to start, so changes happen at once).
-    - It covers the frame over half its seconds, makes the change at the middle, and uncovers
+    - It covers the frame over half its seconds, applies the change at the middle, and uncovers
       over the other half. Each half runs on the ease.
     - A screen can wait for assets: a group (set_assets, wgf_asset.h), or every load pending
-      (set_wait_loads: the textures and meshes made as it was built). The change to it happens
+      (set_wait_loads: the textures and meshes created as it was built). The change to it happens
       only once they have settled.
-    - Meanwhile the stack is held covered. The loading screen (set_loading_screen) is drawn over
+    - Meanwhile the stack remains covered. The loading screen (set_loading_screen) is drawn over
       the cover, and its progress can be read.
     - While a change runs, another change is refused (false).
 
-    Each change is told as world events (wgf_world.h):
+    Each change is reported as world events (wgf_world.h):
     - SCREEN_ENTER for the screen that comes to the top.
     - SCREEN_EXIT for the one that leaves the top: pushed under, popped, or replaced.
 

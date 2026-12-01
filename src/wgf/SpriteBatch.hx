@@ -12,13 +12,13 @@ import wgf.impl.Raw;
     each frame, in their order.
 
     A batch is an actor (wgf_actor.h): place, turn, scale, and parent it with the actor calls.
-    A quad's position is in the actor's units. The batch holds a reference to its texture.
+    A quad's position is in the actor's units. The batch retains a reference to its texture.
 
-    - While the texture is PENDING, the batch draws nothing.
+    - While the texture is PENDING, the batch doesn't draw anything.
     - Once the texture has FAILED, it draws the placeholder checker over every quad.
-    - A batch on a 3D stage draws nothing.
+    - A batch on a 3D stage doesn't draw anything.
 
-    A quad made by set_count starts like this, until written:
+    A quad created by set_count starts like this, until written:
     - at 0, 0;
     - with size 0 (the region's size) and region 0 (the whole texture);
     - unturned, and white.
@@ -31,9 +31,9 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a batch of `texture` with no quads. With 0 for no texture, it draws nothing.
+	    Creates a batch of `texture` without quads. With 0 for no texture, it doesn't draw anything.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create(texture:Texture):SpriteBatch
 		return ((Raw.wgf_sprite_batch_create(texture) : Actor) : SpriteBatch);
@@ -75,7 +75,7 @@ import wgf.impl.Raw;
 	    Sets or gets the quads' positions, from quad `first` on: where each quad's pivot goes, in
 	    the batch's units.
 
-	    `positions` holds x and y in turn: `count` floats, for count / 2 quads. Quads past the
+	    `positions` contains x and y in turn: `count` floats, for count / 2 quads. Quads past the
 	    batch's count are left out. The setter returns how many quads it wrote. It returns 0 for a
 	    handle that isn't a batch, a `first` outside the batch, or an odd `count`.
 
@@ -139,7 +139,7 @@ import wgf.impl.Raw;
 	    from the top-left.
 
 	    - There are four floats a quad, for count / 4 quads. A `count` that isn't a multiple of 4
-	      writes none.
+	      doesn't write any.
 	    - Each value is rounded to a whole pixel and clamped to 0..32767.
 	    - A width or height of 0 shows the whole texture.
 	**/

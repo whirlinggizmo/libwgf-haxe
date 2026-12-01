@@ -16,11 +16,11 @@ import wgf.impl.Raw;
     - It loads with every file it names: its style sheets, images, and templates. They are made
       local first, so it loads the same from a web page as from a disk.
     - It is READY once it is parsed.
-    - It is FAILED (logged) when it can't be read or isn't a document: it has no <rml>
-      element, or RmlUi's parser finds it malformed (a tag left open, as in a file cut short,
+    - It is FAILED (logged) when it can't be read or isn't a document: it doesn't have an
+      <rml> element, or RmlUi's parser finds it malformed (a tag left open, as in a file cut short,
       or a close tag that doesn't match), which RmlUi logs, naming the line.
 
-    A game that never creates a document links none of RmlUi.
+    A game that never creates a document doesn't link any of RmlUi.
 
     Shown documents are drawn by wgf_ui_draw_documents (wgf_ui.h), called in the frame
     callback. They are drawn at that point in the frame, over what was drawn before.
@@ -32,22 +32,22 @@ import wgf.impl.Raw;
     - The keys, and the characters typed.
     - A pad's D-pad, as the arrow keys, and its south button, as Enter.
 
-    A text field asks for the device's on-screen keyboard while it has the focus. On a phone's
+    A text field requests the device's on-screen keyboard while it has the focus. On a phone's
     browser that is a hidden input element of the page, at the field's caret. What is typed
     there is typed into the field.
 
     The focus moves:
-    - By Tab and Shift+Tab, through the elements that can take it (RCSS `tab-index: auto`, and
+    - By Tab and Shift+Tab, through the elements that can accept it (RCSS `tab-index: auto`, and
       every form control).
-    - By the arrow keys and the D-pad, as each element's `nav` properties say (`nav: auto`, or
+    - By the arrow keys and the D-pad, as each element's `nav` properties specify (`nav: auto`, or
       `nav-up: #id` and so on).
 
     Enter, Space, or the south button clicks the element with the focus.
 
-    Documents say when they have the pointer and the keyboard (wgf_input_set_pointer_captured):
+    Documents report when they have the pointer and the keyboard (wgf_input_set_pointer_captured):
     - The pointer, while it is over an element of a shown document other than its body.
     - The keyboard, while an element of a shown document has the focus.
-    - A frame that draws no document lets both go.
+    - A frame that doesn't draw a document releases both.
 
     Text is drawn in libwgf's fonts.
     - RCSS's `font-family` names a family your game set (wgf_ui_set_document_font, in
@@ -63,26 +63,27 @@ import wgf.impl.Raw;
 
     A document loads again in place (wgf_asset_reload) when its file is saved, or a style
     sheet, template, or image it names:
-    - It keeps its handle, its visibility, and its events not yet popped.
-    - An element's handle is kept on the new document's element of the same id. A handle to an
+    - It retains its handle, its visibility, and its events not yet popped.
+    - An element's handle is transferred to the new document's element of the same id. A handle to an
       element without an id, or whose id the new file hasn't, is refused from then on.
-    - The changes the program made to elements with an id are made again, in the order made:
+    - The changes the application made to elements with an id are applied again, in the order made:
       text, RML, attributes, classes, properties, values, checked, and disabled. The last of
-      each is kept, from wgf_asset_enable_reload on.
+      each is recorded, from wgf_asset_enable_reload on.
     - The focus is on the element of the id it was on.
-    - A file that isn't a document, as wgf_document_create says (one saved half-written, for
-      one), keeps it as it was, with one error logged.
+    - A file that isn't a document, as wgf_document_create describes (one saved half-written, for
+      one), preserves it as it was, with one error logged.
 
-    Tabs are RmlUi's `<tabset>`. Its `<tabs>`' `<tab>`s choose among its `<panels>`' `<panel>`s,
-    and the chosen tab and panel are `:selected` (wgf_element_get_number reads which). A tooltip
-    is an element shown by its parent's `:hover` (`.hint:hover .tip { display: block; }`), so it
-    shows while the pointer is over its parent. examples/assets/ui/options.rml has both.
+    Tabs are RmlUi's `<tabset>`. Its `<tabs>`' `<tab>`s choose among its `<panels>`' `<panel>`s, and
+    the chosen tab and panel are `:selected` (wgf_element_get_number reads which). A tooltip is an
+    element shown by its parent's `:hover` (`.hint:hover .tip { display: block; }`), so it shows
+    while the pointer is over its parent. libwgf's options example has both:
+    https://github.com/whirlinggizmo/libwgf/blob/main/examples/assets/ui/options.rml.
 
     These RCSS features are drawn: gradients (linear, radial, conic, repeating), `box-shadow`,
     `filter` (blur, drop-shadow, opacity, and the color filters), `backdrop-filter` (over what
     the documents drew), `mask-image`, and clipping to rounded corners. Inside your game's own
     render target (wgf_render_begin_target), documents draw without `filter`,
-    `backdrop-filter`, `mask-image`, and `box-shadow`, which need render targets of their
+    `backdrop-filter`, `mask-image`, and `box-shadow`, which require render targets of their
     own.
 
     Images named at run time are fetched before they are used.
@@ -91,12 +92,12 @@ import wgf.impl.Raw;
     property (a decorator's). If it isn't local yet, it is fetched first. On the web, that is
     an image the document's files didn't name. Natively, a file on disk is local.
 
-    - The change is held, and the element stays as it was.
-    - The change is made in the update in which its images have arrived, or failed (RmlUi logs
+    - The change is deferred, and the element stays as it was.
+    - The change is applied in the update in which its images have arrived, or failed (RmlUi logs
       the failure).
-    - While it is held, the call returns true, and the getters read the element as it is until
+    - While it is deferred, the call returns true, and the getters read the element as it is until
       then.
-    - Another change to the same element's same attribute or property (or its RML) drops a held
+    - Another change to the same element's same attribute or property (or its RML) drops a deferred
       change.
 
     A handle of kind wgf_document_t (libwgf/ui/include/wgf_document.h): 0 is none.
@@ -115,7 +116,7 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 	    is hidden until shown.
 
 	    A path created before returns the same document, with one more reference. Returns 0 only
-	    when there is no room for another document (at most 4096).
+	    when there isn't room for another document (at most 4096).
 	**/
 	public static inline function create(path:String):Document
 		return Raw.wgf_document_create(path);
@@ -124,7 +125,7 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 	    Shows or hides a document, or gets whether it is shown.
 
 	    A shown document is drawn by wgf_ui_draw_documents, and worked by the input. A document
-	    asked to show while it loads is shown once it is READY. Shown documents are drawn in the
+	    requested to show while it loads is shown once it is READY. Shown documents are drawn in the
 	    order they were last shown, the last on top.
 
 	    Returns false for a handle that isn't a document, or one that FAILED.
@@ -142,7 +143,7 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Returns the element of `document` whose id is `id`. The same element returns the same
-	    handle. Returns 0 if no element has that id, or the document isn't READY.
+	    handle. Returns 0 if there isn't an element with that id, or the document isn't READY.
 	**/
 	public inline function find(id:String):Element
 		return Raw.wgf_document_find(this, id);
@@ -150,12 +151,12 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 	/**
 	    Sets or gets the element of `document` that has the focus (0 for none).
 
-	    Setting it moves the focus there, shown as keys move it (`:focus-visible`). 0 takes the
+	    Setting it moves the focus there, shown as keys move it (`:focus-visible`). 0 removes the
 	    focus from the document.
 
 	    The setter returns false for a handle that isn't a document, an element of another
-	    document, or an element that can't take the focus. An element can't take it if it is
-	    hidden, disabled, or neither a form control nor `tab-index: auto`.
+	    document, or an element that can't accept the focus. An element can't accept it if it is
+	    hidden, disabled, or isn't a form control or `tab-index: auto`.
 	**/
 	public inline function setFocus(element:Element):Bool
 		return Raw.wgf_document_set_focus(this, element);
@@ -175,10 +176,10 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 	    element (a wgf_element_t). It pops as many whole events as fit in `count` ints, oldest
 	    first, and returns how many ints it filled; what didn't fit waits for the next call.
 
-	    An event's element is the one it happened to. If that element has no id, it is the nearest
-	    element around it that has one: a click on a button's label is the button's.
+	    An event's element is the one it happened to. If that element doesn't have an id, it is the
+	    nearest element around it that has one: a click on a button's label is the button's.
 
-	    Events wait while nobody pops them. Past 1024, the oldest are dropped. Returns 0 for a
+	    Events wait while they aren't popped. Past 1024, the oldest are dropped. Returns 0 for a
 	    handle that isn't a document, or no array.
 	**/
 	public inline function getEventCount():Int

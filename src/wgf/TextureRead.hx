@@ -9,12 +9,13 @@ import wgf.impl.Raw;
     Use it for a screenshot of a render target, a tool, a pixel check, or an image
     (wgf_image_create_from_read).
 
-    A read is a task, a handle of kind "gfx.texture_read" (CONVENTIONS.md's asynchronous work).
-    - It is PENDING as it is made.
-    - In the runtime's update at the start of the next frame, it becomes DONE. It then holds
-      what the texture held once the frame the read was asked in was drawn.
-    - It becomes FAILED instead where there is no GPU to read (a headless build), for a
-      texture that isn't READY by then or is compressed (a .ktx), or with no memory for its
+    A read is a task, a handle of kind "gfx.texture_read" (see the asynchronous work in
+    https://github.com/whirlinggizmo/libwgf/blob/main/docs/CONVENTIONS.md).
+    - It is PENDING as it is created.
+    - In the runtime's update at the start of the next frame, it becomes DONE. It then contains
+      what the texture contained once the frame the read was requested in was drawn.
+    - It becomes FAILED instead where there isn't a GPU to read (a headless build), for a
+      texture that isn't READY by then or is compressed (a .ktx), or without memory for its
       pixels.
 
     Reading stalls that update until the GPU has drawn the frame. That is fine for a
@@ -75,16 +76,16 @@ abstract TextureRead(Int) from Int to Int to wgf.Handle {
 
 	    With wgf_render_read_screen, this takes a screenshot.
 
-	    - The path works as for wgf_fs_write: the file is the program's own, in its data
-	      directory, with its directories made, and a read by the same path finds it. On the
-	      web it is kept in the browser's store.
+	    - The path works as for wgf_fs_write: the file is the application's own, in its data
+	      directory, with its directories created, and a read by the same path finds it. On the
+	      web it is stored in the browser's store.
 	    - On the web a screenshot (a read of wgf_render_read_screen) is also offered to the
 	      player as a download, named by the path's last part.
 	    - The pixels are encoded on the calling thread. That takes a few hundredths of a second
 	      for a 1280 x 720 frame.
 
 	    Returns the write's task. Returns 0 for a read that isn't DONE, a NULL or refused `path`,
-	    or if there is no memory to encode it.
+	    or if there isn't memory to encode it.
 	**/
 	public inline function save(path:String):FsTask
 		return Raw.wgf_texture_read_save(this, path);

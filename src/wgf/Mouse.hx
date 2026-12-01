@@ -38,7 +38,7 @@ class Mouse {
 	/**
 	    Returns the scrolling since the previous tick or frame.
 
-	    y is vertical (up is positive) and x horizontal. A wheel notch is about 1, and trackpads give
+	    y is vertical (up is positive) and x horizontal. A wheel notch is about 1, and trackpads report
 	    fractions.
 	**/
 	public static inline function getWheel(?into:wgf.Vec2):wgf.Vec2
@@ -72,7 +72,7 @@ class Mouse {
 	    Sets or gets whether the pointer is locked to the window and hidden, for mouse look
 	    (default: off).
 
-	    While locked, the position stays put and the delta keeps coming. On the web the browser
+	    While locked, the position stays put and the delta continues to arrive. On the web the browser
 	    grants the lock only during a click or key press, and the user can end it (Escape).
 	**/
 	public static inline function setLocked(locked:Bool):Void
@@ -104,7 +104,7 @@ class Mouse {
 	    wgf_mouse_get_cursor.
 
 	    DEFAULT is the system's cursor. The others include a hand over a button, an I-beam over
-	    text, and the resizing arrows. Setting it does nothing on a phone. wgf_mouse_set_cursor
+	    text, and the resizing arrows. Setting it doesn't do anything on a phone. wgf_mouse_set_cursor
 	    returns false for a value that isn't a cursor.
 	**/
 	public static inline function setCursor(cursor:MouseCursor):Bool
@@ -115,7 +115,7 @@ class Mouse {
 	    wgf_mouse_get_cursor.
 
 	    DEFAULT is the system's cursor. The others include a hand over a button, an I-beam over
-	    text, and the resizing arrows. Setting it does nothing on a phone. wgf_mouse_set_cursor
+	    text, and the resizing arrows. Setting it doesn't do anything on a phone. wgf_mouse_set_cursor
 	    returns false for a value that isn't a cursor.
 	**/
 	public static inline function getCursor():MouseCursor

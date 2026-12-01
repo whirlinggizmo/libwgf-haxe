@@ -4,12 +4,12 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    2D collision as plain math, with no actor or collider.
+    2D collision as plain math, without an actor or collider.
 
     - Shapes are tested against each other: rectangles, circles, segments, and polygons.
     - Rays are cast, and moving shapes swept.
     - A box is moved and slid against solid rectangles, or against a grid of solid cells, as a
-      platformer or a top-down game needs.
+      platformer or a top-down game requires.
 
     y runs down, as it does on a 2D stage. A rectangle is its top-left x and y, then its width
     and its height. A polygon is its points, x and y in turn, `count` floats in all.
@@ -116,7 +116,7 @@ class Collide2d {
 	/**
 	    Tests whether segment a crosses segment b.
 
-	    Only a true crossing counts: touching, or lying along b, doesn't. The hit holds the time
+	    Only a true crossing counts: touching, or lying along b, doesn't. The hit contains the time
 	    along a, the point, and b's normal, facing a's start.
 
 	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
@@ -127,7 +127,7 @@ class Collide2d {
 	/**
 	    Casts a ray from ox, oy along dx, dy against a rectangle or a circle.
 
-	    The ray is dx, dy long: time 1 is its end. The hit holds the time, the point, and the
+	    The ray is dx, dy long: time 1 is its end. The hit contains the time, the point, and the
 	    normal.
 
 	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
@@ -148,8 +148,8 @@ class Collide2d {
 	/**
 	    Sweeps a rectangle, or a circle, by dx, dy, and tests whether it meets another on the way.
 
-	    The hit holds the time, the moving shape's top-left (for a circle, its center) at that
-	    time, and the normal. If they already overlap, the time is 0 and there is no normal.
+	    The hit contains the time, the moving shape's top-left (for a circle, its center) at that
+	    time, and the normal. If they already overlap, the time is 0 and there isn't a normal.
 
 	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
@@ -184,7 +184,7 @@ class Collide2d {
 	      row. A nonzero cell is solid. Each cell is `size` square, and cell 0's top-left is at
 	      0, 0. Outside the grid is open.
 
-	    Returns false if there is no `out` (NULL, or an `out_count` of 0).
+	    Returns false if there isn't an `out` (NULL, or an `out_count` of 0).
 
 	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/

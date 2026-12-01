@@ -34,7 +34,7 @@ class World {
 	/**
 	    Sets or gets the actor that spatial audio is heard from (wgf_audio.h's listener).
 
-	    Each frame the listener is put where the actor is drawn, facing its -z, as a camera views.
+	    Each frame the listener is placed where the actor is drawn, facing its -z, as a camera views.
 	    0 sets none, and the listener stays as last set. Returns false for a handle that isn't an
 	    actor.
 	**/
@@ -53,17 +53,17 @@ class World {
 	    Returns the simulated actors as a scene's text, in wgf_scene.h's format.
 
 	    - Each top actor is written, oldest first, as an `actor` block. A top actor has a component
-	      or a behavior, and its parent has none.
-	    - Each block holds the actor's kind, its transform, its components, its behaviors, and the
-	      actors under it, as they are now. Loading the text as a scene and instantiating it makes
+	      or a behavior, and its parent doesn't have any.
+	    - Each block contains the actor's kind, its transform, its components, its behaviors, and the
+	      actors under it, as they are now. Loading the text as a scene and instantiating it creates
 	      the same actors again.
 	    - An actor under a glTF file's model is written with the file's root, as its `model path=`
 	      block.
-	    - A node of the file is written only with what it has beyond what the file gives it: its
+	    - A node of the file is written only with what it has beyond what the file provides: its
 	      transform, components, behaviors, and the actors under it. Its kind is left to the file.
 
-	    libwgf owns the string, valid until the next dump. Returns "" when no actor ever had a
-	    component or a behavior.
+	    libwgf owns the string, valid until the next dump. Returns "" when there was never an actor
+	    with a component or a behavior.
 	**/
 	public static inline function dump():String
 		return Raw.wgf_world_dump();

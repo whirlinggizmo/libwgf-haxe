@@ -5,7 +5,7 @@ import wgf.impl.Raw;
 
 class Color {
 	/**
-	    Returns the stock color `stock` names, or 0 (transparent) for a value that names none.
+	    Returns the stock color `stock` names, or 0 (transparent) for a value that doesn't name one.
 	**/
 	public static inline function get(stock:ColorStock):Int
 		return Raw.wgf_color_get(stock);
@@ -13,8 +13,8 @@ class Color {
 	/**
 	    Makes a color from components, clamped.
 
-	    - make takes components from 0 to 255.
-	    - make_float takes components from 0 to 1, and rounds to the nearest 8-bit step.
+	    - make accepts components from 0 to 255.
+	    - make_float accepts components from 0 to 1, and rounds to the nearest 8-bit step.
 	    - Out-of-range components saturate. They never spill into the next channel.
 	**/
 	public static inline function make(r:Int, g:Int, b:Int, a:Int):Int
@@ -105,7 +105,7 @@ class Color {
 	    Brightens or multiplies a color.
 
 	    - brighten makes `color` lighter toward white by `amount` (0..1), or darker toward black
-	      by a negative `amount`. Its alpha is kept.
+	      by a negative `amount`. Its alpha is preserved.
 	    - multiply multiplies two colors channel by channel, as a tint is applied.
 	**/
 	public static inline function brighten(color:Int, amount:Float):Int

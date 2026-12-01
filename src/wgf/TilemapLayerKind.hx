@@ -2,7 +2,7 @@
 package wgf;
 
 /**
-    What a layer holds.
+    What a layer contains.
 **/
 enum abstract TilemapLayerKind(Int) from Int to Int {
 	var NONE = 0;

@@ -13,7 +13,7 @@ import wgf.impl.Raw;
     it moves, how long it lives, how big it is, and how it spins. The GPU then works out where it
     is from its age, so thousands of particles cost about what spawning them does.
 
-    Particles are unlit: they draw the texture times their color. With no texture, they are white
+    Particles are unlit: they draw the texture times their color. Without a texture, they are white
     squares.
 
     Every emitter is advanced once a frame, by the frame's time, before the frame is drawn. It
@@ -27,13 +27,13 @@ import wgf.impl.Raw;
     - Particles' velocity is turned as the actor is, so an exhaust leaves a ship's back however it
       faces.
 
-    A hidden emitter still spawns, but draws nothing. Its particles are drawn in tree order,
+    A hidden emitter still spawns, but doesn't draw anything. Its particles are drawn in tree order,
     unsorted.
 
-    An emitter's random numbers are its own, seeded from wgf_random as it is made. So an autopilot
+    An emitter's random numbers are its own, seeded from wgf_random as it is created. So an autopilot
     run's particles are the same every time.
 
-    An emitter holds a reference to its texture. Emitters are actors (wgf_actor.h): place, parent,
+    An emitter retains a reference to its texture. Emitters are actors (wgf_actor.h): place, parent,
     and destroy them with the actor calls.
 
     Emitter2d's calls, on a Actor: `var x:Emitter2d = handle` provides them, and a Emitter2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
@@ -47,21 +47,21 @@ import wgf.impl.Raw;
 	    Creates an emitter that doesn't emit yet: its rate is 0. Its particles are white 8-unit squares
 	    that live a second, drawn added (ADD).
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Emitter2d
 		return ((Raw.wgf_emitter2d_create() : Actor) : Emitter2d);
 
 	/**
-	    Sets or gets the texture each particle shows (0: a white square). A texture still loading shows
-	    nothing until it is READY. The setter returns false if `texture` isn't a texture.
+	    Sets or gets the texture each particle shows (0: a white square). A texture still loading doesn't
+	    show anything until it is READY. The setter returns false if `texture` isn't a texture.
 	**/
 	public inline function setTexture(texture:Texture):Bool
 		return Raw.wgf_emitter2d_set_texture(this, texture);
 
 	/**
-	    Sets or gets the texture each particle shows (0: a white square). A texture still loading shows
-	    nothing until it is READY. The setter returns false if `texture` isn't a texture.
+	    Sets or gets the texture each particle shows (0: a white square). A texture still loading doesn't
+	    show anything until it is READY. The setter returns false if `texture` isn't a texture.
 	**/
 	public inline function getTexture():Texture
 		return Raw.wgf_emitter2d_get_texture(this);
@@ -134,8 +134,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_emitter2d_get_frame_rate(this);
 
 	/**
-	    Makes the actor's next move not count as a move, as for a teleport. Nothing spawns along the
-	    way, and particles inherit none of it.
+	    Makes the actor's next move not count as a move, as for a teleport. Particles don't spawn along
+	    the way, and don't inherit any of it.
 	**/
 	public inline function skipTrail():Bool
 		return Raw.wgf_emitter2d_skip_trail(this);
@@ -147,9 +147,9 @@ import wgf.impl.Raw;
 	      false below 0.
 	    - burst emits `count` particles at once, where the actor is. It returns false below 0.
 	    - burst_at emits them around (x, y) instead, with the emitter's settings, the place in
-	      the space its particles live in, as Godot's emit_particle and Unity's Emit take it:
+	      the space its particles live in, as Godot's emit_particle and Unity's Emit accept it:
 	      - by default, a place in the stage (where an actor at the stage's top level would be at
-	        that position). So one emitter makes every kill's sparks, each where it happened,
+	        that position). So one emitter produces every kill's sparks, each where it happened,
 	        without being moved.
 	      - with set_local_space, a place in the emitter's own space: moved, turned and scaled
 	        with it, so (0, 0) is where burst emits.
@@ -158,7 +158,7 @@ import wgf.impl.Raw;
 	    - set_max sets how many particles can be alive at once (default: 1024). New particles replace
 	      the oldest. A new max empties the emitter.
 	    - set_max returns false for a `count` below 1 or above 65536. It refuses rather than clamps,
-	      since fewer particles than asked is a different effect.
+	      since fewer particles than requested is a different effect.
 	    - set_life sets each particle's life, in seconds, between `min_seconds` and `max_seconds`
 	      (default: 1). It returns false for a min of 0 or less, or a max below the min.
 	**/
@@ -249,8 +249,8 @@ import wgf.impl.Raw;
 	    Starts over as if the steady rate had been running for `seconds`: smoke already rising when it
 	    appears.
 
-	    The particles alive are removed. The particles the rate would have made over that time, and
-	    that would still be alive now, are made where the actor is. Returns false below 0.
+	    The particles alive are removed. The particles the rate would have emitted over that time, and
+	    that would still be alive now, are created where the actor is. Returns false below 0.
 	**/
 	public inline function prewarm(seconds:Float):Bool
 		return Raw.wgf_emitter2d_prewarm(this, seconds);
@@ -530,7 +530,7 @@ import wgf.impl.Raw;
 	    - Each particle is moved as far as its actor has moved since the particle's birth. Only the
 	      actor's place counts, not its turn.
 	    - An orbit circles where the emitter is now.
-	    - Inherited velocity then does nothing.
+	    - Inherited velocity then doesn't do anything.
 
 	    When off, each particle keeps to its own path as the emitter moves.
 	**/
@@ -551,11 +551,11 @@ import wgf.impl.Raw;
 
 	    - Size is in stage units. Each particle's size is scaled by up to `variance` (0..1).
 	    - Color is a tint, alpha included, so a curve can fade particles out.
-	    - set_size and set_color make two keys, at 0 (birth) and 1 (death).
+	    - set_size and set_color create two keys, at 0 (birth) and 1 (death).
 	    - For more keys, clear the keys and add up to 8, each at `t` (0..1 of a life).
 
 	    Between two keys, the value moves in a line. Before the first key and after the last, it holds.
-	    Keys at the same time make a step. An emitter with no size keys, or with no color keys, draws nothing.
+	    Keys at the same time make a step. An emitter without size keys, or without color keys, doesn't draw anything.
 	    Defaults: size 8 to 8, and white to white.
 
 	    The calls return false for a negative size, a `t` outside 0..1, or a ninth key. The getters
@@ -666,10 +666,10 @@ import wgf.impl.Raw;
 	    Each particle picks one color at birth, and it tints the particle's color over its life:
 	    confetti from one emitter. add_palette_color returns false for a ninth color.
 
-	    With set_palette_blend(true), each particle takes a random point along the palette
+	    With set_palette_blend(true), each particle receives a random point along the palette
 	    instead, blended between neighboring colors: a gradient to start from, as Godot's
 	    color_initial_ramp and Unity's random start color are. A palette of two is a random color
-	    between the two. Its colors are evenly spaced along it; a color added twice takes more
+	    between the two. Its colors are evenly spaced along it; a color added twice occupies more
 	    of it.
 	**/
 	public inline function addPaletteColor(color:Int):Bool
@@ -719,7 +719,7 @@ import wgf.impl.Raw;
 	    Sets or gets the color particles are born with from now on (default: white).
 
 	    It tints a particle for its life, with its palette's color and over its life's colors,
-	    and a particle keeps the one it was born with. So a burst of its own color is this set,
+	    and a particle retains the one it was born with. So a burst of its own color is this set,
 	    then the burst: each kill's sparks the color of what was killed, from one emitter.
 	**/
 	public inline function setBirthColor(color:Int):Bool
@@ -783,16 +783,16 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets where the emitter's random numbers start (default: drawn from wgf_random as it is
-	    made). The same seed and settings give the same particles. The getter returns the seed as last
-	    set.
+	    created). The same seed and settings yield the same particles. The getter returns the seed as
+	    last set.
 	**/
 	public inline function setSeed(seed:Int):Bool
 		return Raw.wgf_emitter2d_set_seed(this, seed);
 
 	/**
 	    Sets or gets where the emitter's random numbers start (default: drawn from wgf_random as it is
-	    made). The same seed and settings give the same particles. The getter returns the seed as last
-	    set.
+	    created). The same seed and settings yield the same particles. The getter returns the seed as
+	    last set.
 	**/
 	public inline function getSeed():Int
 		return Raw.wgf_emitter2d_get_seed(this);
@@ -802,11 +802,11 @@ import wgf.impl.Raw;
 	    does (default: off).
 
 	    The emitter's actor is destroyed, with the actors under it, once both are true:
-	    - it has nothing left to emit: it isn't emitting, or its rate is 0;
-	    - the last particle it made has died.
+	    - it doesn't have anything left to emit: it isn't emitting, or its rate is 0;
+	    - the last particle it emitted has died.
 
-	    That happens in the update before a frame. An emitter that has made no particle yet waits for
-	    its first.
+	    That happens in the update before a frame. An emitter that hasn't emitted a particle yet waits
+	    for its first.
 	**/
 	public inline function setEnding(ending:Bool):Bool
 		return Raw.wgf_emitter2d_set_ending(this, ending);
@@ -826,7 +826,7 @@ import wgf.impl.Raw;
 
 	    If the emitter is destroyed while it has particles alive on a stage, directly or with an actor
 	    above it, they finish their lives where they are. The emitter goes on as an actor of its own at
-	    the stage's top, not emitting. It is made in the update before the next frame, and ends (as
+	    the stage's top, not emitting. It is created in the update before the next frame, and ends (as
 	    above) with its last particle.
 	**/
 	public inline function setLingering(lingering:Bool):Bool
@@ -842,14 +842,14 @@ import wgf.impl.Raw;
 		return Raw.wgf_emitter2d_is_lingering(this);
 
 	/**
-	    Returns how many particles are alive now. clear removes them all, and the emitter keeps
+	    Returns how many particles are alive now. clear removes them all, and the emitter continues
 	    emitting as it was.
 	**/
 	public inline function getCount():Int
 		return Raw.wgf_emitter2d_get_count(this);
 
 	/**
-	    Returns how many particles are alive now. clear removes them all, and the emitter keeps
+	    Returns how many particles are alive now. clear removes them all, and the emitter continues
 	    emitting as it was.
 	**/
 	public inline function clear():Bool

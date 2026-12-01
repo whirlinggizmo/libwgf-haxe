@@ -10,7 +10,7 @@ package wgf;
     - a filled rectangle, or a circle's outline, in its local x-y plane;
     - a line, or a line strip.
 
-    On a 2D stage it draws nothing. For 2D shapes, see wgf_shape2d.h. Place, turn, scale, and
+    On a 2D stage it doesn't draw anything. For 2D shapes, see wgf_shape2d.h. Place, turn, scale, and
     parent it with the actor calls.
 
     On a stage, shapes are drawn after its opaque models and before its see-through ones,

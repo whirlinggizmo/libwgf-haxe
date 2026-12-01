@@ -11,7 +11,7 @@ package wgf;
     - Times and costs are in seconds.
     - A percentile is the least of the slowest share: P95 is the least of the slowest 5%. So
       a single slow frame in twenty shows.
-    - Every stat is 0 when there are no frames.
+    - Every stat is 0 when there aren't any frames.
 **/
 enum abstract FrameStat(Int) from Int to Int {
 	var FRAMES = 0;

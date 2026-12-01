@@ -19,15 +19,15 @@ import wgf.impl.Raw;
 
     Its preparation takes about 0.2 seconds of a desktop CPU for a 1024 by 512 image.
     - Natively, it runs on a worker thread.
-    - On the web, which has no threads, it runs a step of about a millisecond at a time,
-      within the load budget (wgf_resource_set_load_budget). It lengthens no frame, and takes
+    - On the web, which doesn't have threads, it runs a step of about a millisecond at a time,
+      within the load budget (wgf_resource_set_load_budget). It doesn't lengthen a frame, and takes
       a few hundred of them.
     - A PNG or JPEG's decoding is one step, as a texture's is.
 
     While it is PENDING, or once it has FAILED (logged once, naming the file), a stage it is
-    set on is lit and drawn as if it had none.
+    set on is lit and drawn as if it didn't have one.
 
-    A backend that can't filter half-float textures has no environments: each one FAILS, with
+    A backend that can't filter half-float textures doesn't have environments: each one FAILS, with
     a warning.
 
     A handle of kind wgf_environment_t (libwgf/gfx/include/wgf_environment.h): 0 is none.
@@ -44,8 +44,8 @@ abstract Environment(Int) from Int to Int to wgf.Handle {
 	/**
 	    Creates an environment from a panorama image file.
 
-	    Returns 0 only if there is no room for another environment. A path or file that can't be
-	    loaded gives an environment that FAILED.
+	    Returns 0 only if there isn't room for another environment. A path or file that can't be
+	    loaded returns an environment that FAILED.
 	**/
 	public static inline function create(path:String):Environment
 		return Raw.wgf_environment_create(path);

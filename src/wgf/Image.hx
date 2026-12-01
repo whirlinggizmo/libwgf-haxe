@@ -9,31 +9,31 @@ import wgf.impl.Raw;
     Pixels are 8 bits a channel, in rows from the top. You can:
     - load an image from a file;
     - generate one: a color, gradients, checks, or noise;
-    - make one from a texture's pixels read back;
+    - create one from a texture's pixels read back;
     - read and write it a pixel at a time;
-    - make a texture from it, or save it as a PNG.
+    - create a texture from it, or save it as a PNG.
 
-    libwgf has no other pixel formats, and no editing beyond a pixel (drawing, resizing,
+    libwgf doesn't have other pixel formats, or editing beyond a pixel (drawing, resizing,
     cropping).
 
     An image is a resource (wgf_resource.h), a handle of kind "gfx.image".
     - One loaded from a path is shared, reference counted, and loaded on create. It is
       PENDING at once. The file is found (fetched on the web) and decoded on a worker, and the
       image becomes READY or FAILED in a later update.
-    - Creating the same path again gives the same image. A pixel set on it is seen through
+    - Creating the same path again returns the same image. A pixel set on it is seen through
       every handle of it.
-    - One made in code is the program's own, and READY at once.
+    - One created in code is the application's own, and READY at once.
     - Release it with wgf_resource_release.
     - A getter returns 0 or NULL for an image that isn't READY.
 
     Creates images in code, `width` by `height` pixels, READY at once.
 
-    Each returns 0 for a size of 0 or less or over 16384, or if there is no memory for it
+    Each returns 0 for a size of 0 or less or over 16384, or if there isn't memory for it
     (logged).
 
     Creates noise images, in opaque gray.
 
-    The same numbers give the same pixels on every platform. The noise uses integer arithmetic,
+    The same numbers yield the same pixels on every platform. The noise uses integer arithmetic,
     hashed from `seed`, and never the C library's rand.
 
     A handle of kind wgf_image_t (libwgf/gfx/include/wgf_image.h): 0 is none.
@@ -52,10 +52,10 @@ abstract Image(Int) from Int to Int to wgf.Handle {
 
 	    The file is decoded on a worker. wgf_asset_reload loads it again in place: the image
 	    has the file's pixels and size, and a pixel set on it is gone. A texture or a mesh
-	    already made from the image keeps what it was made with.
+	    already created from the image retains what it was created with.
 
-	    Returns 0 only if there is no room for another image. A path or file that can't be loaded
-	    gives an image that FAILED (logged once, naming the file).
+	    Returns 0 only if there isn't room for another image. A path or file that can't be loaded
+	    returns an image that FAILED (logged once, naming the file).
 	**/
 	public static inline function create(path:String):Image
 		return Raw.wgf_image_create(path);
@@ -192,11 +192,11 @@ abstract Image(Int) from Int to Int to wgf.Handle {
 	/**
 	    Saves the image as a PNG file at `path`, with libwgf's own writer.
 
-	    The path works as for wgf_fs_write: under the root, with its directories made. On the web,
-	    the file is kept in the browser's store. The image is encoded on the calling thread.
+	    The path works as for wgf_fs_write: under the root, with its directories created. On the web,
+	    the file is stored in the browser's store. The image is encoded on the calling thread.
 
 	    Returns the write's task. Returns 0 for an image that isn't READY, a NULL or refused
-	    `path`, or if there is no memory to encode it.
+	    `path`, or if there isn't memory to encode it.
 	**/
 	public inline function save(path:String):FsTask
 		return Raw.wgf_image_save(this, path);

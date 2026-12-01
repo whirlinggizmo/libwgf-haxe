@@ -5,7 +5,8 @@ import wgf.impl.Raw;
 
 /**
     The runtime. app opens the window, starts and drives the layers below it, and runs the
-    frame loop. A program runs through it. See docs/ARCHITECTURE.md, "app".
+    frame loop. An application runs through it. See
+    https://github.com/whirlinggizmo/libwgf/blob/main/docs/ARCHITECTURE.md, "app".
 **/
 class App {
 	/**
@@ -13,14 +14,14 @@ class App {
 	    wgf_app_run, as a build that is tested or checked does.
 
 	    - Natively the autopilot is the file LIBWGF_AUTOPILOT names.
-	    - On the web it is the one the page gives the module.
-	    - See BUILDING.md, "Autopilot files".
+	    - On the web it is the one the page passes to the module.
+	    - See https://github.com/whirlinggizmo/libwgf/blob/main/BUILDING.md, "Autopilot files".
 
-	    This call is what links the autopilot's runner. A program that never calls it, such as
-	    a game's web export by default, carries none of it. Given an autopilot all the same, such
-	    a program logs that it has no runner and quits.
+	    This call is what links the autopilot's runner. An application that never calls it, such as
+	    a game's web export by default, doesn't carry any of it. Given an autopilot all the same, such
+	    an application logs that it doesn't have a runner and quits.
 
-	    Returns false once the program is running.
+	    Returns false once the application is running.
 	**/
 	public static inline function enableAutopilot():Bool
 		return Raw.wgf_app_enable_autopilot();
@@ -35,7 +36,7 @@ class App {
 		return Raw.wgf_app_is_autopilot_enabled();
 
 	/**
-	    Asks the program to quit. The frame under way finishes, then shutdown runs.
+	    Asks the application to quit. The frame under way finishes, then shutdown runs.
 	**/
 	public static inline function quit():Void
 		Raw.wgf_app_quit();
@@ -43,30 +44,30 @@ class App {
 	/**
 	    Returns whether quitting means anything on this platform.
 
-	    Returns false on the web, where the page stays when the program would end, and the
+	    Returns false on the web, where the page stays when the application would end, and the
 	    browser owns Escape. Offer a quit key or button only where this is true.
 	**/
 	public static inline function canQuit():Bool
 		return Raw.wgf_app_can_quit();
 
 	/**
-	    Returns whether the program is running: from wgf_app_run starting it until shutdown
+	    Returns whether the application is running: from wgf_app_run starting it until shutdown
 	    finishes.
 	**/
 	public static inline function isRunning():Bool
 		return Raw.wgf_app_is_running();
 
 	/**
-	    Reads the program's options by name, the same way on both platforms.
+	    Reads the application's options by name, the same way on both platforms.
 
-	    - Natively an option is `--name=value`, or `--name`, among the program's arguments.
+	    - Natively an option is `--name=value`, or `--name`, among the application's arguments.
 	    - On the web it is `name=value`, or `name`, in the page's address after the `?`. For
 	      example, Wardens' `enemies=200`, or a benchmark's `count=10000`.
 	    - If a name is given more than once, the last one wins.
 
 	    The calls:
 	    - has_option returns whether the option was given.
-	    - get_option returns its value, valid for the program's life. It returns "" for an
+	    - get_option returns its value, valid for the application's life. It returns "" for an
 	      option given without a value, or not given.
 	    - get_option_int and get_option_float return the value as a number. They return
 	      `otherwise` if the option wasn't given or isn't a number.
@@ -77,7 +78,7 @@ class App {
 		return Raw.wgf_app_has_option(name);
 
 	/**
-	    Reads the program's options by name, the same way on both platforms.
+	    Reads the application's options by name, the same way on both platforms.
 
 	    See App.hasOption for the rest.
 	**/
@@ -85,7 +86,7 @@ class App {
 		return Raw.wgf_app_get_option(name);
 
 	/**
-	    Reads the program's options by name, the same way on both platforms.
+	    Reads the application's options by name, the same way on both platforms.
 
 	    See App.hasOption for the rest.
 	**/
@@ -93,7 +94,7 @@ class App {
 		return Raw.wgf_app_get_option_int(name, otherwise);
 
 	/**
-	    Reads the program's options by name, the same way on both platforms.
+	    Reads the application's options by name, the same way on both platforms.
 
 	    See App.hasOption for the rest.
 	**/

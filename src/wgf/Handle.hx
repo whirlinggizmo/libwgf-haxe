@@ -10,7 +10,7 @@ import wgf.impl.Raw;
     0 is never a valid handle. Once what a handle refers to is destroyed, the handle stops
     working, even after libwgf reuses its slot.
 
-    A handle is valid only in the running program. Never save one, or send one over the
+    A handle is valid only in the running application. Never save one, or send one over the
     network.
 
     A handle of kind wgf_handle_t (libwgf/core/include/wgf_handle.h): 0 is none.
@@ -24,7 +24,7 @@ abstract Handle(Int) from Int to Int {
 	    Returns the kind of `handle` as "<layer>.<type>", such as "gfx.texture".
 
 	    The kind is read from the handle alone, so a handle whose object or resource was already
-	    destroyed still names its kind. Returns "" for 0, or for a number that no kind has.
+	    destroyed still names its kind. Returns "" for 0, or for a number that isn't any kind's.
 	**/
 	public inline function getKindName():String
 		return Raw.wgf_handle_get_kind_name(this);
@@ -33,7 +33,7 @@ abstract Handle(Int) from Int to Int {
 	    Returns whether `handle` refers to an object or a resource that is still alive.
 
 	    Returns false for:
-	    - 0, or a number that no kind has.
+	    - 0, or a number that isn't any kind's.
 	    - A handle that was destroyed or released.
 	    - A resource whose last reference was released.
 

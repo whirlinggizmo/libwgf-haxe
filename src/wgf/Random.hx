@@ -4,9 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Random numbers from one seeded generator for the whole program, so a run can be repeated.
+    Random numbers from one seeded generator for the whole application, so a run can be repeated.
 
-    The same seed gives the same numbers in the same order on every platform. The generator
+    The same seed yields the same numbers in the same order on every platform. The generator
     is PCG32, O'Neill's permuted congruential generator.
 
     Core seeds it from the clock when it starts, unless an autopilot run sets the seed with
@@ -62,8 +62,8 @@ class Random {
 	    Creates a generator of the game's own, seeded with `seed`, and destroys one.
 
 	    Use one where a part of the game should draw its own numbers, such as a world's layout.
-	    Then the program's sequence, which an autopilot seeds, stays the game's. A generator
-	    takes the same steps as the program's, so a seed gives the same numbers everywhere.
+	    Then the application's sequence, which an autopilot seeds, stays the game's. A generator
+	    takes the same steps as the application's, so a seed yields the same numbers everywhere.
 
 	    Returns 0 if there are already 4096 generators.
 	**/
@@ -95,28 +95,28 @@ class Random {
 		return Raw.wgf_random_get_generator_seed(generator);
 
 	/**
-	    Returns a generator's next numbers, as the program's calls above do, and shuffles as
+	    Returns a generator's next numbers, as the application's calls above do, and shuffles as
 	    wgf_random_shuffle does. Each returns 0 for a handle that isn't a generator.
 	**/
 	public static inline function nextFloat(generator:Generator):Float
 		return Raw.wgf_random_next_float(generator);
 
 	/**
-	    Returns a generator's next numbers, as the program's calls above do, and shuffles as
+	    Returns a generator's next numbers, as the application's calls above do, and shuffles as
 	    wgf_random_shuffle does. Each returns 0 for a handle that isn't a generator.
 	**/
 	public static inline function nextRange(generator:Generator, min:Float, max:Float):Float
 		return Raw.wgf_random_next_range(generator, min, max);
 
 	/**
-	    Returns a generator's next numbers, as the program's calls above do, and shuffles as
+	    Returns a generator's next numbers, as the application's calls above do, and shuffles as
 	    wgf_random_shuffle does. Each returns 0 for a handle that isn't a generator.
 	**/
 	public static inline function nextInt(generator:Generator, min:Int, max:Int):Int
 		return Raw.wgf_random_next_int(generator, min, max);
 
 	/**
-	    Returns a generator's next numbers, as the program's calls above do, and shuffles as
+	    Returns a generator's next numbers, as the application's calls above do, and shuffles as
 	    wgf_random_shuffle does. Each returns 0 for a handle that isn't a generator.
 
 	    Here `values` is an array, and its length is the count: size it first. An empty array stays empty.

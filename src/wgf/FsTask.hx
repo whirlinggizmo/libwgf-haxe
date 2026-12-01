@@ -33,7 +33,7 @@ abstract FsTask(Int) from Int to Int to wgf.Handle {
 	    Returns a DONE read's bytes, or a list's text, and their size.
 
 	    The bytes end in a NUL, so they also read as text. They are valid until the task is
-	    destroyed. Any other task gives NULL, 0, and "".
+	    destroyed. Any other task returns NULL, 0, and "".
 	**/
 	public inline function getData():haxe.io.Bytes
 		return Raw.wgf_fs_task_get_data(this);

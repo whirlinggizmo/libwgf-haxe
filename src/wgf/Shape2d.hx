@@ -20,7 +20,7 @@ import wgf.impl.Raw;
 	/**
 	    Creates a shape with nothing to draw yet, white and filled.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Shape2d
 		return ((Raw.wgf_shape2d_create() : Actor) : Shape2d);
@@ -35,7 +35,7 @@ import wgf.impl.Raw;
 	/**
 	    Makes the shape a rectangle `width` by `height`, centered on its actor's position unless
 	    its pivot is set. So are a sprite, a rectangle collider (wgf_collider.h), and an arcade
-	    body, so each lines up with the others as it is made.
+	    body, so each lines up with the others as it is created.
 
 	    Returns false for a handle that isn't a 2D shape, or a size below 0.
 	**/
@@ -65,7 +65,7 @@ import wgf.impl.Raw;
 	/**
 	    Makes the shape a polygon through `points`, in its own units.
 
-	    - `points` holds x and y in turn: `count` floats, so count / 2 points, at most 1024.
+	    - `points` contains x and y in turn: `count` floats, so count / 2 points, at most 1024.
 	    - The points are copied.
 	    - The polygon is filled whether convex or not, or outlined as a closed line.
 	    - Its points are its own, so the pivot doesn't move them.
@@ -182,7 +182,7 @@ import wgf.impl.Raw;
 
 	    - The corners are rounded as wgf_draw_rectangle_rounded rounds them, filled or outlined.
 	    - The radius is clamped to 0 or more, and drawn at no more than half the shorter side.
-	    - It is kept for the other kinds, which it doesn't change.
+	    - It is retained for the other kinds, which it doesn't change.
 
 	    The setter returns false for a handle that isn't a 2D shape.
 	**/

@@ -10,7 +10,7 @@ package wgf;
     A 2D camera centers the view on a point that follows the target.
     - The target moves freely inside a dead zone around the point. When it leaves, the point
       catches up, smoothed.
-    - The view is kept inside the camera's bounds, when it has them. What must fit is the
+    - The view is constrained to the camera's bounds, when it has them. What must fit is the
       presentation's visible area, divided by the camera's zoom.
 
     A 3D camera sits at its offset from a point that follows the target the same way, and looks
@@ -18,7 +18,7 @@ package wgf;
     - CHASE: the offset is turned with the target's heading (its turn about y). It swings round
       to it, smoothed, so it stays behind a car.
     - FIXED: the offset isn't turned.
-    - ORBIT: the offset is the orbit's: a yaw, a pitch, and a distance the program sets, from a
+    - ORBIT: the offset is the orbit's: a yaw, a pitch, and a distance the application sets, from a
       stick or the pointer.
 
     Either kind of camera shakes. wgf_follow_shake adds trauma (0 to 1), which is lost over

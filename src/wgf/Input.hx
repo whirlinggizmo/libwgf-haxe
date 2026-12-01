@@ -9,12 +9,12 @@ class Input {
 	    string.
 
 	    This is what a text field appends. A character can be several bytes.
-	    - The characters come after the keyboard layout and any input method: Shift and A give "A".
+	    - The characters come after the keyboard layout and any input method: Shift and A yield "A".
 	    - A held key repeats.
-	    - Backspace, Enter, and the arrows type no characters. Read them as keys.
+	    - Backspace, Enter, and the arrows don't type characters. Read them as keys.
 
-	    Returns "" if nothing was typed. Reading doesn't use the characters up: they stay until the
-	    next tick or frame.
+	    Returns "" if the player didn't type anything. Reading doesn't use the characters up: they
+	    stay until the next tick or frame.
 	**/
 	public static inline function getChars():String
 		return Raw.wgf_input_get_chars();
@@ -23,12 +23,12 @@ class Input {
 	    Sets or gets whether a UI has the pointer or the keyboard, so game controls should leave it
 	    alone.
 
-	    Game controls are camera drags, selection, and hotkeys. The flags are advisory: input keeps
+	    Game controls are camera drags, selection, and hotkeys. The flags are advisory: input continues
 	    reporting everything, and game code checks these first.
 
-	    Each is captured while the game's UI says so, and a setting stays until it is set again.
+	    Each is captured while the game's UI requests it, and a setting stays until it is set again.
 	    libwgf's UI (wgf_ui.h) sets both from its own hit testing and focus in every frame it is
-	    drawn. It lets them go in a frame it isn't drawn.
+	    drawn. It releases them in a frame it isn't drawn.
 	**/
 	public static inline function setPointerCaptured(captured:Bool):Void
 		Raw.wgf_input_set_pointer_captured(captured);

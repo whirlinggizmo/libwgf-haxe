@@ -12,7 +12,7 @@ import wgf.impl.Raw;
     A 2D camera centers the view on a point that follows the target.
     - The target moves freely inside a dead zone around the point. When it leaves, the point
       catches up, smoothed.
-    - The view is kept inside the camera's bounds, when it has them. What must fit is the
+    - The view is constrained to the camera's bounds, when it has them. What must fit is the
       presentation's visible area, divided by the camera's zoom.
 
     A 3D camera sits at its offset from a point that follows the target the same way, and looks
@@ -20,7 +20,7 @@ import wgf.impl.Raw;
     - CHASE: the offset is turned with the target's heading (its turn about y). It swings round
       to it, smoothed, so it stays behind a car.
     - FIXED: the offset isn't turned.
-    - ORBIT: the offset is the orbit's: a yaw, a pitch, and a distance the program sets, from a
+    - ORBIT: the offset is the orbit's: a yaw, a pitch, and a distance the application sets, from a
       stick or the pointer.
 
     Either kind of camera shakes. wgf_follow_shake adds trauma (0 to 1), which is lost over
@@ -58,7 +58,7 @@ import wgf.impl.Raw;
 
 	    At 0 or less, it catches up at once.
 
-	    This setter, and every setter below, returns false for a camera that follows no actor.
+	    This setter, and every setter below, returns false for a camera that doesn't follow an actor.
 	**/
 	public inline function setSmoothing(rate:Float):Bool
 		return Raw.wgf_follow_set_smoothing(this, rate);
@@ -90,7 +90,7 @@ import wgf.impl.Raw;
 	    2D: sets or gets the part of the world the view stays inside: left, top, right, bottom.
 
 	    - If the bounds are smaller than the view, the view is centered on them.
-	    - A right that isn't above the left lets the view go anywhere (the default).
+	    - A right that isn't above the left allows the view to go anywhere (the default).
 	**/
 	public inline function setBounds(left:Float, top:Float, right:Float, bottom:Float):Bool
 		return Raw.wgf_follow_set_bounds(this, left, top, right, bottom);
@@ -105,28 +105,28 @@ import wgf.impl.Raw;
 
 	/**
 	    3D: sets or gets where the camera sits from the point (default: 0, 3, 6, behind a target
-	    facing -z, and up), and the mode that says how (see wgf_follow_mode_t).
+	    facing -z, and up), and the mode that specifies how (see wgf_follow_mode_t).
 	**/
 	public inline function setOffset(x:Float, y:Float, z:Float):Bool
 		return Raw.wgf_follow_set_offset(this, x, y, z);
 
 	/**
 	    3D: sets or gets where the camera sits from the point (default: 0, 3, 6, behind a target
-	    facing -z, and up), and the mode that says how (see wgf_follow_mode_t).
+	    facing -z, and up), and the mode that specifies how (see wgf_follow_mode_t).
 	**/
 	public inline function getOffset(?into:wgf.Vec3):wgf.Vec3
 		return Raw.wgf_follow_get_offset(this, into);
 
 	/**
 	    3D: sets or gets where the camera sits from the point (default: 0, 3, 6, behind a target
-	    facing -z, and up), and the mode that says how (see wgf_follow_mode_t).
+	    facing -z, and up), and the mode that specifies how (see wgf_follow_mode_t).
 	**/
 	public inline function setMode(mode:FollowMode):Bool
 		return Raw.wgf_follow_set_mode(this, mode);
 
 	/**
 	    3D: sets or gets where the camera sits from the point (default: 0, 3, 6, behind a target
-	    facing -z, and up), and the mode that says how (see wgf_follow_mode_t).
+	    facing -z, and up), and the mode that specifies how (see wgf_follow_mode_t).
 	**/
 	public inline function getMode():FollowMode
 		return Raw.wgf_follow_get_mode(this);
@@ -152,7 +152,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_follow_get_orbit(this, into);
 
 	/**
-	    Adds trauma to the camera's shake, held to 1. Gets the trauma now.
+	    Adds trauma to the camera's shake, clamped to 1. Gets the trauma now.
 
 	    For example, 0.3 for a bump, and 1 for an explosion. Trauma is lost at 1.5 a second.
 	**/
@@ -160,7 +160,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_follow_shake(this, amount);
 
 	/**
-	    Adds trauma to the camera's shake, held to 1. Gets the trauma now.
+	    Adds trauma to the camera's shake, clamped to 1. Gets the trauma now.
 
 	    See Follow.shake for the rest.
 	**/

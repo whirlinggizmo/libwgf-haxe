@@ -6,7 +6,7 @@ import wgf.impl.Raw;
 /**
     A 2D stage: the root of a 2D tree, in logical pixels from the top-left, with y down.
 
-    It draws when asked. It draws its actors depth first: a parent before its children, and
+    It draws when requested. It draws its actors depth first: a parent before its children, and
     children in order, so later ones draw over earlier ones. The game composes a frame by
     drawing its stages in the order it wants: a backdrop, then the world, then a HUD.
 
@@ -21,15 +21,15 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a 2D stage, with no camera.
+	    Creates a 2D stage, without a camera.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Stage2d
 		return ((Raw.wgf_stage2d_create() : Actor) : Stage2d);
 
 	/**
-	    Draws the stage into this frame. Outside a frame, it does nothing.
+	    Draws the stage into this frame. Outside a frame, it doesn't do anything.
 	**/
 	public inline function draw():Void
 		Raw.wgf_stage2d_draw(this);
@@ -41,8 +41,8 @@ import wgf.impl.Raw;
 	      turned and zoomed as the camera is. Use it for a 2D world.
 	    - Without one (0, the default), stage units are the frame's logical pixels. Use it for a HUD.
 
-	    The camera can be anywhere: on this stage, parented to the player so it follows, or in no
-	    tree at all. A camera that is destroyed leaves the stage with none.
+	    The camera can be anywhere: on this stage, parented to the player so it follows, or not in
+	    a tree at all. A camera that is destroyed leaves the stage without one.
 
 	    set_camera returns false if `camera` isn't a 2D camera.
 	**/
@@ -95,7 +95,7 @@ import wgf.impl.Raw;
 	    - A text, by its block.
 
 	    An actor that isn't enabled isn't hit, and neither is any actor under it. An actor that
-	    isn't visible, or isn't pickable (wgf_actor_set_pickable), lets the point through. Its
+	    isn't visible, or isn't pickable (wgf_actor_set_pickable), allows the point through. Its
 	    children can still be hit.
 
 	    Where it hit goes into `hit`, your array, as many values as fit in `hit_count`. Pass NULL
@@ -106,8 +106,8 @@ import wgf.impl.Raw;
 
 	    All values are 0 after a miss.
 
-	    Returns the actor hit. Returns 0 if nothing is hit, or if `stage` isn't a 2D stage. It works
-	    outside a frame, with the stage as it is placed now.
+	    Returns the actor hit. Returns 0 if the point doesn't hit anything, or if `stage` isn't a 2D
+	    stage. It works outside a frame, with the stage as it is placed now.
 
 	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
@@ -120,7 +120,7 @@ import wgf.impl.Raw;
 	    It looks the name up in an index, rather than walking the tree.
 
 	    Returns 0 if:
-	    - No actor has that name.
+	    - There isn't an actor with that name.
 	    - `stage` isn't a 2D stage.
 	    - Two of its actors share the name (warned). Find it by its path from an actor above it
 	      instead (see wgf_actor_find).

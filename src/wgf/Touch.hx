@@ -42,13 +42,13 @@ class Touch {
 	    Returns the state of finger `id`: PRESSED (touched down since the previous tick or frame),
 	    DOWN, or RELEASED.
 
-	    A tap within one read is PRESSED. Returns UP for an id with no finger.
+	    A tap within one read is PRESSED. Returns UP for an id without a finger.
 	**/
 	public static inline function getState(id:Int):InputState
 		return Raw.wgf_touch_get_state(id);
 
 	/**
-	    Returns where the finger is, or where it lifted. Returns (0, 0) for an id with no finger.
+	    Returns where the finger is, or where it lifted. Returns (0, 0) for an id without a finger.
 	**/
 	public static inline function getPosition(id:Int, ?into:wgf.Vec2):wgf.Vec2
 		return Raw.wgf_touch_get_position(id, into);
@@ -64,7 +64,7 @@ class Touch {
 	    (default: on).
 
 	    The finger moves the pointer and holds the left button. A second finger cancels that press:
-	    the pointer lets go off the window, at (-1, -1), so nothing under it is clicked. The mouse
+	    the pointer lets go off the window, at (-1, -1), so what is under it isn't clicked. The mouse
 	    then stays up until every finger has lifted.
 	**/
 	public static inline function setMouseEmulated(emulated:Bool):Void
@@ -138,10 +138,10 @@ class Touch {
 	/**
 	    Returns one finger's gestures. Each is made by a finger that was alone while it was down.
 
-	    - A tap: lifted within 0.3 seconds, having moved under 12 logical pixels. is_tapped says
+	    - A tap: lifted within 0.3 seconds, having moved under 12 logical pixels. is_tapped reports
 	      whether one happened in this frame (in a tick, in that tick).
 	    - A double tap: a second tap within 0.35 seconds of the last, near it. is_double_tapped
-	      says whether one happened.
+	      reports whether one happened.
 	    - get_tap_position returns where the tap or double tap was.
 	    - A swipe: lifted within 0.5 seconds, having gone 50 logical pixels or more. get_swipe
 	      returns how far it went, or 0, 0 for none.

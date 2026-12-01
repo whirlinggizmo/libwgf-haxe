@@ -12,12 +12,12 @@ import wgf.impl.Raw;
     A clip is a run of the sheet's frames, each shown for a while, in a direction. A sprite
     (wgf_sprite.h) playing a clip has its region set to the frame showing as the frames go by.
 
-    A sheet is a resource (wgf_resource.h). It is made in one of two ways:
+    A sheet is a resource (wgf_resource.h). It is created in one of two ways:
     - a grid cut from a texture, READY at once;
     - an atlas from a texture packer, read from its file.
 
-    A sheet holds a reference to its texture. A sprite playing a sheet holds no reference to
-    it, so releasing a sheet's last reference stops the sprites playing it.
+    A sheet retains a reference to its texture. A sprite playing a sheet doesn't retain a reference
+    to it, so releasing a sheet's last reference stops the sprites playing it.
 
     An atlas is TexturePacker's JSON (a hash or an array of frames) or Aseprite's JSON. Its
     image is the file its meta.image names, beside it. This is read from it:
@@ -28,18 +28,18 @@ import wgf.impl.Raw;
       one.
     - Clips from its tags (Aseprite's frameTags: forward, reverse, and ping-pong).
     - A clip for each run of frames named alike but for a number, in their numbers' order. For
-      example, "run_01.png" and "run_02.png" make the clip "run".
+      example, "run_01.png" and "run_02.png" form the clip "run".
 
     A frame packed turned (TexturePacker's rotation) isn't read (logged). Pack without
     rotation.
 
     An atlas loads again in place (wgf_asset_reload) when its file is saved:
     - The sheet has the new file's frames and clips, and its image.
-    - A clip added in code (wgf_sheet_add_clip) is kept, also over the file's clip of that
-      name. An event set on a file's clip is kept on the clip of that name, by place.
+    - A clip added in code (wgf_sheet_add_clip) is retained, also over the file's clip of that
+      name. An event set on a file's clip is retained on the clip of that name, by place.
     - A sprite playing a clip goes on in the clip of that name, from the same place. It stops
       if the sheet no longer has the clip.
-    - A sprite showing a frame without playing keeps the region it had.
+    - A sprite showing a frame without playing retains the region it had.
     A grid is cut again when its texture loads again at another size.
 
     A handle of kind wgf_sheet_t (libwgf/gfx/include/wgf_sheet.h): 0 is none.
@@ -71,7 +71,7 @@ abstract Sheet(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Creates a sheet from the atlas at `path`, with its image. It loads as a resource does: it
-	    is PENDING at once, and READY or FAILED in a later update. Returns 0 only if there is no
+	    is PENDING at once, and READY or FAILED in a later update. Returns 0 only if there isn't
 	    room for another sheet.
 	**/
 	public static inline function create(path:String):Sheet
@@ -93,7 +93,7 @@ abstract Sheet(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Returns how many frames the sheet has, and one frame's region of the texture (x, y, width,
-	    and height in texels). There are none while the texture isn't READY. Returns 0 for a handle
+	    and height in texels). There aren't any while the texture isn't READY. Returns 0 for a handle
 	    that isn't a sheet, or an `index` outside it.
 	**/
 	public inline function getFrameCount():Int
@@ -101,7 +101,7 @@ abstract Sheet(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Returns how many frames the sheet has, and one frame's region of the texture (x, y, width,
-	    and height in texels). There are none while the texture isn't READY. Returns 0 for a handle
+	    and height in texels). There aren't any while the texture isn't READY. Returns 0 for a handle
 	    that isn't a sheet, or an `index` outside it.
 	**/
 	public inline function getFrame(index:Int, ?into:wgf.Vec4):wgf.Vec4
@@ -111,7 +111,7 @@ abstract Sheet(Int) from Int to Int to wgf.Handle {
 	    Returns a frame's name, and the index of the frame named `name`.
 
 	    - get_frame_name returns "" for a grid's frame, or an `index` outside the sheet.
-	    - find_frame returns -1 if no frame has that name.
+	    - find_frame returns -1 if there isn't a frame with that name.
 	**/
 	public inline function getFrameName(index:Int):String
 		return Raw.wgf_sheet_get_frame_name(this, index);
@@ -129,7 +129,7 @@ abstract Sheet(Int) from Int to Int to wgf.Handle {
 
 	    - `frames` lists the sheet's frames by index, `count` of them.
 	    - Each frame shows for `seconds`. With 0, each frame shows for its own duration, as an
-	      atlas gives it.
+	      atlas specifies it.
 	    - The clip runs in `direction`.
 
 	    A sheet has at most 64 clips. add_clip returns false for:

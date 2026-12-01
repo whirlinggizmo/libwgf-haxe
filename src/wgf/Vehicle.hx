@@ -183,7 +183,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_vehicle_get_drive(this);
 
 	/**
-	    Sets the driver's intent, which holds until it is set again. Set it each tick from the input
+	    Sets the driver's intent, which persists until it is set again. Set it each tick from the input
 	    (wgf_action.h). Each value is clamped.
 
 	    - `throttle`: 0 to 1. Below 0 is reverse.
@@ -207,7 +207,7 @@ import wgf.impl.Raw;
 	    - Below 1, the tire grips. A free-rolling wheel reads a little above 0, from its small slip
 	      angle.
 	    - 1 is at the limit.
-	    - Above 1 it is sliding or spinning, up to 10. Traction control keeps it near 1, and tire
+	    - Above 1 it is sliding or spinning, up to 10. Traction control maintains it near 1, and tire
 	      smoke shows above about 1.5.
 	    - It is 0 for a wheel the vehicle doesn't have, or a wheel in the air.
 	**/

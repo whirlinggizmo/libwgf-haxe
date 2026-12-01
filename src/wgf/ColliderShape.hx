@@ -6,13 +6,13 @@ package wgf;
 
     The shape is placed about the actor's position, in its parent's space. Each tick, after
     motion and bounds, colliders are compared (wgf_world.h):
-    - Two colliders that start to overlap raise TRIGGER_ENTER, told to each of them.
-    - Two that stop overlapping raise TRIGGER_EXIT, told to each of them.
+    - Two colliders that start to overlap raise TRIGGER_ENTER, reported to each of them.
+    - Two that stop overlapping raise TRIGGER_EXIT, reported to each of them.
 
     Two colliders overlap only where one's layer meets the other's mask: (a's layer & b's mask)
     or (b's layer & a's mask).
 
-    A collider pushes nothing apart. You can read how far apart would part a pair (see
+    A collider doesn't push anything apart. You can read how far apart would part a pair (see
     wgf_collider_get_push), and the arcade body (wgf_arcade2d.h) is stopped by solid colliders.
 
     Only colliders under the same parent actor are compared. They are found by a sweep of their

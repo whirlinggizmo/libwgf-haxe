@@ -11,20 +11,20 @@ package wgf;
                   - 200: the new file replaces it.
                   - 4xx: the copy is deleted and the load fails.
                   - 5xx, or no answer (offline, a timeout): the copy is used.
-                  no-cache and no-store make a copy never fresh, but it is kept, for the
+                  no-cache and no-store render a copy never fresh, but it is stored, for the
                   next check and for starting offline. On the page's own origin the
                   check is a conditional GET. On another origin it is a GET the browser
-                  revalidates from its own cache, since a conditional header there needs
+                  revalidates from its own cache, since a conditional header there requires
                   CORS consent. So a changed file is always noticed, and an unchanged one
                   is stored again.
-      TRUST       a cached copy is used without asking, however old. For offline-first
-                  play, a deploy whose files never change, or a program that evicts by
+      TRUST       a cached copy is used without revalidation, however old. For offline-first
+                  play, a deploy whose files never change, or an application that evicts by
                   itself.
-      OFF         nothing is kept between runs, and what earlier runs kept is neither
-                  used nor deleted. For development.
+      OFF         libwgf doesn't store anything between runs, and what earlier runs
+                  stored isn't used or deleted. For development.
 
     Natively, downloads in the cache directory are used as they are, in every mode. Asking
-    the server needs headers the program's fetcher doesn't carry. (Manifests do work
+    the server requires headers the application's fetcher doesn't carry. (Manifests do work
     natively; see below.)
 
     FORCE_FETCH is a plain GET in every mode, and fails without an answer. A mode applies to

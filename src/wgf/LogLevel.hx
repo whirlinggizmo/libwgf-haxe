@@ -6,7 +6,7 @@ package wgf;
 
     A message below the current level is dropped. The level starts at INFO. Text is UTF-8.
 
-    The exported calls take finished text, so a binding formats in its own language and
+    The exported calls accept finished text, so a binding formats in its own language and
     passes one string. C code formats with the wgf_log_<level> macros, such as wgf_log_debug,
     from wgf_log.h.
 **/

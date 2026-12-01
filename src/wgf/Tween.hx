@@ -24,15 +24,15 @@ abstract Tween(Int) from Int to Int to wgf.Handle {
 	    Tweens step on the tick clock (wgf_loop.h), so an autopilot's run is the same each time.
 
 	    - An actor's tween starts from where the actor is when the tween begins, after its delay.
-	    - It ends with the actor: a tween of a destroyed actor is let go of.
+	    - It ends with the actor: a tween of a destroyed actor is released.
 	    - It waits while its actor is paused (wgf_actor_is_paused_in_tree), which counts the game
 	      suspended (wgf_loop_set_suspended).
-	    - A number's tween has no actor, so it runs on under an actor's pause; pause it yourself
+	    - A number's tween doesn't have an actor, so it runs on under an actor's pause; pause it yourself
 	      (wgf_tween_set_paused), as in a screen's exit and enter. It waits while the game is
 	      suspended, unless it is set not suspendable (wgf_tween_set_suspendable): a pause menu's
 	      fade.
-	    - A tween that ends, its repeats done, is let go of too. Its handle is then dead (see
-	      wgf_handle_is_alive), which is how your game knows it ended.
+	    - A tween that ends, its repeats done, is released too. Its handle is then dead (see
+	      wgf_handle_is_alive), which is how your game detects that it ended.
 	    - There can be at most 4096 tweens.
 
 	    Each call below creates a tween, running. Each returns 0 for `seconds` not above 0 or not
@@ -69,8 +69,8 @@ abstract Tween(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_tween_scale(actor, x, y, z, seconds, easing);
 
 	/**
-	    Lets go of a tween at once, leaving its value, or its actor, where it is. Does nothing, and
-	    logs nothing, for a handle that isn't a tween or a tween that has finished.
+	    Lets go of a tween at once, leaving its value, or its actor, where it is. Doesn't do anything,
+	    or log anything, for a handle that isn't a tween or a tween that has finished.
 	**/
 	public inline function destroy():Void
 		Raw.wgf_tween_destroy(this);
@@ -155,7 +155,7 @@ abstract Tween(Int) from Int to Int to wgf.Handle {
 	/**
 	    Sets or gets whether suspending the game (wgf_loop_set_suspended) stops a number's tween
 	    (default: yes). Set it off for a pause menu's fade. An actor's tween goes with its actor
-	    (wgf_actor_set_suspendable), and this changes nothing for it. Returns false only for a
+	    (wgf_actor_set_suspendable), and this doesn't change anything for it. Returns false only for a
 	    handle that isn't a tween.
 	**/
 	public inline function setSuspendable(suspendable:Bool):Bool
@@ -164,7 +164,7 @@ abstract Tween(Int) from Int to Int to wgf.Handle {
 	/**
 	    Sets or gets whether suspending the game (wgf_loop_set_suspended) stops a number's tween
 	    (default: yes). Set it off for a pause menu's fade. An actor's tween goes with its actor
-	    (wgf_actor_set_suspendable), and this changes nothing for it. Returns false only for a
+	    (wgf_actor_set_suspendable), and this doesn't change anything for it. Returns false only for a
 	    handle that isn't a tween.
 	**/
 	public inline function isSuspendable():Bool

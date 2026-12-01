@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    3D collision as plain math, with no actor or body.
+    3D collision as plain math, without an actor or body.
 
     It tests boxes and spheres against each other, and casts rays against them and against
     triangles. To cast against a physics world instead, see wgf_physics3d.h.
@@ -71,10 +71,10 @@ class Collide3d {
 
 	    - Only a meeting at or after the ray's origin counts.
 	    - A triangle is its points in order, and either face is hit.
-	    - The ray goes on without end. The time in the hit says how far it went, so a game that
-	      wants a segment keeps only a time of 1 or less.
+	    - The ray goes on without end. The time in the hit reports how far it went, so a game that
+	      wants a segment retains only a time of 1 or less.
 
-	    Returns false if the ray meets none.
+	    Returns false if the ray doesn't meet any.
 
 	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/

@@ -5,24 +5,24 @@ import wgf.impl.Raw;
 
 class Debug {
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for a program under development.
+	    Shows, hides, or reports the frame-rate overlay, for an application under development.
 
 	    The overlay reads "<fps> FPS <cost> ms": the frames a second, and a frame's own cost
-	    (see wgf_loop.h). The runtime draws it every frame, over everything the program drew.
+	    (see wgf_loop.h). The runtime draws it every frame, over everything the application drew.
 
 	    - (x, y) is its position, in logical pixels.
 	    - `font` is the font to draw it in. 0 is the built-in font.
-	    - `size` is its size. A size of 0 or less draws nothing, so it isn't shown.
+	    - `size` is its size. A size of 0 or less doesn't draw anything, so it isn't shown.
 	    - `color` is its color.
 
-	    It is off by default. Showing it again moves or restyles it. A program that never shows
-	    it links none of it.
+	    It is off by default. Showing it again moves or restyles it. An application that never shows
+	    it doesn't link any of it.
 	**/
 	public static inline function showFps(font:Font, x:Float, y:Float, size:Float, color:Int):Void
 		Raw.wgf_debug_show_fps(font, x, y, size, color);
 
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for a program under development.
+	    Shows, hides, or reports the frame-rate overlay, for an application under development.
 
 	    See Debug.showFps for the rest.
 	**/
@@ -30,7 +30,7 @@ class Debug {
 		Raw.wgf_debug_hide_fps();
 
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for a program under development.
+	    Shows, hides, or reports the frame-rate overlay, for an application under development.
 
 	    See Debug.showFps for the rest.
 	**/
@@ -42,7 +42,7 @@ class Debug {
 
 	    Frames are counted from the first call of this or wgf_debug_start_frame_recording. So
 	    the first call returns 0, and later ones cover the frames since then, up to the last half
-	    second. A program that never asks counts no frames.
+	    second. An application that never queries doesn't count any frames.
 
 	    Returns 0 for a value of `stat` that isn't a stat.
 	**/
@@ -52,12 +52,12 @@ class Debug {
 	/**
 	    Starts, stops, or reports a recording of frame stats.
 
-	    - A recording runs from the next frame's end until it is stopped. It keeps its latest
+	    - A recording runs from the next frame's end until it is stopped. It retains its latest
 	      65,536 frames.
-	    - Starting again drops what the recording held.
-	    - Once stopped, its stats are kept for reading (wgf_debug_get_recorded_frame_stat) until
+	    - Starting again drops what the recording contained.
+	    - Once stopped, its stats are retained for reading (wgf_debug_get_recorded_frame_stat) until
 	      the next start.
-	    - Stop returns false, and keeps nothing, if no recording was started.
+	    - Stop returns false, and doesn't retain anything, if a recording wasn't started.
 	    - Recording doesn't change the stats of the last half second.
 	**/
 	public static inline function startFrameRecording():Void
@@ -81,7 +81,7 @@ class Debug {
 
 	/**
 	    Returns a stat of the stopped recording's frames. Returns 0 while a recording runs, or if
-	    there is none.
+	    there isn't one.
 	**/
 	public static inline function getRecordedFrameStat(stat:FrameStat):Float
 		return Raw.wgf_debug_get_recorded_frame_stat(stat);

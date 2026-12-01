@@ -12,14 +12,14 @@ package wgf;
     - friction 0.5, no bounce, and damping of 0.05
     - layer 1, and a mask of every layer
 
-    Friction, bounce, and damping take effect at once, and the body's motion is kept. A car's
+    Friction, bounce, and damping take effect at once, and the body's motion is preserved. A car's
     drag on grass can be set as it goes. Its other settings take effect at the next tick, when
-    the world's body is made again from them, at rest. Set them together, before the first
+    the world's body is created again from them, at rest. Set them together, before the first
     tick, as a scene does.
 
     The actor's transform is the body's:
     - Each tick, the actor is set to where the world moved a dynamic body.
-    - A transform your game sets puts the body there. A static or dynamic body jumps there. A
+    - A transform your game sets places the body there. A static or dynamic body jumps there. A
       kinematic body is moved there over the tick, pushing the bodies it meets.
 
     A box's, sphere's, or capsule's size isn't scaled with its actor. A convex or mesh shape is

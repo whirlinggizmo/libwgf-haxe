@@ -6,7 +6,7 @@ import wgf.impl.Raw;
 /**
     The frame gfx draws into: the window.
 
-    A frame is recorded while the program's frame callback runs, and drawn when it returns.
+    A frame is recorded while the application's frame callback runs, and drawn when it returns.
 **/
 class Render {
 	/**
@@ -26,9 +26,9 @@ class Render {
 
 	    - The DPI scale is 2 on most high-density displays.
 	    - Drawing is in logical pixels: the frame is get_width() / get_dpi_scale() of them wide.
-	    - While there is no surface, these return 0, 0, and 1.
+	    - While there isn't a surface, these return 0, 0, and 1.
 	    - Inside a render target (wgf_render_begin_target), they return the target's size, and 1.
-	      Drawing there is in the target's own pixels, with no presentation (wgf_presentation.h).
+	      Drawing there is in the target's own pixels, without a presentation (wgf_presentation.h).
 	      A stage's camera sees the target at its aspect ratio.
 	**/
 	public static inline function getWidth():Int
@@ -58,15 +58,16 @@ class Render {
 	      pixels. Above 1, it is drawn larger and scaled down, smoothing its edges.
 	    - Only stages' views on the screen are scaled (wgf_stage3d_draw and _draw_with). 2D, text,
 	      and the UI stay at the screen's pixels, so a HUD stays sharp, and the pointer and the
-	      game's coordinates are as they were. 2D drawn before a view shows where it draws nothing.
+	      game's coordinates are as they were. 2D drawn before a view shows where it doesn't draw
+	      anything.
 	    - Each view is drawn into a target of its own, at the scale of the visible area, and drawn
 	      back over it. So immediate mode's 3D drawn after a view (wgf_draw_begin_3d) isn't hidden by the
 	      view's models; a stage's 3D shapes (wgf_shape3d.h) are, as they are drawn with it.
 	    - A view drawn into a render target (wgf_render_begin_target) is drawn at the target's size,
-	      unscaled: its size is the program's.
-	    - A program that never sets it links none of this.
+	      unscaled: its size is the application's.
+	    - An application that never sets it doesn't link any of this.
 
-	    Returns false, changing nothing, for a scale below 0.25 or above 2.
+	    Returns false, without changing anything, for a scale below 0.25 or above 2.
 	**/
 	public static inline function set3dScale(scale:Float):Bool
 		return Raw.wgf_render_set_3d_scale(scale);
@@ -81,11 +82,11 @@ class Render {
 		return Raw.wgf_render_get_3d_scale();
 
 	/**
-	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU holds.
+	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU stores.
 
 	    - Draw calls and triangles count every pass: the stages', the shadows', the render
 	      targets', and immediate mode's.
-	    - GPU bytes count the buffers and images alive now, at their sizes as made, with each mip
+	    - GPU bytes count the buffers and images alive now, at their sizes as created, with each mip
 	      level and slice. A GPU's own padding isn't counted.
 	    - The stats are counted as the graphics backend is called, so they cover every draw.
 
@@ -95,7 +96,7 @@ class Render {
 		return Raw.wgf_render_get_draw_calls();
 
 	/**
-	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU holds.
+	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU stores.
 
 	    See Render.getDrawCalls for the rest.
 	**/
@@ -103,7 +104,7 @@ class Render {
 		return Raw.wgf_render_get_triangle_count();
 
 	/**
-	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU holds.
+	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU stores.
 
 	    See Render.getDrawCalls for the rest.
 	**/
@@ -114,18 +115,18 @@ class Render {
 	    Returns whether the GPU context is lost, and whether it was restored this frame.
 
 	    On the web, the browser drops WebGL when a phone backgrounds the page or the GPU resets,
-	    and gives it back later. Natively the context is never lost, and both calls always return
+	    and restores it later. Natively the context is never lost, and both calls always return
 	    false.
 
-	    While the context is lost (is_context_lost), nothing is drawn and nothing is sent to the
-	    GPU. Frames, ticks, input, and sound go on.
-	    - A draw, a stage's draw, a document's draw, or a target begun does nothing, silently.
-	    - A UI is laid out and its buttons answer, but nothing is drawn.
+	    While the context is lost (is_context_lost), libwgf doesn't draw anything or send
+	    anything to the GPU. Frames, ticks, input, and sound go on.
+	    - A draw, a stage's draw, a document's draw, or a target begun doesn't do anything, silently.
+	    - A UI is laid out and its buttons answer, but it isn't drawn.
 	    - A texture, mesh, shader, font, or other resource that is loading finishes once the
 	      context is back.
-	    - A target or blank texture made meanwhile gets its GPU side then.
+	    - A target or blank texture created meanwhile receives its GPU side then.
 
-	    When the context comes back, everything is made again under the same handles, before the
+	    When the context comes back, everything is created again under the same handles, before the
 	    next frame is drawn:
 	    - shaders and pipelines;
 	    - a texture, cubemap, environment, bitmap font's pages, or glTF file's images, read again
@@ -159,10 +160,10 @@ class Render {
 	      particles, text, the UI, and immediate mode.
 	    - Targets are drawn before the screen, in the order begun, so the screen shows what they
 	      drew this frame.
-	    - A target begun again in the same frame keeps what it drew before.
+	    - A target begun again in the same frame retains what it drew before.
 	    - Targets don't nest.
-	    - A target isn't read while it is drawn into. Used inside its own pass, it draws nothing
-	      there (warned once).
+	    - A target isn't read while it is drawn into. Used inside its own pass, it doesn't draw
+	      anything there (warned once).
 	    - A frame that ends inside a target ends the target (warned).
 
 	    Returns false (logged) outside a frame, inside another target, for a texture that isn't
@@ -189,7 +190,7 @@ class Render {
 	    - In a headless build, the read FAILED.
 	    - With wgf_texture_read_save, this takes a screenshot.
 
-	    Returns 0 if there is no room for another read (logged).
+	    Returns 0 if there isn't room for another read (logged).
 	**/
 	public static inline function readScreen():TextureRead
 		return Raw.wgf_render_read_screen();
@@ -197,7 +198,7 @@ class Render {
 	/**
 	    Sets or gets the color a pass into `target` starts cleared to (default: transparent black).
 
-	    The color is kept with the target until changed. For a texture that isn't a render
+	    The color is stored with the target until changed. For a texture that isn't a render
 	    target, the setter returns false, and the getter returns transparent black.
 	**/
 	public static inline function setTargetClearColor(target:Texture, color:Int):Bool
@@ -224,7 +225,7 @@ class Render {
 	      FAILED is skipped.
 	    - The chain is taken as each frame begins. Adding or clearing inside a frame shows from
 	      the next frame.
-	    - The effects hold their own references to their materials, and let go of them when
+	    - The effects retain their own references to their materials, and release them when
 	      cleared.
 	    - There can be up to 8 effects.
 
@@ -261,11 +262,11 @@ class Render {
 	      inside a panel stays inside the panel.
 	    - A width or height of 0 clips everything away.
 	    - A render target's pass starts unclipped. The screen's clips apply again when it ends.
-	    - Clips go up to 32 deep. A push past that clips nothing more (warned once).
+	    - Clips go up to 32 deep. A push past that doesn't clip anything more (warned once).
 
 	    Pop every push within the frame, and a target's within its pass. Unmatched pushes are
 	    dropped at the end, with a warning, as is a pop without a push. Outside a frame, both
-	    calls do nothing (warned).
+	    calls don't do anything (warned).
 	**/
 	public static inline function pushClip(x:Float, y:Float, width:Float, height:Float):Void
 		Raw.wgf_render_push_clip(x, y, width, height);

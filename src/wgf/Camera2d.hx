@@ -9,7 +9,7 @@ import wgf.impl.Raw;
     - Give it to a stage with wgf_stage2d_set_camera.
     - Its rotation about z turns the view.
     - Its world position is what counts, so a camera parented to the player follows the player.
-    - It draws nothing itself.
+    - It doesn't draw anything itself.
 
     Camera2d's calls, on a Actor: `var x:Camera2d = handle` provides them, and a Camera2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -21,7 +21,7 @@ import wgf.impl.Raw;
 	/**
 	    Creates a 2D camera, at zoom 1.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create():Camera2d
 		return ((Raw.wgf_camera2d_create() : Actor) : Camera2d);

@@ -4,19 +4,19 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A text buffer: text in memory, UTF-8, which libwgf holds so it isn't passed in each time.
+    A text buffer: text in memory, UTF-8, which libwgf stores so it isn't passed in each time.
 
-    - Load one from a file (credits, help, dialogue, data a game parses), or make one in code
+    - Load one from a file (credits, help, dialogue, data a game parses), or create one in code
       (a chat's history, a log).
     - Read it, set it whole, or add to its end. Its version changes each time its text does,
-      so whatever shows it knows when to lay it out again.
+      so whatever shows it detects when to lay it out again.
 
     A text buffer is a resource (wgf_resource.h), a handle of kind "asset.text_buffer".
     - One loaded from a path is shared, reference counted, and loaded on create. It is PENDING
-      at once, and READY or FAILED in a later update. Creating the same path again gives the
+      at once, and READY or FAILED in a later update. Creating the same path again returns the
       same buffer, so a change to its text is seen through every handle of it.
     - wgf_asset_reload loads it again in place, replacing its text, changes and all.
-    - One made in code is the program's own, and READY at once.
+    - One created in code is the application's own, and READY at once.
     - Release it with wgf_resource_release.
     - A buffer that isn't READY, and the handle 0, read as "".
 
@@ -35,8 +35,8 @@ abstract TextBuffer(Int) from Int to Int to wgf.Handle {
 	    Creates a text buffer from a file, read as UTF-8 (a byte order mark at its start is
 	    dropped).
 
-	    Returns 0 only if there is no room for another buffer. A path or file that can't be loaded
-	    gives a buffer that FAILED (logged once, naming the file). A file over 16 MiB fails.
+	    Returns 0 only if there isn't room for another buffer. A path or file that can't be loaded
+	    returns a buffer that FAILED (logged once, naming the file). A file over 16 MiB fails.
 	**/
 	public static inline function create(path:String):TextBuffer
 		return Raw.wgf_text_buffer_create(path);
@@ -44,7 +44,7 @@ abstract TextBuffer(Int) from Int to Int to wgf.Handle {
 	/**
 	    Creates a text buffer holding `text` (NULL is ""), READY at once.
 
-	    Returns 0 if there is no room for another buffer, no memory, or `text` is over 16 MiB
+	    Returns 0 if there isn't room for another buffer or enough memory, or `text` is over 16 MiB
 	    (logged).
 	**/
 	public static inline function createText(text:String):TextBuffer
@@ -56,7 +56,7 @@ abstract TextBuffer(Int) from Int to Int to wgf.Handle {
 	    The text read is the buffer's own: valid until the buffer's text next changes or it is
 	    released. Copy it to keep it.
 
-	    set_text returns false, changing nothing, for a buffer that isn't READY, or a text that
+	    set_text returns false, without changing anything, for a buffer that isn't READY, or a text that
 	    would take it over 16 MiB (logged). NULL is "".
 	**/
 	public inline function setText(text:String):Bool
@@ -73,8 +73,8 @@ abstract TextBuffer(Int) from Int to Int to wgf.Handle {
 	/**
 	    Adds `text` to the end of the buffer: a chat's new message, a log's new line.
 
-	    Returns false, changing nothing, as set_text does. Adding "" or NULL changes nothing and
-	    returns true.
+	    Returns false, without changing anything, as set_text does. Adding "" or NULL doesn't change
+	    anything and returns true.
 	**/
 	public inline function append(text:String):Bool
 		return Raw.wgf_text_buffer_append(this, text);

@@ -16,7 +16,7 @@ class Keyboard {
 	    or RELEASED.
 
 	    A key the keyboard doesn't have is UP. A key pressed and released between two reads is
-	    PRESSED for one read, so no tap is missed.
+	    PRESSED for one read, so a tap isn't missed.
 	**/
 	public static inline function getState(key:KeyboardKey):InputState
 		return Raw.wgf_keyboard_get_state(key);
@@ -51,7 +51,7 @@ class Keyboard {
 	/**
 	    Returns the last key pressed in this frame (in a tick, in that tick), not counting repeats.
 
-	    Returns WGF_KEY_NONE if none was. A rebinding screen's "press a key" uses it.
+	    Returns WGF_KEY_NONE if one wasn't. A rebinding screen's "press a key" uses it.
 	**/
 	public static inline function getLastPressed():KeyboardKey
 		return Raw.wgf_keyboard_get_last_pressed();

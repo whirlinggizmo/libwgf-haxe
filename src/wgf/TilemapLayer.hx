@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), made by wgf_tilemap_instantiate.
+    A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_instantiate.
 
     A layer is an actor named for its layer, in the map's pixels from the map's top-left, y
     down. Place, show, and parent it with the actor calls. Once placed, a tile layer's cells
@@ -12,7 +12,7 @@ import wgf.impl.Raw;
     The map's file is unchanged.
 
     Every call returns false, 0, or -1 for an actor that isn't a placed layer. A layer of
-    objects or an image has no cells.
+    objects or an image doesn't have cells.
 
     A cell is a tile's gid (0 for empty) and its flips (wgf_tilemap_flip_t's bits). In bulk
     (get_cells and set_cells), a cell is one int: its gid plus its flips times 0x10000000.
@@ -59,8 +59,8 @@ import wgf.impl.Raw;
 	    Sets a cell to tile `gid`, flipped by `flips`. A `gid` of 0 empties the cell.
 
 	    The cell draws so from the next frame. An animated tile's animation starts in step with the
-	    others. Returns false for a cell outside the layer, a `gid` that none of the map's tilesets
-	    holds, or `flips` past the three bits.
+	    others. Returns false for a cell outside the layer, a `gid` that isn't in any of the map's
+	    tilesets, or `flips` past the three bits.
 	**/
 	public inline function setCell(column:Int, row:Int, gid:Int, flips:Int):Bool
 		return Raw.wgf_tilemap_layer_set_cell(this, column, row, gid, flips);
@@ -77,8 +77,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_tilemap_layer_get_cells(this, out);
 
 	/**
-	    Sets every cell at once, in the form get_cells gives them. Returns false, and changes
-	    nothing, for a `count` other than the map's columns times its rows, or a cell set_cell
+	    Sets every cell at once, in the form get_cells returns them. Returns false, and doesn't
+	    change anything, for a `count` other than the map's columns times its rows, or a cell set_cell
 	    refuses.
 	**/
 	public inline function setCells(cells:Array<Int>):Bool
@@ -116,19 +116,20 @@ import wgf.impl.Raw;
 	    brush paints it. Sets and terrains are wgf_tilemap.h's. Terrains are numbered from 1, and 0
 	    is none.
 
-	    - A corner set's cell takes the terrain at its four corners.
-	    - An edge set's cell takes it at its four edges.
-	    - The cell, and the neighbors sharing those corners or edges, take the set's tile that fits
+	    - A corner set's cell receives the terrain at its four corners.
+	    - An edge set's cell receives it at its four edges.
+	    - The cell, and the neighbors sharing those corners or edges, receive the set's tile that fits
 	      what is around them. That is the first such tile in the set's order. Flips are never
 	      chosen.
-	    - Where none of the set's tiles fits, a cell is left as it was.
-	    - Where no terrain of the set is left, a cell showing a tile of the set's tileset is emptied.
+	    - Where the set doesn't have a tile that fits, a cell is left as it was.
+	    - Where there isn't a terrain of the set left, a cell showing a tile of the set's tileset is
+	      emptied.
 
 	    The terrains around a cell are read from the layer's cells the first time a set is painted.
-	    They are kept as painted until a cell is set another way (set_cell or set_cells), and then
+	    They are retained as painted until a cell is set another way (set_cell or set_cells), and then
 	    read again.
 
-	    Returns false, and paints nothing, for a cell outside the layer, a set or terrain the map
+	    Returns false, and doesn't paint anything, for a cell outside the layer, a set or terrain the map
 	    doesn't have, a mixed set, or a staggered or hexagonal map. Returns true once painted,
 	    whether every cell found its tile or not. Each cell does when the set has a tile for every
 	    arrangement.

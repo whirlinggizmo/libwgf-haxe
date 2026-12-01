@@ -5,7 +5,7 @@ import wgf.impl.Raw;
 
 /**
     An asset task: a handle of kind "asset.task". It is an ensure, a group, a ping, or a
-    download that the program answers (a fetch request).
+    download that the application answers (a fetch request).
 
     A handle of kind wgf_asset_task_t (libwgf/asset/include/wgf_asset.h): 0 is none.
 **/
@@ -20,7 +20,7 @@ abstract AssetTask(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Returns a task's status, for a file, a group, or a ping. Returns NONE for a handle that
-	    isn't a task. The status changes only in an update, so a frame reading it sees each
+	    isn't a task. The status changes only in an update, so a frame reading it observes each
 	    change once.
 	**/
 	public inline function getStatus():AssetTaskStatus

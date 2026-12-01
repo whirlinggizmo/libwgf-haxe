@@ -11,51 +11,53 @@ package wgf;
     frame drew before.
 
     The screen is the root: a column of every widget given, centered both ways, in the safe area
-    (wgf_presentation_get_safe_visible), so a phone's notch and rounded corners cover none of
-    it; a modal's dimmed screen covers all of the visible area. A box lays its
+    (wgf_presentation_get_safe_visible), so a phone's notch and rounded corners don't cover any
+    of it; a modal's dimmed screen covers all of the visible area. A box lays its
     children out in a column or a row, sized to fit them unless set otherwise. A button's answer
     comes from where the widgets were in the frame before, as in every immediate-mode UI. A UI
     that moves under the pointer is answered where it was.
 
     In a 3D world: a name tag or a health bar over a head is a box placed where the head shows
-    (wgf_ui_set_position, examples/c/ui-pinned), sharp and one size at any distance. A panel in
-    the world, hidden by its walls, is a render target's own UI (wgf_ui_begin_target) on a sprite
-    or a model, answering the pointer the game finds on it (examples/c/ui-in-world).
+    (wgf_ui_set_position), sharp and one size at any distance, as
+    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-pinned does. A panel in the
+    world, hidden by its walls, is a render target's own UI (wgf_ui_begin_target) on a sprite or a
+    model, answering the pointer the game finds on it, as
+    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-in-world does.
 
-    Focus: one widget at a time has it, by its id. A widget that can take it is a button, a
+    Focus: one widget at a time has it, by its id. A widget that can accept it is a button, a
     toggle, a checkbox, a slider, a number, tabs, a choice, a combo, a tile, a list, a dropdown,
     or a text field.
     - The arrow keys and a pad's D-pad move it to the nearest widget that way on the screen, as
       last laid out. A grid of tiles moves in two dimensions.
-    - With no widget that way, they move it through the frame's widgets in the order they were
+    - Without a widget that way, they move it through the frame's widgets in the order they were
       given: Down and Right to the next, Up and Left to the one before, wrapping.
     - Tab and Shift+Tab always go in that order.
-    - The first press of one puts the focus on the first or the last widget.
-    - A focused widget keeps the arrows it uses. A slider, a number, tabs, a choice, a combo,
-      and a text field keep left and right. A slider that fills up or down, and a list, keep up
-      and down. An open dropdown keeps all four.
+    - The first press of one places the focus on the first or the last widget.
+    - A focused widget retains the arrows it uses. A slider, a number, tabs, a choice, a combo,
+      and a text field retain left and right. A slider that fills up or down, and a list, retain up
+      and down. An open dropdown retains all four.
     - Enter, Space, or a pad's south button activates the focused widget.
-    - The pointer activates the widget it is pressed and released over, and gives it the focus.
-    - A focus moved by keys or pads is drawn. One given by the pointer isn't.
+    - The pointer activates the widget it is pressed and released over, and assigns it the focus.
+    - A focus moved by keys or pads is drawn. One assigned by the pointer isn't.
     - A focused widget that isn't given in a frame loses the focus.
-    - A disabled widget (wgf_ui_set_disabled) is drawn disabled, answers nothing, and is never
-      focused.
+    - A disabled widget (wgf_ui_set_disabled) is drawn disabled, doesn't answer anything, and is
+      never focused.
 
-    The UI says when it has the pointer and the keyboard:
+    The UI reports when it has the pointer and the keyboard:
     - The pointer (wgf_input_set_pointer_captured), while it is over a panel, a button, or a box
       with a color, or while a press on a button is held.
     - The keyboard (wgf_input_set_keyboard_captured), while a button has the focus.
-    - A frame without wgf_ui_end lets both go.
+    - A frame without wgf_ui_end releases both.
 
     Ids name boxes, panels, groups, and widgets, and are unique in a frame. A second
-    one is refused (logged). A box, panel, or group may have no id (NULL or ""). Text is copied, so
-    it may change or go after the call.
+    one is refused (logged). A box, panel, or group doesn't require an id (NULL or ""). Text is
+    copied, so it may change or go after the call.
 
     Outside a begun UI, every call but the style's and the skins' returns false, and a widget's
     call returns its value as given.
 
-    A widget with a value takes it and returns it as the user left it. Your game keeps the
-    value, and the call shows it and answers what was done to it this frame:
+    A widget with a value accepts it and returns it as the user left it. Your game stores the
+    value, and the call shows it and reports what was done to it this frame:
     `volume = wgf_ui_slider("volume", volume, 0, 10)`.
 **/
 enum abstract UiDirection(Int) from Int to Int {

@@ -5,42 +5,42 @@ import wgf.impl.Raw;
 
 /**
     Screens and scene flow: a game as a stack of screens, such as a title, play, a pause menu,
-    and game over. Nothing is called back.
+    and game over. There isn't a callback.
 
     A screen is an actor, and your game's behaviors for it go on it. Its stages, 2D and 3D, are
     added to it in the order they draw. Stages are always roots: they belong to the screen
     without being its children. Every other actor of the screen hangs under its stages.
 
     The stack:
-    - push puts a screen on top.
-    - pop takes the top screen off.
+    - push places a screen on top.
+    - pop removes the top screen.
     - replace swaps the top screen for another.
 
     The top screen runs. The screens under it run or pause:
     - A screen under one that pauses (the default) is paused, with its stages
       (wgf_actor_set_paused: drawn, but stopped).
     - A screen under one that doesn't pause, such as a HUD laid over play, runs on.
-    - What a paused screen's stages hold waits with them: their actors' motion, behaviors, and
-      tweens. A number's tween (wgf_tween_create) belongs to no stage, and runs on.
+    - What a paused screen's stages contain waits with them: their actors' motion, behaviors, and
+      tweens. A number's tween (wgf_tween_create) doesn't belong to a stage, and runs on.
     - A screen off the stack is switched off and paused, with its stages (wgf_actor_set_enabled:
-      not drawn, and nothing under them moving). It is kept for your game to push again or
+      not drawn, and nothing under them moving). It is retained for your game to push again or
       destroy.
 
     wgf_screen_draw draws what is shown. It draws from the bottom up, each screen's stages in
-    their order, but no screen under an opaque one (the default). It then draws the
+    their order, but not a screen under an opaque one (the default). It then draws the
     transition's cover.
 
     A change runs through the transition that is set (none to start, so changes happen at once).
-    - It covers the frame over half its seconds, makes the change at the middle, and uncovers
+    - It covers the frame over half its seconds, applies the change at the middle, and uncovers
       over the other half. Each half runs on the ease.
     - A screen can wait for assets: a group (set_assets, wgf_asset.h), or every load pending
-      (set_wait_loads: the textures and meshes made as it was built). The change to it happens
+      (set_wait_loads: the textures and meshes created as it was built). The change to it happens
       only once they have settled.
-    - Meanwhile the stack is held covered. The loading screen (set_loading_screen) is drawn over
+    - Meanwhile the stack remains covered. The loading screen (set_loading_screen) is drawn over
       the cover, and its progress can be read.
     - While a change runs, another change is refused (false).
 
-    Each change is told as world events (wgf_world.h):
+    Each change is reported as world events (wgf_world.h):
     - SCREEN_ENTER for the screen that comes to the top.
     - SCREEN_EXIT for the one that leaves the top: pushed under, popped, or replaced.
 
@@ -50,7 +50,7 @@ import wgf.impl.Raw;
 class Screen {
 	/**
 	    Creates a screen: an actor at the top of its own tree, off the stack and switched off.
-	    Returns 0 when there is no room for another actor.
+	    Returns 0 when there isn't room for another actor.
 	**/
 	public static inline function create():Actor
 		return Raw.wgf_screen_create();
@@ -95,8 +95,8 @@ class Screen {
 	    Changes the stack, through the transition.
 
 	    - push returns false for an actor that isn't a screen, or one already on the stack.
-	    - pop returns false with no screen, or with the bottom screen alone.
-	    - replace returns false as push does, or with no screen to replace.
+	    - pop returns false without a screen, or with the bottom screen alone.
+	    - replace returns false as push does, or without a screen to replace.
 
 	    All of them return false while a change runs.
 	**/
@@ -150,7 +150,7 @@ class Screen {
 	/**
 	    Sets or gets whether a screen is opaque, and whether it is pausing.
 
-	    - opaque: no screen under it is drawn (default: on). Turn it off for a pause menu over the
+	    - opaque: a screen under it isn't drawn (default: on). Turn it off for a pause menu over the
 	      game.
 	    - pausing: the screens under it are paused (default: on). Turn it off for a HUD over play.
 
@@ -253,10 +253,10 @@ class Screen {
 	    Returns whether a change is running, and how far it has come.
 
 	    - 0 to 0.5: covering.
-	    - 0.5: covered. The change is made there, or it is waiting on a load.
+	    - 0.5: covered. The change is applied there, or it is waiting on a load.
 	    - 0.5 to 1: uncovering.
 
-	    The progress is 0 with no change running.
+	    The progress is 0 without a change running.
 	**/
 	public static inline function isChanging():Bool
 		return Raw.wgf_screen_is_changing();

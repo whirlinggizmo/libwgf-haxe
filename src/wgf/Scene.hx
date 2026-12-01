@@ -6,49 +6,52 @@ import wgf.impl.Raw;
 /**
     A scene: a text file of actor trees and prefabs, loaded as a resource.
 
-    The trees hold actors with their kinds, components, and behaviors. A scene loads like any
+    The trees contain actors with their kinds, components, and behaviors. A scene loads like any
     resource (wgf_resource.h): on create it is PENDING, then READY, or FAILED with each bad line
     logged.
 
-    - Instantiating a scene makes its trees.
-    - A prefab is a tree kept in the file to make at run time, as often as you want, such as a
+    - Instantiating a scene creates its trees.
+    - A prefab is a tree stored in the file to create at run time, as often as you want, such as a
       rock or a bullet.
 
     The file is text, a line per fact, so a scene diffs and merges. wgf_world_dump writes the
     simulated actors in the same format.
 
-    The format, `wgf-scene 2`, is described in BUILDING.md ("Scene files"):
+    The format, `wgf-scene 2`, is described in "Scene files" of
+    https://github.com/whirlinggizmo/libwgf/blob/main/BUILDING.md:
     - Flat `actor` and `prefab` blocks, each naming its parent by path (`prefab ship/flame`).
     - In each block, a kind line, component lines, and behavior lines.
     - A behavior's parameters may refer to other actors by name or path (`target=@start_gate`,
       see wgf_behavior_get_param_actor).
 
     A block under a glTF file's model (`model path=`) that names one of the file's nodes is
-    that node. Its lines are applied to the node, and the blocks under it are made, once the
-    file has loaded. A block that names no node is a new actor there, also made then. The scene
-    is held until then, and the references in that tree are found then.
+    that node. Its lines are applied to the node, and the blocks under it are created, once the
+    file has loaded. A block that doesn't name a node is a new actor there, also created then. The
+    scene is retained until then, and the references in that tree are found then.
 
     A scene loads again in place (wgf_asset_reload) when its file is saved, where scene reload
-    is enabled (wgf_scene_enable_reload) before the scene's actors are made. Its blocks are
-    matched to the new file's by their paths, and what the scene made follows:
-    - An actor whose block the new file has keeps its handle, and only what the file changed is
+    is enabled (wgf_scene_enable_reload) before the scene's actors are created. Its blocks are
+    matched to the new file's by their paths, and what the scene created follows:
+    - An actor whose block the new file has retains its handle, and only what the file changed is
       changed on it: a setting of a new value, a component or a behavior added or removed, a
       behavior's parameter. What the game did to it (moved it, set its velocity) stays, but
       where the file changed that same setting. A setting the new file drops is left as it is.
     - An actor whose block is gone is destroyed, with its children. A glTF file's node is left.
-    - An actor whose block's kind changed (a shape made a sprite) is made again, a new handle.
-    - A block new to the file is made under each actor of its parent's block, and a new top
+    - An actor whose block's kind changed (a shape changed to a sprite) is created again, a new
+      handle.
+    - A block new to the file is created under each actor of its parent's block, and a new top
       block under each parent the scene was instantiated under.
-    - A prefab's handle follows its prefab by its name. One the file no longer has is let go of,
+    - A prefab's handle follows its prefab by its name. One the file no longer has is released,
       and spawning it returns 0. The prefab's spawned copies change as the scene's actors do.
-    - A file that doesn't load keeps the scene as it was, with its bad lines logged.
+    - A file that doesn't load preserves the scene as it was, with its bad lines logged.
 
     Every refusal FAILS the scene, logging the line with its number. The refusals are:
     - an unknown line, kind, component, or key
     - a value of the wrong shape
-    - a path with no parent above it
+    - a path without a parent above it
     - a block inside another
-    - a file at version 1 (tools/update_scene.py updates one)
+    - a file at version 1 (https://github.com/whirlinggizmo/libwgf/blob/main/tools/update_scene.py
+      updates one)
 
     A handle of kind wgf_scene_t (libwgf/ecs/include/wgf_scene.h): 0 is none.
 **/
@@ -62,14 +65,14 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return (this : Handle).isAlive();
 
 	/**
-	    Enables loading scenes again in place, or says whether it is enabled.
+	    Enables loading scenes again in place, or reports whether it is enabled.
 
 	    - It enables reload for every other kind too (wgf_asset_enable_reload), which scene reload
-	      needs: a program that reloads only its other assets calls that alone.
-	    - The wgf tool's own builds call it; a game's export doesn't, and carries none of scene
-	      reload's code where the linker drops what nothing calls (the web).
-	    - Call it before the scenes' actors are made: what a scene makes is kept from then on.
-	    - Without it, a scene's file saved isn't loaded again in place: the program loads it again
+	      requires: an application that reloads only its other assets calls that alone.
+	    - The wgf tool's own builds call it; a game's export doesn't, and doesn't carry any of
+	      scene reload's code where the linker drops what isn't called (the web).
+	    - Call it before the scenes' actors are created: what a scene creates is recorded from then on.
+	    - Without it, a scene's file saved isn't loaded again in place: the application loads it again
 	      itself, or starts over.
 
 	    Returns true.
@@ -78,7 +81,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_enable_reload();
 
 	/**
-	    Enables loading scenes again in place, or says whether it is enabled.
+	    Enables loading scenes again in place, or reports whether it is enabled.
 
 	    See Scene.enableReload for the rest.
 	**/
@@ -87,7 +90,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Creates the scene at `path`, and starts loading it. The same path again returns the same
-	    scene, with one more reference. Returns 0 only when there is no room for another scene.
+	    scene, with one more reference. Returns 0 only when there isn't room for another scene.
 	**/
 	public static inline function create(path:String):Scene
 		return Raw.wgf_scene_create(path);
@@ -95,16 +98,15 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 	/**
 	    Makes the scene's top actors' trees, in file order, under `parent` (0 for none).
 
-	    Each actor is made as the file says, and each behavior's CREATED is raised. Returns the
-	    number of top actors made. Returns 0 for a scene that isn't READY, or a `parent` that isn't
+	    Each actor is created as the file specifies, and each behavior's CREATED is raised. Returns the
+	    number of top actors created. Returns 0 for a scene that isn't READY, or a `parent` that isn't
 	    an actor (0 is allowed).
 	**/
 	public inline function instantiate(parent:Actor):Int
 		return Raw.wgf_scene_instantiate(this, parent);
 
 	/**
-	    Returns the prefab `name` of a READY scene, to spawn. It returns the same handle each time
-	    you ask.
+	    Returns the prefab `name` of a READY scene, to spawn. It returns the same handle on each call.
 
 	    Returns 0 for a scene that isn't READY, or a prefab it doesn't have. A released scene's
 	    prefabs are released with it, and their handles go stale.
@@ -113,9 +115,9 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_find_prefab(this, name);
 
 	/**
-	    Returns what the file holds, once the scene is READY.
+	    Returns what the file contains, once the scene is READY.
 
-	    - get_actor_count returns the number of top actors in the file: those with no parent
+	    - get_actor_count returns the number of top actors in the file: those without a parent
 	      there, whatever they are. It is not how many actors are simulated now
 	      (wgf_actor_get_count).
 	    - get_prefab_count returns the number of prefabs.
@@ -127,7 +129,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_get_actor_count(this);
 
 	/**
-	    Returns what the file holds, once the scene is READY.
+	    Returns what the file contains, once the scene is READY.
 
 	    See Scene.getActorCount for the rest.
 	**/
@@ -135,7 +137,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_get_prefab_count(this);
 
 	/**
-	    Returns what the file holds, once the scene is READY.
+	    Returns what the file contains, once the scene is READY.
 
 	    See Scene.getActorCount for the rest.
 	**/
@@ -143,7 +145,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_get_prefab_name(this, index);
 
 	/**
-	    Returns what the file holds, once the scene is READY.
+	    Returns what the file contains, once the scene is READY.
 
 	    See Scene.getActorCount for the rest.
 	**/
@@ -157,16 +159,16 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 	    prefabs, that prefab is spawned under the layer (see wgf_prefab_spawn_at):
 	    - It is placed at the object's middle (wgf_tilemap_get_object_middle). That is a point
 	      object's point, a polygon's or polyline's place, or a tile object's tile as drawn.
-	    - It takes the place of a tile object's sprite, which is destroyed.
+	    - It replaces a tile object's sprite, which is destroyed.
 	    - It is turned as the object is.
 	    - It is named for the object, when the object has a name.
 	    - It is hidden when Tiled hides the object.
 	    - Each of the object's custom properties is set, as text, as a parameter of each behavior
 	      on its top actor (wgf_tilemap_get_property). A value starting with '@' is a reference
-	      (wgf_behavior.h). This happens before the binding takes their CREATED.
+	      (wgf_behavior.h). This happens before the binding receives their CREATED.
 
-	    Objects with no class, or a class the scene has no prefab of, are left for your game to
-	    read.
+	    Objects without a class, or a class the scene doesn't have a prefab of, are left for your
+	    game to read.
 
 	    Returns the number spawned. Returns 0 for a scene that isn't READY, or an actor that isn't
 	    a placed object layer.

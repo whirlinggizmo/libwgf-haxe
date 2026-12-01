@@ -8,16 +8,16 @@ import wgf.impl.Raw;
     stage as a billboard facing the camera.
 
     Sprites are actors (wgf_actor.h): place, turn, scale, parent, and destroy them with the
-    actor calls. A sprite holds a reference to its texture. It drops that reference when it is
-    given another texture or is destroyed.
+    actor calls. A sprite retains a reference to its texture. It drops that reference when it is
+    assigned another texture or is destroyed.
 
-    - While its texture is PENDING, a sprite draws nothing.
+    - While its texture is PENDING, a sprite doesn't draw anything.
     - Once its texture has FAILED, it draws the placeholder checker.
 
     On a 2D stage, a sprite is drawn in the stage's units through immediate mode.
 
     On a 3D stage, a sprite is a quad in the stage's units. Its size defaults to 1 by 1 (a size
-    of 0, the default). It faces as its facing says, by default the camera (a billboard: a
+    of 0, the default). It faces as its facing specifies, by default the camera (a billboard: a
     coin, a glow, a health bar over a head), and is scaled by its actor. It is culled
     by the box its quad can reach. Sprites are drawn instanced:
     - OPAQUE and MASK sprites are drawn with the opaque models. Sprites that are alike go up
@@ -25,7 +25,7 @@ import wgf.impl.Raw;
     - BLEND sprites are drawn among the see-through models, back to front.
     - ADD sprites are drawn after those.
 
-    A sprite on a 3D stage casts no shadow, and is unlit.
+    A sprite on a 3D stage doesn't cast a shadow, and is unlit.
 
     Sprite's calls, on a Actor: `var x:Sprite = handle` provides them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -35,9 +35,9 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a sprite showing `texture`. With 0 for no texture, it draws nothing.
+	    Creates a sprite showing `texture`. With 0 for no texture, it doesn't draw anything.
 
-	    Returns 0 if there is no room for another actor.
+	    Returns 0 if there isn't room for another actor.
 	**/
 	public static inline function create(texture:Texture):Sprite
 		return ((Raw.wgf_sprite_create(texture) : Actor) : Sprite);
@@ -77,11 +77,11 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets the sprite's size, in its own units.
 
-	    A width or height of 0 or less (the default) means no size is set. The sprite then draws
+	    A width or height of 0 or less (the default) means a size isn't set. The sprite then draws
 	    at its region's size in pixels on a 2D stage, and at 1 by 1 on a 3D stage.
 
 	    get_size returns the size set, or else the region's size in pixels, on either stage. It
-	    returns 0, 0 while the texture isn't READY and no size is set. The setter returns false
+	    returns 0, 0 while the texture isn't READY and a size isn't set. The setter returns false
 	    for a handle that isn't a sprite.
 	**/
 	public inline function setSize(width:Float, height:Float):Bool
@@ -120,7 +120,7 @@ import wgf.impl.Raw;
 	    Sets or gets the sprite's nine-slice borders, in texels in from the region's edges. A
 	    nine-slice draws a panel or a health bar's frame at any size from one small image.
 
-	    - The corners, inside `left`, `top`, `right`, and `bottom`, keep their size, one texel a
+	    - The corners, inside `left`, `top`, `right`, and `bottom`, retain their size, one texel a
 	      unit. If the sprite is smaller than its borders, they are scaled down together.
 	    - The edges stretch along their length.
 	    - The middle stretches both ways.
@@ -165,7 +165,7 @@ import wgf.impl.Raw;
 
 	    - OPAQUE draws without blending.
 	    - ADD adds its color.
-	    - MASK draws blended on a 2D stage, since immediate mode cuts nothing out.
+	    - MASK draws blended on a 2D stage, since immediate mode doesn't cut anything out.
 
 	    The setter returns false for a handle that isn't a sprite, or a `mode` that isn't an alpha
 	    mode.
@@ -202,20 +202,20 @@ import wgf.impl.Raw;
 
 	    How the sprite and the material combine:
 	    - The sprite's texture is the material's base color texture. The material's own base color
-	      texture isn't used, but a custom shader samples the textures its material was given.
+	      texture isn't used, but a custom shader samples the textures its material was assigned.
 	    - The sprite's tint is the placement's tint.
 	    - Every map of the material is read over the sprite's region of the texture. So a normal
 	      map laid out like the sprite's sheet lights each frame of it.
 	    - The quad is lit from the side it is seen from, so normal maps work on billboards.
-	    - The sprite's own alpha mode still says how it draws. ADD draws as BLEND, and MASK uses
+	    - The sprite's own alpha mode still determines how it draws. ADD draws as BLEND, and MASK uses
 	      the sprite's cutoff.
-	    - The sprite's facing, size, pivot, and depth offset still say where it draws.
+	    - The sprite's facing, size, pivot, and depth offset still determine where it draws.
 
-	    A sprite with a material casts no shadow, and is drawn whole (no nine-slice). Sprites with
-	    the same texture, material, and lights go up as one draw. A 2D stage has no lights, so
+	    A sprite with a material doesn't cast a shadow, and is drawn whole (no nine-slice). Sprites with
+	    the same texture, material, and lights go up as one draw. A 2D stage doesn't have lights, so
 	    there the material isn't used and the sprite draws as it would without one.
 
-	    The sprite holds a reference to the material. The setter returns false for a handle that
+	    The sprite retains a reference to the material. The setter returns false for a handle that
 	    isn't a sprite, or a `material` that isn't a material.
 	**/
 	public inline function setMaterial(material:Material):Bool
@@ -238,8 +238,8 @@ import wgf.impl.Raw;
 	    `threshold` is 0..1. At 0 (the default), the whole quad is hit.
 
 	    The texture's texels are read from its file on the CPU the first time a pick tests the
-	    sprite, and kept while the texture is. The whole quad is hit until they arrive, and always
-	    for a texture made in code, a nine-slice, or the placeholder.
+	    sprite, and retained while the texture is. The whole quad is hit until they arrive, and always
+	    for a texture created in code, a nine-slice, or the placeholder.
 
 	    The setter returns false for a handle that isn't a sprite, or a `threshold` outside 0..1.
 	**/
@@ -284,11 +284,11 @@ import wgf.impl.Raw;
 	    - its fill, pivoted at its left edge (wgf_sprite_set_pivot(fill, 0, 0.5)) and placed at the
 	      back's left, its width the share left, with an offset of 0.01.
 
-	    A bar of art with round ends keeps them at any width as a nine-slice
-	    (wgf_sprite_set_nine_slice). Facing the camera, a bar has no left in the world: a centered
-	    back's fill is placed with it, pivoted half the back's width left of its own
-	    (examples/c/ui-in-world). A bar sharp and one size at any distance, over walls, is the UI's
-	    instead (wgf_ui_set_position).
+	    A bar of art with round ends preserves them at any width as a nine-slice
+	    (wgf_sprite_set_nine_slice). Facing the camera, a bar doesn't have a left in the world: a
+	    centered back's fill is placed with it, pivoted half the back's width left of its own, as
+	    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-in-world does. A bar sharp and
+	    one size at any distance, over walls, is the UI's instead (wgf_ui_set_position).
 
 	    The setter returns false for a handle that isn't a sprite, or an `offset` that isn't
 	    finite.
@@ -406,9 +406,9 @@ import wgf.impl.Raw;
 	    Pops the events the sprite's clip raised as its frames came (wgf_sheet_set_clip_event).
 
 	    The events are written into `out`, oldest first, as many as fit in `count`. Popped events
-	    are gone, so a second call doesn't return them again. At most the last 16 are kept.
+	    are gone, so a second call doesn't return them again. At most the last 16 are retained.
 
-	    Returns how many events it wrote, or 0 for a sprite with no sheet.
+	    Returns how many events it wrote, or 0 for a sprite without a sheet.
 
 	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
@@ -424,7 +424,7 @@ import wgf.impl.Raw;
 	    If the facing changes while a clip plays, the clip for the new facing goes on from the same
 	    place and time.
 
-	    "" or NULL means no facing. The setter returns false for a sprite with no sheet, or a
+	    "" or NULL means no facing. The setter returns false for a sprite without a sheet, or a
 	    `facing` over 15 bytes.
 	**/
 	public inline function setClipFacing(facing:String):Bool

@@ -4,11 +4,12 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and keeps nothing.
+    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain
+    anything.
 
     - Calls draw in the order made, along with everything else drawn that frame.
     - Coordinates are logical pixels from the frame's top-left, with y down (wgf_render.h).
-    - A draw outside a frame draws nothing.
+    - A draw outside a frame doesn't draw anything.
 
     Outlines and lines have a thickness in logical pixels, centered on the line. A thickness
     of 0 or less draws a hairline one logical pixel wide. A polyline's corners are mitred.
@@ -16,11 +17,12 @@ import wgf.impl.Raw;
 **/
 class Draw {
 	/**
-	    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and keeps nothing.
+	    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain
+	    anything.
 
 	    - Calls draw in the order made, along with everything else drawn that frame.
 	    - Coordinates are logical pixels from the frame's top-left, with y down (wgf_render.h).
-	    - A draw outside a frame draws nothing.
+	    - A draw outside a frame doesn't draw anything.
 
 	    Outlines and lines have a thickness in logical pixels, centered on the line. A thickness
 	    of 0 or less draws a hairline one logical pixel wide. A polyline's corners are mitred.
@@ -30,7 +32,8 @@ class Draw {
 		Raw.wgf_draw_rectangle(x, y, width, height, color);
 
 	/**
-	    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and keeps nothing.
+	    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain
+	    anything.
 
 	    See Draw.rectangle for the rest.
 	**/
@@ -42,7 +45,7 @@ class Draw {
 
 	    - Each corner is a quarter circle of `radius` logical pixels, clamped to half the
 	      rectangle's shorter side.
-	    - A `radius` of 0 or less gives square corners: the plain rectangle.
+	    - A `radius` of 0 or less yields square corners: the plain rectangle.
 	    - Each corner is drawn with `segments` straight edges (at most 64).
 	    - A `segments` of 0 or less uses enough for the corner's size on screen, as a circle does.
 	**/
@@ -86,20 +89,21 @@ class Draw {
 	/**
 	    Draws lines through `points`, joining the last point to the first when `closed` is true.
 
-	    `points` holds x and y in turn: `count` floats, so count / 2 points.
+	    `points` contains x and y in turn: `count` floats, so count / 2 points.
 
-	    Returns false, drawing nothing, for an odd `count`, fewer than 2 points, or a NULL `points`.
+	    Returns false, without drawing anything, for an odd `count`, fewer than 2 points, or a NULL
+	    `points`.
 	**/
 	public static inline function polyline(points:Array<Float>, closed:Bool, thickness:Float, color:Int):Bool
 		return Raw.wgf_draw_polyline(points, closed, thickness, color);
 
 	/**
-	    Draws a spline (wgf_spline.h) through or near `points`, as its `kind` makes it.
+	    Draws a spline (wgf_spline.h) through or near `points`, as its `kind` defines it.
 
 	    The spline is drawn as a polyline of `steps` points for each segment. A `steps` of 0 or
 	    less uses 24.
 
-	    Returns false for points that make no segment.
+	    Returns false for points that don't make a segment.
 	**/
 	public static inline function spline(kind:SplineKind, points:Array<Float>, steps:Int, thickness:Float, color:Int):Bool
 		return Raw.wgf_draw_spline(kind, points, steps, thickness, color);
@@ -107,11 +111,12 @@ class Draw {
 	/**
 	    Draws the polygon through `points`, filled.
 
-	    - `points` holds x and y in turn: `count` floats.
+	    - `points` contains x and y in turn: `count` floats.
 	    - The polygon may be convex or not, in either winding, as long as its edges don't cross.
 	    - A polygon that crosses itself is filled as the fan from its first point.
 
-	    Returns false, drawing nothing, for an odd `count`, fewer than 3 points, or a NULL `points`.
+	    Returns false, without drawing anything, for an odd `count`, fewer than 3 points, or a NULL
+	    `points`.
 	**/
 	public static inline function polygon(points:Array<Float>, color:Int):Bool
 		return Raw.wgf_draw_polygon(points, color);
@@ -129,7 +134,7 @@ class Draw {
 	    Sets or gets how immediate mode drawing after this call blends with what is under it.
 
 	    The modes are wgf_material.h's alpha modes: BLEND (the default), OPAQUE, ADD, MULTIPLY,
-	    and PREMULTIPLIED. MASK draws as BLEND, because immediate mode cuts nothing out. The mode
+	    and PREMULTIPLIED. MASK draws as BLEND, because immediate mode doesn't cut anything out. The mode
 	    stays as set from frame to frame, until it is set again.
 
 	    The setter returns false for a `mode` that isn't an alpha mode.
@@ -169,7 +174,7 @@ class Draw {
 
 	    `horizontal` aligns the text's left, center, or right to x. `vertical` aligns its top,
 	    middle, or bottom to y (wgf_text.h's alignments). A HUD anchored to the visible area's
-	    right edge (wgf_presentation_get_visible) then needs no guessed width.
+	    right edge (wgf_presentation_get_visible) then doesn't require a guessed width.
 	**/
 	public static inline function textAligned(font:Font, text:String, x:Float, y:Float, size:Float, color:Int, horizontal:TextHalign, vertical:TextValign):Void
 		Raw.wgf_draw_text_aligned(font, text, x, y, size, color, horizontal, vertical);
@@ -179,7 +184,7 @@ class Draw {
 
 	    - A white `tint` leaves the texture as it is.
 	    - A width or height of 0 or less draws the texture at its own size.
-	    - Nothing is drawn while the texture is PENDING.
+	    - The texture isn't drawn while it is PENDING.
 	    - The placeholder checker is drawn once the texture has FAILED.
 	**/
 	public static inline function texture(texture:Texture, x:Float, y:Float, width:Float, height:Float, tint:Int):Void
@@ -236,7 +241,7 @@ class Draw {
 	/**
 	    Draws gradients.
 
-	    - A rectangle gives each of its four corners its own color, blended between them. Make
+	    - A rectangle assigns each of its four corners its own color, blended between them. Make
 	      two corners alike for a vertical or a horizontal gradient.
 	    - A circle blends from its center's color (`inner`) to its edge's (`outer`).
 	**/
@@ -263,9 +268,9 @@ class Draw {
 	/**
 	    Draws a texture over a polygon.
 
-	    - `points` holds x and y in turn: `count` floats, 3 points or more.
+	    - `points` contains x and y in turn: `count` floats, 3 points or more.
 	    - The polygon is convex, or is drawn as a fan from its first point.
-	    - `uvs` holds each point's texture coordinates, 0 to 1 across the whole texture.
+	    - `uvs` contains each point's texture coordinates, 0 to 1 across the whole texture.
 	    - `uvs_count` is the number of floats in `uvs`, as many as in `points`.
 
 	    Returns false for too few points, an odd `count`, or texture coordinates that aren't one
@@ -289,7 +294,7 @@ class Draw {
 	    size from one small image.
 
 	    - The borders are `left`, `top`, `right`, and `bottom` texels in from the region's edges.
-	    - The corners keep their size. They are scaled down together when the rectangle is smaller
+	    - The corners retain their size. They are scaled down together when the rectangle is smaller
 	      than its borders.
 	    - The edges stretch along their length, and the middle stretches both ways.
 	    - A source width or height of 0 or less uses the whole texture.
@@ -315,7 +320,7 @@ class Draw {
 	    - Between begin_3d and end_3d, the 3D calls draw in the world as `camera` (a 3D camera,
 	      wgf_camera3d.h) sees it, into the presentation's visible area, under the clip.
 	    - They are depth tested against each other, and against the frame's 3D drawn before them.
-	    - A 3D call outside begin_3d and end_3d draws nothing.
+	    - A 3D call outside begin_3d and end_3d doesn't draw anything.
 	    - A frame starts in 2D. A frame left in 3D ends there.
 	    - A 2D call between them lands in the world's x-y plane.
 
@@ -452,15 +457,15 @@ class Draw {
 	    - Wires draw every triangle's three edges.
 	    - Points draw every vertex, a few pixels wide.
 	    - Skeleton draws each joint of each skin of a file's root, or of a node's skin when given
-	      a node. Each joint gets a line from the nearest joint above it, and a joint with none
-	      above it gets a small cross.
+	      a node. Each joint receives a line from the nearest joint above it, and a joint without one
+	      above it receives a small cross.
 
 	    Drawing is unlit, in `color`, with lines a pixel wide. A crowd's costs add up: wires
 	    record 6 vertices for each triangle.
 
-	    Returns false, drawing nothing, outside begin_3d and end_3d, for a handle that isn't a
+	    Returns false, without drawing anything, outside begin_3d and end_3d, for a handle that isn't a
 	    model, or for a model whose mesh isn't READY (such as a file's root before its tree is
-	    made). A model with no skin has no skeleton, and draws none.
+	    created). A model without a skin doesn't have a skeleton, and doesn't draw one.
 	**/
 	public static inline function modelWires(model:Actor, color:Int):Bool
 		return Raw.wgf_draw_model_wires(model, color);

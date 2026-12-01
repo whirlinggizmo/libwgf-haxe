@@ -60,7 +60,7 @@ abstract Bus(Int) from Int to Int to wgf.Handle {
 	/**
 	    Destroys `bus`. Its voices, and the buses under it, move to its parent.
 
-	    Does nothing for the three buses that always exist, or a handle that isn't a bus.
+	    Doesn't do anything for the three buses that always exist, or a handle that isn't a bus.
 	**/
 	public inline function destroy():Void
 		Raw.wgf_bus_destroy(this);
@@ -96,7 +96,7 @@ abstract Bus(Int) from Int to Int to wgf.Handle {
 	    Sets or gets whether the bus is muted.
 
 	    While muted, its heard volume is 0, and so is everything heard through it or a bus under it.
-	    Its volume is kept for unmuting. Returns false only for a handle that isn't a bus.
+	    Its volume is retained for unmuting. Returns false only for a handle that isn't a bus.
 	**/
 	public inline function setMuted(muted:Bool):Bool
 		return Raw.wgf_bus_set_muted(this, muted);

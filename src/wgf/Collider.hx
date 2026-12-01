@@ -8,13 +8,13 @@ import wgf.impl.Raw;
 
     The shape is placed about the actor's position, in its parent's space. Each tick, after
     motion and bounds, colliders are compared (wgf_world.h):
-    - Two colliders that start to overlap raise TRIGGER_ENTER, told to each of them.
-    - Two that stop overlapping raise TRIGGER_EXIT, told to each of them.
+    - Two colliders that start to overlap raise TRIGGER_ENTER, reported to each of them.
+    - Two that stop overlapping raise TRIGGER_EXIT, reported to each of them.
 
     Two colliders overlap only where one's layer meets the other's mask: (a's layer & b's mask)
     or (b's layer & a's mask).
 
-    A collider pushes nothing apart. You can read how far apart would part a pair (see
+    A collider doesn't push anything apart. You can read how far apart would part a pair (see
     wgf_collider_get_push), and the arcade body (wgf_arcade2d.h) is stopped by solid colliders.
 
     Only colliders under the same parent actor are compared. They are found by a sweep of their
@@ -78,7 +78,7 @@ import wgf.impl.Raw;
 	/**
 	    Sets the shape to a convex polygon of `points`, about the actor's position.
 
-	    `points` holds x and y in turn: `count` floats, for 3 to WGF_COLLIDER_POLYGON_MAX points.
+	    `points` contains x and y in turn: `count` floats, for 3 to WGF_COLLIDER_POLYGON_MAX points.
 	    A polygon that isn't convex overlaps as its convex hull would.
 
 	    Also returns false for no points, too few or too many, or an odd `count`.
@@ -132,7 +132,7 @@ import wgf.impl.Raw;
 
 	    A pair meets when either side's mask has the other's layer. Clearing one collider's mask
 	    doesn't stop another collider, whose mask has its layer, from meeting it. To make a collider
-	    meet nothing, switch it off (see wgf_collider_set_enabled).
+	    not meet anything, switch it off (see wgf_collider_set_enabled).
 	**/
 	public inline function setLayer(layer:Int):Bool
 		return Raw.wgf_collider_set_layer(this, layer);
@@ -167,9 +167,9 @@ import wgf.impl.Raw;
 	/**
 	    Switches the collider on or off, or gets whether it is on (default: on).
 
-	    A collider switched off meets nothing, from either side. A pair it was in ends, raising
-	    TRIGGER_EXIT at the next tick. Its radius, layer, and mask are kept, so when it is switched
-	    on again it meets as they say. Use it for a ship that can't be hit while it blinks.
+	    A collider switched off doesn't meet anything, from either side. A pair it was in ends, raising
+	    TRIGGER_EXIT at the next tick. Its radius, layer, and mask are retained, so when it is switched
+	    on again it meets as they specify. Use it for a ship that can't be hit while it blinks.
 	**/
 	public inline function setEnabled(enabled:Bool):Bool
 		return Raw.wgf_collider_set_enabled(this, enabled);

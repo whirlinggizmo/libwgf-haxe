@@ -10,7 +10,7 @@ package wgf;
     (wgf_physics3d.h). It faces its actor's +z, with +y up.
 
     Its wheels are actors under it, given in left and right pairs, front first.
-    - Where each wheel is when the vehicle is made is where it attaches, with its spring at
+    - Where each wheel is when the vehicle is created is where it attaches, with its spring at
       rest.
     - Each tick, the wheel's actor is set where the wheel is: steered, sprung, and turning about
       its own x axis. A model under it with its axle along x shows the wheel.
@@ -26,9 +26,9 @@ package wgf;
     - 0.5 radians of steering
     - grip 1
 
-    Its settings take effect at the next tick, when it is made again from them, at rest, as a
+    Its settings take effect at the next tick, when it is created again from them, at rest, as a
     body's are. A change to its anti-roll bars is the exception: it takes effect at once.
-    wgf_vehicle_reset puts it at rest where it is.
+    wgf_vehicle_reset places it at rest where it is.
 
     The calls return false (or 0) for an actor without a vehicle.
 **/

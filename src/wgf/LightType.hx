@@ -6,7 +6,7 @@ package wgf;
 
     Place and aim it with the actor calls (wgf_actor_look_at). A light shines down its -z.
 
-    - Nothing is lit implicitly. A stage with no lights and no ambient light is black.
+    - Lighting isn't implicit. A stage without lights or ambient light is black.
     - Each model is lit by the up to 8 lights that reach it most, by their brightness and their
       falloff at its box. Point and spot lights whose range doesn't reach a model are skipped
       for it.

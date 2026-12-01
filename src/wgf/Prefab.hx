@@ -4,8 +4,8 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    One of a scene's prefabs, found once by its name (wgf_scene_find_prefab) and kept. You spawn
-    it as often as you want, with no lookup. It is valid while its scene is.
+    One of a scene's prefabs, found once by its name (wgf_scene_find_prefab) and stored. You spawn
+    it as often as you want, without a lookup. It is valid while its scene is.
 
     A handle of kind wgf_prefab_t (libwgf/ecs/include/wgf_scene.h): 0 is none.
 **/
@@ -21,7 +21,7 @@ abstract Prefab(Int) from Int to Int to wgf.Handle {
 	/**
 	    Makes one tree of the prefab under `parent` (0 for none), and returns its top actor.
 
-	    Each actor is made as the file says, each behavior's CREATED is raised, and the tree's
+	    Each actor is created as the file specifies, each behavior's CREATED is raised, and the tree's
 	    references are found. Returns 0 for a prefab that isn't one (or whose scene is gone), or a
 	    `parent` that isn't an actor.
 	**/
@@ -36,7 +36,7 @@ abstract Prefab(Int) from Int to Int to wgf.Handle {
 	    - Its other angles and its scale are the prefab's.
 
 	    The actor is then snapped, so it is drawn there from its first frame. Whatever it bursts as
-	    it is made (an emitter's `burst=`) starts there too.
+	    it is created (an emitter's `burst=`) starts there too.
 	**/
 	public inline function spawnAt(parent:Actor, x:Float, y:Float, z:Float, angle:Float):Actor
 		return Raw.wgf_prefab_spawn_at(this, parent, x, y, z, angle);

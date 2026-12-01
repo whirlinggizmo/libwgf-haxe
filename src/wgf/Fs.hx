@@ -6,10 +6,10 @@ import wgf.impl.Raw;
 /**
     Local file storage that works the same on every platform.
 
-    - Natively, files live under the root. By default the root is the program's own
+    - Natively, files live under the root. By default the root is the application's own
       directory, where its executable is, wherever it was started from. So a double-clicked
-      program finds its files. The root is never the working directory.
-    - On the web, files are kept in the browser between visits.
+      application finds its files. The root is never the working directory.
+    - On the web, files are stored in the browser between visits.
 
     Paths are relative to the root, and are normalized:
     - "\\" is read as "/".
@@ -17,30 +17,30 @@ import wgf.impl.Raw;
     - ".." removes the part before it, so "textures\\..\\models/box.glb" is "models/box.glb".
 
     A path is refused if it is absolute, has a ":" or a control character, climbs above the
-    root, or names nothing. So a path can only name a file under the root, or in the data
+    root, or doesn't name anything. So a path can only name a file under the root, or in the data
     directory (below). A task's path is the normalized one, with "user:" before a plain
     write's, removal's, or directory's.
 
-    The files a program ships with are only read, and what it writes is its own, kept
+    The files an application ships with are only read, and what it writes is its own, stored
     apart in its data directory, as Godot's user:// and helix's data directory are. So a
-    shipped file is never changed, and a save or a screenshot lasts where the program's
+    shipped file is never changed, and a save or a screenshot lasts where the application's
     own directory can't be written (an installed game's).
-    - A write, a removal, or a directory made by a plain path ("shots/1.png") is the
-      program's own: it goes to the data directory, never under the root.
-    - A read or exists by a plain path finds the program's own copy first, then the
+    - A write, a removal, or a directory created by a plain path ("shots/1.png") is the
+      application's own: it goes to the data directory, never under the root.
+    - A read or exists by a plain path finds the application's own copy first, then the
       shipped one under the root. So a file written by a path reads back by it, and a
       texture or a sound loaded by it loads it too. Removing the copy uncovers the shipped
       file again.
     - A list by a plain path names both, each once.
-    - A path starting with "user:" names the program's own file alone ("user:save.json"):
+    - A path starting with "user:" names the application's own file alone ("user:save.json"):
       a read of it never falls back to a shipped one.
-    - Natively the data directory is <data>/<company>/<product>, by the program's identity
+    - Natively the data directory is <data>/<company>/<product>, by the application's identity
       (see wgf_identity.h). <data> is ~/.local/share on Linux, ~/Library/Application
       Support on macOS, and %APPDATA% on Windows.
     - On the web it is in the browser's store, beside the root's other files.
     - The rest of a path follows the rules above, under that directory.
-    - A write, and a "user:" request, is refused with a warning where no data directory
-      can be found (no HOME).
+    - A write, and a "user:" request, is refused with a warning where a data directory
+      can't be found (no HOME).
 
     A symbolic link you put under the root or in the data directory is followed by read and
     write. remove and rmdir remove the link itself, never what it points to. Text is UTF-8.
@@ -50,7 +50,7 @@ import wgf.impl.Raw;
     - A task's status changes only during the runtime's update at the start of a frame,
       never inside the call that made the request.
     - A request made before storage is ready waits for it.
-    - Destroying a task that is still pending lets it finish and discards its result, so a
+    - Destroying a task that is still pending allows it to finish and discards its result, so a
       write is never lost.
 **/
 class Fs {
@@ -58,8 +58,8 @@ class Fs {
 	    Sets or gets the root that paths resolve against.
 
 	    - Natively the root is a directory, absolute or relative to the working directory. The
-	      default is the program's own directory, where its executable is. Where that can't be
-	      told, the default is the working directory.
+	      default is the application's own directory, where its executable is. Where that can't be
+	      determined, the default is the working directory.
 	    - On the web the default is "/wgf". Another root is another browser store, and requests
 	      wait while it opens.
 
@@ -89,7 +89,7 @@ class Fs {
 	    Writes `data` to `path`, making the parent directories.
 
 	    `data` is copied before the call returns. The task is DONE once the file is written, so
-	    a read of the path then gives the new bytes. On the web, the copy kept between visits is
+	    a read of the path then returns the new bytes. On the web, the copy stored between visits is
 	    stored in the background after that.
 	**/
 	public static inline function write(path:String, data:haxe.io.Bytes):FsTask
@@ -124,7 +124,7 @@ class Fs {
 	    Removes a directory and everything in it.
 
 	    - DONE once it is removed.
-	    - NOT_FOUND if there is no such directory. A link to a directory isn't one: remove the
+	    - NOT_FOUND if the directory doesn't exist. A link to a directory isn't one: remove the
 	      link instead.
 	    - FAILED if a file or directory in it couldn't be removed.
 	**/
@@ -132,13 +132,13 @@ class Fs {
 		return Raw.wgf_fs_rmdir(path);
 
 	/**
-	    Lists what a directory holds.
+	    Lists what a directory contains.
 
-	    When DONE, the task's text holds the names, sorted, one a line. A directory's name has
-	    a slash after it: "levels/\nsave.json\n". An empty directory gives "". On the web the
-	    list also includes the files kept only in the browser's store.
+	    When DONE, the task's text contains the names, sorted, one a line. A directory's name has
+	    a slash after it: "levels/\nsave.json\n". An empty directory yields "". On the web the
+	    list also includes the files stored only in the browser's store.
 
-	    The task is NOT_FOUND if there is no such directory.
+	    The task is NOT_FOUND if the directory doesn't exist.
 	**/
 	public static inline function list(path:String):FsTask
 		return Raw.wgf_fs_list(path);

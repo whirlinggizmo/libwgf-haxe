@@ -56,7 +56,7 @@ class Loop {
 
 	    - 1 is normal speed.
 	    - 0.5 is slow motion.
-	    - 0 stops ticks, while frames still draw and read input. It stops nothing that moves on
+	    - 0 stops ticks, while frames still draw and read input. It doesn't stop anything that moves on
 	      frames (animations, particles, voices): to pause a game, suspend it
 	      (wgf_loop_set_suspended).
 	**/
@@ -77,7 +77,7 @@ class Loop {
 	    whole game stops while frames still run. A thing is paused (wgf_actor_set_paused,
 	    wgf_voice_pause); the game is suspended.
 
-	    - The program's tick isn't called. Frames run and draw, and the frame callback is called,
+	    - The application's tick isn't called. Frames run and draw, and the frame callback is called,
 	      so a pause menu works. Code there that moves the game moves it by wgf_loop_get_delta_time,
 	      which is 0 while suspended.
 	    - Actors stop, as if paused: their behaviors, systems, and tweens, and what moves by itself
@@ -94,7 +94,7 @@ class Loop {
 	    held against the game's orientation (wgf_presentation_is_orientation_correct) and, with
 	    wgf_loop_set_suspend_unfocused, while the window isn't focused (wgf_window_is_focused).
 
-	    Nothing builds up while suspended: each thing's own clock stops (an animation's time, a
+	    Suspending doesn't build up a backlog: each thing's own clock stops (an animation's time, a
 	    voice's position, an emitter's), and the ticks that pass are spent, not run later, so the
 	    game picks up where it stopped.
 
@@ -118,8 +118,8 @@ class Loop {
 	/**
 	    Returns whether the game is suspended now, for any reason: by wgf_loop_set_suspended, by a
 	    phone held against the game's orientation, or by the window unfocused with
-	    wgf_loop_set_suspend_unfocused. wgf_loop_is_suspended returns only what the program set. Before
-	    the run, what it set.
+	    wgf_loop_set_suspend_unfocused. wgf_loop_is_suspended returns only what the application set.
+	    Before the run, what it set.
 	**/
 	public static inline function isSuspendedNow():Bool
 		return Raw.wgf_loop_is_suspended_now();
@@ -129,7 +129,7 @@ class Loop {
 	    (default: no). For a binding's runtime: its behaviors on actors that aren't suspendable tick
 	    while the game is suspended, and the runtime skips the game's own tick while
 	    wgf_loop_is_suspended_now is true. The JS binding's runtime sets it as a behavior is first
-	    registered. A program that sets it runs its tick while suspended, and checks itself.
+	    registered. An application that sets it runs its tick while suspended, and checks itself.
 	**/
 	public static inline function setTickWhileSuspended(tick:Bool):Void
 		Raw.wgf_loop_set_tick_while_suspended(tick);
@@ -139,7 +139,7 @@ class Loop {
 	    (default: no). For a binding's runtime: its behaviors on actors that aren't suspendable tick
 	    while the game is suspended, and the runtime skips the game's own tick while
 	    wgf_loop_is_suspended_now is true. The JS binding's runtime sets it as a behavior is first
-	    registered. A program that sets it runs its tick while suspended, and checks itself.
+	    registered. An application that sets it runs its tick while suspended, and checks itself.
 	**/
 	public static inline function isTickWhileSuspended():Bool
 		return Raw.wgf_loop_is_tick_while_suspended();

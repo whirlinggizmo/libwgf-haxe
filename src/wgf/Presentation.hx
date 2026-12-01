@@ -12,15 +12,15 @@ import wgf.impl.Raw;
     scaled to whatever the screen is. The world draws to the visible area
     (wgf_presentation_get_visible), out to the screen's edges; a HUD, buttons, and text go in the
     safe area, which leaves out what a phone's notch, rounded corners, and home indicator cover.
-    The immediate UI lays out there by itself. A game made for one orientation holds the phone to
-    it (wgf_presentation_set_orientation).
+    The immediate UI lays out there by itself. A game made for one orientation constrains the phone
+    to it (wgf_presentation_set_orientation).
 **/
 class Presentation {
 	/**
 	    How a game's design resolution is fitted to the window or the screen.
 
 	    A game is written for a design resolution. Its logical coordinates stay the design's at any
-	    window size and in fullscreen. That holds for drawing, 2D stages, the UI, the pointer and
+	    window size and in fullscreen. That applies to drawing, 2D stages, the UI, the pointer and
 	    touches (mapped back into those coordinates), and an autopilot's mouse. It works the same
 	    on the desktop, in a resized browser window, and in fullscreen.
 
@@ -39,10 +39,11 @@ class Presentation {
 
 	    wgf_presentation_set sets the mode and the design size.
 	    - Set it any time. It takes effect at the next frame.
-	    - A program that never sets a mode links none of the fitting code.
-	    - Natively, a window whose size the program didn't set (wgf_window_set_size) opens at the
+	    - An application that never sets a mode doesn't link any of the fitting code.
+	    - Natively, a window whose size the application didn't set (wgf_window_set_size) opens at the
 	      design size.
-	    - It returns false for a size under 1 (except with NONE, which takes no size), or a mode
+	    - It returns false for a size under 1 (except with NONE, which doesn't accept a size), or a
+	      mode
 	      that isn't one.
 	**/
 	public static inline function set(mode:PresentationMode, width:Int, height:Int):Bool
@@ -52,7 +53,7 @@ class Presentation {
 	    How a game's design resolution is fitted to the window or the screen.
 
 	    A game is written for a design resolution. Its logical coordinates stay the design's at any
-	    window size and in fullscreen. That holds for drawing, 2D stages, the UI, the pointer and
+	    window size and in fullscreen. That applies to drawing, 2D stages, the UI, the pointer and
 	    touches (mapped back into those coordinates), and an autopilot's mouse. It works the same
 	    on the desktop, in a resized browser window, and in fullscreen.
 
@@ -71,10 +72,11 @@ class Presentation {
 
 	    wgf_presentation_set sets the mode and the design size.
 	    - Set it any time. It takes effect at the next frame.
-	    - A program that never sets a mode links none of the fitting code.
-	    - Natively, a window whose size the program didn't set (wgf_window_set_size) opens at the
+	    - An application that never sets a mode doesn't link any of the fitting code.
+	    - Natively, a window whose size the application didn't set (wgf_window_set_size) opens at the
 	      design size.
-	    - It returns false for a size under 1 (except with NONE, which takes no size), or a mode
+	    - It returns false for a size under 1 (except with NONE, which doesn't accept a size), or a
+	      mode
 	      that isn't one.
 	**/
 	public static inline function getMode():PresentationMode
@@ -83,8 +85,8 @@ class Presentation {
 	/**
 	    Sets or gets the color of the bars (default: black).
 
-	    The bars, under FIT and INTEGER, are the framebuffer outside the visible area. Nothing is
-	    drawn in them.
+	    The bars, under FIT and INTEGER, are the framebuffer outside the visible area. They
+	    aren't drawn in.
 	**/
 	public static inline function setBarColor(color:Int):Void
 		Raw.wgf_presentation_set_bar_color(color);
@@ -130,12 +132,12 @@ class Presentation {
 	    home indicator cover, in logical coordinates, as x, y, width, height.
 
 	    - The world and backgrounds draw to the visible area, to the screen's edges; a HUD, buttons,
-	      and text go in this, where nothing covers them. The immediate UI lays out in it
+	      and text go in this, where they aren't covered. The immediate UI lays out in it
 	      (wgf_ui.h).
 	    - It is the window's safe insets (wgf_window_get_safe_inset_top and the rest, in the window's
-	      pixels) mapped into the design's coordinates: under FIT and INTEGER, bars take what
+	      pixels) mapped into the design's coordinates: under FIT and INTEGER, bars occupy what
 	      they cover first.
-	    - It is the visible area where nothing covers the screen: on a desktop, and in a page
+	    - It is the visible area where the screen isn't covered: on a desktop, and in a page
 	      outside fullscreen on most phones.
 	**/
 	public static inline function getSafeVisible(?into:wgf.Vec4):wgf.Vec4
@@ -145,16 +147,16 @@ class Presentation {
 	    Sets or gets the orientation the game is made for: LANDSCAPE, PORTRAIT, or ANY, either way
 	    (the default).
 
-	    A game made for one orientation sets it, and libwgf keeps a phone to it:
-	    - It asks for the screen to be locked that way (wgf_window_request_orientation). On the web
+	    A game made for one orientation sets it, and libwgf constrains a phone to it:
+	    - It requests the screen to be locked that way (wgf_window_request_orientation). On the web
 	      Android's Chrome grants it once the page is in fullscreen.
-	    - Where there is no lock (iOS, or outside fullscreen), while a device with touch is held the
+	    - Where there isn't a lock (iOS, or outside fullscreen), while a device with touch is held the
 	      other way (wgf_presentation_is_orientation_correct is false), libwgf suspends the game as
 	      wgf_loop_set_suspended does, and over the frame draws the phone as held, faint, a curved
 	      arrow the way to turn it, and the phone turning that way to a check mark. It is drawn, not
-	      an image, with no text.
+	      an image, without text.
 	    - A desktop's window is never held the wrong way, whatever its shape.
-	    - A game that draws its own "turn your device" asks for the lock with
+	    - A game that draws its own "turn your device" requests the lock with
 	      wgf_window_request_orientation instead, and reads wgf_window_get_orientation.
 
 	    Returns false for a value that isn't an orientation.
@@ -174,8 +176,8 @@ class Presentation {
 	/**
 	    Returns whether the device is held the way the game is made for
 	    (wgf_presentation_set_orientation). False only while a device with touch is held the other
-	    way, when libwgf suspends the game and draws the turn screen over it; true with no
-	    orientation set, and always on a desktop.
+	    way, when libwgf suspends the game and draws the turn screen over it; true without
+	    an orientation set, and always on a desktop.
 	**/
 	public static inline function isOrientationCorrect():Bool
 		return Raw.wgf_presentation_is_orientation_correct();
@@ -185,9 +187,9 @@ class Presentation {
 	    taller than wide, in place of wgf_presentation_set's size; 0 by 0 for none (the default).
 
 	    - The mode is wgf_presentation_set's. As the device turns, the design's size changes, and
-	      wgf_presentation_get_width and _height say which one is in use. A game lays out again when
-	      wgf_window_is_orientation_changed says the window turned.
-	    - Under NONE it is kept, and used once a mode is set.
+	      wgf_presentation_get_width and _height report which one is in use. A game lays out again when
+	      wgf_window_is_orientation_changed reports the window turned.
+	    - Under NONE it is retained, and used once a mode is set.
 
 	    Returns false for a size below 0, or one side 0 and not the other.
 	**/

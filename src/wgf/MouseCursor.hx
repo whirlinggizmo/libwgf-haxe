@@ -6,7 +6,7 @@ package wgf;
     wgf_mouse_get_cursor.
 
     DEFAULT is the system's cursor. The others include a hand over a button, an I-beam over
-    text, and the resizing arrows. Setting it does nothing on a phone. wgf_mouse_set_cursor
+    text, and the resizing arrows. Setting it doesn't do anything on a phone. wgf_mouse_set_cursor
     returns false for a value that isn't a cursor.
 **/
 enum abstract MouseCursor(Int) from Int to Int {

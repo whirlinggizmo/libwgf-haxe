@@ -12,23 +12,23 @@ import wgf.impl.Raw;
     at once. Music is a looping voice.
 
     Voices work the same on both platforms. Natively libwgf's mixer plays them, on its own
-    thread. On the web the browser does (Web Audio), on its audio thread. So on neither does a
-    slow frame stop the sound.
+    thread. On the web the browser does (Web Audio), on its audio thread. So on either, a slow
+    frame doesn't stop the sound.
 
     A voice's state is wgf_play_state_t (wgf_play_state.h), with play, pause, resume, and stop
-    as that header says.
+    as that header describes.
     - COMPLETE: a non-looping voice ran to its end and holds there.
-    - A voice told to play a sound still loading is PLAYING. It starts from the start when the
+    - A voice played while its sound is still loading is PLAYING. It starts from the start when the
       sound is READY. If the sound fails, the voice is COMPLETE.
-    - On the web the browser keeps sound off until the page's first input. Until then a PLAYING
+    - On the web the browser blocks sound until the page's first input. Until then a PLAYING
       voice is silent and its position doesn't move. So a one-shot played before the first
       click doesn't become COMPLETE until after it.
 
-    Pushed voices: a pushed voice plays samples the game makes as it goes.
+    Pushed voices: a pushed voice plays samples the game generates as it goes.
 
     Use one for a synth, a tracker, an emulator, procedural sound, or a voice chat. The game
-    pushes samples into the voice's queue, and the voice plays from it. Nothing calls back for
-    more: each frame the game asks how much room the queue has (wgf_voice_get_room) and fills it.
+    pushes samples into the voice's queue, and the voice plays from it. There isn't a callback for
+    more: each frame the game queries how much room the queue has (wgf_voice_get_room) and fills it.
 
     - Samples are at the voice's own rate, any rate, played at the mixer's rate. They are
       resampled with linear interpolation, by pitch too.
@@ -37,21 +37,21 @@ import wgf.impl.Raw;
     A pushed voice is a voice: play, pause, resume, stop, volume, pan, its bus, and spatial work
     as any voice's do. Its pitch is 0 to 16: a negative one is refused, since a queue runs
     forwards only.
-    - It has no sound (set_sound refuses), no segments, and no position to set.
+    - It doesn't have a sound (set_sound refuses), segments, or a position to set.
     - Its position is the seconds it has played since its last play or stop.
-    - Looping means nothing to it.
-    - PLAYING, it takes what is queued as the mixer needs it. When the queue runs out it plays
+    - Looping doesn't mean anything to it.
+    - PLAYING, it consumes what is queued as the mixer requires it. When the queue runs out it plays
       silence, still PLAYING, and goes on once more is pushed.
     - Each time the queue ran out, after having had samples to play, is an underrun
       (wgf_voice_get_underruns).
-    - Paused, or with audio paused, it takes nothing and the queue waits.
+    - Paused, or with audio paused, it doesn't consume anything and the queue waits.
     - Stop empties the queue. Play from STOPPED plays what was pushed meanwhile, so a queue
       filled before play starts without a gap.
 
-    Natively libwgf's mixer takes from the queue on its own thread. On the web a
+    Natively libwgf's mixer consumes from the queue on its own thread. On the web a
     ScriptProcessorNode on the page's own thread does, so a long frame there can starve it. Keep
-    a tenth of a second or more queued. On the web, too, nothing is taken before the page's
-    first input (see the top of this header).
+    a tenth of a second or more queued. On the web, too, it doesn't consume anything before the
+    page's first input (see the top of this header).
 
     A handle of kind wgf_voice_t (libwgf/audio/include/wgf_voice.h): 0 is none.
 **/
@@ -67,30 +67,29 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 	/**
 	    Creates a voice of `sound`, STOPPED, at volume 1, pitch 1, and pan 0, not looping.
 
-	    Pass 0 for no sound yet, and set one later with wgf_voice_set_sound. The voice holds a
+	    Pass 0 for no sound yet, and set one later with wgf_voice_set_sound. The voice retains a
 	    reference to the sound.
 
-	    Returns 0 for a handle that isn't a sound, or if there is no room for another voice.
+	    Returns 0 for a handle that isn't a sound, or if there isn't room for another voice.
 	**/
 	public static inline function create(sound:Sound):Voice
 		return Raw.wgf_voice_create(sound);
 
 	/**
-	    Destroys `voice` at once, letting go of its sound. Does nothing for a handle that isn't a
-	    voice.
+	    Destroys `voice` at once, letting go of its sound. Doesn't do anything for a handle that isn't
+	    a voice.
 	**/
 	public inline function destroy():Void
 		Raw.wgf_voice_destroy(this);
 
 	/**
-	    Sets the sound the voice plays instead (0 for none), keeping its state (see CONVENTIONS.md,
-	    "choosing what to play keeps the state").
+	    Sets the sound the voice plays instead (0 for none), preserving its state.
 
 	    - PLAYING: it plays the new sound from its start (from its end, with a negative pitch).
 	    - PAUSED: it waits there.
 	    - STOPPED or COMPLETE: it is STOPPED there.
 	    - With nothing it can play (0, a sound that FAILED, or a streamed sound another voice
-	      holds), it is STOPPED.
+	      uses), it is STOPPED.
 	    - Any segment is cleared.
 
 	    Returns false for a handle that isn't a voice, a `sound` that isn't a sound, or a pushed
@@ -100,8 +99,8 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_voice_set_sound(this, sound);
 
 	/**
-	    Returns the voice's sound. The voice holds the reference, so don't release what this
-	    returns: that would let go of the voice's own. Returns 0 for none, and for a handle that
+	    Returns the voice's sound. The voice retains the reference, so don't release what this
+	    returns: that would release the voice's own. Returns 0 for none, and for a handle that
 	    isn't a voice.
 	**/
 	public inline function getSound():Sound
@@ -111,7 +110,7 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 	    Plays the voice from the start (the end, with a negative pitch), from any state: PLAYING.
 
 	    Returns false for any of these:
-	    - a voice with no sound, unless it is a pushed voice
+	    - a voice without a sound, unless it is a pushed voice
 	    - a voice whose sound FAILED
 	    - a streamed sound that another voice is playing or holding paused (one voice at a time)
 	**/
@@ -348,17 +347,16 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 	    Sets the named segment of the voice's sound (wgf_sound_add_segment) to play as the whole
 	    sound. Pass "" for the whole sound again.
 
-	    The segment plays from its start (its end, with a negative pitch), loops within it, is
-	    COMPLETE at its end, and has its position relative to it (see CONVENTIONS.md, "a named
-	    segment").
+	    The segment plays from its start (its end, with a negative pitch), loops within it, is COMPLETE
+	    at its end, and has its position relative to it.
 
-	    The voice's state is kept, as wgf_voice_set_sound keeps it:
+	    The voice's state is preserved, as wgf_voice_set_sound preserves it:
 	    - PLAYING plays the segment from its start.
 	    - PAUSED waits there.
 	    - STOPPED or COMPLETE is STOPPED there.
 
-	    Returns false for a name the sound has no segment of (a streamed sound has none), NULL, a
-	    pushed voice, or a handle that isn't a voice.
+	    Returns false for a name the sound doesn't have a segment of (a streamed sound doesn't
+	    have any), NULL, a pushed voice, or a handle that isn't a voice.
 	**/
 	public inline function setSegment(name:String):Bool
 		return Raw.wgf_voice_set_segment(this, name);
@@ -391,7 +389,7 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 
 	    Samples are interleaved, -1 to 1 full scale, and `count` is a whole number of frames.
 
-	    Returns how many frames it took. Returns 0 for a voice that isn't a pushed one, or a count
+	    Returns how many frames it accepted. Returns 0 for a voice that isn't a pushed one, or a count
 	    below 0 or not a whole number of frames.
 	**/
 	public inline function push(samples:Array<Float>):Int
@@ -400,7 +398,7 @@ abstract Voice(Int) from Int to Int to wgf.Handle {
 	/**
 	    Queues 16-bit samples, as wgf_voice_push does: -32768 to 32767 (clamped), one to an int.
 
-	    Returns how many frames it took.
+	    Returns how many frames it accepted.
 	**/
 	public inline function pushInt16(samples:Array<Int>):Int
 		return Raw.wgf_voice_push_int16(this, samples);

@@ -12,20 +12,21 @@ import wgf.impl.Raw;
 
       x += speed * wgf_tilt_get_x() * dt;
 
-    - A page may need permission, asked at the player's next tap (iOS, and Chrome on Android).
-      So a game asks before the tap that starts play.
+    - A page may require permission, requested at the player's next tap (iOS, and Chrome on Android).
+      So a game requests it before the tap that starts play.
     - Level is measured once the device is held within 3 degrees for half a second. That happens
       as the tilt starts, after the screen turns, and after wgf_tilt_calibrate. The tilt reads 0
       meanwhile.
-    - Once asked for, readings are taken as each frame ends. A program that never asks links
-      none of the tilt's code.
+    - Once requested, readings are taken as each frame ends. An application that never requests it
+      doesn't link any of the tilt's code.
 **/
 class Tilt {
 	/**
 	    Asks for the tilt.
 
-	    Returns false if it can't be had at once (UNAVAILABLE, NEEDS_HTTPS). Returns true once asked,
-	    and the status then says how it goes. Asking again while asked does nothing.
+	    Returns false if it can't be obtained at once (UNAVAILABLE, NEEDS_HTTPS). Returns true once
+	    requested, and the status then reports how it goes. Requesting again while requested doesn't
+	    do anything.
 	**/
 	public static inline function request():Bool
 		return Raw.wgf_tilt_request();

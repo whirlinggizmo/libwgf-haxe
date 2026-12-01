@@ -12,7 +12,7 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a shape with nothing to draw yet, white. Returns 0 if there is no room for another
+	    Creates a shape with nothing to draw yet, white. Returns 0 if there isn't room for another
 	    actor.
 	**/
 	public static inline function create():Shape3d
@@ -28,10 +28,10 @@ import wgf.impl.Raw;
 	/**
 	    Makes the shape a cube, a sphere, a rectangle, or a circle, about its actor's origin.
 
-	    - set_cube makes a cube `width` by `height` by `length`.
-	    - set_sphere makes a sphere of `radius`.
-	    - set_rectangle makes a filled rectangle `width` by `height`, in its local x-y plane.
-	    - set_circle makes a circle's outline of `radius`, in its local x-y plane.
+	    - set_cube generates a cube `width` by `height` by `length`.
+	    - set_sphere generates a sphere of `radius`.
+	    - set_rectangle generates a filled rectangle `width` by `height`, in its local x-y plane.
+	    - set_circle generates a circle's outline of `radius`, in its local x-y plane.
 
 	    Returns false for a size below 0.
 	**/

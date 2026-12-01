@@ -12,7 +12,7 @@ import wgf.impl.Raw;
     Its tilesets are each embedded, or a `.tsj` file beside it. Each tileset is one image, cut
     into a grid of tiles, with margin and spacing as Tiled has them. On the web, the tilesets
     and images that a `.tmj` or `.tsj` names are fetched with it. The images are textures
-    (wgf_texture.h), sampled nearest for pixel art. The map holds a reference to each.
+    (wgf_texture.h), sampled nearest for pixel art. The map retains a reference to each.
 
     What is read:
     - Orthogonal, isometric, staggered, and hexagonal maps, finite or infinite. This includes
@@ -38,12 +38,12 @@ import wgf.impl.Raw;
     - Tiled's older terrains, from before 1.5. Open and save the map in a newer Tiled.
 
     An infinite map is read as a finite one, the size of the box its chunks fill. Its cells
-    count from that box's top-left cell. get_origin_column and get_origin_row give that cell's
+    count from that box's top-left cell. get_origin_column and get_origin_row return that cell's
     Tiled column and row. They are negative for chunks left of or above Tiled's first cell. The
     map is drawn, and its objects placed, where Tiled has them.
 
     A map can be loaded again in place (wgf_asset_reload), from its file, or from a tileset file
-    or image it names. It keeps its handle, and stays READY all the while. Once the new file is
+    or image it names. It retains its handle, and stays READY all the while. Once the new file is
     in, each placed copy of the map is built again (wgf_tilemap_instantiate).
 
     The map's data can be read once the map is READY. Before that, and for a handle that isn't a map,
@@ -70,7 +70,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 
 	    It loads as a resource does: it is PENDING at once, and READY or FAILED in a later update.
 	    The same path again returns the same map, with one more reference. Returns 0 only if there
-	    is no room for another map.
+	    isn't room for another map.
 	**/
 	public static inline function create(path:String):Tilemap
 		return Raw.wgf_tilemap_create(path);
@@ -100,7 +100,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_tilemap_get_tile_height(this);
 
 	/**
-	    Returns the map's background color, as Tiled sets it, or 0 if it has none.
+	    Returns the map's background color, as Tiled sets it, or 0 if it doesn't have one.
 	**/
 	public inline function getBackgroundColor():Int
 		return Raw.wgf_tilemap_get_background_color(this);
@@ -134,7 +134,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_tilemap_get_origin_row(this);
 
 	/**
-	    Returns the size of the box the map's cells cover, in the map's pixels, as Tiled gives a
+	    Returns the size of the box the map's cells cover, in the map's pixels, as Tiled reports a
 	    map's size.
 
 	    - For an isometric map, it is the box around its diamond.
@@ -144,7 +144,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_tilemap_get_pixel_width(this);
 
 	/**
-	    Returns the size of the box the map's cells cover, in the map's pixels, as Tiled gives a
+	    Returns the size of the box the map's cells cover, in the map's pixels, as Tiled reports a
 	    map's size.
 
 	    See Tilemap.getPixelWidth for the rest.
@@ -158,7 +158,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 
 	    - get_cell_middle returns the middle of the shape of cell `column`, `row`: a rectangle, a
 	      diamond, or a hexagon. It works outside the map too.
-	    - get_column_at and get_row_at return the column and row whose shape holds the point `x`,
+	    - get_column_at and get_row_at return the column and row whose shape contains the point `x`,
 	      `y`. They work outside the map too: below 0, or at its columns or rows and past.
 
 	    A layer's offset isn't added here. wgf_tilemap_layer.h's calls add it. Returns 0 for a map
@@ -222,7 +222,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Returns an image layer's image: a texture sampled nearest, whose reference is the map's.
-	    Returns 0 for a layer of another kind, or one with no image.
+	    Returns 0 for a layer of another kind, or one without an image.
 	**/
 	public inline function getLayerTexture(layer:Int):Texture
 		return Raw.wgf_tilemap_get_layer_texture(this, layer);
@@ -367,7 +367,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 	    converted to the map's pixels first.
 
 	    - A tile object's middle is its tile's, as drawn. Its place is the point of the tile that
-	      its tileset's object alignment says. By default that is the bottom-left, or the bottom
+	      its tileset's object alignment specifies. By default that is the bottom-left, or the bottom
 	      middle on an isometric map.
 	    - A rectangle's, an ellipse's, or a text's middle is half its size across and down from its
 	      place, turned with it.
@@ -514,7 +514,7 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 	    - 0 is its top edge, 1 its top-right corner, 2 its right edge, and so on, to 7, its
 	      top-left corner.
 	    - An edge set's tiles have terrains at the even places, and a corner set's at the odd.
-	    - It returns 0 for a tile the set doesn't hold, or a `place` past 7.
+	    - It returns 0 for a tile the set doesn't contain, or a `place` past 7.
 	**/
 	public inline function getTerrainsetCount():Int
 		return Raw.wgf_tilemap_get_terrainset_count(this);
@@ -602,11 +602,11 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 	    The map draws on a 2D stage. Each layer is faded by its opacity.
 
 	    A tile layer's cells are drawn as sprite batches' quads (wgf_sprite_batch.h) under it:
-	    - Each tile is flipped as the map says. Its bottom-left is on its cell's box's bottom-left.
+	    - Each tile is flipped as the map specifies. Its bottom-left is on its cell's box's bottom-left.
 	      A tile larger than the map's cells reaches up and right, as Tiled draws it.
 	    - Animated tiles step each frame. They hold still under a paused actor
 	      (wgf_actor_set_paused).
-	    - Where no tile can reach past its cell, there is a batch for each tileset the layer uses.
+	    - Where tiles can't reach past their cells, there is a batch for each tileset the layer uses.
 	      That is an orthogonal map whose tiles are its cells' size, unmoved by their tilesets'
 	      offsets.
 	    - Where a tile can reach past its cell, the cells are drawn in Tiled's order, with a batch
@@ -622,17 +622,17 @@ abstract Tilemap(Int) from Int to Int to wgf.Handle {
 
 	    An image layer's image is drawn as a sprite under it, its top-left on the layer's.
 
-	    The layers hold a reference to the map. Returns 0 for a map that isn't READY, a `parent`
+	    The layers retain a reference to the map. Returns 0 for a map that isn't READY, a `parent`
 	    that isn't an actor (0, for none, is allowed), or no room for the actors.
 
 	    When the map is loaded again in place (wgf_asset_reload), its placed copy is built again:
-	    - The root is kept.
-	    - A layer actor whose layer the new file still has, by name and kind, is kept, with the
-	      actors put under it. Of layers with the same name, the first is matched. It shows the new
+	    - The root is retained.
+	    - A layer actor whose layer the new file still has, by name and kind, is retained, with the
+	      actors placed under it. Of layers with the same name, the first is matched. It shows the new
 	      file's layer, so changes from set_cell and paint_terrain are gone.
 	    - A layer actor whose layer the file no longer has is destroyed, with the actors under it.
-	    - A new layer gets a new layer actor.
-	    - Tile objects' sprites are made anew.
+	    - A new layer receives a new layer actor.
+	    - Tile objects' sprites are created anew.
 	**/
 	public inline function instantiate(parent:Actor):Actor
 		return Raw.wgf_tilemap_instantiate(this, parent);

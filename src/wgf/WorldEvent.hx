@@ -8,7 +8,7 @@ package wgf;
     To find the actors with a behavior or a component, see wgf_actor_find_with_behavior
     (wgf_behavior.h) and wgf_actor_find_with_component (wgf_component.h).
 
-    Each tick, as it begins, every simulated actor's transform is kept as it is. After your
+    Each tick, as it begins, every simulated actor's transform is recorded as it is. After your
     game's tick, the systems run in this order:
     - Lifetimes count down. An actor whose time is up is destroyed.
     - Motion moves each actor by its velocity and spin, damped, with its speed capped.
@@ -17,16 +17,16 @@ package wgf;
 
     Each frame, a simulated actor is drawn between its last two ticks' transforms.
 
-    Events are what your game's behaviors are told (wgf_behavior.h). They are queued as they
+    Events are what your game's behaviors receive (wgf_behavior.h). They are queued as they
     happen and popped by your game, in order. Each is four ints: the event and three more.
 
       CREATED          a behavior added: its actor, its id, 0
       DESTROYED        a behavior removed, or its actor destroyed: its actor (stale by then,
                        a name for what it was), its id, 0
-      TRIGGER_ENTER    two colliders starting to overlap, told to each: the actor, the other,
+      TRIGGER_ENTER    two colliders starting to overlap, reported to each: the actor, the other,
                        and the other's collider layer as they met
       TRIGGER_EXIT     two colliders ceasing to overlap, as TRIGGER_ENTER
-      CONTACT_BEGIN    two solid bodies beginning to touch (wgf_body3d.h), told to each: the
+      CONTACT_BEGIN    two solid bodies beginning to touch (wgf_body3d.h), reported to each: the
                        actor, the other, and the other's body layer
       CONTACT_END      two solid bodies ceasing to touch, as CONTACT_BEGIN
       SCREEN_ENTER     a screen coming to the top of the stack (wgf_screen.h): the screen,
@@ -34,11 +34,11 @@ package wgf;
       SCREEN_EXIT      a screen leaving the top: the screen, the one now there (0 for none)
 
     Notes:
-    - An actor destroyed while it overlaps another raises no TRIGGER_EXIT.
+    - An actor destroyed while it overlaps another doesn't raise a TRIGGER_EXIT.
     - Events popped in a batch can name an actor your game destroyed while handling an earlier
       event of the batch. A binding's runtime drops a trigger whose actor or other actor is gone
       by then.
-    - Nothing is called back. A binding pops the events at its tick's start and calls its
+    - There isn't a callback. A binding pops the events at its tick's start and calls its
       behaviors itself.
     - At most 65536 events wait. Past that the oldest are dropped, with a warning once.
 **/

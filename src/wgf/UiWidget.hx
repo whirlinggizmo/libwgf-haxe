@@ -5,12 +5,12 @@ package wgf;
     Skins: a widget's parts drawn from your game's art, in place of the style's colors.
 
     A skin is a widget's part in a state:
-    - A texture's region. A source width or height of 0 or less takes the whole texture.
+    - A texture's region. A source width or height of 0 or less uses the whole texture.
     - Nine-sliced by its borders (wgf_draw_texture_nine_slice). Borders of 0 top and bottom
       make a bar with caps at its ends. Borders of 0 left and right make one up and down.
     - Multiplied by its tint (white until set).
 
-    A state with no skin of its own draws the normal state's skin, dimmed if disabled. A part
+    A state without a skin of its own draws the normal state's skin, dimmed if disabled. A part
     drawn from art has its art's corners, not the corner radius.
 
     The parts each widget draws:
@@ -44,7 +44,7 @@ package wgf;
     button's, a toggle's) moves by its state's text offset, so a face that sinks when pressed
     takes its text with it.
 
-    The style holds a reference to each texture, and wgf_ui_reset_style lets them go.
+    The style retains a reference to each texture, and wgf_ui_reset_style releases them.
 
     The skin calls return false for a widget, part, or state that isn't one, a handle that isn't
     a texture, or a value that isn't finite (or a border below 0).

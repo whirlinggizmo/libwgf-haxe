@@ -8,9 +8,9 @@ import wgf.impl.Raw;
 
     - Each of the mesh's material slots is drawn with the mesh's material, or with one of the
       model's own (wgf_material.h).
-    - The model holds a reference to its mesh and to its own materials.
+    - The model retains a reference to its mesh and to its own materials.
     - Place it with the actor calls.
-    - On a 2D stage it draws nothing.
+    - On a 2D stage it doesn't draw anything.
 
     Model's calls, on a Actor: `var x:Model = handle` provides them, and a Model is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -24,32 +24,32 @@ import wgf.impl.Raw;
 
 	    The model is tinted white, so it draws as its materials are.
 
-	    Returns 0 if `mesh` isn't a mesh, or if there is no room for another actor.
+	    Returns 0 if `mesh` isn't a mesh, or if there isn't room for another actor.
 	**/
 	public static inline function create(mesh:Mesh):Model
 		return ((Raw.wgf_model_create(mesh) : Actor) : Model);
 
 	/**
-	    Sets or gets the model's mesh. 0 means none, and nothing is drawn.
+	    Sets or gets the model's mesh. 0 means none, and the model isn't drawn.
 
 	    A glTF file's mesh (wgf_mesh_create) makes the model the file's root. Once the mesh is
-	    READY, the file's node tree is made the model's children. The mesh is then the model's for
+	    READY, the file's node tree becomes the model's children. The mesh is then the model's for
 	    good.
 
-	    To tell that a model has loaded, test its mesh's status (wgf_resource_get_status of
-	    wgf_model_get_mesh). The moment it reads READY, the model's children are made and its
-	    animations are there, so there is no need to test their counts.
+	    To determine that a model has loaded, test its mesh's status (wgf_resource_get_status of
+	    wgf_model_get_mesh). The moment it reads READY, the model's children are created and its
+	    animations are there, so you don't need to test their counts.
 
-	    When the file is loaded again (wgf_asset_reload), the tree is made again in place:
-	    - A node's actor is kept, found by its name under its parent's actor, and moved.
-	    - Its mesh keeps the same handle, with the new triangles.
+	    When the file is loaded again (wgf_asset_reload), the tree is created again in place:
+	    - A node's actor is retained, found by its name under its parent's actor, and moved.
+	    - Its mesh retains the same handle, with the new triangles.
 	    - A node the file no longer has is gone, with its actor and every actor under it.
-	    - A new node is made.
-	    - The file's lights are made again.
+	    - A new node is created.
+	    - The file's lights are created again.
 	    - An animation playing goes on at its time, in the clip of the same name, whatever its
 	      number in the file is now. It stops if the file no longer has a clip of that name
 	      (logged). A layer does the same, and stops too if the file no longer has its bone.
-	    - The same when the file a model takes its clips from (wgf_model_set_animations) loads
+	    - The same when the file a model reads its clips from (wgf_model_set_animations) loads
 	      again: the model goes on in the clips of their names.
 
 	    set_mesh returns false if:
@@ -61,7 +61,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_set_mesh(this, mesh);
 
 	/**
-	    Sets or gets the model's mesh. 0 means none, and nothing is drawn.
+	    Sets or gets the model's mesh. 0 means none, and the model isn't drawn.
 
 	    See Model.setMesh for the rest.
 	**/
@@ -73,7 +73,7 @@ import wgf.impl.Raw;
 
 	    Alpha below 255 makes the model see-through, blended back to front.
 
-	    A glTF file's root draws nothing itself, and stands for its file. Its tint multiplies its
+	    A glTF file's root doesn't draw anything itself, and stands for its file. Its tint multiplies its
 	    nodes' own, so one call tints the whole file: an enemy in red, or a hit's flash.
 	**/
 	public inline function setTint(color:Int):Bool
@@ -120,7 +120,7 @@ import wgf.impl.Raw;
 
 	    - `slot` is 0..31. A `slot` of -1 sets every slot.
 	    - A `material` of 0 goes back to the mesh's.
-	    - The model holds its own reference. Its materials stay when the mesh changes.
+	    - The model retains its own reference. Its materials stay when the mesh changes.
 
 	    set_material returns false for a slot out of range, or a handle that isn't a material.
 
@@ -147,7 +147,7 @@ import wgf.impl.Raw;
 	    - Receiving (default: on): shadows darken the model.
 
 	    Each setting is the model's own. In a glTF file's tree, each node's model has its own
-	    setting. A hidden model casts nothing, and its see-through parts never cast.
+	    setting. A hidden model doesn't cast anything, and its see-through parts never cast.
 	**/
 	public inline function setShadowCasting(casting:Bool):Bool
 		return Raw.wgf_model_set_shadow_casting(this, casting);
@@ -183,7 +183,7 @@ import wgf.impl.Raw;
 	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
 
 	    An animation moves the actors of the file's tree. Each joint of a skin is one of those
-	    actors, and an actor put under a joint moves with it. That poses the skinned parts its skins
+	    actors, and an actor placed under a joint moves with it. That poses the skinned parts its skins
 	    place, on the GPU, with up to 4 joints a vertex.
 
 	    A clip's translation, rotation, and scale channels play as the file has them: linear (a
@@ -211,8 +211,8 @@ import wgf.impl.Raw;
 	                       hasn't
 	      get_animation    the animation played (or stopped at, or paused in); -1 for none
 	      weight           how much of the pose is the played animation's: 0 as its crossfade
-	                       begins, to 1 when it is through. 1 with no crossfade, 0 with no
-	                       animation
+	                       begins, to 1 when it is through. 1 without a crossfade, 0 without
+	                       an animation
 	      pause, resume    pause works only from PLAYING, and resume only from PAUSED. The
 	                       animation is held where it was, its crossfade too
 	      stop             goes to STOPPED from any state, at time 0, showing the clip's first
@@ -415,10 +415,10 @@ import wgf.impl.Raw;
 	    found again by name). A crossfade running in `from` ends at its clip.
 
 	    Use it for a part of a character put on while the others play, so it doesn't start its clip
-	    again. For example, a part model swapped in, with each part given the same clips
+	    again. For example, a part model swapped in, with each part assigned the same clips
 	    (wgf_model_set_animations).
 
-	    Returns false if `model` isn't a file's root, if `from` has no animation, or if `model`
+	    Returns false if `model` isn't a file's root, if `from` doesn't have an animation, or if `model`
 	    hasn't `from`'s clips.
 	**/
 	public inline function syncAnimation(from:Actor):Bool
@@ -430,7 +430,7 @@ import wgf.impl.Raw;
 	    A file's joints are actors, so `name` can be a bone such as "Hand.R" or "Head". A sword
 	    parented to the hand (wgf_actor_set_parent) follows it through every clip.
 
-	    Returns 0 if there is no such node, or if `model` isn't a file's root.
+	    Returns 0 if there isn't a node named `name`, or if `model` isn't a file's root.
 	**/
 	public inline function findNode(name:String):Actor
 		return Raw.wgf_model_find_node(this, name);
@@ -444,7 +444,7 @@ import wgf.impl.Raw;
 
 	    - A `clips` of 0 goes back to the model's own animations.
 	    - What was playing stops.
-	    - Each part of a character given the same clips, and played the same way, moves as one.
+	    - Each part of a character assigned the same clips, and played the same way, moves as one.
 
 	    set_animations returns false if `model` isn't a file's root, or if `clips` isn't a mesh.
 	**/
@@ -465,7 +465,7 @@ import wgf.impl.Raw;
 	    Each mesh's box is placed as the model is now, in the tree's root's space. Use it to place
 	    a glTF file's tree on the ground, or to frame it in a camera.
 
-	    Returns 0, 0, 0 for both if no model there has a READY mesh.
+	    Returns 0, 0, 0 for both if there isn't a model there with a READY mesh.
 	**/
 	public inline function getBoundsMin(?into:wgf.Vec3):wgf.Vec3
 		return Raw.wgf_model_get_bounds_min(this, into);

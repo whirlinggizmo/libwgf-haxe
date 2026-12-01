@@ -11,9 +11,9 @@ import wgf.impl.Raw;
     - The file is found by the asset layer (fetched on the web), then read and decoded on a
       worker thread.
     - It is uploaded during the runtime's update at the start of a frame.
-    - Creating the same path again gives the same texture, with one more reference.
+    - Creating the same path again returns the same texture, with one more reference.
 
-    While a texture is PENDING it draws nothing. Once it has FAILED (logged once, naming the
+    While a texture is PENDING it doesn't draw anything. Once it has FAILED (logged once, naming the
     file), it draws a magenta and black checker in its place, which is hard to miss.
 
     A handle of kind wgf_texture_t (libwgf/gfx/include/wgf_texture.h): 0 is none.
@@ -31,20 +31,20 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 	    Creates a texture from an image file: PNG, JPEG, BMP, TGA, or GIF (its first frame), or a
 	    compressed one.
 
-	    "name.ktx" names a texture compressed for GPUs. tools/compress_textures.py writes these
-	    beside name.png.
+	    "name.ktx" names a texture compressed for GPUs. libwgf's compress_textures.py tool writes these
+	    beside name.png (https://github.com/whirlinggizmo/libwgf/blob/main/tools/compress_textures.py).
 	    - The first of these that this GPU can sample is loaded: name.bc7.ktx (desktops),
 	      name.astc.ktx (phones), then name.etc2.ktx (older phones).
-	    - It is loaded as it is, with no decoding, in a quarter of the memory.
-	    - If the GPU can sample none, or the file is missing or can't be used (warned), name.png
+	    - It is loaded as it is, without decoding, in a quarter of the memory.
+	    - If the GPU can't sample any, or the file is missing or can't be used (warned), name.png
 	      is loaded instead.
-	    - A texture made before the window opens has no GPU to ask, so it loads name.png.
-	    - A variant named outright (name.bc7.ktx) is loaded or FAILED, with no PNG in its place.
+	    - A texture created before the window opens doesn't have a GPU to query, so it loads name.png.
+	    - A variant named outright (name.bc7.ktx) is loaded or FAILED, without a PNG in its place.
 
-	    wgf_resource_get_path gives the file it read.
+	    wgf_resource_get_path returns the file it read.
 
-	    Returns 0 only if there is no room for another texture. A path or file that can't be
-	    loaded gives a texture that FAILED.
+	    Returns 0 only if there isn't room for another texture. A path or file that can't be
+	    loaded returns a texture that FAILED.
 	**/
 	public static inline function create(path:String):Texture
 		return Raw.wgf_texture_create(path);
@@ -57,8 +57,8 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 	    - You then use it as any texture: drawn (wgf_draw_texture), on a sprite, or on a material.
 	    - It has the screen's pixel format and samples (wgf_window_get_msaa_samples), and a depth buffer of
 	      its own, so whatever draws to the screen draws into it.
-	    - It has no mipmaps.
-	    - It is made from numbers: READY at once, with no path.
+	    - It doesn't have mipmaps.
+	    - It is created from numbers: READY at once, without a path.
 	    - What was drawn into it is gone when the web's GPU context is lost
 	      (wgf_render_is_context_lost). It comes back blank.
 
@@ -72,8 +72,8 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 	    Creates a texture in code, `width` by `height` pixels of RGBA, transparent black until
 	    written.
 
-	    Use it for a minimap, fog of war, or a picture the program works out. It is made from
-	    numbers: READY at once, with no path, and no mipmaps.
+	    Use it for a minimap, fog of war, or a picture the application works out. It is created from
+	    numbers: READY at once, without a path or mipmaps.
 
 	    Returns 0 for a size of 0 or less or over 16384, or before gfx runs (logged).
 	**/
@@ -81,18 +81,18 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_texture_create_blank(width, height);
 
 	/**
-	    Writes every pixel of a texture made blank, copied from `data`.
+	    Writes every pixel of a texture created blank, copied from `data`.
 
 	    - `data` is RGBA, 8 bits each, rows from the top: width x height x 4 bytes.
 	    - The pixels are seen from the next frame drawn.
-	    - A texture takes one write a frame, as the GPU takes one. A second write in a frame is
+	    - A texture accepts one write a frame, as the GPU accepts one. A second write in a frame is
 	      refused.
-	    - On the web, the last write is also kept, a copy the texture's size. The texture then
+	    - On the web, the last write is also retained, a copy the texture's size. The texture then
 	      comes back as it was when the GPU's context does (wgf_render.h).
-	    - The frame the context comes back in takes no other write.
-	    - While the context is lost, every write is kept and taken.
+	    - The frame the context comes back in doesn't accept another write.
+	    - While the context is lost, every write is retained and accepted.
 
-	    Returns false for a texture not made blank, a `size` that isn't the texture's, a NULL
+	    Returns false for a texture not created blank, a `size` that isn't the texture's, a NULL
 	    `data`, or a second write in a frame.
 	**/
 	public inline function write(data:haxe.io.Bytes):Bool
@@ -105,15 +105,15 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 
 	    - It is drawn by 2D drawing (wgf_draw.h), sprites in 2D and 3D, and the UI (an image, an
 	      icon, a tile, a skin, the style's art). Elsewhere (a material, an emitter, a sprite
-	      batch, a document, a render target, a read back) it is refused or draws nothing (logged
-	      once).
-	    - It is made from numbers: READY at once, with no path. Its size is its region's.
+	      batch, a document, a render target, a read back) it is refused or doesn't draw anything
+	      (logged once).
+	    - It is created from numbers: READY at once, without a path. Its size is its region's.
 	    - It draws as its texture does: nothing while that is PENDING, the placeholder once it has
 	      FAILED, and that texture's pixels after it loads again (wgf_asset_reload).
-	    - It samples clamped to its region, with its texture's filter when made. A region
-	      repeated or mirrored would show its neighbours, so a view takes no other wrap.
+	    - It samples clamped to its region, with its texture's filter when created. A region
+	      repeated or mirrored would show its neighbours, so a view doesn't accept another wrap.
 	    - A view of a view is a view of that view's texture, within that view's region.
-	    - It holds a reference to its texture, dropped when it is released.
+	    - It retains a reference to its texture, dropped when it is released.
 
 	    Returns 0 for a handle that isn't a texture, or a region that is empty or over 16384, or
 	    outside the texture (once that is READY, or within a view's region) (logged).
@@ -187,10 +187,10 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 	/**
 	    Creates a read of `texture`.
 
-	    `texture` may be a render target, a texture made in code, or one loaded from a file (its
-	    largest level is read). The read holds a reference to the texture until it is read.
+	    `texture` may be a render target, a texture created in code, or one loaded from a file (its
+	    largest level is read). The read retains a reference to the texture until it is read.
 
-	    Returns 0 for a handle that isn't a texture, or if there is no room for another read
+	    Returns 0 for a handle that isn't a texture, or if there isn't room for another read
 	    (logged).
 	**/
 	public inline function read():TextureRead
@@ -201,9 +201,9 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 	    are now.
 
 	    - The pixels are seen from the next frame drawn.
-	    - The texture has no mipmaps.
+	    - The texture doesn't have mipmaps.
 	    - You can write it again with wgf_texture_write or wgf_texture_write_image. You can't in
-	      the frame it is made, because this is that frame's one write.
+	      the frame it is created, because this is that frame's one write.
 
 	    Returns 0 for an image that isn't READY, or before gfx runs (logged).
 	**/
@@ -211,9 +211,9 @@ abstract Texture(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_texture_create_from_image(image);
 
 	/**
-	    Writes a texture made in code whole with the image's pixels, as wgf_texture_write does.
+	    Writes a texture created in code whole with the image's pixels, as wgf_texture_write does.
 
-	    Returns false for a texture not made in code, an image that isn't READY or isn't the
+	    Returns false for a texture not created in code, an image that isn't READY or isn't the
 	    texture's size, or a second write in a frame.
 	**/
 	public inline function writeImage(image:Image):Bool

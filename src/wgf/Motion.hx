@@ -51,14 +51,14 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the damping: the part of its velocity the actor loses each second
-	    (default: 0). 0 loses none and 1 loses all of it. It is clamped to 0 to 1.
+	    (default: 0). 0 doesn't lose any and 1 loses all of it. It is clamped to 0 to 1.
 	**/
 	public inline function setDamping(damping:Float):Bool
 		return Raw.wgf_motion_set_damping(this, damping);
 
 	/**
 	    Sets or gets the damping: the part of its velocity the actor loses each second
-	    (default: 0). 0 loses none and 1 loses all of it. It is clamped to 0 to 1.
+	    (default: 0). 0 doesn't lose any and 1 loses all of it. It is clamped to 0 to 1.
 	**/
 	public inline function getDamping():Float
 		return Raw.wgf_motion_get_damping(this);

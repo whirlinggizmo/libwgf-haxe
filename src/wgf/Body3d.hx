@@ -6,16 +6,16 @@ import wgf.impl.Raw;
 /**
     Contacts and sensors raise world events (wgf_world.h).
 
-    A contact is told for two solid bodies that begin to touch, one of them moving: dynamic,
+    A contact is reported for two solid bodies that begin to touch, one of them moving: dynamic,
     kinematic, or a character.
-    - CONTACT_BEGIN is told to each, with the other's layer.
-    - CONTACT_END is told when they stop touching, or one is destroyed.
+    - CONTACT_BEGIN is reported to each, with the other's layer.
+    - CONTACT_END is reported when they stop touching, or one is destroyed.
     - A behavior hears it as onContactBegin.
 
-    A sensor tells of overlaps, as a collider does (wgf_collider.h).
-    - TRIGGER_ENTER is told when a moving body it may meet begins to overlap it.
-    - TRIGGER_EXIT is told when it stops overlapping, or is destroyed.
-    - Each is told to both, with the other's layer.
+    A sensor reports overlaps, as a collider does (wgf_collider.h).
+    - TRIGGER_ENTER is reported when a moving body it may meet begins to overlap it.
+    - TRIGGER_EXIT is reported when it stops overlapping, or is destroyed.
+    - Each is reported to both, with the other's layer.
     - A behavior hears it as onTriggerEnter.
 
     Body3d's calls, on a Actor: `var x:Body3d = handle` provides them, and a Body3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
@@ -36,14 +36,14 @@ import wgf.impl.Raw;
 	    - friction 0.5, no bounce, and damping of 0.05
 	    - layer 1, and a mask of every layer
 
-	    Friction, bounce, and damping take effect at once, and the body's motion is kept. A car's
+	    Friction, bounce, and damping take effect at once, and the body's motion is preserved. A car's
 	    drag on grass can be set as it goes. Its other settings take effect at the next tick, when
-	    the world's body is made again from them, at rest. Set them together, before the first
+	    the world's body is created again from them, at rest. Set them together, before the first
 	    tick, as a scene does.
 
 	    The actor's transform is the body's:
 	    - Each tick, the actor is set to where the world moved a dynamic body.
-	    - A transform your game sets puts the body there. A static or dynamic body jumps there. A
+	    - A transform your game sets places the body there. A static or dynamic body jumps there. A
 	      kinematic body is moved there over the tick, pushing the bodies it meets.
 
 	    A box's, sphere's, or capsule's size isn't scaled with its actor. A convex or mesh shape is
@@ -69,14 +69,14 @@ import wgf.impl.Raw;
 	    - friction 0.5, no bounce, and damping of 0.05
 	    - layer 1, and a mask of every layer
 
-	    Friction, bounce, and damping take effect at once, and the body's motion is kept. A car's
+	    Friction, bounce, and damping take effect at once, and the body's motion is preserved. A car's
 	    drag on grass can be set as it goes. Its other settings take effect at the next tick, when
-	    the world's body is made again from them, at rest. Set them together, before the first
+	    the world's body is created again from them, at rest. Set them together, before the first
 	    tick, as a scene does.
 
 	    The actor's transform is the body's:
 	    - Each tick, the actor is set to where the world moved a dynamic body.
-	    - A transform your game sets puts the body there. A static or dynamic body jumps there. A
+	    - A transform your game sets places the body there. A static or dynamic body jumps there. A
 	      kinematic body is moved there over the tick, pushing the bodies it meets.
 
 	    A box's, sphere's, or capsule's size isn't scaled with its actor. A convex or mesh shape is
@@ -94,9 +94,9 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets the body's shape, centered on the actor (default: a box of 1 by 1 by 1).
 
-	    - `x`, `y`, `z` mean what the shape says (see wgf_body3d_shape_t). Each is at least 0.01.
-	    - CONVEX and MESH take no size. Their models' meshes are read when the body is made, and
-	      a model not yet loaded is left out.
+	    - `x`, `y`, `z` mean what the shape specifies (see wgf_body3d_shape_t). Each is at least 0.01.
+	    - CONVEX and MESH don't accept a size. Their models' meshes are read when the body is created,
+	      and a model not yet loaded is left out.
 	    - A mesh can only be static. On another type it is its convex hull.
 
 	    get_size returns `x`, `y`, `z` as set.
@@ -224,7 +224,7 @@ import wgf.impl.Raw;
 	    Sets or gets the body's layer and mask: what it meets (defaults: layer 1, mask every layer).
 
 	    Two bodies meet when either one's mask has a bit of the other's layer, as two colliders do
-	    (wgf_collider.h). Meeting means they collide, or a sensor tells of the other.
+	    (wgf_collider.h). Meeting means they collide, or a sensor reports the other.
 
 	    - Each is 15 bits (1 to 0x7FFF).
 	    - Put the mask on the body that cares: a bullet whose mask has the enemies' layer meets
@@ -267,8 +267,8 @@ import wgf.impl.Raw;
 	    - The spin is in radians a second about each axis.
 	    - add_impulse pushes it through its center, in kilogram units a second.
 
-	    A body not yet made in the world (before its first tick) reads 0, and takes them when it
-	    is made.
+	    A body not yet created in the world (before its first tick) reads 0, and receives them when it
+	    is created.
 	**/
 	public inline function setVelocity(x:Float, y:Float, z:Float):Bool
 		return Raw.wgf_body3d_set_velocity(this, x, y, z);
@@ -309,8 +309,8 @@ import wgf.impl.Raw;
 	    Returns whether a dynamic body is asleep: the world stopped simulating it because it has
 	    been still for about half a second. A touch, a push, or a new position or velocity wakes it.
 
-	    Use it to ask whether things have settled, in place of testing each velocity. Returns false
-	    for a body not yet made in the world, and for a static, kinematic, or character body.
+	    Use it to determine whether things have settled, in place of testing each velocity. Returns false
+	    for a body not yet created in the world, and for a static, kinematic, or character body.
 	**/
 	public inline function isSleeping():Bool
 		return Raw.wgf_body3d_is_sleeping(this);
@@ -321,7 +321,7 @@ import wgf.impl.Raw;
 	    A character (Jolt's CharacterVirtual) is moved by its velocity each tick. Use it for a
 	    player, or an enemy that walks.
 	    - It slides along walls and slopes.
-	    - It climbs steps up to its step height, and is kept on the floor going down them.
+	    - It climbs steps up to its step height, and remains on the floor going down them.
 	    - It pushes dynamic bodies.
 	    - It stands on ground no steeper than its max slope.
 
@@ -329,7 +329,7 @@ import wgf.impl.Raw;
 	    world's gravity whenever it isn't standing, and is 0 on the ground. A jump sets it upward
 	    once.
 
-	    Its turn is its actor's. A transform your game sets puts it there. Rays, sensors, and
+	    Its turn is its actor's. A transform your game sets places it there. Rays, sensors, and
 	    queries find it as a body of its shape. A capsule is its usual shape, with its center at the
 	    actor.
 	**/

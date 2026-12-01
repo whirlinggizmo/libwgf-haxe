@@ -29,14 +29,14 @@ import wgf.impl.Raw;
 	      doesn't have, or one that isn't a number.
 
 	    A value starting with '@' refers to another actor. The actor is found once, when the value
-	    is set, and again when all of a scene's actors are made. It is then kept, so
+	    is set, and again when all of a scene's actors are created. It is then stored, so
 	    get_param_actor returns it without a search.
 	    - "@start_gate" is the one actor with that name on this actor's stage (wgf_stage2d_find).
 	    - "@car/wheel_rl" is a path from that actor (wgf_actor_find).
 	    - "@./flame" is a path from this actor, and "@../gun" a path from its parent.
 
-	    get_param_actor returns 0 for a parameter that isn't a reference, a reference that found no
-	    actor, or an actor since destroyed.
+	    get_param_actor returns 0 for a parameter that isn't a reference, a reference that didn't find
+	    an actor, or an actor since destroyed.
 	**/
 	public inline function setParam(behavior:Int, key:String, value:String):Bool
 		return Raw.wgf_behavior_set_param(this, behavior, key, value);

@@ -7,11 +7,11 @@ import wgf.impl.Raw;
     A text actor: a string drawn in a font.
 
     - On a 2D stage it is flat on the screen.
-    - On a 3D stage it is a block in the world, facing as it is told (wgf_text_set_facing).
+    - On a 3D stage it is a block in the world, facing as it is set (wgf_text_set_facing).
       It is depth tested, and sorted with the other see-through drawing.
     - Its actor's position is where its block of lines sits, by its alignment. The actor
       turns and scales it like any other.
-    - It holds a reference to its font (0: the default font).
+    - It retains a reference to its font (0: the default font).
 
     Text is an actor (wgf_actor.h): place, parent, and destroy it with the actor calls.
 
@@ -23,9 +23,9 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Creates a text actor in `font` (0: the default font), with no string yet.
+	    Creates a text actor in `font` (0: the default font), without a string yet.
 
-	    Returns 0 if `font` isn't a font, or if there is no room for another actor.
+	    Returns 0 if `font` isn't a font, or if there isn't room for another actor.
 	**/
 	public static inline function create(font:Font):Text
 		return ((Raw.wgf_text_create(font) : Actor) : Text);
@@ -98,8 +98,8 @@ import wgf.impl.Raw;
 	    Sets or gets the width the text's lines wrap to, in stage units (default: 0).
 
 	    - Lines wrap at spaces and tabs to fit `width`.
-	    - A word wider than `width` keeps a line to itself.
-	    - 0 wraps nothing.
+	    - A word wider than `width` occupies a line of its own.
+	    - 0 doesn't wrap anything.
 	    - Newlines always break a line.
 	    - For its alignment, a wrapped block is `width` wide, or as wide as its widest line where
 	      a word is wider.
@@ -180,7 +180,7 @@ import wgf.impl.Raw;
 	    - up, lying flat;
 	    - the way its actor is turned.
 
-	    Text on a 2D stage is flat on the screen whatever this says. The setter returns false if
+	    Text on a 2D stage is flat on the screen whatever this specifies. The setter returns false if
 	    `facing` isn't a facing.
 	**/
 	public inline function setFacing(facing:SpriteFacing):Bool

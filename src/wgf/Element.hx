@@ -34,8 +34,8 @@ abstract Element(Int) from Int to Int to wgf.Handle {
 	/**
 	    Sets or gets an element's content, as plain text or as RML.
 
-	    - set_text shows `text` as it is, with no markup.
-	    - set_rml parses `rml` and makes its elements.
+	    - set_text shows `text` as it is, without markup.
+	    - set_rml parses `rml` and creates its elements.
 	    - get_text returns the text of every element inside it, in order.
 	    - get_rml returns its content as RML.
 
@@ -110,14 +110,14 @@ abstract Element(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_element_remove_attribute(this, name);
 
 	/**
-	    Adds a class (`on`) or takes it off, as RCSS's selectors see it. has_class returns whether it
+	    Adds a class (`on`) or removes it, as RCSS's selectors observe it. has_class returns whether it
 	    is on. Returns false for a handle that isn't an element, or no name.
 	**/
 	public inline function setClass(name:String, on:Bool):Bool
 		return Raw.wgf_element_set_class(this, name, on);
 
 	/**
-	    Adds a class (`on`) or takes it off, as RCSS's selectors see it. has_class returns whether it
+	    Adds a class (`on`) or removes it, as RCSS's selectors observe it. has_class returns whether it
 	    is on. Returns false for a handle that isn't an element, or no name.
 	**/
 	public inline function hasClass(name:String):Bool
@@ -127,7 +127,7 @@ abstract Element(Int) from Int to Int to wgf.Handle {
 	    Sets or gets an RCSS property on the element itself, over its style sheets' value
 	    (`"color"`, `"#ffcc00"`).
 
-	    - A `value` of "" or NULL takes the element's own value off.
+	    - A `value` of "" or NULL removes the element's own value.
 	    - get_property returns the property's value as the element has it now, from wherever it
 	      comes, as RCSS text. It returns "" for a name that isn't a property.
 
@@ -156,8 +156,8 @@ abstract Element(Int) from Int to Int to wgf.Handle {
 	    - A tabset's number is its chosen tab, from 0 in its `<tabs>`' order. Set it as a whole
 	      number among them. A tab chosen by the player raises the tabset's CHANGE.
 
-	    Setting either raises no event. Returns false (and "", or 0) for a handle that isn't a form
-	    control or a tabset. set_value takes a form control only.
+	    Setting either doesn't raise an event. Returns false (and "", or 0) for a handle that isn't a
+	    form control or a tabset. set_value accepts a form control only.
 	**/
 	public inline function setValue(value:String):Bool
 		return Raw.wgf_element_set_value(this, value);
@@ -202,16 +202,16 @@ abstract Element(Int) from Int to Int to wgf.Handle {
 
 	/**
 	    Sets or gets whether a form control is disabled. A disabled control is drawn as RCSS's
-	    `:disabled` says, and takes no input or focus. Returns false for a handle that isn't a form
-	    control.
+	    `:disabled` specifies, and doesn't accept input or focus. Returns false for a handle that isn't a
+	    form control.
 	**/
 	public inline function setDisabled(disabled:Bool):Bool
 		return Raw.wgf_element_set_disabled(this, disabled);
 
 	/**
 	    Sets or gets whether a form control is disabled. A disabled control is drawn as RCSS's
-	    `:disabled` says, and takes no input or focus. Returns false for a handle that isn't a form
-	    control.
+	    `:disabled` specifies, and doesn't accept input or focus. Returns false for a handle that isn't a
+	    form control.
 	**/
 	public inline function isDisabled():Bool
 		return Raw.wgf_element_is_disabled(this);

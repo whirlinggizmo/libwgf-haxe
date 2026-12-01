@@ -5,7 +5,7 @@ package wgf;
     How a game's design resolution is fitted to the window or the screen.
 
     A game is written for a design resolution. Its logical coordinates stay the design's at any
-    window size and in fullscreen. That holds for drawing, 2D stages, the UI, the pointer and
+    window size and in fullscreen. That applies to drawing, 2D stages, the UI, the pointer and
     touches (mapped back into those coordinates), and an autopilot's mouse. It works the same
     on the desktop, in a resized browser window, and in fullscreen.
 
@@ -24,10 +24,11 @@ package wgf;
 
     wgf_presentation_set sets the mode and the design size.
     - Set it any time. It takes effect at the next frame.
-    - A program that never sets a mode links none of the fitting code.
-    - Natively, a window whose size the program didn't set (wgf_window_set_size) opens at the
+    - An application that never sets a mode doesn't link any of the fitting code.
+    - Natively, a window whose size the application didn't set (wgf_window_set_size) opens at the
       design size.
-    - It returns false for a size under 1 (except with NONE, which takes no size), or a mode
+    - It returns false for a size under 1 (except with NONE, which doesn't accept a size), or a
+      mode
       that isn't one.
 **/
 enum abstract PresentationMode(Int) from Int to Int {

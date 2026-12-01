@@ -32,7 +32,7 @@ class Audio {
 	/**
 	    Sets or gets whether every voice is held where it is, its state unchanged, until unpaused.
 
-	    Use it for a game's pause screen. Paused or not, voices are told to play, pause, and stop as
+	    Use it for a game's pause screen. Paused or not, voices accept play, pause, and stop as
 	    usual.
 	**/
 	public static inline function setPaused(paused:Bool):Void
@@ -48,11 +48,11 @@ class Audio {
 
 	/**
 	    Returns whether the browser is holding sound back until the page's first key, click, or
-	    touch. While it is, a voice told to play reads PLAYING, is silent, and its position stays.
+	    touch. While it is, a voice played reads PLAYING, is silent, and its position stays.
 
 	    Use it to show "click for sound" only while it is true. Returns false outside a browser,
-	    and after that first input. Before any sound is made it is what the browser says of the
-	    page's input, and true in a browser that doesn't say.
+	    and after that first input. Before any sound is made it is what the browser reports of the
+	    page's input, and true in a browser that doesn't report it.
 	**/
 	public static inline function isBlocked():Bool
 		return Raw.wgf_audio_is_blocked();
