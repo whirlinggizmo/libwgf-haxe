@@ -1,7 +1,7 @@
 import wgf.*;
 
 /**
-	The feature test: one program reaching every call of libwgf's public API through the
+	The feature test: one test reaching every call of libwgf's public API through the
 	binding, on every target (hxcpp natively, headless; JS under node on the headless host;
 	JS in a browser on the full host), every component in a scene with them. Each section
 	is a group of calls with what it can check where the answer is the same everywhere; a
@@ -200,7 +200,7 @@ class Main {
 		expect(Probe.getCount() >= 1 && Probe.getName(0) != "", "the probes listed");
 		expect(Probe.setText("feature.screen", "title") && Probe.getText("feature.screen") == "title"
 			&& Probe.getText("feature.answer") == "", "a text probe");
-		// the root is the program's directory, or "" (the working directory) where that can't be told
+		// the root is the application's directory, or "" (the working directory) where that can't be told
 		expect(Fs.setRoot(Fs.getRoot()), "the storage's root, set to itself");
 		tasks.push(Fs.mkdir("feature"));
 		tasks.push(Fs.list("feature"));
@@ -297,7 +297,7 @@ class Main {
 	}
 
 	static function assets():Void {
-		expect(Asset.setHost("../assets") && Asset.getHost() != "", "the asset host (beside the program)");
+		expect(Asset.setHost("../assets") && Asset.getHost() != "", "the asset host (beside the application)");
 		Log.message(LogLevel.INFO, "feature-test assets from " + Asset.getHost());
 		expect(Asset.enableReload() && Asset.isReloadEnabled(), "reload enabled");
 		expect(Scene.enableReload() && Scene.isReloadEnabled(), "scene reload enabled");
@@ -320,7 +320,7 @@ class Main {
 		group = Asset.groupCreate();
 		expect(Asset.groupAdd(group, Asset.ensure("sounds/click_004.ogg", null, 0)), "a group");
 		ping = Asset.pingHost("../assets", 1000);
-		final request = Asset.fetchNext(); // nothing is fetched natively by a program that didn't ask
+		final request = Asset.fetchNext(); // nothing is fetched natively by an application that didn't ask
 		Asset.fetchGetUrl(request);
 		Asset.fetchGetDest(request);
 		Asset.fetchIsPing(request);
@@ -528,7 +528,7 @@ class Main {
 			Mesh.createCone(1, 2, 12), Mesh.createCapsule(0.5, 2, 8, 12), Mesh.createTorus(1, 0.25, 12, 8)])
 			expect(!mesh.isNone() && mesh.getMaterialCount() == 1 && Resource.release(mesh), "a generated shape");
 		final strip = Mesh.createTriangles([0.0, 0, 0, 0, 0, 1, 1, 0, 0], [], [], [0, 1, 2]);
-		expect(!strip.isNone() && strip.getMaterialCount() == 1 && Resource.release(strip), "the program's own triangles");
+		expect(!strip.isNone() && strip.getMaterialCount() == 1 && Resource.release(strip), "the application's own triangles");
 		final land = Mesh.createHeightmap([0.0, 1, 0, 0, 1, 0], 3, 2, 2, 4);
 		final corners = [for (_ in 0...24) 0.0];
 		expect(land.getVertexCount() == 6 && land.getPositions(corners) == 18 && near(corners[4], 2)
@@ -1343,7 +1343,7 @@ class Main {
 			expect(!Ui.imageButton("picture", tiles, 0, picture), "a disabled image button, its mask an image");
 			Ui.setDisabled(false);
 			expect(Ui.beginGroup("group", "Group") && Ui.separator() && Ui.image(tiles, 16, 16) && Ui.custom("room", 20, 10)
-				&& Ui.endGroup(), "a group of a separator, an image, and a room of the program's");
+				&& Ui.endGroup(), "a group of a separator, an image, and a room of the application's");
 			expect(Ui.tabs("tabs", "One\nTwo", 1) == 1 && Ui.choice("choice", "A\nB\nC", 2) == 2 && Ui.combo("combo", "X\nY", 0) == 0,
 				"tabs, a choice, and a combo, untouched");
 			expect(near(Ui.number("number", 0.5, 0, 1, 0.1), 0.5), "a number, untouched");

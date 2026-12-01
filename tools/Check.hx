@@ -43,10 +43,10 @@ class Check {
 
 	/** The autopilot a project is checked by, where it isn't autopilot/playthrough.autopilot or, without one, smoke.autopilot. **/
 	static final PLAYTHROUGHS = ['racer' => 'lap.autopilot'];
-	static inline final TAIL = 40;
+	static inline final TAIL = 40; // lines of a failure's output shown
 	static inline final NOTICES = 'libwgf-THIRD_PARTY_NOTICES.md';
-	/** The program a -debug build writes: hxcpp names it Main-debug. **/
-	static final PROGRAM = Sys.systemName() == 'Windows' ? 'Main-debug.exe' : 'Main-debug'; // lines of a failure's output shown
+	/** The executable a -debug build writes: hxcpp names it Main-debug. **/
+	static final PROGRAM = Sys.systemName() == 'Windows' ? 'Main-debug.exe' : 'Main-debug';
 
 	final root:String;
 	final work:String;
@@ -81,7 +81,7 @@ class Check {
 		return true;
 	}
 
-	/** The verdict on the program's last line holding `mark` (PASS, FAIL ...), or null. **/
+	/** The verdict on the test's last line holding `mark` (PASS, FAIL ...), or null. **/
 	static function verdict(output:String, mark:String):Null<String> {
 		var found = null;
 		for (line in output.split('\n')) {
@@ -130,7 +130,7 @@ class Check {
 
 	// ---- builds ----
 
-	/** Build the program whose Main is in `source`, with the binding on the class path. **/
+	/** Build the test whose Main is in `source`, with the binding on the class path. **/
 	function compile(source:String, target:Array<String>, defines:Array<String>, ?extra:Array<String>) {
 		final args = ['-cp', Path.join([root, 'src']), '-cp', source, '--macro', 'wgf.macro.Defines.register()', '--main', 'Main', '-debug'];
 		for (a in target)
@@ -145,7 +145,7 @@ class Check {
 		return Tool.run('haxe', args, root);
 	}
 
-	/** Removes the program a build in `dir` wrote before, so a build that writes none fails, never runs an old one. **/
+	/** Removes the executable a build in `dir` wrote before, so a build that writes none fails, never runs an old one. **/
 	static function removeProgram(dir:String):Void {
 		final path = Path.join([dir, PROGRAM]);
 		if (FileSystem.exists(path))
@@ -414,7 +414,7 @@ class Check {
 		if (home == null || home == '')
 			throw new ToolError('check: WGF_HOME names the libwgf to check against: an unpacked release of libwgf, or a libwgf checkout\'s dist/');
 		final full = FileSystem.fullPath(Tool.userPath(home));
-		// the builds, the games' tools, and the programs they start all read it
+		// the builds, the games' tools, and the applications they start all read it
 		Sys.putEnv('WGF_HOME', full);
 		final check = new Check(Gen.root(), full, hxcpp == null ? null : Tool.userPath(hxcpp));
 		final why = check.setUpRepo();

@@ -4,7 +4,7 @@ import wgf.*;
 	A game made for landscape that pauses the right way, in Haxe.
 
 	Pausing: a thing is paused; the game is suspended. `Loop.setSuspended(true)` stops the whole game:
-	- The program's tick isn't called; frames still run and draw, so the pause menu works.
+	- The application's tick isn't called; frames still run and draw, so the pause menu works.
 	- The robot's animation and the sparks hold where they are, and so does the music.
 	- What the menu needs runs on, because it is set not suspendable: its stage (a spinner, turned by
 	  its motion component), its fade (a number's tween), and its click (a sound's plays).

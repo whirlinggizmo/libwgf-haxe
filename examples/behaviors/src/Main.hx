@@ -5,7 +5,7 @@ import wgf.*;
 
 	Components are data the ecs runs in C: motion moves an actor, bounds wrap it around the
 	screen, a lifetime ends it, and a collider finds what it overlaps. Behaviors are this
-	program's classes, one per kind of actor, extending `wgf.Behavior`. They only set intent.
+	application's classes, one per kind of actor, extending `wgf.Behavior`. They only set intent.
 
 	- A spinning square in the middle (Spawner) launches a ball every 0.4 seconds, from its tick.
 	- A ball (Ball) flies by its motion, wraps at the edges, and lives 6 seconds. It bounces off

@@ -2,7 +2,7 @@ import wgf.*;
 import wgf.impl.BuiltVersion;
 
 /**
-	The binding's own test, the same program on both targets (JS against a headless wasm
+	The binding's own test, the same test on both targets (JS against a headless wasm
 	host under node or a page's host in a browser; hxcpp against a staged headless
 	archive): every way a value crosses -- handles, enums, numbers, bools, text both ways
 	(UTF-8, and null), a returned vector new and filled, arrays in and filled, a byte span
@@ -52,7 +52,7 @@ class Spinner extends Behavior {
 
 class Main {
 	static var failures = 0;
-	static var gameTicks = 0; // the program's own tick
+	static var gameTicks = 0; // the application's own tick
 	static var menu:Actor;
 	static var level:Actor;
 	static var suspendedAt = 0;
@@ -136,7 +136,7 @@ class Main {
 		b.setPosition(13, 11, 12); // within a's reach
 		Behavior.register("Doomer", Doomer.new);
 		// the game suspended: behaviors on an actor that isn't suspendable tick on, the rest and the
-		// program's own tick wait
+		// application's own tick wait
 		Behavior.register("Spinner", Spinner.new);
 		menu = Actor.create();
 		menu.setParent(world);
@@ -226,7 +226,7 @@ class Main {
 		} else if (suspendedAt > 0 && !suspendDone && (Behavior.get(menu, Spinner).ticks >= menuAt + 3 || frames > suspendedAt + 300)) {
 			expect(Behavior.get(menu, Spinner).ticks >= menuAt + 3, "suspended: a behavior on an actor that isn't suspendable ticks");
 			expect(Behavior.get(level, Spinner).ticks == levelAt, "suspended: one on a suspendable actor waits");
-			expect(gameTicks == gameAt, "suspended: the program's own tick waits");
+			expect(gameTicks == gameAt, "suspended: the application's own tick waits");
 			expect(Loop.isSuspendedNow() && Loop.isSuspended(), "suspended now");
 			Loop.setSuspended(false);
 			suspendDone = true;

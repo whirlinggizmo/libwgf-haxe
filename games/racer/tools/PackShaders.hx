@@ -13,7 +13,7 @@ using StringTools;
 	    haxe -cp tools --run PackShaders            pack them all again
 	    haxe -cp tools --run PackShaders --check    fail if a packed file is stale
 
-	wgf-pack-shader is a program in libwgf's staged tree, $WGF_HOME/bin/<os>-<cpu>/, with
+	wgf-pack-shader is a tool in libwgf's staged tree, $WGF_HOME/bin/<os>-<cpu>/, with
 	sokol-shdc beside it. The same source packs to the same bytes on every system.
 **/
 class PackShaders {

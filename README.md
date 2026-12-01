@@ -20,7 +20,7 @@ A build picks its variant there, `lib/<platform>/<variant>/`:
 libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
 
 A release build for the web (no `-debug`) is trimmed: the host and `wgf.js` keep only the
-calls the program makes, linked again from libwgf's release archive with link-time
+calls the application makes, linked again from libwgf's release archive with link-time
 optimization by libwgf's `$WGF_HOME/tools/trim_host.py`. Asteroids ships about 220 KB
 gzipped this way, where the full host and `wgf.js` are over 1 MB. The step needs the
 Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`, found through
@@ -28,9 +28,9 @@ Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`, found
 host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in `bin/wgf-trim/`
 and linked again only when the calls or libwgf change.
 
-Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the program, a copy of libwgf's
+Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the application, a copy of libwgf's
 `THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses ask
-that their notice go with every copy: ship it with the program.
+that their notice go with every copy: ship it with the application.
 
 ## The libwgf it targets
 
@@ -64,7 +64,7 @@ and a smoke autopilot file, from `template/`. Build files are named `<action>.<p
 and each includes `common.hxml`, which holds what they share. The files name no libwgf.
 Without `-debug`, a build is against libwgf's release variants: that is the one to ship.
 
-A program:
+An application:
 
 ```haxe
 import wgf.*;
@@ -94,10 +94,10 @@ class Main {
 ### Building by hand
 
 - **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full --macro wgf.macro.Stage.files()`.
-  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, `assets/`, and libwgf's notices. A
-  program's `web/` folder, when it has one, is its page and is copied in too. Without one,
+  `wgf.macro.Stage` copies the host and `wgf.js` beside the application, `assets/`, and libwgf's notices. A
+  application's `web/` folder, when it has one, is its page and is copied in too. Without one,
   `index.html` is written the first time. The page makes the host,
-  attaches the JS binding, and loads the program, which finds the binding at `globalThis.wgfJs`.
+  attaches the JS binding, and loads the application, which finds the binding at `globalThis.wgfJs`.
 - **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64`.
   The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC, or
   MinGW's with `-D mingw`). Add `-D wgf_headless` for a headless variant.
@@ -144,7 +144,7 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
   `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Stage`,
   and the web page it writes).
 - `project/Build.xml`: hxcpp's link of the staged archive.
-- `test/`: the binding's test, and `node.mjs`, which runs a program built for JS under node.
+- `test/`: the binding's test, and `node.mjs`, which runs an application built for JS under node.
 - `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
   the racer, and Wardens, the binding's showcase. Each builds with `haxe build.web.hxml` and
   `haxe build.native.hxml` (`-debug` for libwgf's debug variants). The racer's and Wardens'
@@ -158,5 +158,5 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
 ## License
 
 zlib ([LICENSE](LICENSE)), as libwgf is. haxelib.json says BSD, because haxelib's list of
-licenses has no zlib (helix's haxelibs do the same); LICENSE is what applies. A program built with libwgf ships libwgf's
+licenses has no zlib (helix's haxelibs do the same); LICENSE is what applies. An application built with libwgf ships libwgf's
 `THIRD_PARTY_NOTICES.md`, which each build puts beside it as `libwgf-THIRD_PARTY_NOTICES.md`.

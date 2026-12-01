@@ -4,7 +4,7 @@ import wgf.*;
 	Hello, in Haxe: a window with 2D shapes, text, and input.
 
 	This is the C example `app-hello` and the JS example `hello`, written the Haxe way.
-	It shows the smallest whole program: set the window up, then hand libwgf an `init`
+	It shows the smallest whole application: set the window up, then hand libwgf an `init`
 	and a `frame` function.
 
 	- A marker follows the mouse.

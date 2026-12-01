@@ -2,7 +2,7 @@
 package wgf.impl;
 
 /**
-	Every exported call, and how often a program built with -D wgf_reach called it: what
+	Every exported call, and how often an application built with -D wgf_reach called it: what
 	the feature test checks reaches the whole API.
 **/
 class Reach {

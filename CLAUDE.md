@@ -21,4 +21,7 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
 - hxml files are `<action>.<platform>.hxml` (`build.web.hxml`, `build.native.hxml`). Each
   includes `common.hxml`, or `<action>.common.hxml` when an action's platforms share more.
 - Plain, short sentences in docs and comments.
+- "Application", never "program", for what is built on libwgf ("program" is a GPU program
+  only). Negate the verb, not a noun ("doesn't have", not "has no"). The precise verb for what
+  a call or tool does ("accepts", "returns", "requires"), not "takes", "gives", "needs".
 - Commits carry no attribution lines.

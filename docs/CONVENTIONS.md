@@ -11,7 +11,7 @@ The rule:
 - **Python is the fallback,** only where Haxe can't do the job. It is the common, mainstream
   language for tooling. A tool that falls back says why in its header.
 - **A few small tools only:** a generator, a check, a way to start a project. Never a build
-  tool: a Haxe program builds with `haxe build.<platform>.hxml`.
+  tool: a Haxe application builds with `haxe build.<platform>.hxml`.
 - **Every tool works on Windows, macOS, and Linux.** There are no shell scripts. Nothing is
   assumed beyond Haxe and what the build itself needs (hxcpp and its C++ toolchain, and node
   for the JS checks).
@@ -20,13 +20,13 @@ The rule covers the games' tools too (Rob, 2026-11-30): the racer's `GenTrack`, 
 `Drive`, and both games' `PackShaders` are Haxe, run from the game's folder with
 `haxe -cp tools --run <Tool>`. They were Python first. `GenTrack` and `GenKit` write the same
 bytes the Python wrote: `Py.hx` prints numbers and JSON as Python did. `PackShaders` runs
-libwgf's `wgf-pack-shader`, a program libwgf stages in `$WGF_HOME/bin/<os>-<cpu>/`: packing a
+libwgf's `wgf-pack-shader`, a tool libwgf stages in `$WGF_HOME/bin/<os>-<cpu>/`: packing a
 shader needs no Python either.
 
 Exceptions:
 
 - **libwgf's trim step, `trim_host.py`** (Rob, 2026-11-30). A release build for the web links
-  libwgf's host again with only the calls the program makes. That link needs Emscripten, and
+  libwgf's host again with only the calls the application makes. That link needs Emscripten, and
   emcc is itself Python (emsdk brings one on Windows), so wherever trimming can run, Python is
   there already. libwgf stages the step in Python, in `$WGF_HOME/tools/`, and keeps one copy of
   its link and trim logic. `wgf.macro.Stage` runs it, and without Emscripten (its exit code 3,
@@ -39,14 +39,14 @@ Exceptions:
 
 - **Paths:** build them with `haxe.io.Path.join`, never with a `/` in a string. A path written
   into an `.hxml` file uses `/`, which Haxe takes on every platform.
-- **Programs:** run them with `sys.io.Process` and an argument list (`tools/Tool.hx`'s `run`),
-  never through a shell. A built program gets `.exe` on Windows.
+- **Executables:** run them with `sys.io.Process` and an argument list (`tools/Tool.hx`'s `run`),
+  never through a shell. A built executable gets `.exe` on Windows.
 - **A path the user gives** is read against the user's folder (`Tool.userPath`): `haxelib run`
   starts a tool in the library's own folder.
 
 ## hxml files (Rob, 2026-11-30)
 
-A program's builds are `.hxml` files named `<action>.<platform>.hxml`. The platforms are
+An application's builds are `.hxml` files named `<action>.<platform>.hxml`. The platforms are
 `web` (JS, on libwgf's web host) and `native` (hxcpp). Today the one action is `build`:
 `build.web.hxml` and `build.native.hxml`.
 
@@ -70,6 +70,19 @@ The template, the examples, and the games all follow this, and `init` writes it.
 
 ## Writing
 
+These cover READMEs, docs, comments, and tool messages. The last three are libwgf's rules
+(Rob, 2026-12-01; its `docs/CONVENTIONS.md`, "Writing"), which its bindings follow.
+
 - Plain, short sentences in docs and comments.
+- **"Application", never "program",** for what a developer builds on libwgf and runs: a game,
+  an example, a benchmark, in any language. "Program" means only a GPU program (a shader's).
+  A test is a "test", and a tool a "tool".
+- **Negate the verb, not a noun:** "doesn't ask for anything", not "asks nothing"; "doesn't
+  need restoring", not "needs no restoring"; "doesn't have a desktop build", not "has no
+  desktop build".
+- **The precise verb for what a call or tool does,** not a general one used as if the API were
+  a person: "accepts a path", not "takes a path"; "returns 0", not "gives 0 back"; "requires
+  reload to be enabled", not "needs reload"; also refuses, expects, provides. A plain verb
+  stays where it is literal ("takes a second", "draws", "loads").
 - Call this a **binding**, never an add-on.
 - Commits carry no attribution lines.

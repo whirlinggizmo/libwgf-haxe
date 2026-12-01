@@ -2,7 +2,7 @@ package wgf.impl;
 
 /**
 	What Raw.js.hx needs besides libwgf's JS binding (the staged wgf.js), which does the
-	crossing into the wasm host for every JS program: Haxe's JS target never reaches the
+	crossing into the wasm host for every JS application: Haxe's JS target never reaches the
 	host itself. What is left is Haxe's own: finding the binding, a vector read into a Vec
 	through one kept array (by index, which no minifier can rename), Bytes to and from the
 	binding's Uint8Arrays, and handles made Ints again where the binding gives them back
@@ -16,8 +16,8 @@ class Host {
 		return attached == true;
 
 	/**
-		The JS binding as the program loads: the one the page (or node's runner) attached to
-		the host and left at globalThis.wgfJs before loading the program, so a call before
+		The JS binding as the application loads: the one the page (or node's runner) attached to
+		the host and left at globalThis.wgfJs before loading the application, so a call before
 		the run (a window's title) has it; otherwise a stand-in that says what went wrong at
 		any call.
 	**/

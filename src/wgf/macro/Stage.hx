@@ -11,27 +11,27 @@ using StringTools;
 #end
 
 /**
-	Puts what a program runs with beside it, once Haxe has written it: `haxe build.web.hxml` gives
+	Puts what an application runs with beside it, once Haxe has written it: `haxe build.web.hxml` gives
 	a folder that runs as it is.
 
-	    --macro wgf.macro.Stage.files()                assets/ copied beside the program
+	    --macro wgf.macro.Stage.files()                assets/ copied beside the application
 	    --macro wgf.macro.Stage.files("data", "page")  other folders as its assets/ and its page's
 
-	It copies libwgf's THIRD_PARTY_NOTICES.md beside the program as
-	libwgf-THIRD_PARTY_NOTICES.md: it credits the code libwgf vendors, and a program ships it.
+	It copies libwgf's THIRD_PARTY_NOTICES.md beside the application as
+	libwgf-THIRD_PARTY_NOTICES.md: it credits the code libwgf vendors, and an application ships it.
 	On the web it also copies the host (wgf-host.js and .wasm) from the build's variant
 	(`wgf_lib`, which wgf.macro.Defines finds in WGF_HOME), and libwgf's JS binding (js/wgf.js). The page is the
-	program's web/ folder, copied in, when it has one. Otherwise index.html is written the
-	first time, the binding's page for the program, and it is the program's own after that.
+	application's web/ folder, copied in, when it has one. Otherwise index.html is written the
+	first time, the binding's page for the application, and it is the application's own after that.
 	A file is copied only when it is new or changed.
 
 	A release build for the web (no -debug) is trimmed: the host and wgf.js keep only the calls
-	the program makes. Stage finds them in the program Haxe wrote (each `binding["wgf_..."]`
+	the application makes. Stage finds them in the application Haxe wrote (each `binding["wgf_..."]`
 	left after dead code elimination) and runs libwgf's trim step,
 	$WGF_HOME/tools/trim_host.py, which links the host again from libwgf's release archive
 	with link-time optimization. That needs the Emscripten libwgf is built with, and Python to
 	start it (emcc is Python too). Without them the build ships the full host and wgf.js, and
-	says so. The trimmed files are kept in bin/wgf-trim/ (beside the program's folder), and
+	says so. The trimmed files are kept in bin/wgf-trim/ (beside the application's folder), and
 	linked again only when the calls or libwgf change. `-D wgf_full_host` ships the full host
 	without trying.
 **/
@@ -61,7 +61,7 @@ class Stage {
 					Context.fatalError('libwgf: no $from: is WGF_HOME a staged libwgf with this web variant?', Context.currentPos());
 				copy(from, Path.join([dir, Path.withoutDirectory(from)]));
 			}
-			// the program's own page and what goes with it (web/), when it has one
+			// the application's own page and what goes with it (web/), when it has one
 			if (FileSystem.exists(page) && FileSystem.isDirectory(page))
 				copy(page, dir);
 			final index = Path.join([dir, "index.html"]);
@@ -73,7 +73,7 @@ class Stage {
 	}
 
 	/**
-		The release host and wgf.js trimmed to the program's calls: the folder they are in, or
+		The release host and wgf.js trimmed to the application's calls: the folder they are in, or
 		null (said as a warning) when the trim step can't run here.
 	**/
 	static function trim(program:String, home:String):Null<String> {

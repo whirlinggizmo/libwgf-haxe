@@ -351,7 +351,7 @@ class Gen {
 		files.push({
 			path: 'impl/Reach.hx',
 			text: '// $mark\npackage wgf.impl;\n\n'
-				+ '/**\n\tEvery exported call, and how often a program built with -D wgf_reach called it: what\n'
+				+ '/**\n\tEvery exported call, and how often an application built with -D wgf_reach called it: what\n'
 				+ '\tthe feature test checks reaches the whole API.\n**/\n'
 				+ 'class Reach {\n\tpublic static final NAMES:Array<String> = [\n'
 				+ [for (n in names) '\t\t"$n",\n'].join('')

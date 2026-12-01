@@ -12,7 +12,7 @@ A build uses the libwgf `WGF_HOME` names: an unpacked release of libwgf, or a li
 checkout's `dist/`. It stops when that isn't the libwgf the binding is made from. A build is
 against libwgf's release variant, or its debug one with `-debug`.
 
-Each build puts `assets/` beside the program, and `libwgf-THIRD_PARTY_NOTICES.md`, which
+Each build puts `assets/` beside the application, and `libwgf-THIRD_PARTY_NOTICES.md`, which
 credits the code libwgf contains: ship it with the game. The web build also puts libwgf's host
 and JS binding there (`wgf.macro.Stage`). `common.hxml` holds what both builds share, and each
 `build.<platform>.hxml` includes it.
@@ -22,7 +22,7 @@ and JS binding there (`wgf.macro.Stage`). `common.hxml` holds what both builds s
 coordinates, whatever the window's size.
 
 The web build writes `bin/web/index.html` the first time, the binding's page. To make the page
-the game's own, copy it into `web/`: from then on `web/` is copied beside the program instead.
+the game's own, copy it into `web/`: from then on `web/` is copied beside the application instead.
 `<body data-start="tap">` puts a tap to start over the game: its title, then "Tap to start"
 once loaded. That tap starts its sound, and grants a fullscreen asked for at start
 (`Window.requestFullscreen` before `Runtime.run`). The tap lands on that layer, not on the game.

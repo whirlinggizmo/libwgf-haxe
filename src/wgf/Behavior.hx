@@ -1,11 +1,11 @@
 package wgf;
 
 /**
-	A behavior: the program's code on an actor, a class extending this, registered by its
+	A behavior: the application's code on an actor, a class extending this, registered by its
 	name. An actor has any number of behaviors (C's wgf_actor_add_behavior, or a scene's
 	`behavior name=...` lines), several of one name too; the runtime makes one of these for
 	each as the ecs says it was added, tells it of its actor's triggers, runs its tick and
-	frame before the program's, and ends it when it is removed or its actor goes -- all from
+	frame before the application's, and ends it when it is removed or its actor goes -- all from
 	the ecs's events, taken each tick and frame (wgf.World.popEvents): nothing in C calls a
 	behavior.
 	```haxe
@@ -48,15 +48,15 @@ class Behavior {
 	/** On a screen, it left the top: `to` the screen now there (none for none). **/
 	public function onScreenExit(to:Actor):Void {}
 
-	/** Each tick, before the program's, with the tick's length in seconds. **/
+	/** Each tick, before the application's, with the tick's length in seconds. **/
 	public function onTick(dt:Float):Void {}
 
-	/** Each frame, before the program's, with the frame's length in seconds. **/
+	/** Each frame, before the application's, with the frame's length in seconds. **/
 	public function onFrame(dt:Float):Void {}
 
 	/**
 		Its actor started to overlap `other` (both have colliders), whose collider's layer
-		was `layer` as they met. Never told of an actor the program destroyed earlier in
+		was `layer` as they met. Never told of an actor the application destroyed earlier in
 		the same batch of events: both are alive when it runs.
 	**/
 	public function onTriggerEnter(other:Actor, layer:Int):Void {}

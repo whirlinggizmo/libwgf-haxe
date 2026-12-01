@@ -355,7 +355,7 @@ class Drive {
 		for (l in ats)
 			if (l.indexOf(' key ') >= 0 && (firstKey == null || frameOf(l) < firstKey))
 				firstKey = frameOf(l);
-		// the telemetry counts the program's frames from its first; the recording counts from
+		// the telemetry counts the application's frames from its first; the recording counts from
 		// where core's loads ended: the start's press, in both, puts one on the other
 		final shift = firstKey - pressedAt;
 		final passes = [for (p in passes) [p[0], p[1] + shift]]; // (rebased: the press lands on its own frame)

@@ -17,10 +17,10 @@ class Main {
 	}
 
 	static function init() {
-		Asset.setHost("assets"); // the game's files, beside its program everywhere
+		Asset.setHost("assets"); // the game's files, beside its application everywhere
 		Render.setClearColor(Color.make(12, 14, 22, 255));
 		world = Stage2d.create();
-		// an actor: a shape, which the ecs moves (its motion's spin); the program only sets its intent
+		// an actor: a shape, which the ecs moves (its motion's spin); the application only sets its intent
 		final shape = Shape2d.create();
 		shape.setPolygon([18.0, 0, -12, -10, -6, 0, -12, 10]);
 		shape.setOutline(2);

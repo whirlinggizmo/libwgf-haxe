@@ -1,9 +1,9 @@
-// Run a Haxe program built for the JS target under node, on a staged libwgf web host:
-//   node node.mjs <wgf-host.js> <wgf.js> <program.js> [<directory>=<path in the host> ...]
+// Run a Haxe application built for the JS target under node, on a staged libwgf web host:
+//   node node.mjs <wgf-host.js> <wgf.js> <application.js> [<directory>=<path in the host> ...]
 // The host is a web variant's ($WGF_HOME/lib/wasm32/<variant>/), the JS binding $WGF_HOME/js/wgf.js. The host is made
 // first and the JS binding attached to it, then left at globalThis.wgfJs, where the Haxe
 // binding finds it. Each directory given is copied into the host's own storage at its path
-// first (a headless host's files are the wasm's, so a program's ../assets is /assets).
+// first (a headless host's files are the wasm's, so an application's ../assets is /assets).
 // When LIBWGF_AUTOPILOT names an autopilot file, the host flies it, as a native build does.
 // The binding's check (tools/Check.hx) runs it.
 import { pathToFileURL } from 'node:url';
