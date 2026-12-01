@@ -11,7 +11,7 @@ using StringTools;
 #end
 
 /**
-	Puts what an application runs with beside it, once Haxe has written it: `haxe build.web.hxml` gives
+	Puts what an application runs with beside it, once Haxe has written it: `haxe build.web.hxml` produces
 	a folder that runs as it is.
 
 	    --macro wgf.macro.Stage.files()                assets/ copied beside the application
@@ -29,7 +29,7 @@ using StringTools;
 	the application makes. Stage finds them in the application Haxe wrote (each `binding["wgf_..."]`
 	left after dead code elimination) and runs libwgf's trim step,
 	$WGF_HOME/tools/trim_host.py, which links the host again from libwgf's release archive
-	with link-time optimization. That needs the Emscripten libwgf is built with, and Python to
+	with link-time optimization. That requires the Emscripten libwgf is built with, and Python to
 	start it (emcc is Python too). Without them the build ships the full host and wgf.js, and
 	says so. The trimmed files are kept in bin/wgf-trim/ (beside the application's folder), and
 	linked again only when the calls or libwgf change. `-D wgf_full_host` ships the full host

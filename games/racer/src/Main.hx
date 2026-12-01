@@ -13,7 +13,7 @@ import wgf.*;
 	The race starts on the throttle, not when loading ends: loading takes real time, which
 	differs between runs, and an autopilot's inputs are counted in frames, so a start the
 	player makes is one a recorded lap replays at the same point. The track streams in from
-	then on (Stream): the loading screen holds only what the grid needs, and nothing loads
+	then on (Stream): the loading screen holds only what the grid needs, and loads don't run
 	between it and the start, so a recording's count, which starts where the loads end, starts
 	before the grid's frames on every run.
 
@@ -269,7 +269,7 @@ class Main {
 	#if wgf_record
 	/**
 		The build that records a lap by hand also says, each frame, where the car is, and once
-		the track's centerline: what tools/Drive.hx steers by when no hand is at the keys.
+		the track's centerline: what tools/Drive.hx steers by when a hand isn't at the keys.
 	**/
 	static var frames = 0;
 

@@ -1,7 +1,7 @@
 package wgf.impl;
 
 /**
-	The hxcpp target's help for Raw.cpp.hx: a C call takes floats where a Haxe array holds
+	The hxcpp target's help for Raw.cpp.hx: a C call accepts floats where a Haxe array holds
 	doubles, so floats are copied into a buffer of floats for the call and, for one C
 	fills, back. An array of ints or handles is passed as it is: hxcpp keeps it as ints.
 **/

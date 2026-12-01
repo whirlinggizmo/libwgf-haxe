@@ -4,7 +4,7 @@ import tools.Api;
 
 using StringTools;
 
-/** A parameter as the binding takes it: a pointer and its count folded into one array, a data span into Bytes. **/
+/** A parameter as the binding accepts it: a pointer and its count folded into one array, a data span into Bytes. **/
 typedef Taken = {kind:String, name:String, ctype:String, ?scalar:Scalar, ?element:String};
 
 /** A type that crosses as one value: its Haxe type, its C cast (for hxcpp), and how JS passes it. **/
@@ -19,7 +19,7 @@ class MapError extends Api.ToolError {}
 
 /**
 	How the binding maps libwgf's C API: each exported call placed on a Haxe type as one member,
-	the types its parameters and result cross as, and the doc each takes.
+	the types its parameters and result cross as, and the doc each uses.
 **/
 class Mapping {
 	/** Exported calls the typed API doesn't make one member of, and why. The runtime's own (src/wgf/) still reach C exactly once. **/
@@ -36,7 +36,7 @@ class Mapping {
 	/** A section whose Haxe type can't be its own name: `Behavior` is the runtime's base class for a game's behaviors. **/
 	public static final TYPE_NAMES:Map<String, String> = ['behavior' => 'BehaviorComponent'];
 
-	/** A call whose member takes another name than its C name gives. **/
+	/** A call whose member has another name than its C name produces. **/
 	public static final MEMBER_NAMES:Map<String, String> = [
 		'wgf_scene_find_prefab' => 'prefab', // scene.prefab("bullet"), then bullet.spawnAt(...)
 	];
@@ -172,7 +172,7 @@ class Mapping {
 		if (r == 'const unsigned char *') {
 			final size = f.name.substr(0, f.name.length - 'data'.length) + 'size';
 			if (!f.name.endsWith('_get_data') || !api.fnNamed.exists(size))
-				throw new MapError('${f.name}: a byte span out needs a _get_data beside a _get_size');
+				throw new MapError('${f.name}: a byte span out requires a _get_data beside a _get_size');
 			return {kind: 'bytes', sizeCall: size};
 		}
 		if (VECTORS.exists(r))
@@ -193,7 +193,7 @@ class Mapping {
 
 	/**
 		Where a call goes. A call named for a handle kind goes on that kind's abstract, a method
-		when it takes that kind first, unless its header's section is longer than the kind's
+		when it accepts that kind first, unless its header's section is longer than the kind's
 		name and the call is named for it; any other on its section's type.
 	**/
 	public function place(f:Fn):Place {
@@ -223,7 +223,7 @@ class Mapping {
 
 	/**
 		The sections over a handle kind, in order: each Haxe type and its kind's. A section is
-		over a kind when every call of it takes that kind first or makes one, and isn't the kind's own.
+		over a kind when every call of it accepts that kind first or makes one, and isn't the kind's own.
 	**/
 	public function over():Array<{haxe:String, kind:String}> {
 		final order:Array<String> = [];
@@ -316,7 +316,7 @@ class Mapping {
 	}
 
 	/**
-		docs(), for the binding's own files: a call that takes its group's doc gets the doc's first
+		docs(), for the binding's own files: a call that uses its group's doc has the doc's first
 		paragraph alone when there is more, and is sent to the group's first call for the rest.
 	**/
 	public function memberDocs():Map<String, String> {
@@ -338,7 +338,7 @@ class Mapping {
 				for (p in paramsOf(f))
 					if (p.kind == 'array_out')
 						out[f.name] += '\n\nHere `${p.name}` is an array, and its length is the count: size it first. '
-							+ 'An empty array is filled with nothing.';
+							+ 'An empty array stays empty.';
 		}
 		return out;
 	}

@@ -1,11 +1,11 @@
 package wgf.impl;
 
 /**
-	What Raw.js.hx needs besides libwgf's JS binding (the staged wgf.js), which does the
+	What Raw.js.hx requires besides libwgf's JS binding (the staged wgf.js), which does the
 	crossing into the wasm host for every JS application: Haxe's JS target never reaches the
 	host itself. What is left is Haxe's own: finding the binding, a vector read into a Vec
-	through one kept array (by index, which no minifier can rename), Bytes to and from the
-	binding's Uint8Arrays, and handles made Ints again where the binding gives them back
+	through one kept array (by index, which a minifier can't rename), Bytes to and from the
+	binding's Uint8Arrays, and handles made Ints again where the binding returns them
 	unsigned.
 **/
 class Host {
@@ -59,7 +59,7 @@ class Host {
 		return out;
 	}
 
-	/** `bytes` as the binding takes them: a view of its data, not a copy; null for null. **/
+	/** `bytes` as the binding accepts them: a view of its data, not a copy; null for null. **/
 	public static inline function bytesIn(bytes:haxe.io.Bytes):Dynamic
 		return bytes == null ? null : js.Syntax.code("new Uint8Array({0}, 0, {1})", bytes.getData(), bytes.length);
 

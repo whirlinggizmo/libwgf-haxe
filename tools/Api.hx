@@ -59,7 +59,7 @@ class Api {
 
 	function new() {}
 
-	/** The API in `path`; stops, saying why, when it is no libwgf-api.json this reads. **/
+	/** The API in `path`; stops, saying why, when it isn't a libwgf-api.json this reads. **/
 	public static function load(path:String):Api {
 		if (!FileSystem.exists(path))
 			throw new ToolError('$path: no such file');
@@ -112,7 +112,7 @@ class Api {
 		return api;
 	}
 
-	/** Just the api_digest of the libwgf-api.json at `path`, or null when there is none. **/
+	/** Just the api_digest of the libwgf-api.json at `path`, or null when there isn't one. **/
 	public static function digestOf(path:String):Null<String> {
 		if (!FileSystem.exists(path))
 			return null;

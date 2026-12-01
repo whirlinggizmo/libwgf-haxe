@@ -53,7 +53,7 @@ import wgf.impl.Raw;
     A handle of kind wgf_scene_t (libwgf/ecs/include/wgf_scene.h): 0 is none.
 **/
 abstract Scene(Int) from Int to Int to wgf.Handle {
-	/** Whether this is no handle (0); right on every target, where `== null` is not. **/
+	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
 	public inline function isNone():Bool
 		return this == 0;
 
@@ -175,7 +175,7 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_spawn_objects(this, layer);
 
 	/**
-		The prefab `name` found (scene.prefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and snapped when a place is given (Prefab.spawnAt), else at the prefab's own transform (Prefab.spawn). It looks the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls give it.
+		The prefab `name` found (scene.prefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and snapped when a place is given (Prefab.spawnAt), else at the prefab's own transform (Prefab.spawn). It looks the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls return it.
 	**/
 	public inline function spawnPrefab(name:String, parent:Actor, ?x:Float, ?y:Float, ?z:Float, ?angle:Float):Actor {
 		final found:Prefab = prefab(name);

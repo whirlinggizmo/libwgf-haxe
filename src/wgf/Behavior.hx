@@ -6,7 +6,7 @@ package wgf;
 	`behavior name=...` lines), several of one name too; the runtime makes one of these for
 	each as the ecs says it was added, tells it of its actor's triggers, runs its tick and
 	frame before the application's, and ends it when it is removed or its actor goes -- all from
-	the ecs's events, taken each tick and frame (wgf.World.popEvents): nothing in C calls a
+	the ecs's events, taken each tick and frame (wgf.World.popEvents): C doesn't call a
 	behavior.
 	```haxe
 	class Rock extends Behavior {
@@ -73,17 +73,17 @@ class Behavior {
 	/** It was removed, or its actor is gone: `actor` may be stale from here. **/
 	public function onDestroy():Void {}
 
-	/** This behavior's parameter `key`, as text ("" when it has none). **/
+	/** This behavior's parameter `key`, as text ("" when it doesn't have one). **/
 	public inline function getParam(key:String):String
 		return (actor : BehaviorComponent).getParam(id, key);
 
-	/** This behavior's parameter `key`, as a number (0 when it has none or isn't one). **/
+	/** This behavior's parameter `key`, as a number (0 when it doesn't have one or it isn't a number). **/
 	public inline function getParamNumber(key:String):Float
 		return (actor : BehaviorComponent).getParamNumber(id, key);
 
 	/**
 		The actor this behavior's parameter `key` refers to (a value "@name" or "@path",
-		found once, as the scene made its actors); none when it isn't one or found none.
+		found once, as the scene made its actors); none when it isn't one or wasn't found.
 	**/
 	public inline function getParamActor(key:String):Actor
 		return (actor : BehaviorComponent).getParamActor(id, key);
@@ -143,7 +143,7 @@ class Behavior {
 
 	/**
 		The first behavior on `actor` of class `type` (or one extending it), typed, or null for
-		none: `Behavior.get(other, Ship).explode()`, where `of` finds one by its name and needs a
+		none: `Behavior.get(other, Ship).explode()`, where `of` finds one by its name and requires a
 		cast.
 	**/
 	public static function get<T:Behavior>(actor:Actor, type:Class<T>):Null<T> {

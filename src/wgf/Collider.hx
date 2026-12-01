@@ -38,7 +38,7 @@ import wgf.impl.Raw;
 
     Every call returns false (or 0) for an actor without a collider.
 
-    Collider's calls, on a Actor: `var x:Collider = handle` gives it them, and a Collider is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Collider's calls, on a Actor: `var x:Collider = handle` provides them, and a Collider is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract Collider(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Collider. **/
@@ -107,7 +107,7 @@ import wgf.impl.Raw;
 
 	    See Collider.getShape for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getPoints(out:Array<Float>):Int
 		return Raw.wgf_collider_get_points(this, out);
@@ -186,7 +186,7 @@ import wgf.impl.Raw;
 	    Fills `out` with the actors whose colliders this one overlaps as of the last tick, as many
 	    as fit in `count`. Returns how many it filled.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getOverlaps(out:Array<Actor>):Int
 		return Raw.wgf_collider_get_overlaps(this, cast out);

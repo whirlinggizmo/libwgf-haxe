@@ -9,10 +9,10 @@ import wgf.*;
 	- What the menu needs runs on, because it is set not suspendable: its stage (a spinner, turned by
 	  its motion component), its fade (a number's tween), and its click (a sound's plays).
 	- Code in the frame callback that moves the game moves it by `Loop.getDeltaTime()`, which is 0
-	  while suspended, as the camera here does. Nothing catches up on resume.
+	  while suspended, as the camera here does. It doesn't catch up on resume.
 
 	Orientation: `Presentation.setOrientation(LANDSCAPE)` asks a phone for the landscape lock. Where
-	there is none (iOS, or outside fullscreen), a phone held upright suspends the game just as the
+	there isn't one (iOS, or outside fullscreen), a phone held upright suspends the game just as the
 	Pause button does, and libwgf draws a phone turning over the frame. The HUD sits in the safe area
 	(`Presentation.getSafeVisible`), clear of a notch, and the UI lays out there by itself.
 

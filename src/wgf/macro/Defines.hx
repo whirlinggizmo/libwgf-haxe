@@ -9,7 +9,7 @@ import haxe.macro.Context;
 /**
 	The binding's defines, registered with Haxe so `haxe --help-user-defines` and an editor's
 	hxml completion show them, each with what it does. The binding's `extraParams.hxml` runs
-	`register` for a build that takes it as a library (`-lib libwgf`).
+	`register` for a build that uses it as a library (`-lib libwgf`).
 
 	`register` also finds the libwgf a build is for. It is the one `WGF_HOME` names: an unpacked
 	release of libwgf, or a libwgf checkout's dist/. The build stops unless its libwgf-api.json
@@ -49,7 +49,7 @@ class Defines {
 		},
 		{
 			define: "wgf_headless",
-			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which needs no window or audio device."
+			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which doesn't require a window or audio device."
 		},
 		{
 			define: "wgf_gltf",
@@ -113,7 +113,7 @@ class Defines {
 		final pinned = wgf.impl.BuiltVersion.API_DIGEST;
 		final path = Path.join([home, "libwgf-api.json"]);
 		if (!sys.FileSystem.exists(path))
-			Context.fatalError('libwgf: WGF_HOME=$home has no libwgf-api.json: is it an unpacked release of libwgf, or a checkout\'s dist/?',
+			Context.fatalError('libwgf: WGF_HOME=$home doesn\'t have a libwgf-api.json: is it an unpacked release of libwgf, or a checkout\'s dist/?',
 				Context.currentPos());
 		final staged:String = haxe.Json.parse(sys.io.File.getContent(path)).api_digest;
 		if (staged != pinned)

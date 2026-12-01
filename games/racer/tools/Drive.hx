@@ -6,8 +6,8 @@ import sys.io.Process;
 using StringTools;
 
 /**
-	Drive a lap of the racer by keyboard, for a recording build (-D wgf_record), when no hand
-	is at the keys. Run under an X display (xvfb-run), it builds and starts the recording,
+	Drive a lap of the racer by keyboard, for a recording build (-D wgf_record), when a hand isn't
+	at the keys. Run under an X display (xvfb-run), it builds and starts the recording,
 	reads the record build's telemetry from its log (Main.telemetry: the track's centerline
 	once, then the car each frame), and presses and releases the arrow keys in the game's
 	window with xdotool, as a player would. The recorder writes what reached the game; this
@@ -26,7 +26,7 @@ using StringTools;
 	    haxe -cp tools --run Drive --bench autopilot/lap.autopilot             bench and stream again from the lap
 	    haxe -cp tools --run Drive --wall autopilot/lap.autopilot LINE_FRAME   wall again from the lap
 
-	The recording itself needs X and xdotool: it runs on Linux. The rest runs anywhere.
+	The recording itself requires X and xdotool: it runs on Linux. The rest runs anywhere.
 	Environment: WGF_HOME (the libwgf the record build links: its debug variant), RACER_LAPS (3 drives
 	the whole race), RACER_GRIP and RACER_BRAKE (what the car can do, in m/s²),
 	RACER_GIVE_UP (a frame to stop at), RACER_TRACE (a file for the telemetry and keys).
@@ -106,7 +106,7 @@ class Drive {
 		Sys.putEnv('LIBWGF_AUTOPILOT_RECORD', Path.normalize(Path.isAbsolute(out) ? out : Path.join([game, out])));
 		final run = new Process(program, []);
 		// its log, a line at a time, null at its end. With its output on pipes, libwgf's log and
-		// the telemetry are all on stderr, and stdout has nothing: stderr is read here, stdout
+		// the telemetry are all on stderr, and stdout doesn't have anything: stderr is read here, stdout
 		// once the game has ended. Not from threads: on Haxe's interpreter a thread blocked
 		// reading one pipe holds the others back, and the game, its pipe full, waits
 		function next():Null<String> {

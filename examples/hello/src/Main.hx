@@ -4,7 +4,7 @@ import wgf.*;
 	Hello, in Haxe: a window with 2D shapes, text, and input.
 
 	This is the C example `app-hello` and the JS example `hello`, written the Haxe way.
-	It shows the smallest whole application: set the window up, then hand libwgf an `init`
+	It shows the smallest whole application: set the window up, then pass libwgf an `init`
 	and a `frame` function.
 
 	- A marker follows the mouse.
@@ -33,7 +33,7 @@ class Main {
 
 	static function frame() {
 		frames++;
-		Mouse.getPosition(mouse); // fills `mouse`, so no vector is made each frame
+		Mouse.getPosition(mouse); // fills `mouse`, so a vector isn't made each frame
 		if (App.canQuit() && Keyboard.isPressed(KeyboardKey.ESCAPE))
 			App.quit();
 		if (Keyboard.isPressed(KeyboardKey.BACKSPACE) && typed.length > 0)

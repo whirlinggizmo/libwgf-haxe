@@ -102,7 +102,7 @@ import wgf.impl.Raw;
     A handle of kind wgf_document_t (libwgf/ui/include/wgf_document.h): 0 is none.
 **/
 abstract Document(Int) from Int to Int to wgf.Handle {
-	/** Whether this is no handle (0); right on every target, where `== null` is not. **/
+	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
 	public inline function isNone():Bool
 		return this == 0;
 
@@ -189,7 +189,7 @@ abstract Document(Int) from Int to Int to wgf.Handle {
 
 	    See Document.getEventCount for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function popEvents(out:Array<Int>):Int
 		return Raw.wgf_document_pop_events(this, out);

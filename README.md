@@ -1,7 +1,7 @@
 # libwgf-haxe
 
 libwgf's [Haxe](https://haxe.org) binding: games in Haxe on [libwgf](https://github.com/whirlinggizmo/libwgf).
-libwgf knows nothing of it; this binding is the bridge. It is the haxelib `libwgf`, and its
+libwgf doesn't know of it; this binding is the bridge. It is the haxelib `libwgf`, and its
 package is `wgf` (`-lib libwgf`, `import wgf.*`).
 
 - **On the web**, Haxe compiles to JS, which calls libwgf's JS binding (`wgf.js`) on libwgf's
@@ -22,7 +22,7 @@ libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
 A release build for the web (no `-debug`) is trimmed: the host and `wgf.js` keep only the
 calls the application makes, linked again from libwgf's release archive with link-time
 optimization by libwgf's `$WGF_HOME/tools/trim_host.py`. Asteroids ships about 220 KB
-gzipped this way, where the full host and `wgf.js` are over 1 MB. The step needs the
+gzipped this way, where the full host and `wgf.js` are over 1 MB. The step requires the
 Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`, found through
 `EMSDK` or `emcc` on `PATH`) and Python to start it. Without them the build ships the full
 host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in `bin/wgf-trim/`
@@ -47,7 +47,7 @@ haxelib git libwgf https://github.com/whirlinggizmo/libwgf-haxe    # or: haxelib
 
 Tested with Haxe 4.3.7, haxelib 4.2, and hxcpp 4.3.2. hxcpp releases from 4.3.106 on break
 `haxe.zip.Uncompress` past 64 KiB of output (HaxeFoundation/hxcpp#1422). `haxelib.json`
-lists no dependency: the desktop build needs hxcpp, and you choose which.
+doesn't list a dependency: the desktop build requires hxcpp, and you choose which.
 
 ## A project
 
@@ -61,7 +61,7 @@ haxe build.native.hxml -debug    # the desktop: bin/native/Main-debug (hxcpp's n
 
 `init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `src/Main.hx`, `assets/`,
 and a smoke autopilot file, from `template/`. Build files are named `<action>.<platform>.hxml`,
-and each includes `common.hxml`, which holds what they share. The files name no libwgf.
+and each includes `common.hxml`, which holds what they share. The files don't name a libwgf.
 Without `-debug`, a build is against libwgf's release variants: that is the one to ship.
 
 An application:
@@ -158,5 +158,5 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
 ## License
 
 zlib ([LICENSE](LICENSE)), as libwgf is. haxelib.json says BSD, because haxelib's list of
-licenses has no zlib (helix's haxelibs do the same); LICENSE is what applies. An application built with libwgf ships libwgf's
+licenses doesn't have zlib (helix's haxelibs do the same); LICENSE is what applies. An application built with libwgf ships libwgf's
 `THIRD_PARTY_NOTICES.md`, which each build puts beside it as `libwgf-THIRD_PARTY_NOTICES.md`.

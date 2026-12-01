@@ -23,7 +23,7 @@ import wgf.impl.Raw;
     - with size 0 (the region's size) and region 0 (the whole texture);
     - unturned, and white.
 
-    SpriteBatch's calls, on a Actor: `var x:SpriteBatch = handle` gives it them, and a SpriteBatch is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    SpriteBatch's calls, on a Actor: `var x:SpriteBatch = handle` provides them, and a SpriteBatch is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract SpriteBatch(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a SpriteBatch. **/
@@ -91,7 +91,7 @@ import wgf.impl.Raw;
 
 	    See SpriteBatch.setPositions for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getPositions(first:Int, out:Array<Float>):Int
 		return Raw.wgf_sprite_batch_get_positions(this, first, out);
@@ -111,7 +111,7 @@ import wgf.impl.Raw;
 
 	    See SpriteBatch.setSizes for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getSizes(first:Int, out:Array<Float>):Int
 		return Raw.wgf_sprite_batch_get_sizes(this, first, out);
@@ -129,7 +129,7 @@ import wgf.impl.Raw;
 	    (`count` floats, for `count` quads). On a 2D stage they turn clockwise, as an actor's turn
 	    does.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getRotations(first:Int, out:Array<Float>):Int
 		return Raw.wgf_sprite_batch_get_rotations(this, first, out);
@@ -152,7 +152,7 @@ import wgf.impl.Raw;
 
 	    See SpriteBatch.setRegions for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getRegions(first:Int, out:Array<Float>):Int
 		return Raw.wgf_sprite_batch_get_regions(this, first, out);
@@ -166,7 +166,7 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets the quads' tints, one a quad (`count` quads), each a wgf_color_t (0xRRGGBBAA).
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getTints(first:Int, out:Array<Int>):Int
 		return Raw.wgf_sprite_batch_get_tints(this, first, cast out);

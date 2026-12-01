@@ -3,8 +3,8 @@ import wgf.*;
 /**
 	A sensor's behavior: it counts the bodies that enter it.
 
-	The runtime takes the world's events each tick and tells this of its actor's. A sensor
-	body (Body3dType.SENSOR) meets no body, so the pile falls straight through it.
+	The runtime reads the world's events each tick and tells this of its actor's. A sensor
+	body (Body3dType.SENSOR) doesn't meet any body, so the pile falls straight through it.
 **/
 class Sensor extends Behavior {
 	/** How many bodies have entered, since the last reset. **/

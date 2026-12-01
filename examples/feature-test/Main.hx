@@ -87,7 +87,7 @@ class Main {
 		#end
 	}
 
-	// ---- init: everything that needs no frame ------------------------------------------
+	// ---- init: everything that doesn't require a frame ------------------------------------------
 
 	static function init():Void {
 		core();
@@ -307,7 +307,7 @@ class Main {
 		Asset.getCacheDir();
 		Asset.setFetching(false);
 		expect(!Asset.isFetching(), "fetching off");
-		// the web's fetch has no timeout of its own: there the call stores nothing, and says so
+		// the web's fetch doesn't have a timeout of its own: there the call doesn't store anything, and says so
 		final timed = Asset.setFetchTimeout(10);
 		expect(timed ? near(Asset.getFetchTimeout(), 10) : Asset.getFetchTimeout() >= 0, "the fetch timeout");
 		Asset.setCacheMode(AssetCacheMode.REVALIDATE);
@@ -382,7 +382,7 @@ class Main {
 			&& voice.setRange(2, 30) && near(voice.getRange().y, 30) && voice.setSpatial(false), "a spatial voice");
 		expect(Audio.setListenerPosition(0, 1, 0) && near(Audio.getListenerPosition().y, 1) && Audio.setListenerFacing(0, 0, -1)
 			&& near(Audio.getListenerFacing().z, -1), "the listener");
-		// a pushed voice: STOPPED, nothing is taken from its queue, so its fill is the same everywhere
+		// a pushed voice: STOPPED, its queue isn't drained, so its fill is the same everywhere
 		final pushed = Voice.createPushed(22050, 2, 100);
 		expect(!pushed.isNone() && pushed.push([0.5, -0.5, 0.25, -0.25]) == 2 && pushed.pushInt16([16384, -16384]) == 1
 			&& pushed.getQueued() == 3 && pushed.getRoom() == 97 && pushed.getUnderruns() == 0, "a pushed voice's queue");
@@ -690,8 +690,8 @@ class Main {
 		pixelFont = Font.create("fonts/gizmo5/gizmo5.fnt");
 		expect(pixelFont.getFilter() == TextureFilter.NEAREST && pixelFont.setFilter(TextureFilter.LINEAR)
 			&& pixelFont.getFilter() == TextureFilter.LINEAR && pixelFont.setFilter(TextureFilter.NEAREST)
-			&& !font.setFilter(TextureFilter.LINEAR), "a bitmap font's filter; a TrueType font has none");
-		expect(font.getSize() == 0, "a TrueType font has no size of its own");
+			&& !font.setFilter(TextureFilter.LINEAR), "a bitmap font's filter; a TrueType font doesn't have one");
+		expect(font.getSize() == 0, "a TrueType font doesn't have a size of its own");
 		expect(Ui.setDocumentFont("Mono", font) && Ui.getDocumentFont("mono") == font, "a document's font family");
 		expect(Ui.setDocumentFontFace("Mono", 700, false, font) && Ui.getDocumentFontFace("mono", 700, false) == font
 			&& Ui.setDocumentFontFace("Mono", 700, false, 0) && Ui.getDocumentFontFace("mono", 700, false).isNone(),
@@ -1118,7 +1118,7 @@ class Main {
 			Resource.release(image);
 	}
 
-	/** The read, the frame after: DONE with the target's pixels, or FAILED with no GPU (headless). **/
+	/** The read, the frame after: DONE with the target's pixels, or FAILED without a GPU (headless). **/
 	static function targetReadBack():Void {
 		final status = targetRead.getStatus();
 		final done = status == TextureReadStatus.DONE;
@@ -1574,7 +1574,7 @@ class Main {
 			final taken:Array<Int> = [0, 0];
 			expect(gem.setSheet(gems) && gem.playClip("gem", true) && gem.popClipEvents(taken) == 1 && taken[0] == 5,
 				"played: its first frame's event");
-			expect(gem.setClipFacing("left") && gem.getClipFacing() == "left" && gem.getClip() == "gem", "a facing it has no clip for");
+			expect(gem.setClipFacing("left") && gem.getClipFacing() == "left" && gem.getClip() == "gem", "a facing it doesn't have a clip for");
 			gem.destroy(ActorDestroy.DESTROY_CHILDREN);
 			Resource.release(gems);
 		}
@@ -1662,7 +1662,7 @@ class Main {
 		final walls:Arcade2d = (things : Actor);
 		expect(walls.setGridFromLayer(props) && walls.getGridCell(21, 9) == 1 && walls.getGridCell(4, 9) == 0,
 			"a layer's cells a 2D body's solid grid");
-		expect(scene.spawnObjects(things) == 0, "the field's scene has no prefab of the map's classes");
+		expect(scene.spawnObjects(things) == 0, "the field's scene doesn't have a prefab of the map's classes");
 		root.destroy(ActorDestroy.DESTROY_CHILDREN);
 		Resource.release(island);
 	}

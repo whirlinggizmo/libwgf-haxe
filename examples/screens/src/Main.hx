@@ -45,7 +45,7 @@ class Main {
 
 		Screen.setTransitionColor(Color.make(12, 12, 20, 255));
 		Screen.setTransitionEase(Easing.CUBIC_IN_OUT);
-		Screen.push(title); // no transition is set yet, so this happens at once
+		Screen.push(title); // a transition isn't set yet, so this happens at once
 	}
 
 	/** A screen with the behavior `name` on it, which fills it. **/

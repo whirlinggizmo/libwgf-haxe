@@ -22,7 +22,7 @@ class Main {
 
 	public static var world:Stage2d;
 	public static var scene:Scene;
-	// the scene's prefabs, found once it has loaded and kept: what is spawned, with no lookup
+	// the scene's prefabs, found once it has loaded and kept: what is spawned, without a lookup
 	public static var rockPrefabs:Array<Prefab> = [];
 	public static var bulletPrefab:Prefab = 0;
 	public static var explosionPrefab:Prefab = 0;

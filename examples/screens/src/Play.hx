@@ -6,7 +6,7 @@ import wgf.*;
 
 	When the pause screen covers play, the screen stack pauses play and its stage. The tweens
 	of actors on it freeze with them, and so does this behavior: its onFrame isn't called.
-	A number's tween belongs to no actor, so this pauses it.
+	A number's tween doesn't belong to an actor, so this pauses it.
 **/
 class Play extends ScreenBehavior {
 	static inline var METER_WIDTH = 300;

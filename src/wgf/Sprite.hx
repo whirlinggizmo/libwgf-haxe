@@ -27,7 +27,7 @@ import wgf.impl.Raw;
 
     A sprite on a 3D stage casts no shadow, and is unlit.
 
-    Sprite's calls, on a Actor: `var x:Sprite = handle` gives it them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Sprite's calls, on a Actor: `var x:Sprite = handle` provides them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract Sprite(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Sprite. **/
@@ -410,7 +410,7 @@ import wgf.impl.Raw;
 
 	    Returns how many events it wrote, or 0 for a sprite with no sheet.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function popClipEvents(out:Array<Int>):Int
 		return Raw.wgf_sprite_pop_clip_events(this, out);

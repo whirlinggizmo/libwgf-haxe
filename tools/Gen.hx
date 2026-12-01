@@ -10,12 +10,12 @@ using StringTools;
 
 /**
 	The binding's generator: src/wgf/'s generated files, from libwgf's API as the pinned
-	libwgf-api.json (this repository's) holds it. It needs no libwgf to regenerate from the pin;
+	libwgf-api.json (this repository's) holds it. It doesn't require a libwgf to regenerate from the pin;
 	the libwgf WGF_HOME names only to move the pin.
 
 	    haxelib run libwgf gen                    the files, from the pinned API
 	    haxelib run libwgf gen --pin              pin WGF_HOME's API ($WGF_HOME/libwgf-api.json), then the files
-	    haxelib run libwgf gen [--pin] --check    write nothing: fail when a file is stale, or (with --pin)
+	    haxelib run libwgf gen [--pin] --check    don't write anything: fail when a file is stale, or (with --pin)
 	                                              when WGF_HOME's api_digest isn't the pin's
 
 	From a checkout, `haxe --run tools.Gen ...` is the same.
@@ -26,7 +26,7 @@ using StringTools;
 	  impl/BuiltVersion.hx  the libwgf the binding was made from: its version and api_digest
 	  impl/Reach.hx         every exported call, counted under -D wgf_reach (the feature test's check)
 	  <Type>.hx             the typed API: an abstract per handle kind, its calls its methods; an abstract
-	                        over a kind for each section whose calls take that kind first; an enum abstract
+	                        over a kind for each section whose calls accept that kind first; an enum abstract
 	                        per enum; the other calls as statics of their header's class
 
 	One member per exported call, or listed in Mapping.SKIPPED with why. A call it can't map stops it, named.
@@ -40,7 +40,7 @@ class Gen {
 	// Members written here rather than generated: a typed type's sugar over its calls.
 	static final SPAWN_PREFAB_DOC = 'The prefab `name` found (scene.prefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and '
 		+ 'snapped when a place is given (Prefab.spawnAt), else at the prefab\'s own transform (Prefab.spawn). It looks '
-		+ 'the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls give it.';
+		+ 'the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls return it.';
 	static final HAXE_EXTRAS:Map<String, String> = [
 		'Scene' => '\t/**\n\t\t' + SPAWN_PREFAB_DOC + '\n\t**/\n'
 			+ '\tpublic inline function spawnPrefab(name:String, parent:Actor, ?x:Float, ?y:Float, ?z:Float, '
@@ -298,7 +298,7 @@ class Gen {
 				name: haxe,
 				text: header + docBlock((o != '' ? o + '\n\n' : '') + 'A handle of kind $ctype ($where): 0 is none.', '')
 					+ 'abstract $haxe(Int) from Int to Int$to {\n'
-					+ '\t/** Whether this is no handle (0); right on every target, where `== null` is not. **/\n'
+					+ '\t/** Whether this isn\'t a handle (0); right on every target, where `== null` is not. **/\n'
 					+ '\tpublic inline function isNone():Bool\n\t\treturn this == 0;\n\n' + alive + items.join('\n') + '}\n'
 			});
 		}
@@ -308,10 +308,10 @@ class Gen {
 			modules.push({
 				name: haxe,
 				text: header + docBlock((mine != '' ? mine + '\n\n' : '') + '$haxe\'s calls, on a $kind: `var x:$haxe = handle` '
-					+ 'gives it them, and a $haxe is still a $kind; it starts as 0, none, as a $kind does. '
+					+ 'provides them, and a $haxe is still a $kind; it starts as 0, none, as a $kind does. '
 					+ 'Another view of a $kind converts to it too.', '')
 					+ '@:forward abstract $haxe($kind) from $kind from Int to $kind {\n'
-					// Haxe chains no two conversions, so a view to the kind to this one is made one
+					// Haxe doesn't chain two conversions, so a view to the kind to this one is made one
 					+ '\t/** Any other view of a $kind, as a $haxe. **/\n'
 					+ '\t@:from static inline function ofView<T:$kind>(view:T):$haxe\n'
 					+ '\t\treturn cast view;\n\n' + pop(haxe).join('\n') + '}\n'

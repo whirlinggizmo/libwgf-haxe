@@ -20,7 +20,7 @@ import wgf.impl.Raw;
     models are black until it has some. Lighting happens in linear space, and is tone mapped
     to the screen.
 
-    Stage3d's calls, on a Actor: `var x:Stage3d = handle` gives it them, and a Stage3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Stage3d's calls, on a Actor: `var x:Stage3d = handle` provides them, and a Stage3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract Stage3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Stage3d. **/
@@ -136,7 +136,7 @@ import wgf.impl.Raw;
 
 	    It works outside a frame, with the stage as it is placed now.
 
-	    Here `hit` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function pick(x:Float, y:Float, hit:Array<Float>):Actor
 		return Raw.wgf_stage3d_pick(this, x, y, hit);
@@ -146,7 +146,7 @@ import wgf.impl.Raw;
 
 	    See Stage3d.pick for the rest.
 
-	    Here `hit` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function pickRay(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Actor
 		return Raw.wgf_stage3d_pick_ray(this, ox, oy, oz, dx, dy, dz, hit);

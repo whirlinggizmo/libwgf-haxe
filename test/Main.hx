@@ -82,7 +82,7 @@ class Main {
 		world = Stage2d.create();
 		expect(!world.isNone() && world.getKind() == ActorKind.STAGE2D, "a handle, and an enum back");
 
-		// text both ways, UTF-8 included; null where C takes NULL
+		// text both ways, UTF-8 included; null where C accepts NULL
 		a = Actor.create();
 		a.setParent(world);
 		expect(a.setName("rock ünïcødé ✓") && a.getName() == "rock ünïcødé ✓", "text in and out, UTF-8");
@@ -186,7 +186,7 @@ class Main {
 			expect(Behavior.of(a) != null && Behavior.of(a).name == "Rock", "a's behavior");
 			expect(Behavior.get(a, Rock) == Behavior.of(a, "Rock") && Behavior.get(a, Doomer) == null &&
 				Behavior.get(a, Behavior) == Behavior.of(a), "found by its class, typed: a Rock, no Doomer, any as a Behavior");
-			// a getter 100,000 times in one frame: nothing may pile up on the wasm stack
+			// a getter 100,000 times in one frame: the wasm stack mustn't grow
 			final v = new Vec3();
 			var sum = 0.0;
 			for (_ in 0...100000)

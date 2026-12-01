@@ -106,9 +106,9 @@ class Physics3d {
 	    Returns how many hits. Returns 0 for nothing hit, a direction of no length, a distance or
 	    radius not above 0, or no array.
 
-	    Here `actors` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
 
-	    Here `hits` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `hits` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function castRay(x:Float, y:Float, z:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Actor>, hits:Array<Float>):Int
 		return Raw.wgf_physics3d_cast_ray(x, y, z, dx, dy, dz, distance, mask, cast actors, hits);
@@ -118,9 +118,9 @@ class Physics3d {
 
 	    See Physics3d.castRay for the rest.
 
-	    Here `actors` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
 
-	    Here `hits` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `hits` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function castSphere(x:Float, y:Float, z:Float, radius:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Actor>, hits:Array<Float>):Int
 		return Raw.wgf_physics3d_cast_sphere(x, y, z, radius, dx, dy, dz, distance, mask, cast actors, hits);
@@ -135,7 +135,7 @@ class Physics3d {
 	    see the bodies as of their last tick, meet only those whose layer is in `mask` and never a
 	    sensor, and start physics. Returns 0 for none, a size not above 0, or no array.
 
-	    Here `actors` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function overlapSphere(x:Float, y:Float, z:Float, radius:Float, mask:Int, actors:Array<Actor>):Int
 		return Raw.wgf_physics3d_overlap_sphere(x, y, z, radius, mask, cast actors);
@@ -145,7 +145,7 @@ class Physics3d {
 
 	    See Physics3d.overlapSphere for the rest.
 
-	    Here `actors` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function overlapBox(x:Float, y:Float, z:Float, width:Float, height:Float, depth:Float, mask:Int, actors:Array<Actor>):Int
 		return Raw.wgf_physics3d_overlap_box(x, y, z, width, height, depth, mask, cast actors);

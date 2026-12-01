@@ -12,12 +12,12 @@ import tools.Tool;
 	libwgf checkout's dist/.
 
 	`haxelib run libwgf <command> --help` says more. From a checkout, `haxe --run Run <command> ...`
-	is the same. They run on Haxe's interpreter: nothing to install but Haxe.
+	is the same. They run on Haxe's interpreter: they don't require anything installed but Haxe.
 **/
 class Run {
 	static function main() {
 		final args = Sys.args();
-		// haxelib runs this from the library's folder, and gives the user's folder last
+		// haxelib runs this from the library's folder, and passes the user's folder last
 		if (Sys.getEnv('HAXELIB_RUN') == '1' && args.length > 0)
 			Tool.userDir = args.pop();
 		final command = args.shift();

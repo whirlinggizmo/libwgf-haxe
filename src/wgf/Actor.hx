@@ -54,7 +54,7 @@ import wgf.impl.Raw;
     A handle of kind wgf_actor_t (libwgf/gfx/include/wgf_actor.h): 0 is none.
 **/
 abstract Actor(Int) from Int to Int to wgf.Handle {
-	/** Whether this is no handle (0); right on every target, where `== null` is not. **/
+	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
 	public inline function isNone():Bool
 		return this == 0;
 
@@ -508,7 +508,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    returns how many there are, to size `out`. Each component is indexed, so neither call looks
 	    at every actor. NONE, or a value that isn't a component, finds none.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function findWithComponent(component:Component, out:Array<Actor>):Int
 		return Raw.wgf_actor_find_with_component(component, cast out);
@@ -569,7 +569,7 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    returns how many there are, to size `out`. An actor with two behaviors of that name counts
 	    once. Each name is indexed, so neither call looks at every actor.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function findWithBehavior(name:String, out:Array<Actor>):Int
 		return Raw.wgf_actor_find_with_behavior(name, cast out);

@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Shape3d's calls, on a Actor: `var x:Shape3d = handle` gives it them, and a Shape3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Shape3d's calls, on a Actor: `var x:Shape3d = handle` provides them, and a Shape3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract Shape3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Shape3d. **/
@@ -96,7 +96,7 @@ import wgf.impl.Raw;
 
 	    See Shape3d.setLineStrip for the rest.
 
-	    Here `points` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `points` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getPoints(points:Array<Float>):Int
 		return Raw.wgf_shape3d_get_points(this, points);

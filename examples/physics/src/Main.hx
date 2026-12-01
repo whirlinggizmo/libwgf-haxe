@@ -13,7 +13,7 @@ import wgf.*;
 
 	Controls:
 	- Point at a body to highlight it.
-	- Space kicks the highlighted body up, or the next one in the pile when none is.
+	- Space kicks the highlighted body up, or the next one in the pile when one isn't.
 	- R puts the pile back where it started.
 	- Escape quits, where quitting means anything (not in a browser).
 
@@ -100,7 +100,7 @@ class Main {
 		Resource.release(cube);
 		Resource.release(ball);
 
-		// The sensor: a body with no model, which the pile falls through on its way down.
+		// The sensor: a body without a model, which the pile falls through on its way down.
 		sensor = Actor.create();
 		sensor.setPosition(0, 2.6, 0);
 		sensor.setParent(stage);
@@ -185,7 +185,7 @@ class Main {
 			App.quit();
 		stage.draw();
 
-		// The sensor has no model: its outline is drawn, bright for a moment after each entry.
+		// The sensor doesn't have a model: its outline is drawn, bright for a moment after each entry.
 		final counter = Behavior.get(sensor, Sensor);
 		final flash = counter != null && counter.sinceLast < 0.2;
 		if (Draw.begin3d(camera)) {

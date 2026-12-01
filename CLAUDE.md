@@ -1,7 +1,7 @@
 # libwgf-haxe
 
 libwgf's Haxe binding: the haxelib `libwgf` (`-lib libwgf`), its package `wgf` (`import wgf.*`).
-libwgf knows nothing of it; everything that needs both lives here. `README.md` is the user's guide.
+libwgf doesn't know of it; everything that needs both lives here. `README.md` is the user's guide.
 
 ## Ownership
 
@@ -16,7 +16,7 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
 
 - The binding's tools are Haxe, run on eval (`haxelib run libwgf`, `haxe --run Run`). Python
   is the fallback only where Haxe can't do the job, and such a tool's header says why. Every
-  tool works on Windows, macOS, and Linux: no shell scripts, nothing assumed beyond Haxe and
+  tool works on Windows, macOS, and Linux: they aren't shell scripts, and don't assume anything beyond Haxe and
   the build's compilers.
 - hxml files are `<action>.<platform>.hxml` (`build.web.hxml`, `build.native.hxml`). Each
   includes `common.hxml`, or `<action>.common.hxml` when an action's platforms share more.
@@ -24,4 +24,4 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
 - "Application", never "program", for what is built on libwgf ("program" is a GPU program
   only). Negate the verb, not a noun ("doesn't have", not "has no"). The precise verb for what
   a call or tool does ("accepts", "returns", "requires"), not "takes", "gives", "needs".
-- Commits carry no attribution lines.
+- Commits don't carry attribution lines.

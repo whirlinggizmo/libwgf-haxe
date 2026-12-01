@@ -3,7 +3,7 @@ import wgf.*;
 /**
 	A game's settings menu, in libwgf's immediate-mode UI.
 
-	Each frame the menu is described again, as it is now. A widget's call takes the
+	Each frame the menu is described again, as it is now. A widget's call accepts the
 	current value and returns the new one, so the settings live in plain variables:
 	`volume = Ui.slider("volume", volume, 0, 100)`. The line under the panel shows them
 	changing.
@@ -16,7 +16,7 @@ import wgf.*;
 	- Escape quits, where quitting means anything (not in a browser).
 
 	A text field's text is a text buffer, made once: the field writes what is typed into it,
-	and the game reads or sets it when it wants. The default style is used, so nothing is
+	and the game reads or sets it when it wants. The default style is used, so a style isn't
 	loaded.
 
 	Its probes: ui.volume, ui.sound (1 on), ui.difficulty, ui.lives, ui.clicks (Apply
@@ -108,7 +108,7 @@ class Main {
 		if (Ui.button("reset", "Reset..."))
 			confirming = true;
 		Ui.endBox();
-		// The log: its text is the buffer's, given as a handle, so a frame passes no text. It
+		// The log: its text is the buffer's, given as a handle, so a frame doesn't pass any text. It
 		// follows its end as lines are added.
 		Ui.textView("log", log, 0, 72, true);
 		Ui.endPanel();

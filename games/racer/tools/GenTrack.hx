@@ -13,8 +13,8 @@ typedef Corner = {first:Int, last:Int, sign:Int};
 typedef Prop = {i:Int, name:String, pos:Array<Float>, yaw:Float, scale:Array<Float>};
 
 /**
-	Write the racer's track from its layout below, the same bytes every time (--check: write
-	nothing, fail when a file is stale). From games/racer:
+	Write the racer's track from its layout below, the same bytes every time (--check: don't
+	write anything, fail when a file is stale). From games/racer:
 
 	    haxe -cp tools --run GenTrack [--check]
 
@@ -338,7 +338,7 @@ class GenTrack {
 	static function barrierFits(i:Int, sign:Int):Bool
 		return clearOfTrack(i, sign * BARRIER_OFFSET);
 
-	/** Whether the point `offset` to the right of sample i is no nearer any sample than it is to i, less a metre. **/
+	/** Whether the point `offset` to the right of sample i isn't nearer any sample than it is to i, less a metre. **/
 	static function clearOfTrack(i:Int, offset:Float):Bool {
 		final p = sidePoint(i, offset, 0.0);
 		final near = (Math.abs(offset) - 1.0) * (Math.abs(offset) - 1.0);

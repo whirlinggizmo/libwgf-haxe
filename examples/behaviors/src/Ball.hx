@@ -2,7 +2,7 @@ import wgf.*;
 
 /**
 	A ball: its components fly it, wrap it, and end it after `LIFE` seconds. This behavior
-	only bounces it off a bumper it meets, and gives it the bumper's color.
+	only bounces it off a bumper it meets, and sets it to the bumper's color.
 **/
 class Ball extends Behavior {
 	static inline var RADIUS = 9.0;

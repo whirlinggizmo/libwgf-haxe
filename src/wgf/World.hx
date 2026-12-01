@@ -19,7 +19,7 @@ class World {
 
 	    See World.getEventCount for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public static inline function popEvents(out:Array<Int>):Int
 		return Raw.wgf_world_pop_events(out);

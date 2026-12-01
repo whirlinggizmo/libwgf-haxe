@@ -145,7 +145,7 @@ class Check {
 		return Tool.run('haxe', args, root);
 	}
 
-	/** Removes the executable a build in `dir` wrote before, so a build that writes none fails, never runs an old one. **/
+	/** Removes the executable a build in `dir` wrote before, so a build that doesn't write one fails, and never runs an old one. **/
 	static function removeProgram(dir:String):Void {
 		final path = Path.join([dir, PROGRAM]);
 		if (FileSystem.exists(path))
@@ -209,7 +209,7 @@ class Check {
 		final pinned = Api.digestOf(Path.join([root, 'libwgf-api.json']));
 		final staged = Api.digestOf(Api.staged(home));
 		return show('generated (the pin, api_digest $pinned, is WGF_HOME\'s)', staged == pinned,
-			staged == null ? '$home has no libwgf-api.json' : '$home is api_digest $staged: '
+			staged == null ? '$home doesn\'t have a libwgf-api.json' : '$home is api_digest $staged: '
 				+ 'use the libwgf the pin names, or move the pin (`haxelib run libwgf gen`)') && ok;
 	}
 
@@ -258,7 +258,7 @@ class Check {
 		return ok;
 	}
 
-	/** A project's playthrough, or null when it has none. **/
+	/** A project's playthrough, or null when it doesn't have one. **/
 	static function playthrough(dir:String):Null<String> {
 		final name = Path.withoutDirectory(dir);
 		for (file in [PLAYTHROUGHS[name], 'playthrough.autopilot', 'smoke.autopilot'])
@@ -394,7 +394,7 @@ class Check {
 		function value(flag:String):String {
 			final v = args[++i];
 			if (v == null)
-				throw new ToolError('check: $flag needs a value');
+				throw new ToolError('check: $flag requires a value');
 			return v;
 		}
 		while (i < args.length) {

@@ -14,8 +14,8 @@ using StringTools;
 
 	It writes common.hxml (what every build shares), build.web.hxml (the web: bin/web/, a folder
 	any static server serves), build.native.hxml (the desktop: bin/native/), src/Main.hx,
-	assets/, and an autopilot file. Each build file includes common.hxml, which takes the
-	binding with -lib libwgf. The files name no libwgf: a build uses the one WGF_HOME names.
+	assets/, and an autopilot file. Each build file includes common.hxml, which adds the
+	binding with -lib libwgf. The files don't name a libwgf: a build uses the one WGF_HOME names.
 **/
 class Init {
 	public static function run(args:Array<String>):Int {
@@ -26,7 +26,7 @@ class Init {
 				case '--name':
 					name = args[++i];
 					if (name == null)
-						throw new ToolError('init: --name needs a value');
+						throw new ToolError('init: --name requires a value');
 				case '-h' | '--help':
 					Sys.println('haxelib run libwgf init <dir> [--name NAME]');
 					return 0;

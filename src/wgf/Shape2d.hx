@@ -10,7 +10,7 @@ import wgf.impl.Raw;
     scale, parent, and destroy them with the actor calls. The shape turns and scales with its
     actor, but an outline's thickness stays in the frame's logical pixels.
 
-    Shape2d's calls, on a Actor: `var x:Shape2d = handle` gives it them, and a Shape2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Shape2d's calls, on a Actor: `var x:Shape2d = handle` provides them, and a Shape2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
 @:forward abstract Shape2d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Shape2d. **/
@@ -126,7 +126,7 @@ import wgf.impl.Raw;
 
 	    See Shape2d.getSize for the rest.
 
-	    Here `out` is an array, and its length is the count: size it first. An empty array is filled with nothing.
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
 	**/
 	public inline function getPoints(out:Array<Float>):Int
 		return Raw.wgf_shape2d_get_points(this, out);

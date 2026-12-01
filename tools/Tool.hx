@@ -27,7 +27,7 @@ class Tool {
 
 	/**
 		Run `command` with `args` in `cwd` (default: here); its exit code and its output,
-		stdout then stderr. A command that can't start gives code -1 and why.
+		stdout then stderr. A command that can't start returns code -1 and why.
 	**/
 	public static function run(command:String, args:Array<String>, ?cwd:String):{code:Int, output:String} {
 		final here = Sys.getCwd();

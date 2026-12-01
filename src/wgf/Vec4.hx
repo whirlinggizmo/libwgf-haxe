@@ -1,9 +1,9 @@
 package wgf;
 
 /**
-    4 floats: what a getter of a wgf_vec4_t gives back. A getter takes one to fill
-    (`node.getPosition(into)`), so a loop calling it makes none; without one, it makes one.
-    The binding's math is its own: C's math is header-only, and nothing in C takes one.
+    4 floats: what a getter of a wgf_vec4_t returns. A getter accepts one to fill
+    (`node.getPosition(into)`), so a loop calling it doesn't make any; without one, it makes one.
+    The binding's math is its own: C's math is header-only, and C's calls don't accept one.
 **/
 class Vec4 {
 	public var x:Float;

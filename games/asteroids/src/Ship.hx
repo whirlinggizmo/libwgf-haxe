@@ -4,7 +4,7 @@ import wgf.*;
 	The player's ship: its behavior turns the input into intent -- a spin to turn, thrust
 	added to its velocity, a bullet fired -- and the ecs does the rest (its motion's
 	damping and top speed, wrapping at the screen's edge). A new ship can't be hit for its
-	first two seconds (its collider switched off, so it meets nothing from either side),
+	first two seconds (its collider switched off, so it doesn't meet anything from either side),
 	and blinks meanwhile.
 **/
 class Ship extends Behavior {

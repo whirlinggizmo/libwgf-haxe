@@ -16,7 +16,7 @@ using StringTools;
 	    haxe -cp tools --run GenKit KIT.zip [--check]
 
 	KIT.zip is the kit's download (kenney_racing-kit.zip, checked by its sha256). --check:
-	write nothing, fail when a piece is stale.
+	don't write anything: fail when a piece is stale.
 
 	What changes, in each file's JSON alone (its binary chunk is the kit's):
 
@@ -27,7 +27,7 @@ using StringTools;
 	                look is unlit), taken from sRGB to the linear factor glTF means; its
 	                roughness, so the sun lights it as what it is; no metal. Written out
 	                below, not computed, since pow() is the C library's (GenTrack's rule)
-	    unlit       KHR_materials_unlit, which the files list as used and no material uses,
+	    unlit       KHR_materials_unlit, which the files list as used though a material doesn't use it,
 	                left out
 
 	It was Python first, and writes what that wrote, byte for byte: its JSON is written as
@@ -137,7 +137,7 @@ class GenKit {
 		for (name in PIECES) {
 			final entry = entries['Models/GLTF format/$name.glb'];
 			if (entry == null)
-				throw 'the kit has no Models/GLTF format/$name.glb';
+				throw 'the kit doesn\'t have Models/GLTF format/$name.glb';
 			final data = piece(haxe.zip.Reader.unzip(entry));
 			final path = Path.join([out, '$name.glb']);
 			if (FileSystem.exists(path) && File.getBytes(path).compare(data) == 0)

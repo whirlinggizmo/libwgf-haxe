@@ -5,11 +5,11 @@ import wgf.impl.Raw;
 
 /**
 	Running an application: `Runtime.run(init, tick, frame, shutdown)` is libwgf's `wgf_app_run`
-	for Haxe, the one call that takes callbacks (libwgf's docs/BINDINGS.md). It checks the library
-	is the version the binding was made for, then hands C four trampolines, installed once
+	for Haxe, the one call that accepts callbacks (libwgf's docs/BINDINGS.md). It checks the library
+	is the version the binding was made for, then passes C four trampolines, installed once
 	(on the web, the JS binding's run installs them): each reads the handler statics below
 	when it fires, so a handler changed later -- by the application, or by a hot reload
-	swapping the classes -- is the one that runs, and on the web no second function enters
+	swapping the classes -- is the one that runs, and on the web a second function doesn't enter
 	the wasm table.
 
 	Each trampoline also runs the behaviors (wgf.Behavior): before the application's tick, the
@@ -52,7 +52,7 @@ class Runtime {
 		onShutdown = shutdown;
 		#if hotreload
 		// a hot reload's bundle runs its main again as it loads: the run is going already,
-		// and the swap that follows gives the trampolines this bundle's handlers
+		// and the swap that follows sets the trampolines to this bundle's handlers
 		if (hotreload.Reloader.isReload())
 			return true;
 		#end
@@ -75,12 +75,12 @@ class Runtime {
 		#end
 		#if wgf_autopilot
 		// a build an autopilot may fly (-D wgf_autopilot);
-		// a shipped build links none of the runner
+		// a shipped build doesn't link any of the runner
 		App.enableAutopilot();
 		#end
 		#if wgf_reload
 		// a build that loads its saved assets again in place (`wgf build`, `run`, and the checks
-		// pass -D wgf_reload); a shipped one keeps nothing for a reload
+		// pass -D wgf_reload); a shipped one doesn't keep anything for a reload
 		Scene.enableReload(); // and the other assets', which it turns on
 		#end
 		return untyped __cpp__("::wgf_app_run(wgf_hx_init, wgf_hx_tick, wgf_hx_frame, wgf_hx_shutdown, (void *)0)");
@@ -91,9 +91,9 @@ class Runtime {
 	/**
 		A page served by hotreload-hx (-D hotreload): its reloader asks the server for the files saved (a long
 		poll of its own) and tells this, which loads each again in place (Asset.reload). One
-		that can't be (Asset.canReload: a file nothing is made from) loads the page
+		that can't be (Asset.canReload: a file that wasn't used to make anything) loads the page
 		again. The server names each
-		by its URL in the page, `/assets/<path>`; Asset.reload takes the path.
+		by its URL in the page, `/assets/<path>`; Asset.reload accepts the path.
 	**/
 	static var reloader:hotreload.Reloader;
 
