@@ -13,7 +13,7 @@ using StringTools;
 	window with xdotool, as a player would. The recorder writes what reached the game; this
 	only types. From games/racer:
 
-	    WGF_HOME=<libwgf>/out xvfb-run -a -s "-screen 0 1280x720x24" haxe -cp tools --run Drive autopilot/lap.autopilot
+	    WGF_HOME=<libwgf>/dist xvfb-run -a -s "-screen 0 1280x720x24" haxe -cp tools --run Drive autopilot/lap.autopilot
 
 	--no-build flies the record build already in bin/native/ (made by an earlier run).
 
@@ -94,7 +94,7 @@ class Drive {
 	static function drive(out:String, build:Bool):Int {
 		final wgf = Sys.getEnv('WGF_HOME');
 		if (build && (wgf == null || wgf == '')) {
-			say('drive: WGF_HOME names the libwgf to build against (an unpacked release, or a checkout\'s out/)');
+			say('drive: WGF_HOME names the libwgf to build against (an unpacked release, or a checkout\'s dist/)');
 			return 1;
 		}
 		final game = GenTrack.game();

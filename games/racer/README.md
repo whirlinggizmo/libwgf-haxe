@@ -2,7 +2,7 @@
 
 The drivable slice of a chase-camera racing game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a box car on a circuit of Kenney's Racing Kit pieces, driven on physics (physics3d's Jolt wheeled vehicle), three laps of checkpoints in order, lap times, a HUD. Up (W, a pad's right trigger or south button) starts the race and drives, Left and Right (A and D, the left stick) steer, Down (S, left trigger) brakes, Space (east) is the handbrake, T or Backspace (Back) puts the car back on the track at the last checkpoint, R (Start) puts it back on the grid, and B shows the physics bodies. Its JS port is libwgf's (`games/racer/js/` there).
 
-With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `out/`):
+With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `dist/`):
 
 ```sh
 haxe build.web.hxml -debug              # the web: bin/web/, served by any static server
@@ -29,7 +29,7 @@ The binding's check (`haxelib run libwgf check --only games`) builds it both way
 - `src/Drive.hx` is how the car drives: the vehicle's input each tick, with steering that narrows with speed and grass that drags. The engine, gears, springs and tires are the car prefab's `vehicle` line in `assets/scenes/racer.scene`. `Car.hx` turns the actions into its intent, and puts the car back on the track by itself after 1 s upside down or past the barriers, or 2.5 s stuck with the throttle or brake held.
 - The sun that casts is `src/Main.hx`'s (a scene has no light), aimed along the sun in `assets/sky/sky.hdr` (libwgf's generated sky), which lights the stage and is drawn behind it.
 - **Autopilots:**
-  - `lap.autopilot` was recorded by a `-D wgf_record` build. `tools/Drive.hx` typed the keys into the record build's window under Xvfb (`WGF_HOME=<libwgf>/out xvfb-run -a -s "-screen 0 1280x720x24" haxe -cp tools --run Drive autopilot/lap.autopilot`; Linux, with xdotool), counted the inputs from the grid's first frame, and wrote its expectations. As it records the lap it also writes:
+  - `lap.autopilot` was recorded by a `-D wgf_record` build. `tools/Drive.hx` typed the keys into the record build's window under Xvfb (`WGF_HOME=<libwgf>/dist xvfb-run -a -s "-screen 0 1280x720x24" haxe -cp tools --run Drive autopilot/lap.autopilot`; Linux, with xdotool), counted the inputs from the grid's first frame, and wrote its expectations. As it records the lap it also writes:
     - `bench.autopilot`: the lap's first 600 frames, for libwgf's frame benchmark.
     - `stream.autopilot`: the lap with `log streaming` at the race's start, for measuring the frames while sections stream in.
     - `wall.autopilot`: the car flat out into a barrier, then put back by the key and by itself.

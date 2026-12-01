@@ -7,7 +7,7 @@ libwgf knows nothing of it; everything that needs both lives here. `README.md` i
 
 - **libwgf** (`../libwgf`) belongs to its own session. Never edit its checkout, build it,
   restage it, or manage its branches; ask that session by message, and tell it before a local
-  build on this machine. Read its staged tree (`out/`, what `WGF_HOME` names) only.
+  build on this machine. Read its staged tree (`dist/`, what `WGF_HOME` names) only.
 - Call this a **binding**, never an add-on.
 
 ## Conventions

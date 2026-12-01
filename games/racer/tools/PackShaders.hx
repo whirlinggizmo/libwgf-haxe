@@ -21,7 +21,7 @@ class PackShaders {
 	static function packTool():String {
 		final home = Sys.getEnv('WGF_HOME');
 		if (home == null || home == '')
-			fail('pack_shaders: WGF_HOME names the libwgf whose wgf-pack-shader packs them (an unpacked release, or a checkout\'s out/)');
+			fail('pack_shaders: WGF_HOME names the libwgf whose wgf-pack-shader packs them (an unpacked release, or a checkout\'s dist/)');
 		final os = switch Sys.systemName() {
 			case 'Windows': 'windows';
 			case 'Mac': 'macos';

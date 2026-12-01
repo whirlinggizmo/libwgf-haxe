@@ -9,7 +9,7 @@ import tools.Tool;
 	    check                   the binding's check: its tests, examples, and games, on node and hxcpp
 
 	gen --pin and check use the libwgf WGF_HOME names: an unpacked release of libwgf, or a
-	libwgf checkout's out/.
+	libwgf checkout's dist/.
 
 	`haxelib run libwgf <command> --help` says more. From a checkout, `haxe --run Run <command> ...`
 	is the same. They run on Haxe's interpreter: nothing to install but Haxe.

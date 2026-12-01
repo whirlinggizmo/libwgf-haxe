@@ -9,7 +9,7 @@ package is `wgf` (`-lib libwgf`, `import wgf.*`).
 - **On the desktop**, hxcpp links libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC).
 
 Both come from the libwgf that **`WGF_HOME`** names: an unpacked release of libwgf, or a
-libwgf checkout's `out/` (staged by its `tools/stage_variant.py`). That is the only setting.
+libwgf checkout's `dist/` (staged by its `tools/stage_variant.py`). That is the only setting.
 A build picks its variant there, `lib/<platform>/<variant>/`:
 
 - the platform is the target's: `wasm32` for the web; for hxcpp the system's, `linux-x64`,
@@ -52,7 +52,7 @@ lists no dependency: the desktop build needs hxcpp, and you choose which.
 ## A project
 
 ```sh
-export WGF_HOME=<libwgf>/out     # or an unpacked release of libwgf
+export WGF_HOME=<libwgf>/dist     # or an unpacked release of libwgf
 haxelib run libwgf init mygame
 cd mygame
 haxe build.web.hxml -debug       # the web: bin/web/, served by any static server

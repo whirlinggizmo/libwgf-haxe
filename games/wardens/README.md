@@ -2,7 +2,7 @@
 
 Helix's engine trial on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a warden in a walled arena holding out against waves of enemies, wearing the gear she finds. The game is helix's `docs/trials/templates/wardens/spec.md`, unchanged, and so are its assets (`assets/CREDITS.md`); it is graded on that trial's `grading.md`. WASD or the arrows (a pad's left stick, or a finger anywhere on the play area) move her; her weapons strike on their own; Q (a shoulder button, or the bottom-right button on a touch screen) switches them once she has both; Escape or P (Start, the top-right button) pauses. Its JS port is libwgf's (`games/wardens/js/` there).
 
-With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `out/`):
+With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `dist/`):
 
 ```sh
 haxe build.web.hxml -debug              # the web: bin/web/, served by any static server

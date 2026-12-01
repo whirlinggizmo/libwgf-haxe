@@ -457,7 +457,7 @@ class Gen {
 		if (wgf != null) {
 			source = Api.staged(wgf);
 			if (!FileSystem.exists(source))
-				throw new ToolError('gen: no libwgf-api.json in $wgf: is WGF_HOME an unpacked release of libwgf, or a checkout\'s out/?');
+				throw new ToolError('gen: no libwgf-api.json in $wgf: is WGF_HOME an unpacked release of libwgf, or a checkout\'s dist/?');
 		}
 		final api = Api.load(source);
 		final what = 'libwgf ${api.version} (api_digest ${api.apiDigest})';

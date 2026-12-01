@@ -29,7 +29,7 @@ using StringTools;
 	                  for release on the web, its host trimmed to its calls (skipped, saying
 	                  why, without the Emscripten libwgf is built with)
 
-	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's out/. Every build is
+	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's dist/. Every build is
 	-debug -D wgf_headless, so the variants are lib/<platform>/debug-headless/ and
 	lib/wasm32/debug-headless/ in it. Every build is in build/check/, with a haxelib
 	repository of its own there: libwgf is this checkout, and hxcpp the one --hxcpp names
@@ -412,7 +412,7 @@ class Check {
 			if (!STEPS.contains(s))
 				throw new ToolError('check: no step $s (there are ${STEPS.join(', ')})');
 		if (home == null || home == '')
-			throw new ToolError('check: WGF_HOME names the libwgf to check against: an unpacked release of libwgf, or a libwgf checkout\'s out/');
+			throw new ToolError('check: WGF_HOME names the libwgf to check against: an unpacked release of libwgf, or a libwgf checkout\'s dist/');
 		final full = FileSystem.fullPath(Tool.userPath(home));
 		// the builds, the games' tools, and the programs they start all read it
 		Sys.putEnv('WGF_HOME', full);

@@ -12,7 +12,7 @@ import haxe.macro.Context;
 	`register` for a build that takes it as a library (`-lib libwgf`).
 
 	`register` also finds the libwgf a build is for. It is the one `WGF_HOME` names: an unpacked
-	release of libwgf, or a libwgf checkout's out/. The build stops unless its libwgf-api.json
+	release of libwgf, or a libwgf checkout's dist/. The build stops unless its libwgf-api.json
 	has the pin's api_digest. The variant is the build's own, `lib/<platform>/<variant>/`:
 
 	- the platform is the target's: `wasm32` for JS; for hxcpp the system's, `linux-x64`,
@@ -86,10 +86,10 @@ class Defines {
 			return;
 		final home = Sys.getEnv("WGF_HOME");
 		if (home == null || home == "")
-			Context.fatalError("libwgf: WGF_HOME names the libwgf a build is for: an unpacked release of libwgf, or a libwgf checkout's out/",
+			Context.fatalError("libwgf: WGF_HOME names the libwgf a build is for: an unpacked release of libwgf, or a libwgf checkout's dist/",
 				Context.currentPos());
 		if (!sys.FileSystem.exists(home))
-			Context.fatalError('libwgf: WGF_HOME=$home is not there: it names an unpacked release of libwgf, or a libwgf checkout\'s out/',
+			Context.fatalError('libwgf: WGF_HOME=$home is not there: it names an unpacked release of libwgf, or a libwgf checkout\'s dist/',
 				Context.currentPos());
 		final full = sys.FileSystem.fullPath(home);
 		checkStaged(full);
@@ -113,7 +113,7 @@ class Defines {
 		final pinned = wgf.impl.BuiltVersion.API_DIGEST;
 		final path = Path.join([home, "libwgf-api.json"]);
 		if (!sys.FileSystem.exists(path))
-			Context.fatalError('libwgf: WGF_HOME=$home has no libwgf-api.json: is it an unpacked release of libwgf, or a checkout\'s out/?',
+			Context.fatalError('libwgf: WGF_HOME=$home has no libwgf-api.json: is it an unpacked release of libwgf, or a checkout\'s dist/?',
 				Context.currentPos());
 		final staged:String = haxe.Json.parse(sys.io.File.getContent(path)).api_digest;
 		if (staged != pinned)

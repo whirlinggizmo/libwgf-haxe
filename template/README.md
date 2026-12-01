@@ -9,7 +9,7 @@ haxe build.native.hxml     # the desktop: bin/native/Main (Main.exe on Windows; 
 ```
 
 A build uses the libwgf `WGF_HOME` names: an unpacked release of libwgf, or a libwgf
-checkout's `out/`. It stops when that isn't the libwgf the binding is made from. A build is
+checkout's `dist/`. It stops when that isn't the libwgf the binding is made from. A build is
 against libwgf's release variant, or its debug one with `-debug`.
 
 Each build puts `assets/` beside the program, and `libwgf-THIRD_PARTY_NOTICES.md`, which

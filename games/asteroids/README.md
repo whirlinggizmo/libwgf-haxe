@@ -4,7 +4,7 @@ libwgf's first game, in Haxe: a ship, rocks that split, bullets, wraparound, sco
 
 Turn with Left and Right (or A and D, a pad's D-pad or left stick), thrust with Up (W, the pad's south button or right trigger), fire with Space (the pad's east button or right bumper). A ship every 10,000 points.
 
-With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `out/`):
+With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `dist/`):
 
 ```sh
 haxe build.web.hxml -debug              # the web: bin/web/, served by any static server

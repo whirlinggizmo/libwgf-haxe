@@ -49,7 +49,7 @@ class Init {
 			+ '`haxe build.native.hxml` for the desktop (bin/native/); its README says more.');
 		final home = Sys.getEnv('WGF_HOME');
 		if (home == null || home == '')
-			Sys.println('init: set WGF_HOME before building: an unpacked release of libwgf, or a libwgf checkout\'s out/');
+			Sys.println('init: set WGF_HOME before building: an unpacked release of libwgf, or a libwgf checkout\'s dist/');
 		return 0;
 	}
 
