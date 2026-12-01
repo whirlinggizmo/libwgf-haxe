@@ -44,6 +44,10 @@ class Defines {
 			params: ["directory"]
 		},
 		{
+			define: "wgf_full_host",
+			doc: "A release build for the web ships libwgf's full host and wgf.js, without trying to trim them to the program's calls (wgf.macro.Stage)."
+		},
+		{
 			define: "wgf_headless",
 			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which needs no window or audio device."
 		},

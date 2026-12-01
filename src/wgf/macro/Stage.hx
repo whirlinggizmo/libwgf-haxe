@@ -6,6 +6,8 @@ import haxe.macro.Compiler;
 import haxe.macro.Context;
 import sys.FileSystem;
 import sys.io.File;
+
+using StringTools;
 #end
 
 /**
@@ -22,6 +24,16 @@ import sys.io.File;
 	program's web/ folder, copied in, when it has one. Otherwise index.html is written the
 	first time, the binding's page for the program, and it is the program's own after that.
 	A file is copied only when it is new or changed.
+
+	A release build for the web (no -debug) is trimmed: the host and wgf.js keep only the calls
+	the program makes. Stage finds them in the program Haxe wrote (each `binding["wgf_..."]`
+	left after dead code elimination) and runs libwgf's trim step,
+	$WGF_HOME/tools/trim_host.py, which links the host again from libwgf's release archive
+	with link-time optimization. That needs the Emscripten libwgf is built with, and Python to
+	start it (emcc is Python too). Without them the build ships the full host and wgf.js, and
+	says so. The trimmed files are kept in bin/wgf-trim/ (beside the program's folder), and
+	linked again only when the calls or libwgf change. `-D wgf_full_host` ships the full host
+	without trying.
 **/
 @:noCompletion
 class Stage {
@@ -41,7 +53,10 @@ class Stage {
 			copy(Path.join([home, "THIRD_PARTY_NOTICES.md"]), Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]));
 			if (!js)
 				return;
-			for (from in [Path.join([lib, "wgf-host.js"]), Path.join([lib, "wgf-host.wasm"]), Path.join([home, "js", "wgf.js"])]) {
+			final trimmed = Context.defined("debug") || Context.defined("wgf_full_host") ? null : trim(out, home);
+			final source = trimmed != null ? [for (name in ["wgf-host.js", "wgf-host.wasm", "wgf.js"]) Path.join([trimmed, name])]
+				: [Path.join([lib, "wgf-host.js"]), Path.join([lib, "wgf-host.wasm"]), Path.join([home, "js", "wgf.js"])];
+			for (from in source) {
 				if (!FileSystem.exists(from))
 					Context.fatalError('libwgf: no $from: is WGF_HOME a staged libwgf with this web variant?', Context.currentPos());
 				copy(from, Path.join([dir, Path.withoutDirectory(from)]));
@@ -55,6 +70,61 @@ class Stage {
 				File.saveContent(index, File.getContent(Context.resolvePath("wgf/macro/page.html")).split("@WGF_PROGRAM@").join(program));
 			}
 		});
+	}
+
+	/**
+		The release host and wgf.js trimmed to the program's calls: the folder they are in, or
+		null (said as a warning) when the trim step can't run here.
+	**/
+	static function trim(program:String, home:String):Null<String> {
+		final calls = new Map<String, Bool>();
+		final found = ~/binding\["(wgf_[A-Za-z0-9_]+)"\]/g;
+		found.map(File.getContent(program), r -> {
+			calls[r.matched(1)] = true;
+			return "";
+		});
+		final names = [for (name in calls.keys()) name];
+		names.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		final work = Path.join([Path.directory(Path.directory(Path.normalize(FileSystem.absolutePath(program)))), "wgf-trim"]);
+		FileSystem.createDirectory(work);
+		final list = haxe.Json.stringify({exports: names, constants: []});
+		// linked again only when the calls or libwgf change
+		final archive = FileSystem.stat(Path.join([home, "lib", "wasm32", "release", "libwgf.a"]));
+		final stamp = list + "\n" + home + " " + archive.size + " " + archive.mtime.getTime() + "\n";
+		final stampPath = Path.join([work, "stamp"]);
+		final made = [for (name in ["wgf-host.js", "wgf-host.wasm", "wgf.js"]) FileSystem.exists(Path.join([work, name]))].indexOf(false) < 0;
+		if (made && FileSystem.exists(stampPath) && File.getContent(stampPath) == stamp)
+			return work;
+		final callsPath = Path.join([work, "calls.json"]);
+		File.saveContent(callsPath, list);
+		if (FileSystem.exists(stampPath))
+			FileSystem.deleteFile(stampPath);
+		final named = Sys.getEnv("PYTHON");
+		final python = named != null && named != "" ? named : Sys.systemName() == "Windows" ? "python" : "python3";
+		final tool = Path.join([home, "tools", "trim_host.py"]);
+		var code = -1, output = "";
+		try {
+			final p = new sys.io.Process(python, [tool, "--exports", callsPath, "--out", work, "--variant", "release"]);
+			output = p.stdout.readAll().toString() + p.stderr.readAll().toString();
+			code = p.exitCode();
+			p.close();
+		} catch (e:Dynamic) {
+			Context.warning('libwgf: the full host shipped, not trimmed: no Python ($python) to run $tool', Context.currentPos());
+			return null;
+		}
+		switch code {
+			case 0:
+				File.saveContent(stampPath, stamp);
+				final lines = output.trim().split("\n");
+				Sys.println(lines[lines.length - 1]);
+				return work;
+			case 3:
+				Context.warning('libwgf: the full host shipped, not trimmed: ${output.trim()}', Context.currentPos());
+				return null;
+			case _:
+				Context.fatalError('libwgf: the trim step failed ($tool, exit $code): ${output.trim()}', Context.currentPos());
+				return null;
+		}
 	}
 
 	static function copy(from:String, to:String):Void {

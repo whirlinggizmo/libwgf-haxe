@@ -19,6 +19,15 @@ A build picks its variant there, `lib/<platform>/<variant>/`:
 
 libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
 
+A release build for the web (no `-debug`) is trimmed: the host and `wgf.js` keep only the
+calls the program makes, linked again from libwgf's release archive with link-time
+optimization by libwgf's `$WGF_HOME/tools/trim_host.py`. Asteroids ships about 220 KB
+gzipped this way, where the full host and `wgf.js` are over 1 MB. The step needs the
+Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`, found through
+`EMSDK` or `emcc` on `PATH`) and Python to start it. Without them the build ships the full
+host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in `bin/wgf-trim/`
+and linked again only when the calls or libwgf change.
+
 Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the program, a copy of libwgf's
 `THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses ask
 that their notice go with every copy: ship it with the program.

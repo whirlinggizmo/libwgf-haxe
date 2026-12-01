@@ -25,12 +25,12 @@ shader needs no Python either.
 
 Exceptions:
 
-- **libwgf's trim step, `wgf_trim_host.py`** (Rob, 2026-11-30). A release for the web relinks
-  libwgf's host with only the calls the program makes. That link needs Emscripten, and emcc is
-  itself Python (emsdk brings one on Windows), so wherever trimming can run, Python is there
-  already. libwgf stages the step in Python and keeps one copy of its link and trim logic. The
-  release build runs it, and without Emscripten (its exit code 3, or no Python to start it)
-  ships the full host and says so. Nothing else needs it.
+- **libwgf's trim step, `trim_host.py`** (Rob, 2026-11-30). A release build for the web links
+  libwgf's host again with only the calls the program makes. That link needs Emscripten, and
+  emcc is itself Python (emsdk brings one on Windows), so wherever trimming can run, Python is
+  there already. libwgf stages the step in Python, in `$WGF_HOME/tools/`, and keeps one copy of
+  its link and trim logic. `wgf.macro.Stage` runs it, and without Emscripten (its exit code 3,
+  or no Python to start it) ships the full host and says so. Nothing else needs it.
 - **`Drive` records only on Linux.** It types into the game's window with xdotool under X. Its
   other modes (`--race`, `--bench`, `--wall`) run anywhere. Whether that stands as an exception
   is Rob's to decide.

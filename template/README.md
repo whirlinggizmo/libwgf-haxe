@@ -41,4 +41,6 @@ LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug
 ## Shipping
 
 Build without `-debug` and without `-D wgf_autopilot`: that is libwgf's release variants.
-Ship `libwgf-THIRD_PARTY_NOTICES.md` with the game.
+The web build then trims libwgf's host to the calls the game makes, when the Emscripten libwgf
+is built with is here (the binding's README says more), and says so when it isn't. Ship
+`libwgf-THIRD_PARTY_NOTICES.md` with the game.

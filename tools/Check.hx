@@ -25,7 +25,9 @@ using StringTools;
 	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
 	                  build.native.hxml, its playthrough flown under node and natively
 	  games           the same for each of games/, and each game's own tools' --check (its
-	                  track, its packed shaders, with libwgf's wgf-pack-shader)
+	                  track, its packed shaders, with libwgf's wgf-pack-shader); and each built
+	                  for release on the web, its host trimmed to its calls (skipped, saying
+	                  why, without the Emscripten libwgf is built with)
 
 	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's out/. Every build is
 	-debug -D wgf_headless, so the variants are lib/<platform>/debug-headless/ and
@@ -314,6 +316,8 @@ class Check {
 					ok = show('$label (web: $what flown under node)', run.code == 0 && flown(run.output), run.output) && ok;
 				}
 			}
+			if (folder == 'games' && needs(label, 'node') == null)
+				ok = stepTrim(label, dir, name) && ok;
 			final why = needs(label, 'hxcpp');
 			if (why != null)
 				skip('$label (desktop)', why);
@@ -332,6 +336,26 @@ class Check {
 			}
 		}
 		return ok;
+	}
+
+	/**
+		A game built for release on the web: its host trimmed to its calls by libwgf's trim step
+		(wgf.macro.Stage), smaller than the full one. Skipped, saying why, where the step
+		can't run (no Emscripten, or not libwgf's, or no Python).
+	**/
+	function stepTrim(label:String, dir:String, name:String):Bool {
+		final built = Tool.run('haxe', ['build.web.hxml'], dir);
+		if (!show('$label (web release: built)', built.code == 0, built.output))
+			return false;
+		final shipped = built.output.indexOf('the full host shipped, not trimmed') >= 0;
+		if (shipped)
+			return skip('$label (web release: trimmed)', built.output.trim().split('\n').filter(l -> l.indexOf('full host') >= 0)[0]);
+		final trimmed = FileSystem.stat(Path.join([dir, 'bin', 'web', 'wgf-host.wasm'])).size;
+		final full = FileSystem.stat(Path.join([home, 'lib', 'wasm32', 'release', 'wgf-host.wasm'])).size;
+		final calls:Dynamic = haxe.Json.parse(File.getContent(Path.join([dir, 'bin', 'wgf-trim', 'calls.json'])));
+		final count:Int = calls.exports.length;
+		return show('$label (web release: trimmed to its $count calls, ${Std.int(trimmed / 1024)} KB of wasm, the full host ${Std.int(full / 1024)} KB)',
+			trimmed < full, built.output);
 	}
 
 	function step(name:String):Bool {
