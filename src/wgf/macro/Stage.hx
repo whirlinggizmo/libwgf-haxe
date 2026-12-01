@@ -25,15 +25,24 @@ using StringTools;
 	first time, the binding's page for the application, and it is the application's own after that.
 	A file is copied only when it is new or changed.
 
-	A release build for the web (no -debug) is trimmed: the host and wgf.js keep only the calls
-	the application makes. Stage finds them in the application Haxe wrote (each `binding["wgf_..."]`
-	left after dead code elimination) and runs libwgf's trim step,
+	A release build for the web (no -debug) is trimmed: the host keeps only the calls the
+	application makes. Stage finds them in the application Haxe wrote (each call left after
+	dead code elimination) and runs libwgf's trim step,
 	$WGF_HOME/tools/trim_host.py, which links the host again from libwgf's release archive
 	with link-time optimization. That requires the Emscripten libwgf is built with, and Python to
 	start it (emcc is Python too). Without them the build ships the full host and wgf.js, and
 	says so. The trimmed files are kept in bin/wgf-trim/ (beside the application's folder), and
 	linked again only when the calls or libwgf change. `-D wgf_full_host` ships the full host
 	without trying.
+
+	A release build for the web is also one module (`wgf_bundle`, which wgf.macro.Defines sets):
+	libwgf's whole wgf.js and the application's JS, each call a plain call from one into the
+	other. Stage puts them together and minifies the module with Emscripten's terser, which
+	drops every call the application doesn't make, so the application's file holds the only
+	JS binding it needs. Beside it, wgf.js is a stand-in: a page calls its attach(host) before
+	loading the application, as it would call wgf.js's, and the stand-in hands the host on to
+	the module. Without Emscripten, the module ships whole and unminified, and the build says
+	so. `-D wgf_no_bundle` ships the two files apart, as a debug build does.
 **/
 @:noCompletion
 class Stage {
@@ -53,9 +62,15 @@ class Stage {
 			copy(Path.join([home, "THIRD_PARTY_NOTICES.md"]), Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]));
 			if (!js)
 				return;
+			final bundled = Context.defined("wgf_bundle");
 			final trimmed = Context.defined("debug") || Context.defined("wgf_full_host") ? null : trim(out, home);
 			final source = trimmed != null ? [for (name in ["wgf-host.js", "wgf-host.wasm", "wgf.js"]) Path.join([trimmed, name])]
 				: [Path.join([lib, "wgf-host.js"]), Path.join([lib, "wgf-host.wasm"]), Path.join([home, "js", "wgf.js"])];
+			if (bundled) {
+				source.pop(); // wgf.js is inside the application's module
+				bundle(out, home);
+				File.saveContent(Path.join([dir, "wgf.js"]), STAND_IN);
+			}
 			for (from in source) {
 				if (!FileSystem.exists(from))
 					Context.fatalError('libwgf: no $from: is WGF_HOME a staged libwgf with this web variant?', Context.currentPos());
@@ -78,7 +93,8 @@ class Stage {
 	**/
 	static function trim(program:String, home:String):Null<String> {
 		final calls = new Map<String, Bool>();
-		final found = ~/binding\["(wgf_[A-Za-z0-9_]+)"\]/g;
+		// a call through the binding (binding["wgf_..."]), or a plain one in a module with wgf.js
+		final found = ~/(?:binding\["|\/\*wgf:call\*\/)(wgf_[A-Za-z0-9_]+)/g;
 		found.map(File.getContent(program), r -> {
 			calls[r.matched(1)] = true;
 			return "";
@@ -125,6 +141,72 @@ class Stage {
 				Context.fatalError('libwgf: the trim step failed ($tool, exit $code): ${output.trim()}', Context.currentPos());
 				return null;
 		}
+	}
+
+	/** wgf.js beside a release application, whose module holds libwgf's wgf.js itself. **/
+	static final STAND_IN = "// libwgf's JS binding is inside the application's own module (a release build, made\n"
+		+ "// by libwgf-haxe's wgf.macro.Stage). A page calls attach(host) on this before it loads\n"
+		+ "// the application, as it would on wgf.js, and this hands the host on to the module.\n"
+		+ "export function attach(host) { globalThis.wgfHost = host; }\n"
+		+ "export function isAttached() { return globalThis.wgfHost !== undefined; }\n";
+
+	/**
+		The application's JS (`program`) made one module with libwgf's wgf.js, which attaches the
+		host the page handed the stand-in, then minified: what isn't called is dropped.
+	**/
+	static function bundle(program:String, home:String):Void {
+		final binding = ~/^export /gm.replace(File.getContent(Path.join([home, "js", "wgf.js"])), "");
+		final glue = "\n// the host the page handed wgf.js's stand-in (wgf.macro.Stage)\nattach(globalThis.wgfHost);\n";
+		File.saveContent(program, binding + glue + File.getContent(program));
+		final tools = emscripten();
+		if (tools == null) {
+			Context.warning('libwgf: the application shipped as one module, not minified: no Emscripten here for its terser', Context.currentPos());
+			return;
+		}
+		var code = -1, output = "";
+		try {
+			final p = new sys.io.Process(tools.node, [tools.terser, program, "--module", "--compress", "passes=2", "--mangle", "-o", program]);
+			output = p.stdout.readAll().toString() + p.stderr.readAll().toString();
+			code = p.exitCode();
+			p.close();
+		} catch (e:Dynamic) {
+			output = Std.string(e);
+		}
+		if (code != 0)
+			Context.fatalError('libwgf: minifying the application failed (${tools.terser}): ${output.trim()}', Context.currentPos());
+	}
+
+	/** Emscripten's node and terser: from $EMSDK, else beside the emcc on PATH; null without one. **/
+	static function emscripten():Null<{node:String, terser:String}> {
+		final windows = Sys.systemName() == "Windows";
+		var emscripten:Null<String> = null, node:Null<String> = null;
+		final sdk = Sys.getEnv("EMSDK");
+		if (sdk != null && sdk != "" && FileSystem.exists(Path.join([sdk, "upstream", "emscripten"]))) {
+			emscripten = Path.join([sdk, "upstream", "emscripten"]);
+			final nodes = Path.join([sdk, "node"]);
+			if (FileSystem.exists(nodes))
+				for (version in FileSystem.readDirectory(nodes)) {
+					final candidate = Path.join([nodes, version, "bin", windows ? "node.exe" : "node"]);
+					if (FileSystem.exists(candidate))
+						node = candidate;
+				}
+		} else {
+			final path = Sys.getEnv("PATH");
+			final names = windows ? ["emcc.bat", "emcc.py"] : ["emcc"];
+			if (path != null)
+				for (dir in path.split(windows ? ";" : ":"))
+					for (name in names) {
+						final candidate = Path.join([dir, name]);
+						if (emscripten == null && dir != "" && FileSystem.exists(candidate))
+							emscripten = Path.directory(FileSystem.fullPath(candidate));
+					}
+		}
+		if (emscripten == null)
+			return null;
+		final terser = Path.join([emscripten, "node_modules", "terser", "bin", "terser"]);
+		if (!FileSystem.exists(terser))
+			return null;
+		return {node: node != null ? node : "node", terser: terser};
 	}
 
 	static function copy(from:String, to:String):Void {

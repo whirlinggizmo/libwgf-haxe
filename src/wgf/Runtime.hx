@@ -67,7 +67,8 @@ class Runtime {
 		#end
 		// the JS binding's run: its trampolines, installed once, call these, which read the
 		// handlers when they fire; it restores the wasm stack after each
-		return Raw.binding["wgf_app_run"](() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
+		return #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_app_run") #else Raw.binding["wgf_app_run"] #end
+			(() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
 		#elseif cpp
 		#if wgf_record
 		// a build made to record a run by hand (-D wgf_record): never a shipped one
@@ -122,7 +123,7 @@ class Runtime {
 		#if js
 		// the JS binding beside the application: made from the same headers as this binding,
 		// or the calls this one makes may not be the ones it has
-		final built:haxe.DynamicAccess<Dynamic> = Raw.binding["BUILT_VERSION"];
+		final built:haxe.DynamicAccess<Dynamic> = #if wgf_bundle js.Syntax.code("BUILT_VERSION") #else Raw.binding["BUILT_VERSION"] #end;
 		final stamp:String = built["headers"];
 		if (stamp != BuiltVersion.HEADERS) {
 			Log.message(LogLevel.ERROR,

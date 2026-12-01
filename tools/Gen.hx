@@ -116,7 +116,9 @@ class Gen {
 					after.push('Host.signed($safe);'); // handles back unsigned: Haxe's Ints again
 			}
 		}
-		final key = 'Raw.binding["${f.name}"]';
+		// a release build for the web is one module with libwgf's wgf.js (wgf.macro.Stage): each
+		// call there is plain, marked for the trim to find; elsewhere it goes through the binding
+		final key = '#if wgf_bundle js.Syntax.code("/*wgf:call*/${f.name}") #else Raw.binding["${f.name}"] #end';
 		final body = [];
 		switch result.kind {
 			case 'vector':

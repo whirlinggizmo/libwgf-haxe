@@ -19,14 +19,22 @@ A build picks its variant there, `lib/<platform>/<variant>/`:
 
 libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
 
-A release build for the web (no `-debug`) is trimmed: the host and `wgf.js` keep only the
-calls the application makes, linked again from libwgf's release archive with link-time
-optimization by libwgf's `$WGF_HOME/tools/trim_host.py`. Asteroids ships about 220 KB
-gzipped this way, where the full host and `wgf.js` are over 1 MB. The step requires the
-Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`, found through
-`EMSDK` or `emcc` on `PATH`) and Python to start it. Without them the build ships the full
-host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in `bin/wgf-trim/`
-and linked again only when the calls or libwgf change.
+A release build for the web (no `-debug`) is made small two ways:
+
+- **The host is trimmed** to the calls the application makes, linked again from libwgf's
+  release archive with link-time optimization by libwgf's `$WGF_HOME/tools/trim_host.py`.
+  This requires the Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`,
+  found through `EMSDK` or `emcc` on `PATH`) and Python to start it. Without them the build
+  ships the full host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in
+  `bin/wgf-trim/` and linked again only when the calls or libwgf change.
+- **The JS is one module.** libwgf's `wgf.js` and the application's JS are put together, each
+  call a plain call, and minified with Emscripten's terser, which drops every call the
+  application doesn't make. The `wgf.js` beside it is a small stand-in, so a page that calls
+  `wgf.attach(host)` before loading the application works unchanged. Without Emscripten the
+  module ships unminified, and the build says so. `-D wgf_no_bundle` keeps the two files apart.
+
+Asteroids' release folder is about 220 KB gzipped this way (the host 210 KB, its JS 10 KB),
+where a debug build's is over 1 MB.
 
 Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the application, a copy of libwgf's
 `THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses ask

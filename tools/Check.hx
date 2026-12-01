@@ -339,8 +339,8 @@ class Check {
 	}
 
 	/**
-		A game built for release on the web: its host trimmed to its calls by libwgf's trim step
-		(wgf.macro.Stage), smaller than the full one. Skipped, saying why, where the step
+		A game built for release on the web: one module with libwgf's wgf.js, and its host trimmed
+		to its calls by libwgf's trim step (wgf.macro.Stage), smaller than the full one. Skipped, saying why, where the step
 		can't run (no Emscripten, or not libwgf's, or no Python).
 	**/
 	function stepTrim(label:String, dir:String, name:String):Bool {
@@ -350,6 +350,13 @@ class Check {
 		final shipped = built.output.indexOf('the full host shipped, not trimmed') >= 0;
 		if (shipped)
 			return skip('$label (web release: trimmed)', built.output.trim().split('\n').filter(l -> l.indexOf('full host') >= 0)[0]);
+		// one module with libwgf's wgf.js: no call through the binding left, the stand-in beside it
+		final web = Path.join([dir, 'bin', 'web']);
+		final app = File.getContent(Path.join([web, '$name.js']));
+		final standIn = File.getContent(Path.join([web, 'wgf.js']));
+		if (!show('$label (web release: one module with wgf.js, ${Std.int(app.length / 1024)} KB, wgf.js a stand-in)',
+			app.indexOf('binding["wgf_') < 0 && standIn.indexOf('inside the application\'s own module') >= 0, built.output))
+			return false;
 		final trimmed = FileSystem.stat(Path.join([dir, 'bin', 'web', 'wgf-host.wasm'])).size;
 		final full = FileSystem.stat(Path.join([home, 'lib', 'wasm32', 'release', 'wgf-host.wasm'])).size;
 		final calls:Dynamic = haxe.Json.parse(File.getContent(Path.join([dir, 'bin', 'wgf-trim', 'calls.json'])));

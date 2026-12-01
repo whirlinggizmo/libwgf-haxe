@@ -20,7 +20,8 @@ import haxe.macro.Context;
 	- the variant is `debug` with `-debug`, else `release`, and `-headless` is added with
 	  `-D wgf_headless`.
 
-	It defines `wgf_home` and `wgf_lib` (that folder) for hxcpp's build file and the staging.
+	It defines `wgf_home` and `wgf_lib` (that folder) for hxcpp's build file and the staging,
+	and `wgf_bundle` for a release build for the web (wgf.macro.Stage).
 **/
 @:noCompletion
 class Defines {
@@ -46,6 +47,14 @@ class Defines {
 		{
 			define: "wgf_full_host",
 			doc: "A release build for the web ships libwgf's full host and wgf.js, without trying to trim them to the application's calls (wgf.macro.Stage)."
+		},
+		{
+			define: "wgf_no_bundle",
+			doc: "A release build for the web ships the application's JS and libwgf's wgf.js as two files, unminified, rather than as one minified module (wgf.macro.Stage)."
+		},
+		{
+			define: "wgf_bundle",
+			doc: "Set by the binding for a release build for the web (without -D wgf_no_bundle): each C call is a plain call into libwgf's wgf.js, which wgf.macro.Stage makes one module with the application's JS. Not set by hand."
 		},
 		{
 			define: "wgf_headless",
@@ -106,6 +115,9 @@ class Defines {
 				+ 'From a libwgf checkout, tools/stage_variant.py $platform-$variant stages it.', Context.currentPos());
 		Compiler.define("wgf_home", full);
 		Compiler.define("wgf_lib", lib);
+		// a release for the web: one module with libwgf's wgf.js, minified (wgf.macro.Stage)
+		if (js && !Context.defined("debug") && !Context.defined("wgf_no_bundle"))
+			Compiler.define("wgf_bundle");
 	}
 
 	/** Stops the build unless `home`, a staged libwgf, is the libwgf the binding was made from. **/
