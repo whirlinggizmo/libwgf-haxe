@@ -75,14 +75,15 @@ These cover READMEs, docs, comments, and tool messages. The last three are libwg
 
 - Plain, short sentences in docs and comments.
 - **"Application", never "program",** for what a developer builds on libwgf and runs: a game,
-  an example, a benchmark, in any language. "Program" means only a GPU program (a shader's).
-  A test is a "test", and a tool a "tool".
-- **Negate the verb, not a noun:** "doesn't ask for anything", not "asks nothing"; "doesn't
-  need restoring", not "needs no restoring"; "doesn't have a desktop build", not "has no
-  desktop build".
-- **The precise verb for what a call or tool does,** not a general one used as if the API were
-  a person: "accepts a path", not "takes a path"; "returns 0", not "gives 0 back"; "requires
-  reload to be enabled", not "needs reload"; also refuses, expects, provides. A plain verb
-  stays where it is literal ("takes a second", "draws", "loads").
+  an example, a benchmark, in any language. "Program" means only a GPU program, a shader
+  program, which is a real program and keeps the word. A test is a "test", and a tool a "tool".
+- **Not-negation, never no-negation:** negate the verb, not a noun. "Doesn't emit anything",
+  not "emits nothing"; "doesn't need restoring", not "needs no restoring"; "doesn't have a
+  desktop build", not "has no desktop build".
+- **Latinate, not Germanic:** the precise verb for what a call or tool does, not a general
+  Germanic verb used as if the API were a person. "Accepts a path", not "takes a path";
+  "returns 0", not "gives 0 back"; "requires reload to be enabled", not "needs reload"; also
+  refuses, expects, provides. A Germanic verb stays where it is literal ("takes a second",
+  "draws", "loads").
 - Call this a **binding**, never an add-on.
 - Commits don't carry attribution lines.
