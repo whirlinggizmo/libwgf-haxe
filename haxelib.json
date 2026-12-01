@@ -1,7 +1,7 @@
 {
 	"name": "libwgf",
 	"url": "https://github.com/whirlinggizmo/libwgf-haxe",
-	"license": "MIT",
+	"license": "BSD",
 	"tags": [
 		"game",
 		"framework",

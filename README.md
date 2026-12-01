@@ -157,5 +157,6 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
 
 ## License
 
-zlib ([LICENSE](LICENSE)), as libwgf is. A program built with libwgf ships libwgf's
+zlib ([LICENSE](LICENSE)), as libwgf is. haxelib.json says BSD, because haxelib's list of
+licenses has no zlib (helix's haxelibs do the same); LICENSE is what applies. A program built with libwgf ships libwgf's
 `THIRD_PARTY_NOTICES.md`, which each build puts beside it as `libwgf-THIRD_PARTY_NOTICES.md`.
