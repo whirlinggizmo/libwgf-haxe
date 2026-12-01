@@ -269,7 +269,7 @@ class Main {
 	#if wgf_record
 	/**
 		The build that records a lap by hand also says, each frame, where the car is, and once
-		the track's centerline: what tools/drive.py steers by when no hand is at the keys.
+		the track's centerline: what tools/Drive.hx steers by when no hand is at the keys.
 	**/
 	static var frames = 0;
 

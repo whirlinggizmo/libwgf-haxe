@@ -17,8 +17,8 @@ import wgf.*;
 	- Space drops a crate.
 	- Escape quits, where quitting means anything (not in a browser).
 
-	Build it with `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug` (bin/web/) or
-	`haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug` (bin/native/).
+	Build it with `haxe build.web.hxml` (bin/web/) or
+	`haxe build.native.hxml` (bin/native/).
 **/
 class Main {
 	static inline var DROP_EVERY = 1.0; // seconds between the crates that drop on their own

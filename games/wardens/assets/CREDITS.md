@@ -1,6 +1,6 @@
 # Wardens' assets
 
-Every file under `characters/`, `models/`, `sound/` and `ui/`, and `README.md` (what each file is), is helix's Wardens trial's, copied unchanged from helix's `docs/trials/templates/wardens/assets/` (helix commit 9dbb6b6c), as the trial's spec asks: each one CC0, credited below as helix credits it. The `../gen_assets.py` and `../render_outfits.py` named below are helix's, beside that folder. `shaders/*.wgfshader` are this game's own, packed from `../shaders/` by `../tools/pack_shaders.py` (MIT, as libwgf).
+Every file under `characters/`, `models/`, `sound/` and `ui/`, and `README.md` (what each file is), is helix's Wardens trial's, copied unchanged from helix's `docs/trials/templates/wardens/assets/` (helix commit 9dbb6b6c), as the trial's spec asks: each one CC0, credited below as helix credits it. The `../gen_assets.py` and `../render_outfits.py` named below are helix's, beside that folder. `shaders/*.wgfshader` are this game's own, packed from `../shaders/` by `../tools/PackShaders.hx` (zlib, as libwgf and this binding).
 
 | File | Work | Author | Source | License |
 | --- | --- | --- | --- | --- |

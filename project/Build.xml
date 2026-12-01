@@ -1,20 +1,20 @@
 <xml>
-	<!-- The binding on hxcpp: libwgf's staged archive linked, never compiled here
-	     (libwgf's docs/BINDINGS.md). -D wgf_out=<a staged variant, out/<platform>/<variant>> names
-	     it, built by the same toolchain hxcpp uses (the MSVC presets for MSVC); add
-	     -D wgf_headless for a headless variant, which needs no window or audio device. -->
-	<error value="wgf: -D wgf_out=<libwgf's staged variant, out/<platform>/<variant>> is needed" unless="wgf_out"/>
+	<!-- The binding on hxcpp: libwgf's archive linked, never compiled here (libwgf's
+	     docs/BINDINGS.md). wgf.macro.Defines finds it in WGF_HOME and defines wgf_home and
+	     wgf_lib (lib/<platform>/<variant>/): the variant is debug with -debug, else release,
+	     and -headless with -D wgf_headless, which needs no window or audio device. -->
+	<error value="wgf: WGF_HOME names the libwgf a build is for (wgf_lib is not defined)" unless="wgf_lib"/>
 
 	<files id="haxe">
-		<compilerflag value="-I${wgf_out}/include"/>
+		<compilerflag value="-I${wgf_home}/include"/>
 	</files>
 	<files id="__main__">
-		<compilerflag value="-I${wgf_out}/include"/>
+		<compilerflag value="-I${wgf_home}/include"/>
 	</files>
 
 	<target id="haxe">
-		<lib name="${wgf_out}/lib/wgf.lib" if="MSVC_VER"/>
-		<lib name="${wgf_out}/lib/libwgf.a" unless="MSVC_VER"/>
+		<lib name="${wgf_lib}/wgf.lib" if="MSVC_VER"/>
+		<lib name="${wgf_lib}/libwgf.a" unless="MSVC_VER"/>
 		<!-- -D wgf_gltf: glTF's loading linked though the program never calls it, for a
 		     scene's model path= (a game's "gltf" feature in wgf.json: tools/wgf/features.py) -->
 		<section if="wgf_gltf">

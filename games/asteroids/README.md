@@ -4,11 +4,13 @@ libwgf's first game, in Haxe: a ship, rocks that split, bullets, wraparound, sco
 
 Turn with Left and Right (or A and D, a pad's D-pad or left stick), thrust with Up (W, the pad's south button or right trigger), fire with Space (the pad's east button or right bumper). A ship every 10,000 points.
 
+With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `out/`):
+
 ```sh
-haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/debug              # the web: bin/web/, served by any static server
-haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug         # the desktop: bin/native/Main
-haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/debug-headless -D wgf_headless -D wgf_autopilot
-LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main   # the playthrough, headless
+haxe build.web.hxml -debug              # the web: bin/web/, served by any static server
+haxe build.native.hxml -debug           # the desktop: bin/native/Main-debug
+haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot
+LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main-debug   # the playthrough, headless
 ```
 
 The binding's check (`haxelib run libwgf check --only games`) builds it both ways and flies its playthrough under node and natively.

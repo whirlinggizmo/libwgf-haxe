@@ -37,8 +37,8 @@ typedef Typedef = {name:String, target:String, header:String};
 
 /**
 	libwgf's API, read from a libwgf-api.json (format 2): what the binding is generated from.
-	The pinned copy is this repository's libwgf-api.json; a staged libwgf variant carries its
-	own at share/wgf/libwgf-api.json.
+	The pinned copy is this repository's libwgf-api.json; a staged libwgf (WGF_HOME) carries its
+	own at its top.
 **/
 class Api {
 	/** The libwgf-api.json format this reads. **/
@@ -120,9 +120,9 @@ class Api {
 		return j.api_digest;
 	}
 
-	/** A staged libwgf variant's libwgf-api.json. **/
-	public static function staged(wgf:String):String
-		return Path.join([wgf, 'share', 'wgf', 'libwgf-api.json']);
+	/** A staged libwgf's libwgf-api.json (`home` is WGF_HOME). **/
+	public static function staged(home:String):String
+		return Path.join([home, 'libwgf-api.json']);
 }
 
 /** A tool's error: printed as it is, without a stack. **/

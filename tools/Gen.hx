@@ -11,12 +11,12 @@ using StringTools;
 /**
 	The binding's generator: src/wgf/'s generated files, from libwgf's API as the pinned
 	libwgf-api.json (this repository's) holds it. It needs no libwgf to regenerate from the pin;
-	a staged libwgf variant only to move the pin.
+	the libwgf WGF_HOME names only to move the pin.
 
-	    haxelib run libwgf gen                     the files, from the pinned API
-	    haxelib run libwgf gen --wgf <variant>     pin that variant's API (<variant>/share/wgf/libwgf-api.json), then the files
-	    haxelib run libwgf gen [--wgf <v>] --check write nothing: fail when a file is stale, or (with --wgf)
-	                                               when the variant's api_digest isn't the pin's
+	    haxelib run libwgf gen                    the files, from the pinned API
+	    haxelib run libwgf gen --pin              pin WGF_HOME's API ($WGF_HOME/libwgf-api.json), then the files
+	    haxelib run libwgf gen [--pin] --check    write nothing: fail when a file is stale, or (with --pin)
+	                                              when WGF_HOME's api_digest isn't the pin's
 
 	From a checkout, `haxe --run tools.Gen ...` is the same.
 
@@ -435,10 +435,10 @@ class Gen {
 		var i = 0;
 		while (i < args.length) {
 			switch args[i] {
-				case '--wgf':
-					wgf = args[++i];
-					if (wgf == null)
-						throw new ToolError('gen: --wgf needs a staged libwgf variant');
+				case '--pin':
+					wgf = Sys.getEnv('WGF_HOME');
+					if (wgf == null || wgf == '')
+						throw new ToolError('gen: --pin pins the API of the libwgf WGF_HOME names, and WGF_HOME is not set');
 					wgf = Tool.userPath(wgf);
 				case '--check':
 					check = true;
@@ -457,7 +457,7 @@ class Gen {
 		if (wgf != null) {
 			source = Api.staged(wgf);
 			if (!FileSystem.exists(source))
-				throw new ToolError('gen: no share/wgf/libwgf-api.json in $wgf: is it a staged libwgf variant?');
+				throw new ToolError('gen: no libwgf-api.json in $wgf: is WGF_HOME an unpacked release of libwgf, or a checkout\'s out/?');
 		}
 		final api = Api.load(source);
 		final what = 'libwgf ${api.version} (api_digest ${api.apiDigest})';
@@ -465,7 +465,7 @@ class Gen {
 			final pinned = Api.digestOf(pin);
 			if (pinned != api.apiDigest) {
 				Sys.println('gen: the pinned API is api_digest $pinned; $wgf\'s is ${api.apiDigest}: '
-					+ 'run `haxelib run libwgf gen --wgf $wgf` to move the pin, then check the binding again');
+					+ 'run `haxelib run libwgf gen --pin` to move the pin, then check the binding again');
 				return 1;
 			}
 		}
@@ -514,7 +514,7 @@ class Gen {
 	}
 
 	static function usage():String
-		return 'haxelib run libwgf gen [--wgf <staged libwgf variant>] [--check]';
+		return 'haxelib run libwgf gen [--pin] [--check] (--pin reads WGF_HOME)';
 
 	static function main() {
 		Sys.exit(Tool.guard(() -> run(Sys.args())));

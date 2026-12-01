@@ -3,7 +3,7 @@ wgf-autopilot 1
 # (lap.autopilot) cut at frame 600, the start and the first two checkpoints. Of the lap's
 # stretches the start is within 15% of the busiest (the one at checkpoints 4 and 5, 1,300
 # frames in), which a software renderer can't reach within the frames step's time.
-# Cut again from lap.autopilot when the lap is re-recorded (tools/drive.py does, as it records).
+# Cut again from lap.autopilot when the lap is re-recorded (tools/Drive.hx does, as it records).
 seed 1592614023
 at 0 pad 0 connect
 at 0 pad 0 axis left_x 0.09

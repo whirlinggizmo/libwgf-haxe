@@ -1,7 +1,7 @@
 import wgf.*;
 
 /**
-	The circuit, written by tools/gen_track.py from its layout of Kenney's Racing Kit pieces:
+	The circuit, written by tools/GenTrack.hx from its layout of Kenney's Racing Kit pieces:
 	its collision and checkpoints (assets/scenes/track.scene, placing track/collision.glb),
 	its drawn pieces in sections (assets/track/section_<n>.scene, Stream's to load), and its
 	centerline (TrackData), what the game drives by: the grid, the grass, recovery, and the

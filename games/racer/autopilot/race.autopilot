@@ -1,7 +1,7 @@
 wgf-autopilot 1
-# The whole race, three laps, recorded by `wgf autopilot --record` (tools/drive.py
+# The whole race, three laps, recorded by a -D wgf_record build (tools/Drive.hx
 # typing into the record build's window: RACER_LAPS=3), then the results and Race
-# again by Enter (`drive.py --race RECORDING autopilot/race.autopilot`). Long: in a
+# again by Enter (`Drive --race RECORDING autopilot/race.autopilot`). Long: in a
 # browser its default timeout grows with its frames.
 seed 1592614087
 at 0 pad 0 connect

@@ -3,7 +3,7 @@ wgf-autopilot 1
 # the barrier at over 30 m/s. The car stays on the track and upright (the barriers
 # collide taller than they're drawn); the recover key (T) puts it back; then, driven
 # into the barrier again and held there, it is put back by itself. Written by
-# tools/drive.py with the lap.
+# tools/Drive.hx with the lap.
 seed 1592614023
 at 0 pad 0 connect
 at 0 pad 0 axis left_x 0.09

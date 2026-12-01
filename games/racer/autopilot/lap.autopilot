@@ -1,7 +1,7 @@
 wgf-autopilot 1
 # One lap, recorded by a -D wgf_record build (LIBWGF_AUTOPILOT_RECORD): the keys typed into the record
-# build's window by tools/drive.py (under Xvfb), every input as it reached the game.
-# Then (drive.py, expect): a wait for the load, the driver's Escape taken out, and
+# build's window by tools/Drive.hx (under Xvfb), every input as it reached the game.
+# Then (Drive.hx, expect): a wait for the load, the driver's Escape taken out, and
 # the expectations. Pad lines are the machine's own pad, as the recorder found it.
 seed 1592614023
 at 0 pad 0 connect

@@ -4,9 +4,12 @@ import tools.Tool;
 /**
 	libwgf-haxe's tools, as `haxelib run libwgf <command>`:
 
-	    init <dir> --wgf-home <libwgf>/out   a new project: build.web.hxml (the web), build.native.hxml (the desktop), src/Main.hx
-	    gen [--wgf <variant>] [--check]      the binding's generated files, from the pinned libwgf-api.json
-	    check --wgf-home <libwgf>/out        the binding's check: its test and the feature test, on node and hxcpp
+	    init <dir>              a new project: build.web.hxml (the web), build.native.hxml (the desktop), src/Main.hx
+	    gen [--pin] [--check]   the binding's generated files, from the pinned libwgf-api.json
+	    check                   the binding's check: its tests, examples, and games, on node and hxcpp
+
+	gen --pin and check use the libwgf WGF_HOME names: an unpacked release of libwgf, or a
+	libwgf checkout's out/.
 
 	`haxelib run libwgf <command> --help` says more. From a checkout, `haxe --run Run <command> ...`
 	is the same. They run on Haxe's interpreter: nothing to install but Haxe.

@@ -8,15 +8,27 @@ package is `wgf` (`-lib libwgf`, `import wgf.*`).
   web host (`wgf-host.js` and `.wasm`).
 - **On the desktop**, hxcpp links libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC).
 
-Both come from a staged libwgf variant, made by libwgf's `tools/stage_variant.py`:
-`<libwgf>/out/<platform>/<variant>`, with the web's files in `share/wgf/web/`.
+Both come from the libwgf that **`WGF_HOME`** names: an unpacked release of libwgf, or a
+libwgf checkout's `out/` (staged by its `tools/stage_variant.py`). That is the only setting.
+A build picks its variant there, `lib/<platform>/<variant>/`:
+
+- the platform is the target's: `wasm32` for the web; for hxcpp the system's, `linux-x64`,
+  `macos-arm64`, or `windows-x64-msvc` (`windows-x64-mingw` with `-D mingw`);
+- the variant is `release`, or `debug` with `-debug`, and `-headless` is added with
+  `-D wgf_headless` (no window or audio device).
+
+libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
+
+Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the program, a copy of libwgf's
+`THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses ask
+that their notice go with every copy: ship it with the program.
 
 ## The libwgf it targets
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
-libwgf 0.1.0, **api_digest `0e15c5d4c764dd45`** (libwgf `main` at 3f9b753). `api_digest` is
-the fingerprint of everything a binding can bind. A build given `-D wgf_out=<variant>` stops
-when the variant's `share/wgf/libwgf-api.json` has another one, and says what to run.
+libwgf 0.1.0, **api_digest `0e15c5d4c764dd45`**, staged in the layout libwgf has from
+7ed6af8 on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
+build stops when `$WGF_HOME/libwgf-api.json` has another one, and says what to run.
 
 ## Install
 
@@ -31,16 +43,17 @@ lists no dependency: the desktop build needs hxcpp, and you choose which.
 ## A project
 
 ```sh
-haxelib run libwgf init mygame --wgf-home <libwgf>/out
+export WGF_HOME=<libwgf>/out     # or an unpacked release of libwgf
+haxelib run libwgf init mygame
 cd mygame
-haxe build.web.hxml       # the web: bin/web/, served by any static server
-haxe build.native.hxml    # the desktop: bin/native/Main
+haxe build.web.hxml -debug       # the web: bin/web/, served by any static server
+haxe build.native.hxml -debug    # the desktop: bin/native/Main-debug (hxcpp's name with -debug)
 ```
 
 `init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `src/Main.hx`, `assets/`,
 and a smoke autopilot file, from `template/`. Build files are named `<action>.<platform>.hxml`,
-and each includes `common.hxml`, which holds what they share. `--wgf-home` is a libwgf's `out/`: the project builds against
-`<platform>/debug` and `wasm32/debug` in it. `--native` and `--web` name other variants.
+and each includes `common.hxml`, which holds what they share. The files name no libwgf.
+Without `-debug`, a build is against libwgf's release variants: that is the one to ship.
 
 A program:
 
@@ -71,14 +84,14 @@ class Main {
 
 ### Building by hand
 
-- **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full -D wgf_out=<libwgf>/out/wasm32/debug --macro wgf.macro.Stage.files()`.
-  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, and `assets/`. A
+- **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full --macro wgf.macro.Stage.files()`.
+  `wgf.macro.Stage` copies the host and `wgf.js` beside the program, `assets/`, and libwgf's notices. A
   program's `web/` folder, when it has one, is its page and is copied in too. Without one,
   `index.html` is written the first time. The page makes the host,
   attaches the JS binding, and loads the program, which finds the binding at `globalThis.wgfJs`.
-- **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64 -D wgf_out=<libwgf>/out/<platform>/<variant>`.
-  The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC).
-  Add `-D wgf_headless` for a headless variant.
+- **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64`.
+  The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC, or
+  MinGW's with `-D mingw`). Add `-D wgf_headless` for a headless variant.
 - **Defines:** `haxe --help-user-defines` lists the binding's, each with what it does
   (`wgf.macro.Defines`, registered by `extraParams.hxml`). `-D wgf_autopilot` makes a build an
   autopilot can fly: natively it flies the file `LIBWGF_AUTOPILOT` names.
@@ -91,23 +104,24 @@ class Main {
 They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or from a checkout
 `haxe --run Run <command>`.
 
-- `gen [--wgf <variant>] [--check]`: writes `src/wgf/`'s generated files from `libwgf-api.json`
-  (`tools/Gen.hx`, `tools/Mapping.hx`). With `--wgf`, it first pins that variant's API.
-- `check --wgf-home <libwgf>/out [--only STEPS] [--hxcpp <dir>]`: the binding's check
-  (`tools/Check.hx`), against `<platform>/debug-headless` and `wasm32/debug-headless`. It
-  checks that the generated files are current and the pin is the variants' API. It runs the
+- `gen [--pin] [--check]`: writes `src/wgf/`'s generated files from `libwgf-api.json`
+  (`tools/Gen.hx`, `tools/Mapping.hx`). With `--pin`, it first pins `WGF_HOME`'s API.
+- `check [--only STEPS] [--hxcpp <dir>]`: the binding's check (`tools/Check.hx`), against
+  `WGF_HOME`'s `lib/<platform>/debug-headless` and `lib/wasm32/debug-headless`. It checks
+  that the generated files are current and the pin is `WGF_HOME`'s API. It runs the
   binding's test (`test/`) and the feature test (`examples/feature-test/`, which reaches
   every call) under node and on hxcpp. It writes a project with `init` and builds it both ways.
   It builds every example and game with its `build.web.hxml` and `build.native.hxml`, and flies its
-  playthrough under node and natively. The binding's own builds go in `build/check/`, with a
+  playthrough under node and natively, and runs the games' tools' `--check`. The binding's own builds go in `build/check/`, with a
   haxelib repository of their own there. The projects build into their own `bin/`.
 - `init`: above.
 
 ## Moving to a new libwgf
 
 ```sh
-haxelib run libwgf gen --wgf <libwgf>/out/linux-x64/debug-headless
-haxelib run libwgf check --wgf-home <libwgf>/out
+export WGF_HOME=<the new libwgf>
+haxelib run libwgf gen --pin
+haxelib run libwgf check
 ```
 
 Then commit `libwgf-api.json` and `src/wgf/` together.
@@ -123,11 +137,16 @@ Then commit `libwgf-api.json` and `src/wgf/` together.
 - `project/Build.xml`: hxcpp's link of the staged archive.
 - `test/`: the binding's test, and `node.mjs`, which runs a program built for JS under node.
 - `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
-  the racer, and Wardens, the binding's showcase. Each builds with
-  `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` and
-  `haxe build.native.hxml -D wgf_out=<libwgf>/out/<platform>/<variant>`. The racer's and Wardens'
-  `tools/` (Python) make their assets: the track, and the shaders, packed with libwgf's
-  `pack_shader.py` from a staged variant. The assets they make are committed.
+  the racer, and Wardens, the binding's showcase. Each builds with `haxe build.web.hxml` and
+  `haxe build.native.hxml` (`-debug` for libwgf's debug variants). The racer's and Wardens'
+  `tools/` (Haxe, run with `haxe -cp tools --run <Tool>` from the game's folder) make their
+  assets: the track, the kit's pieces, the lap's recording, and the shaders, packed with
+  libwgf's `wgf-pack-shader` (`$WGF_HOME/bin/<os>-<cpu>/`). The assets they make are committed.
 - `template/`: what `init` writes.
 - `Run.hx`, `tools/`: the binding's tools.
 - `docs/CONVENTIONS.md`: how this repository is written: its tools, its hxml files.
+
+## License
+
+zlib ([LICENSE](LICENSE)), as libwgf is. A program built with libwgf ships libwgf's
+`THIRD_PARTY_NOTICES.md`, which each build puts beside it as `libwgf-THIRD_PARTY_NOTICES.md`.

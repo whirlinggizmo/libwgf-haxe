@@ -4164,7 +4164,7 @@
    "exported": true,
    "static": false,
    "header": "libwgf/math/include/wgf_trig.h",
-   "doc": "Returns the sine, cosine, or tangent of an angle in radians, with the same bits on every target.\n\nThe results match natively, under Windows, and in a browser. So a simulation started from\nthe same numbers runs the same everywhere. The rotations (wgf_quat.h) and the generated\nmeshes are made with these calls.\n\nThe C library's sinf and cosf don't match. glibc's and Emscripten's (musl's) differ in the\nlast bit for some angles. That is enough for a pile of a thousand physics boxes, each turned\nas it is made, to come apart within seconds. A binding's own functions (Haxe's Math on hxcpp\nand on JS) differ in the same way.\n\nEach result is within an ulp of the C library's, and usually equal to it.\n\nThe results are exact in this way for angles up to about 1.6 million radians. A larger angle\nis first brought within one turn. Its result is always within -1..1, but it loses accuracy\nas the angle grows.\n\nReturns NaN for an infinite or NaN angle, as the C library does. asin and acos also return\nNaN past -1..1."
+   "doc": "Returns the sine, cosine, or tangent of an angle in radians, with the same bits on every target.\n\nThe results match natively, under Windows, and in a browser. So a simulation started from\nthe same numbers runs the same everywhere. The rotations (wgf_quat.h) and the generated\nmeshes are made with these calls.\n\nThe C library's sinf and cosf don't match. glibc's and Emscripten's (musl's) differ in the\nlast bit for some angles. That is enough for a pile of a thousand physics boxes, each turned\nas it is made, to come apart within seconds. A language's own functions (JS's Math, say) differ in\nthe same way.\n\nEach result is within an ulp of the C library's, and usually equal to it.\n\nThe results are exact in this way for angles up to about 1.6 million radians. A larger angle\nis first brought within one turn. Its result is always within -1..1, but it loses accuracy\nas the angle grows.\n\nReturns NaN for an infinite or NaN angle, as the C library does. asin and acos also return\nNaN past -1..1."
   },
   {
    "name": "wgf_trig_cos",
@@ -12814,7 +12814,7 @@
    "exported": true,
    "static": false,
    "header": "libwgf/gfx/include/wgf_shader.h",
-   "doc": "Creates a shader from the .wgfshader file at `path`, under fs's root.\n\nReturns 0 only if there is no room for another shader. A shader that can't be loaded\nFAILED (logged once, saying why). The reasons are:\n- a file made by another version of pack_shader.py;\n- a file with no program for this graphics backend;\n- a file the graphics backend refused."
+   "doc": "Creates a shader from the .wgfshader file at `path`, under fs's root.\n\nReturns 0 only if there is no room for another shader. A shader that can't be loaded\nFAILED (logged once, saying why). The reasons are:\n- a file made by another version of wgf-pack-shader;\n- a file with no program for this graphics backend;\n- a file the graphics backend refused."
   },
   {
    "name": "wgf_material_create",
@@ -32866,7 +32866,7 @@
    "exported": true,
    "static": false,
    "header": "libwgf/ecs/include/wgf_scene.h",
-   "doc": "Enables loading scenes again in place, or says whether it is enabled.\n\n- It enables reload for every other kind too (wgf_asset_enable_reload), which scene reload\n  needs: a program that reloads only its other assets calls that alone.\n- The wgf tool's own builds call it; a game's export doesn't, and carries none of scene\n  reload's code where the linker drops what nothing calls (the web).\n- Call it before the scenes' actors are made: what a scene makes is kept from then on.\n- Without it, a scene's file saved isn't loaded again in place: under `wgf serve --hot`\n  the page loads again.\n\nReturns true."
+   "doc": "Enables loading scenes again in place, or says whether it is enabled.\n\n- It enables reload for every other kind too (wgf_asset_enable_reload), which scene reload\n  needs: a program that reloads only its other assets calls that alone.\n- The wgf tool's own builds call it; a game's export doesn't, and carries none of scene\n  reload's code where the linker drops what nothing calls (the web).\n- Call it before the scenes' actors are made: what a scene makes is kept from then on.\n- Without it, a scene's file saved isn't loaded again in place: the program loads it again\n  itself, or starts over.\n\nReturns true."
   },
   {
    "name": "wgf_scene_is_reload_enabled",
@@ -39350,7 +39350,7 @@
    "exported": true,
    "static": false,
    "header": "libwgf/app/include/wgf_loop.h",
-   "doc": "Sets or gets whether the tick callback (wgf_app_run) is called while the game is suspended\n(default: no). For a binding's runtime: its behaviors on actors that aren't suspendable tick\nwhile the game is suspended, and the runtime skips the game's own tick while\nwgf_loop_is_suspended_now is true. The Haxe and JS runtimes set it as a behavior is first\nregistered. A program that sets it runs its tick while suspended, and checks itself."
+   "doc": "Sets or gets whether the tick callback (wgf_app_run) is called while the game is suspended\n(default: no). For a binding's runtime: its behaviors on actors that aren't suspendable tick\nwhile the game is suspended, and the runtime skips the game's own tick while\nwgf_loop_is_suspended_now is true. The JS binding's runtime sets it as a behavior is first\nregistered. A program that sets it runs its tick while suspended, and checks itself."
   },
   {
    "name": "wgf_loop_is_tick_while_suspended",
@@ -42466,7 +42466,7 @@
    "name": "wgf_shader_t",
    "type": "wgf_handle_t",
    "header": "libwgf/gfx/include/wgf_shader.h",
-   "doc": "A custom shader: a shader of your own that draws a material.\n\n- Write a fragment shader against wgf.glsl, and a vertex hook if you like. wgf.glsl says\n  what libwgf gives the shader: the surface, its lights, the environment, shadows, and time.\n- Pack it for every graphics backend with tools/pack_shader.py name.glsl, which writes\n  name.wgfshader.\n- wgf.glsl and pack_shader.py come with libwgf. They are in its checkout\n  (libwgf/gfx/shaders/, tools/), and in each staged variant (share/wgf/shaders/,\n  share/wgf/tools/).\n- Load the .wgfshader file here, and draw with it through wgf_material_create_custom\n  (wgf_material.h). The material's parameters and textures are the shader's. Set them by\n  their names with the wgf_material_set_* calls.\n- A surface shader draws a stage's models, but not their shadows. A model casts the shadow\n  of its mesh as it is, without the vertex hook.\n- A screen effect redraws the finished frame (wgf_render_add_effect, wgf_render.h).\n- A shader is a resource (wgf_resource.h): shared by its path, reference counted, and\n  loaded on create. It is PENDING at once, and READY or FAILED in a later update.\n- Materials hold their own references to it.\n- A shader loads again in place (wgf_asset_reload) when its .wgfshader file is saved. Each\n  material drawn by it keeps the values and textures the new shader still has, by name\n  and type. One it no longer has is dropped (logged). A file that can't be loaded, or one\n  of the other kind (a surface shader, a screen effect), keeps the shader as it was, with\n  one error logged."
+   "doc": "A custom shader: a shader of your own that draws a material.\n\n- Write a fragment shader against wgf.glsl, and a vertex hook if you like. wgf.glsl says\n  what libwgf gives the shader: the surface, its lights, the environment, shadows, and time.\n- Pack it for every graphics backend with wgf-pack-shader name.glsl, which writes\n  name.wgfshader.\n- wgf.glsl and wgf-pack-shader come with libwgf, in a release of it or a checkout's staged\n  out/ (the folder WGF_HOME names): shaders/wgf.glsl, and bin/<os>-<cpu>/wgf-pack-shader.\n- Load the .wgfshader file here, and draw with it through wgf_material_create_custom\n  (wgf_material.h). The material's parameters and textures are the shader's. Set them by\n  their names with the wgf_material_set_* calls.\n- A surface shader draws a stage's models, but not their shadows. A model casts the shadow\n  of its mesh as it is, without the vertex hook.\n- A screen effect redraws the finished frame (wgf_render_add_effect, wgf_render.h).\n- A shader is a resource (wgf_resource.h): shared by its path, reference counted, and\n  loaded on create. It is PENDING at once, and READY or FAILED in a later update.\n- Materials hold their own references to it.\n- A shader loads again in place (wgf_asset_reload) when its .wgfshader file is saved. Each\n  material drawn by it keeps the values and textures the new shader still has, by name\n  and type. One it no longer has is dropped (logged). A file that can't be loaded, or one\n  of the other kind (a surface shader, a screen effect), keeps the shader as it was, with\n  one error logged."
   },
   {
    "name": "wgf_material_t",

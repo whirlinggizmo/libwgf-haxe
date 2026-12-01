@@ -4,7 +4,7 @@
  * at the top end). The HUD is drawn before an effect runs, so it would be blurred too:
  * `keep0`..`keep2` are rectangles (uv: x, y, width, height from the top-left) left as
  * they are, the HUD's panels and the mirror. A screen effect against libwgf's wgf.glsl
- * (wgf_screen), packed by tools/pack_shaders.py into assets/shaders/speed.wgfshader. */
+ * (wgf_screen), packed by tools/PackShaders.hx into assets/shaders/speed.wgfshader. */
 @fs fs
 @include_block wgf_screen
 layout(binding=2) uniform params {

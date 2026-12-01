@@ -8,28 +8,28 @@ import tools.Api;
 using StringTools;
 
 /**
-	libwgf-haxe's check, against staged, headless libwgf variants:
+	libwgf-haxe's check, against the headless debug variants of the libwgf WGF_HOME names:
 
-	    haxelib run libwgf check --wgf-home <libwgf>/out [--only STEPS] [--hxcpp <dir>]
-	    haxelib run libwgf check --native <variant> --web <variant> ...
+	    haxelib run libwgf check [--only STEPS] [--hxcpp <dir>]
 
 	  generated       src/wgf/ is what the pinned libwgf-api.json makes, and each variant's
 	                  libwgf-api.json has the pin's api_digest
 	  binding-node    the binding's test (test/), built for JS and run under node on the web
-	                  variant's staged host and JS binding (share/wgf/web/)
+	                  variant's host (lib/wasm32/debug-headless/) and libwgf's JS binding (js/)
 	  binding-hxcpp   the same test built by hxcpp against the native variant, and run
 	  features-node   the feature test (examples/feature-test/), built with -D wgf_reach so
 	                  every C call counts itself, run under node, its assets in the host's storage
 	  features-hxcpp  the same, built by hxcpp, run beside its assets
-	  init            `haxelib run libwgf init` writes a project, and its build.web.hxml builds it
-	                  for both targets
+	  init            `haxelib run libwgf init` writes a project, its build files build it for
+	                  both targets, and libwgf's notices are put beside each
 	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
 	                  build.native.hxml, its playthrough flown under node and natively
-	  games           the same for each of games/
+	  games           the same for each of games/, and each game's own tools' --check (its
+	                  track, its packed shaders, with libwgf's wgf-pack-shader)
 
-	--wgf-home is a libwgf's out/: the variants are <platform>/debug-headless and
-	wasm32/debug-headless in it (WGF_HOME from the environment when it isn't given).
-	--native and --web name them instead. Every build is in build/check/, with a haxelib
+	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's out/. Every build is
+	-debug -D wgf_headless, so the variants are lib/<platform>/debug-headless/ and
+	lib/wasm32/debug-headless/ in it. Every build is in build/check/, with a haxelib
 	repository of its own there: libwgf is this checkout, and hxcpp the one --hxcpp names
 	(default: what haxelib resolves here). Needs haxe, haxelib, node, and hxcpp's C++
 	toolchain. A step that can't run here says why and is skipped. Exits 1 when a step fails.
@@ -41,20 +41,25 @@ class Check {
 
 	/** The autopilot a project is checked by, where it isn't autopilot/playthrough.autopilot or, without one, smoke.autopilot. **/
 	static final PLAYTHROUGHS = ['racer' => 'lap.autopilot'];
-	static inline final TAIL = 40; // lines of a failure's output shown
+	static inline final TAIL = 40;
+	static inline final NOTICES = 'libwgf-THIRD_PARTY_NOTICES.md';
+	/** The program a -debug build writes: hxcpp names it Main-debug. **/
+	static final PROGRAM = Sys.systemName() == 'Windows' ? 'Main-debug.exe' : 'Main-debug'; // lines of a failure's output shown
 
 	final root:String;
 	final work:String;
-	final native:Null<String>;
-	final web:Null<String>;
+	final home:String;
+	final native:String;
+	final web:String;
 	var hxcpp:Null<String>;
 	var repo:Null<String>;
 
-	function new(root:String, native:Null<String>, web:Null<String>, hxcpp:Null<String>) {
+	function new(root:String, home:String, hxcpp:Null<String>) {
 		this.root = root;
 		this.work = Path.join([root, 'build', 'check']);
-		this.native = native;
-		this.web = web;
+		this.home = home;
+		this.native = Path.join([home, 'lib', nativePlatform(), 'debug-headless']);
+		this.web = Path.join([home, 'lib', 'wasm32', 'debug-headless']);
 		this.hxcpp = hxcpp;
 	}
 
@@ -125,7 +130,7 @@ class Check {
 
 	/** Build the program whose Main is in `source`, with the binding on the class path. **/
 	function compile(source:String, target:Array<String>, defines:Array<String>, ?extra:Array<String>) {
-		final args = ['-cp', Path.join([root, 'src']), '-cp', source, '--macro', 'wgf.macro.Defines.register()', '--main', 'Main'];
+		final args = ['-cp', Path.join([root, 'src']), '-cp', source, '--macro', 'wgf.macro.Defines.register()', '--main', 'Main', '-debug'];
 		for (a in target)
 			args.push(a);
 		for (d in defines) {
@@ -138,6 +143,13 @@ class Check {
 		return Tool.run('haxe', args, root);
 	}
 
+	/** Removes the program a build in `dir` wrote before, so a build that writes none fails, never runs an old one. **/
+	static function removeProgram(dir:String):Void {
+		final path = Path.join([dir, PROGRAM]);
+		if (FileSystem.exists(path))
+			FileSystem.deleteFile(path);
+	}
+
 	function stepDir(name:String):String {
 		final dir = Path.join([work, name]);
 		FileSystem.createDirectory(dir);
@@ -148,16 +160,10 @@ class Check {
 	function runNode(name:String, source:String, mark:String, defines:Array<String>, ?assets:String):{ok:Bool, output:String} {
 		final dir = stepDir(name);
 		final program = Path.join([dir, 'program.js']);
-		final built = compile(source, ['--js', program], ['js-es=6', 'wgf_out=$web'].concat(defines));
+		final built = compile(source, ['--js', program], ['js-es=6', 'wgf_headless'].concat(defines));
 		if (built.code != 0)
 			return {ok: false, output: built.output};
-		final share = Path.join([web, 'share', 'wgf', 'web']);
-		final args = [
-			Path.join([root, 'test', 'node.mjs']),
-			Path.join([share, 'wgf-host.js']),
-			Path.join([share, 'wgf.js']),
-			program
-		];
+		final args = [Path.join([root, 'test', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program];
 		if (assets != null)
 			args.push('$assets=/assets');
 		final done = Tool.run('node', args, dir);
@@ -167,8 +173,9 @@ class Check {
 	/** Build `source` with hxcpp against the native variant and run it from bin/, its assets at ../assets; (passed, output). **/
 	function runHxcpp(name:String, source:String, mark:String, defines:Array<String>, ?assets:String):{ok:Bool, output:String} {
 		final dir = stepDir(name);
+		removeProgram(Path.join([dir, 'cpp']));
 		final built = compile(source, ['--cpp', Path.join([dir, 'cpp'])],
-			['HXCPP_M64', 'wgf_out=$native', 'wgf_headless', 'wgf_binding=$root'].concat(defines));
+			['HXCPP_M64', 'wgf_headless', 'wgf_binding=$root'].concat(defines));
 		if (built.code != 0)
 			return {ok: false, output: built.output};
 		final bin = Path.join([dir, 'bin']);
@@ -177,19 +184,16 @@ class Check {
 			Tool.removeTree(Path.join([dir, 'assets']));
 			Tool.copyTree(assets, Path.join([dir, 'assets']));
 		}
-		final exe = Path.join([dir, 'cpp', Sys.systemName() == 'Windows' ? 'Main.exe' : 'Main']);
+		final exe = Path.join([dir, 'cpp', PROGRAM]);
 		final done = Tool.run(exe, [], bin);
 		return {ok: done.code == 0 && verdict(done.output, mark) == 'PASS', output: done.output};
 	}
 
 	function needs(name:String, what:String):Null<String> {
 		return switch what {
-			case 'node' if (native == null && web == null): null;
-			case 'node' if (web == null): 'no --web variant';
-			case 'node' if (!FileSystem.exists(Path.join([web, 'share', 'wgf', 'web', 'wgf-host.js']))): '$web has no share/wgf/web/wgf-host.js';
+			case 'node' if (!FileSystem.exists(Path.join([web, 'wgf-host.js']))): 'no $web/wgf-host.js';
 			case 'node' if (Tool.run('node', ['--version']).code != 0): 'no node on PATH';
-			case 'hxcpp' if (native == null): 'no --native variant';
-			case 'hxcpp' if (!FileSystem.exists(Path.join([native, 'include']))): '$native has no include/';
+			case 'hxcpp' if (!FileSystem.exists(native)): 'no $native';
 			case 'hxcpp' if (hxcpp == null): 'no hxcpp: haxelib resolves none here, and no --hxcpp';
 			case _: null;
 		}
@@ -201,15 +205,10 @@ class Check {
 		final done = Tool.run('haxe', ['--run', 'tools.Gen', '--check'], root);
 		var ok = show('generated (${done.output.trim().split('\n').pop()})', done.code == 0, done.output);
 		final pinned = Api.digestOf(Path.join([root, 'libwgf-api.json']));
-		for (variant in [native, web]) {
-			if (variant == null)
-				continue;
-			final staged = Api.digestOf(Api.staged(variant));
-			ok = show('generated (the pin, api_digest $pinned, is $variant\'s)', staged == pinned,
-				staged == null ? '$variant has no share/wgf/libwgf-api.json' : '$variant is api_digest $staged: '
-					+ 'stage the libwgf the pin names, or move the pin (`haxelib run libwgf gen --wgf $variant`)') && ok;
-		}
-		return ok;
+		final staged = Api.digestOf(Api.staged(home));
+		return show('generated (the pin, api_digest $pinned, is WGF_HOME\'s)', staged == pinned,
+			staged == null ? '$home has no libwgf-api.json' : '$home is api_digest $staged: '
+				+ 'use the libwgf the pin names, or move the pin (`haxelib run libwgf gen`)') && ok;
 	}
 
 	function program(name:String, how:String, source:String, mark:String, defines:Array<String>, ?assets:String):Bool {
@@ -223,7 +222,7 @@ class Check {
 	function stepInit():Bool {
 		final dir = Path.join([work, 'newapp']);
 		Tool.removeTree(dir);
-		final made = Tool.run('haxe', ['--run', 'Run', 'init', dir, '--name', 'newapp', '--native', native, '--web', web], root);
+		final made = Tool.run('haxe', ['--run', 'Run', 'init', dir, '--name', 'newapp'], root);
 		if (!show('init (written)', made.code == 0, made.output))
 			return false;
 		var ok = true;
@@ -232,19 +231,22 @@ class Check {
 		if (why != null)
 			skip('init (web)', why);
 		else {
-			final js = Tool.run('haxe', ['build.web.hxml'], dir);
-			final page = Path.join([dir, 'bin', 'web', 'index.html']);
-			ok = show('init (web: haxe build.web.hxml, its page written)', js.code == 0 && FileSystem.exists(page), js.output) && ok;
+			final js = Tool.run('haxe', ['build.web.hxml', '-debug', '-D', 'wgf_headless'], dir);
+			final web = Path.join([dir, 'bin', 'web']);
+			ok = show('init (web: haxe build.web.hxml, its page and libwgf\'s notices beside it)', js.code == 0
+				&& FileSystem.exists(Path.join([web, 'index.html'])) && FileSystem.exists(Path.join([web, NOTICES])), js.output) && ok;
 		}
 		final why = needs('init', 'hxcpp');
 		if (why != null)
 			skip('init (desktop)', why);
 		else {
-			final cpp = Tool.run('haxe', ['build.native.hxml', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
-			if (!show('init (desktop: haxe build.native.hxml)', cpp.code == 0, cpp.output))
+			removeProgram(Path.join([dir, 'bin', 'native']));
+			final cpp = Tool.run('haxe', ['build.native.hxml', '-debug', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
+			if (!show('init (desktop: haxe build.native.hxml, libwgf\'s notices beside it)', cpp.code == 0
+				&& FileSystem.exists(Path.join([dir, 'bin', 'native', NOTICES])), cpp.output))
 				return false;
 			// its smoke autopilot flown, as its README says
-			final exe = Path.join([dir, 'bin', 'native', Sys.systemName() == 'Windows' ? 'Main.exe' : 'Main']);
+			final exe = Path.join([dir, 'bin', 'native', PROGRAM]);
 			Sys.putEnv('LIBWGF_AUTOPILOT', Path.join([dir, 'autopilot', 'smoke.autopilot']));
 			final flown = Tool.run(exe, [], dir);
 			Sys.putEnv('LIBWGF_AUTOPILOT', '');
@@ -279,6 +281,15 @@ class Check {
 			if (!FileSystem.exists(Path.join([dir, 'build.web.hxml'])))
 				continue;
 			final label = '$folder/$name';
+			// the game's own generated assets, current: its track, its packed shaders
+			if (FileSystem.exists(Path.join([dir, 'tools', 'GenTrack.hx']))) {
+				final gen = Tool.run('haxe', ['-cp', 'tools', '--run', 'GenTrack', '--check'], dir);
+				ok = show('$label (tools: GenTrack --check)', gen.code == 0, gen.output) && ok;
+			}
+			if (FileSystem.exists(Path.join([dir, 'tools', 'PackShaders.hx']))) {
+				final pack = Tool.run('haxe', ['-cp', 'tools', '--run', 'PackShaders', '--check'], dir);
+				ok = show('$label (tools: PackShaders --check)', pack.code == 0, pack.output) && ok;
+			}
 			final autopilot = playthrough(dir);
 			if (autopilot == null) {
 				ok = show('$label (no autopilot/ to fly)', false) && ok;
@@ -289,15 +300,14 @@ class Check {
 			if (why != null)
 				skip('$label (web)', why);
 			else {
-				final built = Tool.run('haxe', ['build.web.hxml', '-D', 'wgf_out=$web'], dir);
+				final built = Tool.run('haxe', ['build.web.hxml', '-debug', '-D', 'wgf_headless'], dir);
 				if (!show('$label (web: built)', built.code == 0, built.output))
 					ok = false;
 				else {
-					final share = Path.join([web, 'share', 'wgf', 'web']);
 					final program = Path.join([dir, 'bin', 'web', '$name.js']);
 					Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
 					final run = Tool.run('node', [
-						Path.join([root, 'test', 'node.mjs']), Path.join([share, 'wgf-host.js']), Path.join([share, 'wgf.js']), program,
+						Path.join([root, 'test', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program,
 						Path.join([dir, 'assets']) + '=/assets'
 					], dir);
 					Sys.putEnv('LIBWGF_AUTOPILOT', '');
@@ -308,11 +318,12 @@ class Check {
 			if (why != null)
 				skip('$label (desktop)', why);
 			else {
-				final built = Tool.run('haxe', ['build.native.hxml', '-D', 'wgf_out=$native', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
+				removeProgram(Path.join([dir, 'bin', 'native']));
+				final built = Tool.run('haxe', ['build.native.hxml', '-debug', '-D', 'wgf_headless', '-D', 'wgf_autopilot'], dir);
 				if (!show('$label (desktop: built)', built.code == 0, built.output))
 					ok = false;
 				else {
-					final exe = Path.join([dir, 'bin', 'native', Sys.systemName() == 'Windows' ? 'Main.exe' : 'Main']);
+					final exe = Path.join([dir, 'bin', 'native', PROGRAM]);
 					Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
 					final run = Tool.run(exe, [], dir);
 					Sys.putEnv('LIBWGF_AUTOPILOT', '');
@@ -342,17 +353,18 @@ class Check {
 
 	// ---- the command ----
 
+	/** The native platform hxcpp builds for here, as wgf.macro.Defines picks it (MSVC on Windows). **/
 	static function nativePlatform():String {
 		return switch Sys.systemName() {
-			case 'Windows': 'windows-x64-mingw';
+			case 'Windows': 'windows-x64-msvc';
 			case 'Mac': 'macos-arm64';
 			case _: 'linux-x64';
 		}
 	}
 
 	public static function run(args:Array<String>):Int {
-		var home = Sys.getEnv('WGF_HOME');
-		var native:Null<String> = null, web:Null<String> = null, hxcpp:Null<String> = null;
+		final home = Sys.getEnv('WGF_HOME');
+		var hxcpp:Null<String> = null;
 		var only = STEPS.copy();
 		var i = 0;
 		function value(flag:String):String {
@@ -363,14 +375,10 @@ class Check {
 		}
 		while (i < args.length) {
 			switch args[i] {
-				case '--wgf-home': home = value('--wgf-home');
-				case '--native': native = value('--native');
-				case '--web': web = value('--web');
 				case '--hxcpp': hxcpp = value('--hxcpp');
 				case '--only': only = value('--only').split(',').filter(s -> s != '');
 				case '-h' | '--help':
-					Sys.println('haxelib run libwgf check (--wgf-home <libwgf>/out | --native <variant> --web <variant>) '
-						+ '[--only ${STEPS.join(',')}] [--hxcpp <dir>]');
+					Sys.println('haxelib run libwgf check [--only ${STEPS.join(',')}] [--hxcpp <dir>], with WGF_HOME set');
 					return 0;
 				case other: throw new ToolError('check: what is $other? (--help)');
 			}
@@ -379,22 +387,16 @@ class Check {
 		for (s in only)
 			if (!STEPS.contains(s))
 				throw new ToolError('check: no step $s (there are ${STEPS.join(', ')})');
-		if (home != null) {
-			home = Tool.userPath(home);
-			if (native == null)
-				native = Path.join([home, nativePlatform(), 'debug-headless']);
-			if (web == null)
-				web = Path.join([home, 'wasm32', 'debug-headless']);
-		}
-		if (native == null && web == null)
-			throw new ToolError('check: name the staged libwgf: --wgf-home <libwgf>/out (or WGF_HOME), or --native and --web');
-		function full(p:Null<String>)
-			return p == null ? null : Tool.userPath(p);
-		final check = new Check(Gen.root(), full(native), full(web), full(hxcpp));
+		if (home == null || home == '')
+			throw new ToolError('check: WGF_HOME names the libwgf to check against: an unpacked release of libwgf, or a libwgf checkout\'s out/');
+		final full = FileSystem.fullPath(Tool.userPath(home));
+		// the builds, the games' tools, and the programs they start all read it
+		Sys.putEnv('WGF_HOME', full);
+		final check = new Check(Gen.root(), full, hxcpp == null ? null : Tool.userPath(hxcpp));
 		final why = check.setUpRepo();
 		if (why != null)
 			throw new ToolError('check: $why');
-		Sys.println('check: native ${check.native}, web ${check.web}, hxcpp ${check.hxcpp == null ? 'none' : check.hxcppVersion() + ' (' + check.hxcpp + ')'}');
+		Sys.println('check: WGF_HOME ${check.home}, hxcpp ${check.hxcpp == null ? 'none' : check.hxcppVersion() + ' (' + check.hxcpp + ')'}');
 		var ok = true;
 		for (s in only)
 			ok = check.step(s) && ok;

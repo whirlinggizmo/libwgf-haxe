@@ -5,13 +5,17 @@ A game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe, through it
 
 ```sh
 haxe build.web.hxml       # the web: bin/web/, served by any static server (index.html)
-haxe build.native.hxml     # the desktop: bin/native/Main (Main.exe on Windows)
+haxe build.native.hxml     # the desktop: bin/native/Main (Main.exe on Windows; Main-debug with -debug)
 ```
 
-Each build puts `assets/` beside the program, and the web build libwgf's host and JS binding
-too (`wgf.macro.Stage`). `common.hxml` holds what both builds share, and each
-`build.<platform>.hxml` includes it. `-D wgf_out` in each build file names the staged libwgf variant it is
-for: the build stops when it isn't the libwgf the binding is made from.
+A build uses the libwgf `WGF_HOME` names: an unpacked release of libwgf, or a libwgf
+checkout's `out/`. It stops when that isn't the libwgf the binding is made from. A build is
+against libwgf's release variant, or its debug one with `-debug`.
+
+Each build puts `assets/` beside the program, and `libwgf-THIRD_PARTY_NOTICES.md`, which
+credits the code libwgf contains: ship it with the game. The web build also puts libwgf's host
+and JS binding there (`wgf.macro.Stage`). `common.hxml` holds what both builds share, and each
+`build.<platform>.hxml` includes it.
 
 `src/Main.hx` sets an 800 by 600 design, fitted to any window or screen with bars
 (`Presentation.set`; libwgf's `wgf_presentation.h` has the other modes). Draw in those
@@ -30,11 +34,11 @@ checked. Its format is libwgf's (its `BUILDING.md`, "Autopilot files"). A build 
 `-D wgf_autopilot` flies the file named by `LIBWGF_AUTOPILOT`:
 
 ```sh
-haxe build.native.hxml -D wgf_autopilot
-LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main
+haxe build.native.hxml -debug -D wgf_autopilot
+LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug
 ```
 
 ## Shipping
 
-Build against libwgf's release variants (`-D wgf_out=<libwgf>/out/<platform>/release`, and
-`wasm32/release` for the web), without `-D wgf_autopilot`.
+Build without `-debug` and without `-D wgf_autopilot`: that is libwgf's release variants.
+Ship `libwgf-THIRD_PARTY_NOTICES.md` with the game.

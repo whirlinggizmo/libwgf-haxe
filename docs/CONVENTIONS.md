@@ -16,9 +16,24 @@ The rule:
   assumed beyond Haxe and what the build itself needs (hxcpp and its C++ toolchain, and node
   for the JS checks).
 
-The games' asset tools (the racer's `tools/*.py`, Wardens' `tools/pack_shaders.py`) are still
-Python. They make the games' content and are not the binding's tools. Whether the rule
-covers them is open.
+The rule covers the games' tools too (Rob, 2026-11-30): the racer's `GenTrack`, `GenKit`,
+`Drive`, and both games' `PackShaders` are Haxe, run from the game's folder with
+`haxe -cp tools --run <Tool>`. They were Python first. `GenTrack` and `GenKit` write the same
+bytes the Python wrote: `Py.hx` prints numbers and JSON as Python did. `PackShaders` runs
+libwgf's `wgf-pack-shader`, a program libwgf stages in `$WGF_HOME/bin/<os>-<cpu>/`: packing a
+shader needs no Python either.
+
+Exceptions:
+
+- **libwgf's trim step, `wgf_trim_host.py`** (Rob, 2026-11-30). A release for the web relinks
+  libwgf's host with only the calls the program makes. That link needs Emscripten, and emcc is
+  itself Python (emsdk brings one on Windows), so wherever trimming can run, Python is there
+  already. libwgf stages the step in Python and keeps one copy of its link and trim logic. The
+  release build runs it, and without Emscripten (its exit code 3, or no Python to start it)
+  ships the full host and says so. Nothing else needs it.
+- **`Drive` records only on Linux.** It types into the game's window with xdotool under X. Its
+  other modes (`--race`, `--bench`, `--wall`) run anywhere. Whether that stands as an exception
+  is Rob's to decide.
 
 ### Cross-platform
 
@@ -40,8 +55,10 @@ A program's builds are `.hxml` files named `<action>.<platform>.hxml`. The platf
 - **`<action>.common.hxml`** holds what one action's platforms share, when they share more
   than `common.hxml` does (`build.common.hxml`). That action's files include it in place of
   `common.hxml`, and it includes `common.hxml`. Add it only when there is something to put in it.
-- **What belongs to one platform stays in its own file:** the target and its output,
-  `-D wgf_out`, `-dce`, `js-es`, and native links such as `-D wgf_emitters`.
+- **What belongs to one platform stays in its own file:** the target and its output, `-dce`,
+  `js-es`, and native links such as `-D wgf_emitters`.
+- **No file names a libwgf.** A build uses the one `WGF_HOME` names, and picks its variant
+  from its target, `-debug`, and `-D wgf_headless`.
 
 ```
 common.hxml          -lib libwgf, -cp src, --main Main, --macro wgf.macro.Stage.files()

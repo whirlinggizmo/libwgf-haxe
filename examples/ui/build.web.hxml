@@ -1,4 +1,4 @@
-# libwgf ui (Haxe), for the web: `haxe build.web.hxml -D wgf_out=<libwgf>/out/wasm32/<variant>` writes bin/web/,
+# libwgf ui (Haxe), for the web: `haxe build.web.hxml` writes bin/web/,
 # a folder any static server serves.
 common.hxml
 -D js-es=6

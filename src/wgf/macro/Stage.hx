@@ -15,8 +15,10 @@ import sys.io.File;
 	    --macro wgf.macro.Stage.files()                assets/ copied beside the program
 	    --macro wgf.macro.Stage.files("data", "page")  other folders as its assets/ and its page's
 
-	On the web it also copies the staged host (wgf-host.js and .wasm) and libwgf's JS binding
-	(wgf.js) from the variant `-D wgf_out` names (its share/wgf/web/). The page is the
+	It copies libwgf's THIRD_PARTY_NOTICES.md beside the program as
+	libwgf-THIRD_PARTY_NOTICES.md: it credits the code libwgf vendors, and a program ships it.
+	On the web it also copies the host (wgf-host.js and .wasm) from the build's variant
+	(`wgf_lib`, which wgf.macro.Defines finds in WGF_HOME), and libwgf's JS binding (js/wgf.js). The page is the
 	program's web/ folder, copied in, when it has one. Otherwise index.html is written the
 	first time, the binding's page for the program, and it is the program's own after that.
 	A file is copied only when it is new or changed.
@@ -33,17 +35,16 @@ class Stage {
 				FileSystem.createDirectory(dir);
 			if (FileSystem.exists(assets))
 				copy(assets, Path.join([dir, "assets"]));
+			final home = Context.definedValue("wgf_home"), lib = Context.definedValue("wgf_lib");
+			if (home == null || lib == null)
+				Context.fatalError("libwgf: WGF_HOME names the libwgf a build is for", Context.currentPos());
+			copy(Path.join([home, "THIRD_PARTY_NOTICES.md"]), Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]));
 			if (!js)
 				return;
-			final wgf = Context.definedValue("wgf_out");
-			if (wgf == null)
-				Context.fatalError("libwgf: -D wgf_out=<a staged libwgf web variant> names the host a web build runs on", Context.currentPos());
-			final web = Path.join([wgf, "share", "wgf", "web"]);
-			for (name in ["wgf-host.js", "wgf-host.wasm", "wgf.js"]) {
-				final from = Path.join([web, name]);
+			for (from in [Path.join([lib, "wgf-host.js"]), Path.join([lib, "wgf-host.wasm"]), Path.join([home, "js", "wgf.js"])]) {
 				if (!FileSystem.exists(from))
-					Context.fatalError('libwgf: $wgf has no share/wgf/web/$name: is it a staged web variant?', Context.currentPos());
-				copy(from, Path.join([dir, name]));
+					Context.fatalError('libwgf: no $from: is WGF_HOME a staged libwgf with this web variant?', Context.currentPos());
+				copy(from, Path.join([dir, Path.withoutDirectory(from)]));
 			}
 			// the program's own page and what goes with it (web/), when it has one
 			if (FileSystem.exists(page) && FileSystem.isDirectory(page))

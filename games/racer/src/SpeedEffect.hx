@@ -2,7 +2,7 @@ import wgf.*;
 
 /**
 	The speed effect: a screen effect of the game's own (shaders/speed.glsl, packed into
-	assets/shaders/speed.wgfshader by tools/pack_shaders.py) over the finished frame. Toward
+	assets/shaders/speed.wgfshader by tools/PackShaders.hx) over the finished frame. Toward
 	its edges the world blurs toward the middle and darkens, and everything warms a little,
 	from none below FROM to all of it at FULL, set from the car's speed every frame.
 
