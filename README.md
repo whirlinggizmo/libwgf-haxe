@@ -36,7 +36,7 @@ that their notice go with every copy: ship it with the program.
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
 libwgf 0.1.0, **api_digest `0e15c5d4c764dd45`**, staged in the layout libwgf has from
-7ed6af8 on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
+f08908d on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
 build stops when `$WGF_HOME/libwgf-api.json` has another one, and says what to run.
 
 ## Install
