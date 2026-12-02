@@ -133,6 +133,13 @@ class Main {
 			expect(Collide3d.raySphere(-5, 0, 0, 1, 0, 0, 0, 0, 0, 1, hit3) && near(hit3[7], 4)
 				&& Collide3d.rayBox(0, 5, 0, 0, -1, 0, -1, -1, -1, 1, 1, 1, hit3)
 				&& Collide3d.rayTriangle(1, 1, 0, 0, 0, 1, [0, 0, 5, 4, 0, 5, 0, 4, 5], hit3) && near(hit3[7], 5), "rays");
+			expect(Collide3d.sweepBoxBox(0, 0, 0, 1, 1, 1, 5, 0, 0, 3, 0, 0, 4, 1, 1, hit3)
+				&& Collide3d.sweepSphereSphere(0, 0, 0, 1, 5, 0, 0, 4, 0, 0, 1, hit3), "3D sweeps meeting");
+			final moved:Array<Float> = [for (_ in 0...9) 0];
+			expect(Collide3d.moveBoxes(0, 1, 0, 1, 2, 1, 0, -2, 0, [-5, 0, -5, 5, 1, 5], moved) && near(moved[1], 1),
+				"a box moved onto a box, stopped on it");
+			expect(Collide3d.moveCells(0, 2, 0, 1, 3, 1, 0, -2, 0, 1, [1, 1, 1, 1], 2, 2, moved) && near(moved[1], 1),
+				"a box moved onto cells, stopped on them");
 			final path:Array<Float> = [0, 0, 5, 10, 10, 0];
 			expect(Spline.getSegmentCount(SplineKind.BEZIER_QUADRATIC, path) == 1
 				&& near(Spline.getPoint(SplineKind.BEZIER_QUADRATIC, path, 0.5).y, 5), "a spline's point");
@@ -977,6 +984,34 @@ class Main {
 				&& ground.clearGrid(), "a grid of solid cells");
 			(ground : Actor).destroy(ActorDestroy.DESTROY_CHILDREN);
 			hero.destroy(ActorDestroy.DESTROY_CHILDREN);
+		}
+		{ // box colliders in 3D, queries under a parent, and the 3D arcade body
+			final room = Actor.create();
+			final crate = Actor.create();
+			crate.setParent(room);
+			crate.setPosition(0, 0, 0);
+			expect(crate.addComponent(Component.COLLIDER), "a collider for a box");
+			final box:Collider = crate;
+			expect(box.setBox(2, 2, 2) && box.getShape() == ColliderShape.BOX && near(box.getBox().z, 2), "a box collider");
+			box.getPush3d(ship);
+			final met:Array<Actor> = [for (_ in 0...4) cast 0];
+			final hits:Array<Float> = [for (_ in 0...28) 0];
+			(room : Collider).overlapSphere(0, 0, 0, 3, 0x7FFF, met);
+			(room : Collider).castRay(-10, 0, 0, 1, 0, 0, 20, 0x7FFF, met, hits);
+			final hero = Actor.create();
+			hero.setParent(room);
+			expect(hero.addComponent(Component.ARCADE3D), "a 3D arcade body");
+			final body:Arcade3d = hero;
+			expect(body.setSize(1, 2, 1) && near(body.getSize().y, 2) && body.setVelocity(0, 0, 3) && near(body.getVelocity().z, 3),
+				"its size and velocity");
+			expect(body.setGravity(20) && near(body.getGravity(), 20) && body.setMaxFallSpeed(30) && near(body.getMaxFallSpeed(), 30)
+				&& body.setSolidMask(1) && body.getSolidMask() == 1, "its gravity, fall, mask");
+			expect(!body.isGrounded() && body.getBlocked().y == 0 && body.getAirTime() == 0, "touching nothing yet");
+			final level:Arcade3d = room;
+			expect(level.setGrid([0, 1, 1, 1], 2, 2, 1, 0, 0, 0) && level.getGridCell(1, 0, 0) == 1 && level.setGridCell(0, 0, 0, 1)
+				&& level.setGridFromHeights([1, 2, 0, 1], 2, 1, 0, 0, 0) && level.getGridCell(1, 0, 1) == 1 && level.clearGrid(),
+				"a 3D grid, and one from heights");
+			room.destroy(ActorDestroy.DESTROY_CHILDREN);
 		}
 		expect(collider.isEnabled() && collider.setEnabled(false) && !collider.isEnabled() && collider.setEnabled(true),
 			"a collider switched off and on");

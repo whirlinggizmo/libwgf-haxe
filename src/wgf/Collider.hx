@@ -15,16 +15,23 @@ import wgf.impl.Raw;
     or (b's layer & a's mask).
 
     A collider doesn't push anything apart. You can read how far apart would part a pair (see
-    wgf_collider_get_push), and the arcade body (wgf_arcade2d.h) is stopped by solid colliders.
+    wgf_collider_get_push and get_push_3d), and the arcade body (wgf_arcade2d.h) is stopped by
+    solid colliders.
 
     Only colliders under the same parent actor are compared. They are found by a sweep of their
-    bounds, which handles a few thousand at once.
+    bounds, which handles a few thousand at once. To find colliders without one of your own, see
+    wgf_collider_overlap_sphere and wgf_collider_cast_ray.
 
     Shapes:
     - A circle, which is a sphere: its z counts against another circle's. Its radius is scaled
       by the larger of the actor's scale's x and y.
     - A rectangle, a convex polygon, or a segment, on a 2D stage's plane (x and y, with z
       ignored). Each is scaled by the actor's scale and turned by its turn about z.
+    - A box, for a 3D stage: centered, axis-aligned, and never turned, whatever the actor's
+      turn. It is scaled by the actor's scale, x, y, and z. It meets circles, as spheres, and
+      other boxes, but not the plane's shapes: a rectangle, a polygon, or a segment. Its
+      meetings are in the application once it calls wgf_collider_set_box (a scene's box key
+      does), so an application without boxes doesn't link them.
 
     Each shape is about the actor's position moved by its offset. The offset is scaled and
     turned with the shape.
@@ -76,6 +83,22 @@ import wgf.impl.Raw;
 		return Raw.wgf_collider_get_size(this, into);
 
 	/**
+	    Sets the shape to a centered box, `width` by `height` by `depth` (along x, y, and z), or
+	    gets a box's size. The setter also returns false for a size below 0. get_box returns 0, 0, 0
+	    for another shape.
+	**/
+	public inline function setBox(width:Float, height:Float, depth:Float):Bool
+		return Raw.wgf_collider_set_box(this, width, height, depth);
+
+	/**
+	    Sets the shape to a centered box, `width` by `height` by `depth` (along x, y, and z), or
+	    gets a box's size. The setter also returns false for a size below 0. get_box returns 0, 0, 0
+	    for another shape.
+	**/
+	public inline function getBox(?into:wgf.Vec3):wgf.Vec3
+		return Raw.wgf_collider_get_box(this, into);
+
+	/**
 	    Sets the shape to a convex polygon of `points`, about the actor's position.
 
 	    `points` contains x and y in turn: `count` floats, for 3 to WGF_COLLIDER_POLYGON_MAX points.
@@ -114,14 +137,14 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the offset: how far the shape is moved from the actor's position, before the
-	    actor's scale and turn (default: no offset).
+	    actor's scale and turn (default: no offset). It moves a box along x and y.
 	**/
 	public inline function setOffset(x:Float, y:Float):Bool
 		return Raw.wgf_collider_set_offset(this, x, y);
 
 	/**
 	    Sets or gets the offset: how far the shape is moved from the actor's position, before the
-	    actor's scale and turn (default: no offset).
+	    actor's scale and turn (default: no offset). It moves a box along x and y.
 	**/
 	public inline function getOffset(?into:wgf.Vec2):wgf.Vec2
 		return Raw.wgf_collider_get_offset(this, into);
@@ -197,7 +220,59 @@ import wgf.impl.Raw;
 	    The move is out of the other collider, along the direction they meet, as deep as they
 	    overlap. Use it as a push out, for a game that pushes. Returns 0, 0 when they don't
 	    overlap.
+
+	    get_push_3d returns the move with its z: a box's and a sphere's push in 3D. A pair on a 2D
+	    stage's plane, or two circles at the same z, has a z of 0, and its x and y are get_push's.
 	**/
 	public inline function getPush(other:Actor, ?into:wgf.Vec2):wgf.Vec2
 		return Raw.wgf_collider_get_push(this, other, into);
+
+	/**
+	    Returns the smallest move of `actor` that would part it from `other`, as of the last tick.
+
+	    See Collider.getPush for the rest.
+	**/
+	public inline function getPush3d(other:Actor, ?into:wgf.Vec3):wgf.Vec3
+		return Raw.wgf_collider_get_push_3d(this, other, into);
+
+	/**
+	    Finds the colliders under `parent` that overlap a sphere, and returns how many.
+
+	    The sphere is `radius` about `x`, `y`, `z`, in the parent's space. A circle meets it as a
+	    sphere, and a box as a box. A rectangle, a polygon, or a segment, of a 2D stage's plane,
+	    meets it as a circle in x and y, its z ignored. The query sees the colliders as they are
+	    now, switched on, whose layer is in `mask`; their own masks don't count. Use it for an
+	    explosion's reach, or what is near a player, without a collider of its own.
+
+	    The actors go into `actors` in no order, as many as fit in `count`. Returns 0 for none, a
+	    radius below 0, or no array.
+
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public inline function overlapSphere(x:Float, y:Float, z:Float, radius:Float, mask:Int, actors:Array<Actor>):Int
+		return Raw.wgf_collider_overlap_sphere(this, x, y, z, radius, mask, cast actors);
+
+	/**
+	    Casts a ray among the colliders under `parent`, and returns how many it meets.
+
+	    The ray starts at `x`, `y`, `z` in the parent's space, and goes along `dx`, `dy`, `dz` for
+	    `distance`. The direction may be any length: it is normalized. A circle meets it as a sphere,
+	    and a box as a box. A rectangle, a polygon, or a segment meets it in x and y, its z ignored;
+	    a ray along z alone meets one only where it starts inside it. A ray starting inside a
+	    collider meets it at once, at a distance of 0, without a normal. Like overlap_sphere, it
+	    sees the colliders as they are now, switched on, whose layer is in `mask`.
+
+	    - Hits come nearest first, each collider once (its nearest hit), as many as fit in `count`.
+	    - Each hit's actor goes into `actors`.
+	    - If `hits` is given, each hit also fills 7 floats of it, as many as fit in `hits_count`:
+	      the point, the surface's normal there, and the distance along the ray.
+
+	    Returns 0 for nothing met, a direction of no length, a distance not above 0, or no array.
+
+	    Here `actors` is an array, and its length is the count: size it first. An empty array stays empty.
+
+	    Here `hits` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public inline function castRay(x:Float, y:Float, z:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Actor>, hits:Array<Float>):Int
+		return Raw.wgf_collider_cast_ray(this, x, y, z, dx, dy, dz, distance, mask, cast actors, hits);
 }

@@ -18,9 +18,12 @@ package wgf;
     tick, as a scene does.
 
     The actor's transform is the body's:
-    - Each tick, the actor is set to where the world moved a dynamic body.
+    - Each tick, the actor is set to where the world moved a dynamic body, or a kinematic body or a
+      sensor moving by its velocity.
     - A transform your game sets places the body there. A static or dynamic body jumps there. A
-      kinematic body is moved there over the tick, pushing the bodies it meets.
+      kinematic body, or a sensor, is moved there over the tick, pushing the bodies it meets, and
+      then moves by its velocity again. A move too fast for the world ends with a jump.
+    - A parent's move doesn't move the body. Its place is its own in the stage.
 
     A box's, sphere's, or capsule's size isn't scaled with its actor. A convex or mesh shape is
     read from the models at and under the actor, as they are drawn. That includes the actor's

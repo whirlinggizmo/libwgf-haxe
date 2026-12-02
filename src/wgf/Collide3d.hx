@@ -6,8 +6,9 @@ import wgf.impl.Raw;
 /**
     3D collision as plain math, without an actor or body.
 
-    It tests boxes and spheres against each other, and casts rays against them and against
-    triangles. To cast against a physics world instead, see wgf_physics3d.h.
+    It tests boxes and spheres against each other, casts rays against them and against
+    triangles, sweeps them, and moves a box against solid boxes or a grid of cells, sliding.
+    To cast against a physics world instead, see wgf_physics3d.h.
 
     - A box is axis-aligned: its least corner, then its greatest (x0, y0, z0, x1, y1, z1).
     - A ray is its origin, then its direction. The direction needn't be a unit vector.
@@ -100,4 +101,65 @@ class Collide3d {
 	**/
 	public static inline function rayTriangle(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, points:Array<Float>, hit:Array<Float>):Bool
 		return Raw.wgf_collide3d_ray_triangle(ox, oy, oz, dx, dy, dz, points, hit);
+
+	/**
+	    Sweeps a box, or a sphere, by dx, dy, dz, and tests whether it meets another on the way.
+
+	    Only a meeting within the move counts: a time of 1 or less. The point in the hit is the
+	    moving shape's place at that time: a box's least corner, a sphere's center. If they already
+	    overlap, the time is 0 and the normal is 0, 0, 0.
+
+	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public static inline function sweepBoxBox(ax0:Float, ay0:Float, az0:Float, ax1:Float, ay1:Float, az1:Float, dx:Float, dy:Float, dz:Float, bx0:Float, by0:Float, bz0:Float, bx1:Float, by1:Float, bz1:Float, hit:Array<Float>):Bool
+		return Raw.wgf_collide3d_sweep_box_box(ax0, ay0, az0, ax1, ay1, az1, dx, dy, dz, bx0, by0, bz0, bx1, by1, bz1, hit);
+
+	/**
+	    Sweeps a box, or a sphere, by dx, dy, dz, and tests whether it meets another on the way.
+
+	    See Collide3d.sweepBoxBox for the rest.
+
+	    Here `hit` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public static inline function sweepSphereSphere(ax:Float, ay:Float, az:Float, ar:Float, dx:Float, dy:Float, dz:Float, bx:Float, by:Float, bz:Float, br:Float, hit:Array<Float>):Bool
+		return Raw.wgf_collide3d_sweep_sphere_sphere(ax, ay, az, ar, dx, dy, dz, bx, by, bz, br, hit);
+
+	/**
+	    Moves a box by dx, dy, dz and slides it along the solids it meets.
+
+	    The box is axis-aligned: its least corner, then its greatest. It moves along x first, and
+	    stops at the nearest solid's side in the direction it moves. Then it moves along z at its
+	    new x, and then along y, in the same way. A box that starts inside a solid is left where it
+	    is on that axis.
+
+	    As many of these values as fit in `out_count` are written to `out`:
+	    - 0, 1, 2: where the box's least corner ended, x, y, and z.
+	    - 3 to 8: whether its side toward -x, +x, -y, +y, -z, and +z met a solid, 1 or 0. With y
+	      up, a -y side of 1 means the box is standing on a solid, and a +y side of 1 that it hit
+	      its head.
+
+	    The solids are one of these:
+	    - move_boxes: solid boxes in `boxes`, six floats each (least corner, then greatest),
+	      `count` floats in all.
+	    - move_cells: a grid of `count` cells in `cells`. A nonzero cell is solid. Each cell is a
+	      cube `size` on a side, and cell 0's least corner is at 0, 0, 0. `columns` go along x and
+	      `rows` along z, and the grid's levels go up along y: the cell at a column, row, and level
+	      is cells[(level * rows + row) * columns + column]. Outside the grid is open.
+
+	    Returns false if there isn't an `out` (NULL, or an `out_count` of 0).
+
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public static inline function moveBoxes(x0:Float, y0:Float, z0:Float, x1:Float, y1:Float, z1:Float, dx:Float, dy:Float, dz:Float, boxes:Array<Float>, out:Array<Float>):Bool
+		return Raw.wgf_collide3d_move_boxes(x0, y0, z0, x1, y1, z1, dx, dy, dz, boxes, out);
+
+	/**
+	    Moves a box by dx, dy, dz and slides it along the solids it meets.
+
+	    See Collide3d.moveBoxes for the rest.
+
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public static inline function moveCells(x0:Float, y0:Float, z0:Float, x1:Float, y1:Float, z1:Float, dx:Float, dy:Float, dz:Float, size:Float, cells:Array<Int>, columns:Int, rows:Int, out:Array<Float>):Bool
+		return Raw.wgf_collide3d_move_cells(x0, y0, z0, x1, y1, z1, dx, dy, dz, size, cells, columns, rows, out);
 }

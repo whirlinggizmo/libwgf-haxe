@@ -13,16 +13,23 @@ package wgf;
     or (b's layer & a's mask).
 
     A collider doesn't push anything apart. You can read how far apart would part a pair (see
-    wgf_collider_get_push), and the arcade body (wgf_arcade2d.h) is stopped by solid colliders.
+    wgf_collider_get_push and get_push_3d), and the arcade body (wgf_arcade2d.h) is stopped by
+    solid colliders.
 
     Only colliders under the same parent actor are compared. They are found by a sweep of their
-    bounds, which handles a few thousand at once.
+    bounds, which handles a few thousand at once. To find colliders without one of your own, see
+    wgf_collider_overlap_sphere and wgf_collider_cast_ray.
 
     Shapes:
     - A circle, which is a sphere: its z counts against another circle's. Its radius is scaled
       by the larger of the actor's scale's x and y.
     - A rectangle, a convex polygon, or a segment, on a 2D stage's plane (x and y, with z
       ignored). Each is scaled by the actor's scale and turned by its turn about z.
+    - A box, for a 3D stage: centered, axis-aligned, and never turned, whatever the actor's
+      turn. It is scaled by the actor's scale, x, y, and z. It meets circles, as spheres, and
+      other boxes, but not the plane's shapes: a rectangle, a polygon, or a segment. Its
+      meetings are in the application once it calls wgf_collider_set_box (a scene's box key
+      does), so an application without boxes doesn't link them.
 
     Each shape is about the actor's position moved by its offset. The offset is scaled and
     turned with the shape.
@@ -41,4 +48,5 @@ enum abstract ColliderShape(Int) from Int to Int {
 	var RECTANGLE = 1;
 	var POLYGON = 2;
 	var SEGMENT = 3;
+	var BOX = 4;
 }
