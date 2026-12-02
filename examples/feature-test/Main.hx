@@ -31,6 +31,16 @@ class Title extends Behavior {
 		exited++;
 }
 
+class Hinge extends Behavior {
+	public static var broken = 0;
+	public static var heldToWorld = false;
+
+	override function onJointBreak(target:Actor) {
+		broken++;
+		heldToWorld = target.isNone();
+	}
+}
+
 class Main {
 	static var failures = 0;
 	static var frames = 0;
@@ -100,6 +110,7 @@ class Main {
 		images();
 		ecs();
 		physics();
+		physics2d();
 	}
 
 	static function collide2d():Void {
@@ -1057,6 +1068,82 @@ class Main {
 		expect(!character.isGrounded() && character.getGroundNormal().y == 0, "not yet standing");
 	}
 
+	/** 2D physics: bodies, a character, a joint that breaks (told to its behavior), queries. **/
+	static function physics2d():Void {
+		expect(Physics2d.setUnitsPerMeter(32) && Physics2d.getUnitsPerMeter() == 32, "2D units a meter, before it starts");
+		expect(Physics2d.setGravity(0, 9.81 * 32) && near(Physics2d.getGravity().y, 9.81 * 32), "2D physics started, its gravity");
+		expect(!Physics2d.setUnitsPerMeter(64), "units a meter refused once started");
+		final ground = Actor.create();
+		ground.setParent(world);
+		ground.setPosition(0, 300, 0);
+		expect(ground.addComponent(Component.BODY2D) && ground.hasComponent(Component.BODY2D), "a 2D body");
+		final floor:Body2d = ground;
+		expect(floor.setType(Body2dType.STATIC) && floor.getType() == Body2dType.STATIC, "static");
+		expect(floor.setShape(Body2dShape.BOX, 600, 20) && floor.getShape() == Body2dShape.BOX && near(floor.getSize().x, 600),
+			"a box");
+		expect(floor.setFriction(0.8) && near(floor.getFriction(), 0.8) && floor.setBounce(0.1) && near(floor.getBounce(), 0.1),
+			"friction, bounce");
+		expect(floor.setRollingResistance(0.05) && near(floor.getRollingResistance(), 0.05), "rolling resistance");
+		expect(floor.setLayer(4) && floor.getLayer() == 4 && floor.setMask(3) && floor.getMask() == 3, "its layer and mask");
+		expect(floor.setOffset(0, 2) && near(floor.getOffset().y, 2), "its offset");
+		final rail = Actor.create();
+		rail.setParent(world);
+		rail.addComponent(Component.BODY2D);
+		final railBody:Body2d = rail;
+		final out:Array<Float> = [for (_ in 0...6) 0];
+		expect(railBody.setType(Body2dType.STATIC) && railBody.setPoints([0, 200, 100, 210, 200, 200])
+			&& railBody.setShape(Body2dShape.CHAIN, 0, 0) && railBody.getPoints(out) == 6 && near(out[3], 210), "a chain's points");
+		final crate = Actor.create();
+		crate.setParent(world);
+		crate.setPosition(50, 100, 0);
+		crate.addComponent(Component.BODY2D);
+		final box:Body2d = crate;
+		expect(box.setMass(2) && near(box.getMass(), 2) && box.setDamping(0.1, 0.2) && near(box.getDamping().y, 0.2),
+			"mass, damping");
+		expect(box.setGravityScale(0.5) && near(box.getGravityScale(), 0.5) && box.setFixedRotation(true) && box.isFixedRotation()
+			&& box.setBullet(true) && box.isBullet(), "gravity scale, fixed rotation, a bullet");
+		expect(box.setVelocity(1, 0) && near(box.getVelocity().x, 1) && box.setSpin(0.5) && near(box.getSpin(), 0.5)
+			&& box.addImpulse(0, -1) && !box.isSleeping(), "moving");
+		final walker = Actor.create();
+		walker.setParent(world);
+		walker.setPosition(-100, 250, 0);
+		walker.addComponent(Component.BODY2D);
+		final character:Body2d = walker;
+		expect(character.setType(Body2dType.CHARACTER) && character.setShape(Body2dShape.CAPSULE, 12, 40), "a 2D character");
+		expect(character.setStepHeight(8) && near(character.getStepHeight(), 8) && character.setMaxSlope(0.7)
+			&& near(character.getMaxSlope(), 0.7), "its step and slope");
+		expect(!character.isGrounded() && character.getGroundNormal().y == 0, "not yet standing");
+		// a lamp held to the world by a joint that its own weight breaks, at the first tick
+		Behavior.register("Hinge", Hinge.new);
+		final lamp = Actor.create();
+		lamp.setParent(world);
+		lamp.setPosition(200, 50, 0);
+		lamp.addComponent(Component.BODY2D);
+		lamp.addBehavior("Hinge");
+		expect(lamp.addComponent(Component.JOINT2D) && lamp.hasComponent(Component.JOINT2D), "a 2D joint");
+		final joint:Joint2d = lamp;
+		expect(joint.setType(Joint2dType.REVOLUTE) && joint.getType() == Joint2dType.REVOLUTE, "revolute");
+		expect(joint.setTarget(crate) && joint.getTarget() == crate && joint.setTarget(cast 0) && joint.getTarget().isNone(),
+			"a target, then the world");
+		expect(joint.setAnchor(0, -10) && near(joint.getAnchor().y, -10) && joint.setTargetAnchor(1, 2)
+			&& near(joint.getTargetAnchor().y, 2), "its anchors");
+		expect(joint.setAxis(0, 1) && near(joint.getAxis().y, 1) && joint.setLength(30) && near(joint.getLength(), 30),
+			"axis, length");
+		expect(joint.setLimits(-1, 1) && near(joint.getLimits().y, 1) && joint.setLimited(false) && !joint.isLimited(), "limits");
+		expect(joint.setMotor(0, 0) && near(joint.getMotor().x, 0) && joint.setSpring(0, 0) && near(joint.getSpring().x, 0),
+			"motor, spring");
+		expect(joint.setCollideConnected(false) && !joint.isCollideConnected(), "not colliding with its target");
+		expect(joint.setBreakForce(0.001) && near(joint.getBreakForce(), 0.001) && !joint.isBroken(), "breakable");
+		joint.getAngle();
+		joint.getTranslation();
+		final found:Array<Actor> = [for (_ in 0...4) cast 0];
+		final hits:Array<Float> = [for (_ in 0...20) 0];
+		Physics2d.castRay(0, 0, 0, 1, 400, 0x7FFF, found, hits);
+		Physics2d.castCircle(0, 0, 5, 0, 1, 400, 0x7FFF, found, hits);
+		Physics2d.overlapCircle(0, 300, 10, 0x7FFF, found);
+		Physics2d.overlapBox(0, 300, 20, 20, 0x7FFF, found);
+	}
+
 	static var target:Texture;
 	static var targetRead:TextureRead;
 	static var screenRead:TextureRead;
@@ -1191,6 +1278,7 @@ class Main {
 		frames++;
 		Physics3d.drawBodies(Color.get(ColorStock.YELLOW)); // outside a 3D drawing: nothing, but reached
 		world.draw();
+		Physics2d.drawBodies(world, Color.get(ColorStock.GREEN));
 		hud.draw();
 		Draw.rectangle(4, 4, 20, 10, Color.get(ColorStock.RED));
 		Draw.rectangleLines(4, 20, 20, 10, 1, Color.get(ColorStock.GREEN));
@@ -1556,6 +1644,7 @@ class Main {
 	static function finish():Void {
 		reported = true;
 		expect(Rock.made == 3, 'the scene\'s rocks given their behaviors (${Rock.made})');
+		expect(Hinge.broken == 1 && Hinge.heldToWorld, 'a 2D joint broken, its behavior told (${Hinge.broken})');
 		expect(Title.entered == 1 && Title.exited == 1, 'a screen\'s behavior told it came and went (${Title.entered}, ${Title.exited})');
 		expect(!tiles.isNone() && tiles.getWidth() > 0 && tiles.getHeight() > 0, "a texture loaded");
 		expect(Resource.getPath(tiles) == "textures/tiles.png" && Resource.getStatus(tiles) == ResourceStatus.READY, "a resource");

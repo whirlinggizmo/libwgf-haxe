@@ -468,8 +468,8 @@ abstract Actor(Int) from Int to Int to wgf.Handle {
 	    Returns false for a handle that isn't an actor, or a component that isn't one.
 	    remove_component also returns false for a component the actor doesn't have.
 
-	    A body or a vehicle belongs to physics (wgf_physics3d.h), an optional part. Adding one
-	    before physics has started is refused (logged once).
+	    A body or a vehicle belongs to physics (wgf_physics3d.h, wgf_physics2d.h), an optional part.
+	    Adding one before its physics has started is refused (logged once).
 	**/
 	public inline function addComponent(component:Component):Bool
 		return Raw.wgf_actor_add_component(this, component);

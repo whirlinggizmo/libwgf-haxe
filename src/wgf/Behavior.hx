@@ -64,11 +64,17 @@ class Behavior {
 	/** Its actor stopped overlapping `other`, of `layer`. **/
 	public function onTriggerExit(other:Actor, layer:Int):Void {}
 
-	/** Its actor's body began to touch `other`'s, of body layer `layer` (wgf_body3d.h's contacts). **/
+	/** Its actor's body began to touch `other`'s, of body layer `layer` (wgf_body3d.h's and wgf_body2d.h's contacts). **/
 	public function onContactBegin(other:Actor, layer:Int):Void {}
 
 	/** Its actor's body stopped touching `other`'s. **/
 	public function onContactEnd(other:Actor, layer:Int):Void {}
+
+	/**
+		Its actor's 2D joint was pulled past its break force (wgf_joint2d.h). `target` is the
+		actor the joint held it to, or none (0) when it held it to the world.
+	**/
+	public function onJointBreak(target:Actor):Void {}
 
 	/** It was removed, or its actor is gone: `actor` may be stale from here. **/
 	public function onDestroy():Void {}
@@ -216,6 +222,15 @@ class Behavior {
 									behavior.onContactBegin(second, layer);
 								else
 									behavior.onContactEnd(second, layer);
+							}
+					case WorldEvent.JOINT_BREAK:
+						final list = live.get(actor);
+						if (list != null)
+							for (behavior in list.copy()) {
+								// the target is 0 for the world, else alive like a contact's other
+								if (!liveNow(behavior) || !actor.isAlive() || (second != 0 && !(second : Actor).isAlive()))
+									break;
+								behavior.onJointBreak(second);
 							}
 					default:
 				}

@@ -26,12 +26,14 @@ package wgf;
       TRIGGER_ENTER    two colliders starting to overlap, reported to each: the actor, the other,
                        and the other's collider layer as they met
       TRIGGER_EXIT     two colliders ceasing to overlap, as TRIGGER_ENTER
-      CONTACT_BEGIN    two solid bodies beginning to touch (wgf_body3d.h), reported to each: the
-                       actor, the other, and the other's body layer
+      CONTACT_BEGIN    two solid bodies beginning to touch (wgf_body3d.h, wgf_body2d.h),
+                       reported to each: the actor, the other, and the other's body layer
       CONTACT_END      two solid bodies ceasing to touch, as CONTACT_BEGIN
       SCREEN_ENTER     a screen coming to the top of the stack (wgf_screen.h): the screen,
                        the one it covers or replaced (0 for none)
       SCREEN_EXIT      a screen leaving the top: the screen, the one now there (0 for none)
+      JOINT_BREAK      a 2D joint pulled past its break force (wgf_joint2d.h): its actor, its
+                       target (0 for the world), 0
 
     Notes:
     - An actor destroyed while it overlaps another doesn't raise a TRIGGER_EXIT.
@@ -52,4 +54,5 @@ enum abstract WorldEvent(Int) from Int to Int {
 	var CONTACT_END = 6;
 	var SCREEN_ENTER = 7;
 	var SCREEN_EXIT = 8;
+	var JOINT_BREAK = 9;
 }

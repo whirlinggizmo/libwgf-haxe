@@ -30,4 +30,6 @@ enum abstract Component(Int) from Int to Int {
 	var BODY3D = 6;
 	var VEHICLE = 7;
 	var ARCADE2D = 8;
+	var BODY2D = 9;
+	var JOINT2D = 10;
 }
