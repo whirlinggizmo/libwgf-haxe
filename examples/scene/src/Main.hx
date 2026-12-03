@@ -45,6 +45,7 @@ class Main {
 		Render.setClearColor(Color.make(150, 196, 230, 255));
 		stage = Stage2d.create();
 		Behavior.register("Patrol", actor -> new Patrol(actor));
+		Scene.enableArcade2d(); // the level's player is an arcade2d line, applied only once enabled
 		scene = Scene.create("level.scene"); // PENDING now: it loads while the frames go on
 		publish();
 	}

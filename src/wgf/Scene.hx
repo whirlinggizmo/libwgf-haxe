@@ -89,6 +89,53 @@ abstract Scene(Int) from Int to Int to wgf.Handle {
 		return Raw.wgf_scene_is_reload_enabled();
 
 	/**
+	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
+	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
+	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+
+	    - Call it before the scenes' actors are created.
+	    - Without it, each of those lines and every collider's box is skipped, with one error logged:
+	      the actor doesn't receive the body, and a collider keeps the shape it had.
+	    - An application that loads scenes without calling one doesn't carry that arcade body's system,
+	      or box colliders' meetings, where the linker drops what isn't called (the web).
+	    - Each stays enabled until the application exits.
+
+	    Returns true.
+	**/
+	public static inline function enableArcade2d():Bool
+		return Raw.wgf_scene_enable_arcade2d();
+
+	/**
+	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
+	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
+	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+
+	    See Scene.enableArcade2d for the rest.
+	**/
+	public static inline function isArcade2dEnabled():Bool
+		return Raw.wgf_scene_is_arcade2d_enabled();
+
+	/**
+	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
+	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
+	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+
+	    See Scene.enableArcade2d for the rest.
+	**/
+	public static inline function enableArcade3d():Bool
+		return Raw.wgf_scene_enable_arcade3d();
+
+	/**
+	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
+	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
+	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+
+	    See Scene.enableArcade2d for the rest.
+	**/
+	public static inline function isArcade3dEnabled():Bool
+		return Raw.wgf_scene_is_arcade3d_enabled();
+
+	/**
 	    Creates the scene at `path`, and starts loading it. The same path again returns the same
 	    scene, with one more reference. Returns 0 only when there isn't room for another scene.
 	**/

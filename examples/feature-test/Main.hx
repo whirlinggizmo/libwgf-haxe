@@ -936,6 +936,8 @@ class Main {
 	static function ecs():Void {
 		screens();
 		Behavior.register("Rock", Rock.new);
+		expect(Scene.enableArcade2d() && Scene.isArcade2dEnabled() && Scene.enableArcade3d() && Scene.isArcade3dEnabled(),
+			"a scene's arcade lines enabled");
 		scene = Scene.create("scenes/field.scene");
 		final ship:Actor = Shape2d.create();
 		ship.setParent(world);
