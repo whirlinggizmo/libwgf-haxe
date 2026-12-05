@@ -14,8 +14,9 @@ import wgf.impl.Raw;
     A relative path is looked for under the asset host, which doesn't require setting:
 
       natively  the host is the application's own directory (where its executable is,
-                wherever it was started from), which is the file storage's root
-                (wgf_fs.h). Files are read where they are, as without this layer
+                wherever it was started from; on Android its APK), which is the file
+                storage's root (wgf_fs.h). Files are read where they are, as without this
+                layer
       web       the host is the page's own directory: its document's base URL, so a
                 <base href> moves it. A file that isn't bundled into the page and isn't
                 cached is fetched from beside the page and cached in the browser's
@@ -92,9 +93,9 @@ class Asset {
 	      the cache directory, by the application (see fetching, below).
 	    - Anything else is a local directory. An absolute path is used as it is.
 	    - A relative path ("../assets") is read against the application's own directory on both
-	      platforms: the executable's natively, and the page's on the web. It is never read
-	      against the working directory. So the same line in an application means the same
-	      everywhere, and a double-clicked application finds its files.
+	      platforms: the executable's natively (an APK's on Android), and the page's on the web. It
+	      is never read against the working directory. So the same line in an application means the
+	      same everywhere, and a double-clicked application finds its files.
 	    - A file: URL ("file:///opt/game/assets") names a local directory too, natively only. A
 	      browser doesn't read file: URLs.
 	    - NULL or "" restores the default above, the application's directory, as "." does.
@@ -128,6 +129,7 @@ class Asset {
 	    - On Linux, <user cache> is $XDG_CACHE_HOME or ~/.cache.
 	    - On macOS it is ~/Library/Caches.
 	    - On Windows the directory is %LOCALAPPDATA%'s <company>/<product>/cache.
+	    - On Android <user cache> is the application's own cache directory (<package's data>/cache).
 	    - Where there isn't a user cache directory, it is ".wgf-cache" in the storage root.
 
 	    Set it before the first download. Returns false on the web, which caches in the

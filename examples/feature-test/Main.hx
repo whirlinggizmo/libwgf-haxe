@@ -509,6 +509,8 @@ class Main {
 			"a light's shadows: on, their reach, their map (a power of two)");
 		expect(sun.setShadowStrength(0.5) && sun.getShadowStrength() == 0.5 && sun.setShadowColor(Color.get(ColorStock.DARKBLUE))
 			&& sun.getShadowColor() == Color.get(ColorStock.DARKBLUE), "how dark, and a tint");
+		expect(sun.getShadowFilter() == LightShadowFilter.SOFT && sun.setShadowFilter(LightShadowFilter.SOFTER)
+			&& sun.getShadowFilter() == LightShadowFilter.SOFTER, "its shadows' filter, soft by default");
 		expect(sun.setShadowBias(2, 3) && sun.getShadowBiasConstant() == 2 && sun.getShadowBiasSlope() == 3
 			&& !sun.setShadowBias(-1, 0), "its bias, a negative refused");
 		expect(model.isShadowCasting() && model.setShadowCasting(false) && !model.isShadowCasting()

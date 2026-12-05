@@ -12,8 +12,9 @@ package wgf;
     A relative path is looked for under the asset host, which doesn't require setting:
 
       natively  the host is the application's own directory (where its executable is,
-                wherever it was started from), which is the file storage's root
-                (wgf_fs.h). Files are read where they are, as without this layer
+                wherever it was started from; on Android its APK), which is the file
+                storage's root (wgf_fs.h). Files are read where they are, as without this
+                layer
       web       the host is the page's own directory: its document's base URL, so a
                 <base href> moves it. A file that isn't bundled into the page and isn't
                 cached is fetched from beside the page and cached in the browser's
