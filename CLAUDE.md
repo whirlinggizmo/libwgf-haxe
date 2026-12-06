@@ -21,6 +21,9 @@ libwgf doesn't know of it; everything that needs both lives here. `README.md` is
 - hxml files are `<action>.<platform>.hxml` (`build.web.hxml`, `build.native.hxml`). Each
   includes `common.hxml`, or `<action>.common.hxml` when an action's platforms share more.
 - Plain, short sentences in docs and comments.
+- Passive voice, the engineering register: what is done, not who does it ("the APK is signed
+  with the debug key", not "the binding signs the APK"). A function's own comment still opens
+  with its verb ("Returns ..."). Not "you" or "we". Commit messages too.
 - "Application", never "program", for what is built on libwgf. "Program" means only a GPU
   program, a shader program.
 - Not-negation, never no-negation: "doesn't emit anything", not "emits nothing".

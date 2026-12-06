@@ -1,54 +1,57 @@
 # libwgf-haxe
 
 libwgf's [Haxe](https://haxe.org) binding: games in Haxe on [libwgf](https://github.com/whirlinggizmo/libwgf).
-libwgf doesn't know of it; this binding is the bridge. It is the haxelib `libwgf`, and its
-package is `wgf` (`-lib libwgf`, `import wgf.*`).
+libwgf doesn't know of it; everything that requires both is here. It is the haxelib `libwgf`,
+and its package is `wgf` (`-lib libwgf`, `import wgf.*`).
 
-- **On the web**, Haxe compiles to JS, which calls libwgf's JS binding (`wgf.js`) on libwgf's
-  web host (`wgf-host.js` and `.wasm`).
-- **On the desktop**, hxcpp links libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC).
-- **On Android**, hxcpp links libwgf's Android archive into a shared library, which the binding
-  packs as an APK ("Android", below).
+- **On the web**, Haxe is compiled to JS, which calls libwgf's JS binding (`wgf.js`) on
+  libwgf's web host (`wgf-host.js` and `.wasm`).
+- **On the desktop**, libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC) is linked by hxcpp.
+- **On Android**, libwgf's Android archive is linked by hxcpp into a shared library, which is
+  packed as an APK ("Android", below).
 
-Both come from the libwgf that **`WGF_HOME`** names: an unpacked release of libwgf, or a
+Each is taken from the libwgf that **`WGF_HOME`** names: an unpacked release of libwgf, or a
 libwgf checkout's `dist/` (staged by its `tools/stage_variant.py`). That is the only setting.
-A build picks its variant there, `lib/<platform>/<variant>/`:
+A build's variant is found there, `lib/<platform>/<variant>/`:
 
 - the platform is the target's: `wasm32` for the web; `android-arm64` for Android
   (`-D android`); otherwise for hxcpp the system's, `linux-x64`, `macos-arm64`, or
   `windows-x64-msvc` (`windows-x64-mingw` with `-D mingw`);
 - the variant is `release`, or `debug` with `-debug`, and `-headless` is added with
-  `-D wgf_headless` (no window or audio device).
+  `-D wgf_headless` (a window and an audio device aren't required).
 
-libwgf's JS binding is its `js/wgf.js`, and the headers its `include/`.
+libwgf's JS binding is its `js/wgf.js`, and the headers are its `include/`.
 
-A release build for the web (no `-debug`) is made small two ways:
+A release build for the web (without `-debug`) is made small two ways:
 
-- **The host is trimmed** to the calls the application makes, linked again from libwgf's
-  release archive with link-time optimization by libwgf's `$WGF_HOME/tools/trim_host.py`.
-  This requires the Emscripten libwgf is built with (`$WGF_HOME/cmake/emscripten-version.txt`,
-  found through `EMSDK` or `emcc` on `PATH`) and Python to start it. Without them the build
-  ships the full host, and says so. `-D wgf_full_host` skips it. The trimmed files are kept in
-  `bin/wgf-trim/` and linked again only when the calls or libwgf change.
-- **The JS is one module.** libwgf's `wgf.js` and the application's JS are put together, each
-  call a plain call, and minified with Emscripten's terser, which drops every call the
-  application doesn't make. The `wgf.js` beside it is a small stand-in, so a page that calls
-  `wgf.attach(host)` before loading the application works unchanged. Without Emscripten the
-  module ships unminified, and the build says so. `-D wgf_no_bundle` keeps the two files apart.
+- **The host is trimmed** to the calls the application makes: it is linked again from
+  libwgf's release archive, with link-time optimization, by libwgf's
+  `$WGF_HOME/tools/trim_host.py`. This requires the Emscripten libwgf is built with
+  (`$WGF_HOME/cmake/emscripten-version.txt`, found through `EMSDK` or `emcc` on `PATH`) and
+  Python to start it. Without them the full host is shipped, and a warning says so.
+  `-D wgf_full_host` skips the trim. The trimmed files are kept in `bin/wgf-trim/` and are
+  linked again only when the calls or libwgf change.
+- **The JS is one module.** libwgf's `wgf.js` and the application's JS are joined, each call a
+  plain call, and minified with Emscripten's terser, by which every call the application
+  doesn't make is dropped. The `wgf.js` beside it is a small stand-in, so a page that calls
+  `wgf.attach(host)` before the application is loaded works unchanged. Without Emscripten the
+  module is shipped unminified, and a warning says so. `-D wgf_no_bundle` keeps the two files
+  apart.
 
 Asteroids' release folder is about 220 KB gzipped this way (the host 210 KB, its JS 10 KB),
 where a debug build's is over 1 MB.
 
-Each build puts `libwgf-THIRD_PARTY_NOTICES.md` beside the application, a copy of libwgf's
-`THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses ask
-that their notice go with every copy: ship it with the application.
+`libwgf-THIRD_PARTY_NOTICES.md` is put beside each build's application, a copy of libwgf's
+`THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses
+require their notice with every copy: it is shipped with the application.
 
 ## The libwgf it targets
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
-libwgf 0.1.0, **api_digest `cb946feb1332044e`**, staged in the layout libwgf has from
+libwgf 0.1.0, **api_digest `cb946feb1332044e`**, staged in the layout libwgf has had from
 f08908d on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
-build stops when `$WGF_HOME/libwgf-api.json` has another one, and says what to run.
+build is stopped when `$WGF_HOME/libwgf-api.json` has another one, and the error names the
+command to run.
 
 ## Install
 
@@ -58,7 +61,8 @@ haxelib git libwgf https://github.com/whirlinggizmo/libwgf-haxe    # or: haxelib
 
 Tested with Haxe 4.3.7, haxelib 4.2, and hxcpp 4.3.2. hxcpp releases from 4.3.106 on break
 `haxe.zip.Uncompress` past 64 KiB of output (HaxeFoundation/hxcpp#1422). `haxelib.json`
-doesn't list a dependency: the desktop build requires hxcpp, and you choose which.
+doesn't list a dependency: hxcpp is required by the desktop build, and the version is the
+user's choice.
 
 ## A project
 
@@ -71,10 +75,11 @@ haxe build.native.hxml -debug    # the desktop: bin/native/Main-debug (hxcpp's n
 haxe build.android.hxml          # Android: bin/android/mygame.apk ("Android", below)
 ```
 
-`init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `build.android.hxml`, `src/Main.hx`, `assets/`,
-and a smoke autopilot file, from `template/`. Build files are named `<action>.<platform>.hxml`,
-and each includes `common.hxml`, which holds what they share. The files don't name a libwgf.
-Without `-debug`, a build is against libwgf's release variants: that is the one to ship.
+`common.hxml`, `build.web.hxml`, `build.native.hxml`, `build.android.hxml`, `src/Main.hx`,
+`assets/`, and a smoke autopilot file are written by `init`, from `template/`. Build files are
+named `<action>.<platform>.hxml`, and each includes `common.hxml`, which holds what they share.
+A libwgf isn't named in them. Without `-debug`, a build is made against libwgf's release
+variants: that is the one to ship.
 
 An application:
 
@@ -106,57 +111,61 @@ class Main {
 ### Building by hand
 
 - **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full --macro wgf.macro.Stage.files()`.
-  `wgf.macro.Stage` copies the host and `wgf.js` beside the application, `assets/`, and libwgf's notices. A
-  application's `web/` folder, when it has one, is its page and is copied in too. Without one,
-  `index.html` is written the first time. The page makes the host,
-  attaches the JS binding, and loads the application, which finds the binding at `globalThis.wgfJs`.
+  The host, `wgf.js`, `assets/`, and libwgf's notices are copied beside the application by
+  `wgf.macro.Stage`. An application's `web/` folder, when there is one, is its page and is
+  copied in too. Without one, `index.html` is written the first time. By the page, the host is
+  made, the JS binding attached, and the application loaded; the binding is found by the
+  application at `globalThis.wgfJs`.
 - **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64`.
   The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC, or
-  MinGW's with `-D mingw`). Add `-D wgf_headless` for a headless variant.
-- **Defines:** `haxe --help-user-defines` lists the binding's, each with what it does
+  MinGW's with `-D mingw`). `-D wgf_headless` selects a headless variant.
+- **Defines:** the binding's are listed by `haxe --help-user-defines`, each with what it does
   (`wgf.macro.Defines`, registered by `extraParams.hxml`). `-D wgf_autopilot` makes a build an
-  autopilot can fly: natively it flies the file `LIBWGF_AUTOPILOT` names.
-- **Behaviors:** a class extending `wgf.Behavior`, registered by its behavior's name
-  (`Behavior.register("Rock", Rock.new)`), is made for each behavior of that name on an actor
-  (an actor may have several), told of its actor's triggers, and ended with it or its actor.
+  autopilot can fly: natively, the file `LIBWGF_AUTOPILOT` names is flown.
+- **Behaviors:** a class extending `wgf.Behavior` is registered by its behavior's name
+  (`Behavior.register("Rock", Rock.new)`). One is made for each behavior of that name on an
+  actor (an actor may have several), told of its actor's triggers, and ended with it or its
+  actor.
 
 ## Android
 
-`haxe build.android.hxml` (`-D android -D HXCPP_ARM64`) builds for 64-bit ARM, Android 8.0
-(API 26) or later, with OpenGL ES 3. hxcpp links the application and libwgf's
-`lib/android-arm64/<variant>/libwgf.a` into one shared library. `wgf.macro.Android` packs it
-as `bin/android/<folder>.apk`, signed with Android's debug key, and prints how to install it
-on a device and start it:
+`haxe build.android.hxml` (`-D android -D HXCPP_ARM64`) is built for 64-bit ARM, Android 8.0
+(API 26) or later, with OpenGL ES 3. The application and libwgf's
+`lib/android-arm64/<variant>/libwgf.a` are linked by hxcpp into one shared library. It is
+packed by `wgf.macro.Android` as `bin/android/<folder>.apk`, signed with Android's debug key,
+and the commands to install it on a device and start it are printed:
 
 ```sh
 adb install -r bin/android/mygame.apk
 adb shell am start -n org.libwgf.mygame/android.app.NativeActivity
-adb logcat -s libwgf stdout      # what it logs, and what it prints
+adb logcat -s libwgf stdout      # what is logged and printed
 ```
 
-- **What it requires:**
+- **What is required:**
   - the Android SDK, `ANDROID_HOME`;
   - in the SDK, the NDK libwgf is built with (`$WGF_HOME/cmake/android-ndk-version.txt`,
     27.3.13750724: `sdkmanager "ndk;27.3.13750724"`), or `ANDROID_NDK_ROOT` set to it;
-  - build-tools 35.0.0 and platform android-35, which pack the APK;
-  - a JDK: keytool makes the debug key once, in `~/.android/debug.keystore`, and apksigner
-    runs on Java.
-- **The APK:** its activity is Android's NativeActivity, which calls libwgf's entry, so there
-  isn't any Java. The application's `assets/` is in the APK, where libwgf's root is on Android,
-  so it reads `assets` as on the desktop. Its saved files are in its own files directory.
+  - build-tools 35.0.0 and platform android-35, with which the APK is packed;
+  - a JDK: the debug key is made once by keytool, in `~/.android/debug.keystore`, and
+    apksigner is run on Java.
+- **The APK:** its activity is Android's NativeActivity, by which libwgf's entry is called, so
+  there isn't any Java. The application's `assets/` is packed in the APK, which is libwgf's
+  root on Android, so `assets` is read as on the desktop. Saved files are kept in the
+  application's own files directory.
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and
   `-D wgf_android_orientation=landscape` (or `portrait`) its screen.
-- **Variants:** `release`, or `debug` with `-debug`. libwgf doesn't stage a headless Android
-  variant. A release library is stripped as it is packed.
+- **Variants:** `release`, or `debug` with `-debug`. A headless Android variant isn't staged
+  by libwgf. A release library is stripped as it is packed.
 - **hxcpp:** 4.3.2, haxelib's release, builds for Android only with its compile cache off
-  (`HXCPP_COMPILE_CACHE` unset in `~/.hxcpp_config.xml`). With the cache, it archives its runtime
-  with the NDK's old GNU `ar`, which NDK r22 and later don't have, and the binding can't change
-  that. hxcpp from git uses LLVM's. The binding works around 4.3.2's other two problems:
-  it names the NDK's host folder, and strips with LLVM's `llvm-strip` itself.
+  (`HXCPP_COMPILE_CACHE` unset in `~/.hxcpp_config.xml`). With the cache, its runtime is
+  archived with the NDK's old GNU `ar`, which NDK r22 and later don't have, and that can't be
+  changed from the binding. LLVM's is used by hxcpp from git. 4.3.2's other two problems are
+  worked around: the NDK's host folder is named for it, and the library is stripped with
+  LLVM's `llvm-strip` instead.
 - **On the phone:** gamepads, tilt, orientation, the safe area, a keyboard's keys, and the
   on-screen keyboard for a UI's text field are read as on the other platforms. Fullscreen is
-  immersive mode, on by default: `Window.requestFullscreen(false)` shows the system bars.
+  immersive mode, on by default: the system bars are shown by `Window.requestFullscreen(false)`.
 - **Not yet:** a release key (the APK is signed with the debug key). A game whose controls are
   keys requires touch controls of its own to be played on a phone.
 
@@ -165,16 +174,22 @@ adb logcat -s libwgf stdout      # what it logs, and what it prints
 They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or from a checkout
 `haxe --run Run <command>`.
 
-- `gen [--pin] [--check]`: writes `src/wgf/`'s generated files from `libwgf-api.json`
-  (`tools/Gen.hx`, `tools/Mapping.hx`). With `--pin`, it first pins `WGF_HOME`'s API.
+- `gen [--pin] [--check]`: `src/wgf/`'s generated files are written from `libwgf-api.json`
+  (`tools/Gen.hx`, `tools/Mapping.hx`). With `--pin`, `WGF_HOME`'s API is pinned first.
 - `check [--only STEPS] [--hxcpp <dir>]`: the binding's check (`tools/Check.hx`), against
-  `WGF_HOME`'s `lib/<platform>/debug-headless` and `lib/wasm32/debug-headless`. It checks
-  that the generated files are current and the pin is `WGF_HOME`'s API. It runs the
-  binding's test (`test/`) and the feature test (`examples/feature-test/`, which reaches
-  every call) under node and on hxcpp. It writes a project with `init` and builds it both ways.
-  It builds every example and game with its `build.web.hxml` and `build.native.hxml`, and flies its
-  playthrough under node and natively, and runs the games' tools' `--check`. The binding's own builds go in `build/check/`, with a
-  haxelib repository of their own there. The projects build into their own `bin/`.
+  `WGF_HOME`'s `lib/<platform>/debug-headless` and `lib/wasm32/debug-headless`. These are
+  checked:
+  - the generated files are current, and the pin is `WGF_HOME`'s API;
+  - the binding's test (`test/`) and the feature test (`examples/feature-test/`, by which
+    every call is reached), under node and on hxcpp;
+  - a project written by `init`, built both ways;
+  - every example and game, built with its `build.web.hxml` and `build.native.hxml`, its
+    playthrough flown under node and natively, and the games' tools run with `--check`;
+  - with libwgf's Android variant and the SDK, each game's APK, built and verified; with one
+    device over adb, it is installed and started there, and its log read.
+
+  The binding's own builds are put in `build/check/`, with a haxelib repository of their own
+  there. The projects are built into their own `bin/`.
 - `init`: above.
 
 ## Moving to a new libwgf
@@ -185,30 +200,33 @@ haxelib run libwgf gen --pin
 haxelib run libwgf check
 ```
 
-Then commit `libwgf-api.json` and `src/wgf/` together.
+Then `libwgf-api.json` and `src/wgf/` are committed together.
 
 ## What's here
 
-- `src/wgf/*.hx`: the API, generated by `tools/Gen.hx`, one member per C call (each file says
-  so at its top: edit the generator, never them). `impl/Raw.js.hx` and `impl/Raw.cpp.hx` are
+- `src/wgf/*.hx`: the API, generated by `tools/Gen.hx`, one member per C call (as each file's
+  top says, the generator is edited, not the files). `impl/Raw.js.hx` and `impl/Raw.cpp.hx` are
   the C calls for each target. `impl/BuiltVersion.hx` is the libwgf the binding was made from.
 - Written by hand: `src/wgf/Runtime.hx`, `Behavior.hx`, `Vec2.hx`, `Vec3.hx`, `Vec4.hx`,
   `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Stage`,
-  and the web page it writes).
+  the web page it writes, and `Android`, the APK's packing).
 - `project/Build.xml`: hxcpp's link of the staged archive.
-- `test/`: the binding's test, and `node.mjs`, which runs an application built for JS under node.
+- `test/`: the binding's test, and `node.mjs`, by which an application built for JS is run
+  under node.
 - `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
-  the racer, and Wardens, the binding's showcase. Each builds with `haxe build.web.hxml` and
-  `haxe build.native.hxml` (`-debug` for libwgf's debug variants). The racer's and Wardens'
-  `tools/` (Haxe, run with `haxe -cp tools --run <Tool>` from the game's folder) make their
-  assets: the track, the kit's pieces, the lap's recording, and the shaders, packed with
-  libwgf's `wgf-pack-shader` (`$WGF_HOME/bin/<os>-<cpu>/`). The assets they make are committed.
-- `template/`: what `init` writes.
+  the racer, and Wardens, the binding's showcase. Each is built with `haxe build.web.hxml`,
+  `haxe build.native.hxml`, and `haxe build.android.hxml` (`-debug` for libwgf's debug
+  variants). The racer's and Wardens' assets are made by their `tools/` (Haxe, run with
+  `haxe -cp tools --run <Tool>` from the game's folder): the track, the kit's pieces, the
+  lap's recording, and the shaders, packed with libwgf's `wgf-pack-shader`
+  (`$WGF_HOME/bin/<os>-<cpu>/`). The assets made are committed.
+- `template/`: what is written by `init`.
 - `Run.hx`, `tools/`: the binding's tools.
-- `docs/CONVENTIONS.md`: how this repository is written: its tools, its hxml files.
+- `docs/CONVENTIONS.md`: how this repository is written: its tools, its hxml files, its prose.
 
 ## License
 
-zlib ([LICENSE](LICENSE)), as libwgf is. haxelib.json says BSD, because haxelib's list of
-licenses doesn't have zlib (helix's haxelibs do the same); LICENSE is what applies. An application built with libwgf ships libwgf's
-`THIRD_PARTY_NOTICES.md`, which each build puts beside it as `libwgf-THIRD_PARTY_NOTICES.md`.
+zlib ([LICENSE](LICENSE)), as libwgf is. haxelib.json says BSD, because zlib isn't in
+haxelib's list of licenses (helix's haxelibs do the same); LICENSE is what applies. An
+application built with libwgf ships libwgf's `THIRD_PARTY_NOTICES.md`, which is put beside it
+by each build as `libwgf-THIRD_PARTY_NOTICES.md`.

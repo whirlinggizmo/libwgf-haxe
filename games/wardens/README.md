@@ -1,17 +1,18 @@
 # Wardens
 
-Helix's engine trial on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a warden in a walled arena holding out against waves of enemies, wearing the gear she finds. The game is helix's `docs/trials/templates/wardens/spec.md`, unchanged, and so are its assets (`assets/CREDITS.md`); it is graded on that trial's `grading.md`. WASD or the arrows (a pad's left stick, or a finger anywhere on the play area) move her; her weapons strike on their own; Q (a shoulder button, or the bottom-right button on a touch screen) switches them once she has both; Escape or P (Start, the top-right button) pauses. Its JS port is libwgf's (`games/wardens/js/` there).
+Helix's engine trial on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe: a warden in a walled arena holding out against waves of enemies, wearing the gear she finds. The game is helix's `docs/trials/templates/wardens/spec.md`, unchanged, and so are its assets (`assets/CREDITS.md`); it is graded on that trial's `grading.md`. She is moved with WASD or the arrows (a pad's left stick, or a finger anywhere on the play area); her weapons strike on their own, and are switched with Q (a shoulder button, or the bottom-right button on a touch screen) once she has both. The game is paused with Escape or P (Start, the top-right button). Its JS port is libwgf's (`games/wardens/js/` there).
 
 With `WGF_HOME` naming libwgf (an unpacked release, or a checkout's `dist/`):
 
 ```sh
 haxe build.web.hxml -debug              # the web: bin/web/, served by any static server
 haxe build.native.hxml -debug           # the desktop: bin/native/Main-debug
+haxe build.android.hxml -debug          # Android: bin/android/<folder>.apk
 haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main-debug   # the playthrough, headless
 ```
 
-The binding's check (`haxelib run libwgf check --only games`) builds it both ways and flies its playthrough under node and natively.
+By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node and natively.
 
 - **Run options:** `--enemies=N` (N alive from the start, the cap held there), `--seed=N` (the spawns' seed: the same seed plays the same enemies), `--frames=N` (quit after N frames), `--play` (past the title); on the web, `?enemies=200&seed=1`.
 - **For helix's `take_screenshots.py`:** the desktop build's executable (`bin/native/Main`) with `assets/` beside it. Play is at (495, 561) on its title in a 1280 by 720 window.
