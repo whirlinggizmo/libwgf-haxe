@@ -28,6 +28,10 @@ using StringTools;
 	                  track, its packed shaders, with libwgf's wgf-pack-shader); and each built
 	                  for release on the web, its host trimmed to its calls (skipped, saying
 	                  why, without the Emscripten libwgf is built with)
+	  android         each game built for Android (-debug, lib/android-arm64/debug/), its APK
+	                  verified; with one device over adb, installed and started, and its log
+	                  read for an error (skipped, saying why, without the SDK, the NDK, or
+	                  libwgf's android-arm64 variant)
 
 	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's dist/. Every build is
 	-debug -D wgf_headless, so the variants are lib/<platform>/debug-headless/ and
@@ -39,7 +43,7 @@ using StringTools;
 	From a checkout, `haxe --run tools.Check ...` is the same.
 **/
 class Check {
-	static final STEPS = ['generated', 'binding-node', 'binding-hxcpp', 'features-node', 'features-hxcpp', 'init', 'examples', 'games'];
+	static final STEPS = ['generated', 'binding-node', 'binding-hxcpp', 'features-node', 'features-hxcpp', 'init', 'examples', 'games', 'android'];
 
 	/** The autopilot a project is checked by, where it isn't autopilot/playthrough.autopilot or, without one, smoke.autopilot. **/
 	static final PLAYTHROUGHS = ['racer' => 'lap.autopilot'];
@@ -365,6 +369,74 @@ class Check {
 			trimmed < full, built.output);
 	}
 
+	/**
+		Each game built for Android, as its user builds it (`haxe build.android.hxml -debug`), and
+		its APK verified by apksigner. With one device over adb, each is installed and started,
+		and fails if it isn't running a few seconds later or its log has an error or a file that
+		couldn't be loaded. The builds don't read the user's hxcpp config: hxcpp 4.3.2 can't
+		archive its compile cache's runtime with a recent NDK (the README's "Android").
+	**/
+	function stepAndroid():Bool {
+		final sdk = [Sys.getEnv('ANDROID_HOME'), Sys.getEnv('ANDROID_SDK_ROOT')].filter(s -> s != null && s != '')[0];
+		if (hxcpp == null)
+			return skip('android', 'no hxcpp: haxelib resolves none here, and no --hxcpp');
+		if (!FileSystem.exists(Path.join([home, 'lib', 'android-arm64', 'debug'])))
+			return skip('android', 'no ${Path.join([home, 'lib', 'android-arm64', 'debug'])}');
+		if (sdk == null)
+			return skip('android', 'no Android SDK: ANDROID_HOME');
+		final windows = Sys.systemName() == 'Windows';
+		final apksigner = Path.join([sdk, 'build-tools', '35.0.0', windows ? 'apksigner.bat' : 'apksigner']);
+		final adb = Path.join([sdk, 'platform-tools', windows ? 'adb.exe' : 'adb']);
+		final devices = FileSystem.exists(adb) ? Tool.run(adb, ['devices']).output.split('\n').filter(l -> l.endsWith('\tdevice')
+			|| l.endsWith('\tdevice\r')) : [];
+		final device = devices.length == 1;
+		final config = Path.join([work, 'hxcpp_config.xml']);
+		File.saveContent(config, '<xml>\n<section id="vars"/>\n<section id="exes"/>\n</xml>\n');
+		final kept = Sys.getEnv('HXCPP_CONFIG');
+		Sys.putEnv('HXCPP_CONFIG', config);
+		var ok = true;
+		final base = Path.join([root, 'games']);
+		final names = FileSystem.readDirectory(base).filter(n -> FileSystem.exists(Path.join([base, n, 'build.android.hxml'])));
+		names.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		for (name in names) {
+			final dir = Path.join([base, name]);
+			final label = 'games/$name';
+			final apk = Path.join([dir, 'bin', 'android', '$name.apk']);
+			if (FileSystem.exists(apk))
+				FileSystem.deleteFile(apk);
+			final built = Tool.run('haxe', ['build.android.hxml', '-debug'], dir);
+			if (!show('$label (android: built, ${FileSystem.exists(apk) ? Std.int(FileSystem.stat(apk).size / 1024) + ' KB' : 'no APK'})',
+				built.code == 0 && FileSystem.exists(apk), built.output)) {
+				ok = false;
+				continue;
+			}
+			final verified = Tool.run(apksigner, ['verify', apk]);
+			ok = show('$label (android: its APK signed)', verified.code == 0, verified.output) && ok;
+			if (!device) {
+				skip('$label (android: run)', devices.length == 0 ? 'no device over adb' : 'more than one device over adb');
+				continue;
+			}
+			final id = 'org.libwgf.$name';
+			final installed = Tool.run(adb, ['install', '-r', apk]);
+			if (!show('$label (android: installed)', installed.code == 0, installed.output)) {
+				ok = false;
+				continue;
+			}
+			Tool.run(adb, ['logcat', '-c']);
+			Tool.run(adb, ['shell', 'am', 'start', '-S', '-n', '$id/android.app.NativeActivity']);
+			Sys.sleep(6);
+			final running = Tool.run(adb, ['shell', 'pidof', id]).output.trim() != '';
+			final log = Tool.run(adb, ['logcat', '-d', '-s', 'libwgf', 'stdout', 'DEBUG']).output;
+			Tool.run(adb, ['shell', 'am', 'force-stop', id]);
+			final bad = log.split('\n').filter(l -> l.indexOf('[ERROR') >= 0 || l.indexOf("couldn't be finished") >= 0
+				|| l.indexOf('failed to load') >= 0 || l.indexOf(' F DEBUG') >= 0);
+			ok = show('$label (android: started on the device, running 6 s later, its log without an error)', running && bad.length == 0,
+				(running ? '' : 'not running 6 s after it started\n') + bad.join('\n')) && ok;
+		}
+		Sys.putEnv('HXCPP_CONFIG', kept);
+		return ok;
+	}
+
 	function step(name:String):Bool {
 		final test = Path.join([root, 'test']);
 		final features = Path.join([root, 'examples', 'feature-test']);
@@ -378,6 +450,7 @@ class Check {
 			case 'init': stepInit();
 			case 'examples': stepProjects('examples');
 			case 'games': stepProjects('games');
+			case 'android': stepAndroid();
 			case _: throw new ToolError('check: no step $name (there are ${STEPS.join(', ')})');
 		}
 	}

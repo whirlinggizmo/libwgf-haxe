@@ -1,0 +1,246 @@
+package wgf.macro;
+
+#if macro
+import haxe.io.Path;
+import haxe.macro.Context;
+import sys.FileSystem;
+import sys.io.File;
+
+using StringTools;
+#end
+
+/**
+	Packs an Android build (`-D android -D HXCPP_ARM64`) as an APK, once hxcpp has linked it:
+	wgf.macro.Stage calls it. The APK is `<folder>.apk` beside the library, named for the
+	application's folder.
+
+	The APK's activity is Android's own NativeActivity, which loads the library and calls
+	sokol_app's entry in libwgf, so there isn't any Java. The APK holds:
+	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar;
+	- the library under lib/arm64-v8a/;
+	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
+	  APK's own files, so the application reads `assets` as it does on the desktop.
+
+	Then zipalign, and apksigner with Android's own debug key, `~/.android/debug.keystore`. The
+	JDK's keytool makes the key when there isn't one.
+
+	    -D wgf_android_package=<id>      its application id (default org.libwgf.<folder>)
+	    -D wgf_android_label=<text>      its name on the launcher (default <folder>)
+	    -D wgf_android_orientation=any|landscape|portrait   (default any)
+
+	It requires the Android SDK ($ANDROID_HOME) with build-tools 35.0.0 and platform android-35,
+	libwgf's own, and a JDK (keytool, and java for apksigner).
+**/
+@:noCompletion
+class Android {
+	#if macro
+	static inline final BUILD_TOOLS = "35.0.0";
+	static inline final PLATFORM = "android-35";
+	static inline final MIN_SDK = 26; // Android 8.0, libwgf's: AAudio
+	static inline final TARGET_SDK = 35;
+	static inline final KEY_PASSWORD = "android"; // a debug key's, as Android's own tools make it: not a secret
+
+	public static function pack(dir:String, assets:String):Void {
+		final library = built(dir);
+		final folder = Path.normalize(Sys.getCwd()).split("/").filter(p -> p != "").pop();
+		final name = ~/[^A-Za-z0-9_]/g.replace(folder, "_");
+		final id = defined("wgf_android_package", "org.libwgf." + name);
+		if (!~/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/.match(id))
+			fail('wgf_android_package=$id isn\'t an application id (letters, digits, and _, in two or more parts)');
+		final orientation = switch defined("wgf_android_orientation", "any") {
+			case "any": "unspecified";
+			case "landscape": "sensorLandscape";
+			case "portrait": "sensorPortrait";
+			case other: fail('wgf_android_orientation=$other: any, landscape, or portrait');
+		}
+		final sdk = [Sys.getEnv("ANDROID_HOME"), Sys.getEnv("ANDROID_SDK_ROOT")].filter(s -> s != null && s != "")[0];
+		if (sdk == null)
+			fail("packing an APK requires the Android SDK: set ANDROID_HOME");
+		final windows = Sys.systemName() == "Windows";
+		final tools = Path.join([sdk, "build-tools", BUILD_TOOLS]);
+		final aapt2 = Path.join([tools, windows ? "aapt2.exe" : "aapt2"]);
+		final zipalign = Path.join([tools, windows ? "zipalign.exe" : "zipalign"]);
+		final apksigner = Path.join([tools, windows ? "apksigner.bat" : "apksigner"]);
+		final jar = Path.join([sdk, "platforms", PLATFORM, "android.jar"]);
+		for (path in [aapt2, zipalign, apksigner, jar])
+			if (!FileSystem.exists(path))
+				fail('the SDK lacks $path: sdkmanager "build-tools;$BUILD_TOOLS" "platforms;$PLATFORM"');
+		final work = Path.join([dir, "apk"]);
+		removeTree(work);
+		FileSystem.createDirectory(work);
+		final manifest = Path.join([work, "AndroidManifest.xml"]);
+		File.saveContent(manifest, MANIFEST.replace("{package}", id)
+			.replace("{label}", StringTools.htmlEscape(defined("wgf_android_label", folder), true))
+			.replace("{library}", library.name)
+			.replace("{orientation}", orientation)
+			.replace("{min_sdk}", Std.string(MIN_SDK))
+			.replace("{target_sdk}", Std.string(TARGET_SDK)));
+		// the APK's assets/ is libwgf's root: the application's assets/ goes in it as assets/
+		final files = Path.join([work, "files"]);
+		final hasAssets = FileSystem.exists(assets) && FileSystem.isDirectory(assets);
+		if (hasAssets)
+			copyTree(assets, Path.join([files, "assets"]));
+		// aapt2 writes the APK's files to a folder (its zip's padded extra fields aren't haxe.zip's
+		// to read), and they are zipped here with the library
+		final linked = Path.join([work, "linked"]);
+		FileSystem.createDirectory(linked);
+		run(aapt2, ["link", "--manifest", manifest, "-I", jar, "--output-to-dir", "-o", linked].concat(hasAssets ? ["-A", files] : []));
+		final entries = new List<haxe.zip.Entry>();
+		zipTree(linked, "", entries);
+		// the library stored: Android loads it from the APK in place (extractNativeLibs false)
+		var so = library.path;
+		if (!Context.defined("debug")) {
+			// a release library stripped of its symbols (wgf.macro.Defines asks hxcpp not to)
+			so = Path.join([work, 'lib${library.name}.so']);
+			final ndk = Context.definedValue("ANDROID_NDK_ROOT"), host = Context.definedValue("ANDROID_HOST");
+			run(Path.join([ndk, "toolchains", "llvm", "prebuilt", host, "bin", windows ? "llvm-strip.exe" : "llvm-strip"]),
+				["--strip-unneeded", "-o", so, library.path]);
+		}
+		entries.add(entry('lib/arm64-v8a/lib${library.name}.so', File.getBytes(so), false));
+		final added = Path.join([work, "added.apk"]);
+		final out = File.write(added, true);
+		new haxe.zip.Writer(out).write(entries);
+		out.close();
+		final aligned = Path.join([work, "aligned.apk"]);
+		run(zipalign, ["-f", "-p", "4", added, aligned]);
+		final apk = Path.join([dir, folder + ".apk"]);
+		final store = keystore();
+		run(apksigner, ["sign", "--ks", store, "--ks-pass", 'pass:$KEY_PASSWORD', "--ks-key-alias", "androiddebugkey",
+			"--key-pass", 'pass:$KEY_PASSWORD', "--out", apk, aligned]);
+		removeTree(work);
+		Sys.println('libwgf: $apk ($id, ${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
+			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity');
+	}
+
+	/** The library hxcpp linked (lib<name>-64.so, the newest), and its name in the APK. **/
+	static function built(dir:String):{path:String, name:String} {
+		final pattern = ~/^lib(.+)-64\.so$/;
+		var best:Null<String> = null, time = 0.0;
+		for (file in FileSystem.readDirectory(dir))
+			if (pattern.match(file)) {
+				final at = FileSystem.stat(Path.join([dir, file])).mtime.getTime();
+				if (best == null || at > time) {
+					best = file;
+					time = at;
+				}
+			}
+		if (best == null)
+			fail('no lib<name>-64.so in $dir: an Android build is -D android -D HXCPP_ARM64');
+		pattern.match(best);
+		return {path: Path.join([dir, best]), name: pattern.matched(1)};
+	}
+
+	/** Android's debug key, ~/.android/debug.keystore, made once. **/
+	static function keystore():String {
+		final user = Sys.getEnv(Sys.systemName() == "Windows" ? "USERPROFILE" : "HOME");
+		if (user == null)
+			fail("no home folder for the debug key (~/.android/debug.keystore)");
+		final folder = Path.join([user, ".android"]);
+		final store = Path.join([folder, "debug.keystore"]);
+		if (!FileSystem.exists(store)) {
+			FileSystem.createDirectory(folder);
+			run("keytool", ["-genkeypair", "-keystore", store, "-storepass", KEY_PASSWORD, "-keypass", KEY_PASSWORD,
+				"-alias", "androiddebugkey", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+				"-dname", "CN=Android Debug,O=Android,C=US"]);
+			Sys.println('libwgf: the debug key made, $store');
+		}
+		return store;
+	}
+
+	/** The files under `dir` as zip entries named from `prefix`, in a stable order. **/
+	static function zipTree(dir:String, prefix:String, entries:List<haxe.zip.Entry>):Void {
+		final names = FileSystem.readDirectory(dir);
+		names.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		for (name in names) {
+			final path = Path.join([dir, name]);
+			if (FileSystem.isDirectory(path))
+				zipTree(path, prefix + name + "/", entries);
+			else {
+				// resources.arsc is stored, as Android 11 requires; the rest compressed
+				final file = prefix + name;
+				entries.add(entry(file, File.getBytes(path), file != "resources.arsc"));
+			}
+		}
+	}
+
+	static function entry(name:String, bytes:haxe.io.Bytes, compress:Bool):haxe.zip.Entry {
+		final entry:haxe.zip.Entry = {
+			fileName: name,
+			fileSize: bytes.length,
+			fileTime: new Date(2000, 0, 1, 0, 0, 0),
+			compressed: false,
+			dataSize: bytes.length,
+			data: bytes,
+			crc32: haxe.crypto.Crc32.make(bytes)
+		};
+		if (compress)
+			haxe.zip.Tools.compress(entry, 9);
+		return entry;
+	}
+
+	static function defined(name:String, otherwise:String):String {
+		final value = Context.definedValue(name);
+		return value == null || value == "" || value == "1" ? otherwise : value;
+	}
+
+	static function run(command:String, args:Array<String>):Void {
+		var code = -1, output = "";
+		try {
+			final p = new sys.io.Process(command, args);
+			output = p.stdout.readAll().toString() + p.stderr.readAll().toString();
+			code = p.exitCode();
+			p.close();
+		} catch (e:Dynamic) {
+			output = Std.string(e);
+		}
+		if (code != 0)
+			fail('${Path.withoutDirectory(command)} failed: ${output.trim()}');
+	}
+
+	static function fail(message:String):Dynamic {
+		Context.fatalError('libwgf: $message', Context.currentPos());
+		return null;
+	}
+
+	static function copyTree(from:String, to:String):Void {
+		if (FileSystem.isDirectory(from)) {
+			FileSystem.createDirectory(to);
+			for (name in FileSystem.readDirectory(from))
+				copyTree(Path.join([from, name]), Path.join([to, name]));
+		} else
+			File.copy(from, to);
+	}
+
+	static function removeTree(path:String):Void {
+		if (!FileSystem.exists(path))
+			return;
+		if (FileSystem.isDirectory(path)) {
+			for (name in FileSystem.readDirectory(path))
+				removeTree(Path.join([path, name]));
+			FileSystem.deleteDirectory(path);
+		} else
+			FileSystem.deleteFile(path);
+	}
+
+	static final MANIFEST = '<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}"
+          android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="{min_sdk}" android:targetSdkVersion="{target_sdk}"/>
+    <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+    <application android:label="{label}" android:hasCode="false" android:extractNativeLibs="false"
+                 android:debuggable="true">
+        <activity android:name="android.app.NativeActivity" android:exported="true"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                  android:screenOrientation="{orientation}"
+                  android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation">
+            <meta-data android:name="android.app.lib_name" android:value="{library}"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+';
+	#end
+}

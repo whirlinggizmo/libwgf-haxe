@@ -22,10 +22,22 @@ import wgf.impl.Raw;
 #if cpp
 @:cppFileCode("
 #include \"wgf_app.h\"
-static void wgf_hx_init(void *user) { (void)user; ::wgf::Runtime_obj::dispatch(0); }
-static void wgf_hx_tick(void *user) { (void)user; ::wgf::Runtime_obj::dispatch(1); }
-static void wgf_hx_frame(void *user) { (void)user; ::wgf::Runtime_obj::dispatch(2); }
-static void wgf_hx_shutdown(void *user) { (void)user; ::wgf::Runtime_obj::dispatch(3); }
+#ifdef HX_ANDROID
+/* Android: sokol_app owns the entry, and libwgf's sokol_main calls main, on Android's UI
+   thread: here it runs the Haxe main (hxcpp_main, in a shared library), whose run returns
+   with the window described. The callbacks come on sokol's own thread, attached to hxcpp's
+   collector for each. */
+#include <hx/Native.h>
+extern \"C\" void hxcpp_main();
+extern \"C\" int main(int argc, char **argv) { (void)argc; (void)argv; hxcpp_main(); return 0; }
+#define WGF_HX_ATTACH ::hx::NativeAttach attached;
+#else
+#define WGF_HX_ATTACH
+#endif
+static void wgf_hx_init(void *user) { (void)user; WGF_HX_ATTACH ::wgf::Runtime_obj::dispatch(0); }
+static void wgf_hx_tick(void *user) { (void)user; WGF_HX_ATTACH ::wgf::Runtime_obj::dispatch(1); }
+static void wgf_hx_frame(void *user) { (void)user; WGF_HX_ATTACH ::wgf::Runtime_obj::dispatch(2); }
+static void wgf_hx_shutdown(void *user) { (void)user; WGF_HX_ATTACH ::wgf::Runtime_obj::dispatch(3); }
 extern \"C\" void wgf_app_priv_record_install(void); /* linked only when called: -D wgf_record */
 ")
 #end

@@ -13,7 +13,8 @@ using StringTools;
 	    haxelib run libwgf init <dir> [--name NAME]
 
 	It writes common.hxml (what every build shares), build.web.hxml (the web: bin/web/, a folder
-	any static server serves), build.native.hxml (the desktop: bin/native/), src/Main.hx,
+	any static server serves), build.native.hxml (the desktop: bin/native/), build.android.hxml
+	(Android: an APK in bin/android/), src/Main.hx,
 	assets/, and an autopilot file. Each build file includes common.hxml, which adds the
 	binding with -lib libwgf. The files don't name a libwgf: a build uses the one WGF_HOME names.
 **/
@@ -46,7 +47,8 @@ class Init {
 			throw new ToolError('init: $dest isn\'t empty: a project starts in a new directory');
 		write(Path.join([Gen.root(), 'template']), dest, ['@NAME@' => name]);
 		Sys.println('init: $name made in $dest. In it, `haxe build.web.hxml` builds it for the web (bin/web/), '
-			+ '`haxe build.native.hxml` for the desktop (bin/native/); its README says more.');
+			+ '`haxe build.native.hxml` for the desktop (bin/native/), `haxe build.android.hxml` for Android '
+			+ '(bin/android/); its README says more.');
 		final home = Sys.getEnv('WGF_HOME');
 		if (home == null || home == '')
 			Sys.println('init: set WGF_HOME before building: an unpacked release of libwgf, or a libwgf checkout\'s dist/');

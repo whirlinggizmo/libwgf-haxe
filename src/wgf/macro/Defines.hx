@@ -57,6 +57,21 @@ class Defines {
 			doc: "Set by the binding for a release build for the web (without -D wgf_no_bundle): each C call is a plain call into libwgf's wgf.js, which wgf.macro.Stage makes one module with the application's JS. Not set by hand."
 		},
 		{
+			define: "wgf_android_package",
+			doc: "An Android build's application id (default org.libwgf.<the application's folder>): its name to Android, and what adb starts (wgf.macro.Android).",
+			params: ["id"]
+		},
+		{
+			define: "wgf_android_label",
+			doc: "An Android build's name on the launcher (default the application's folder).",
+			params: ["text"]
+		},
+		{
+			define: "wgf_android_orientation",
+			doc: "The screen orientations an Android build allows: any (the default), landscape, or portrait.",
+			params: ["any|landscape|portrait"]
+		},
+		{
 			define: "wgf_headless",
 			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which doesn't require a window or audio device."
 		},
@@ -102,7 +117,7 @@ class Defines {
 				Context.currentPos());
 		final full = sys.FileSystem.fullPath(home);
 		checkStaged(full);
-		final platform = js ? "wasm32" : switch Sys.systemName() {
+		final platform = js ? "wasm32" : Context.defined("android") ? "android-arm64" : switch Sys.systemName() {
 			case "Windows": Context.defined("mingw") ? "windows-x64-mingw" : "windows-x64-msvc";
 			case "Mac": "macos-arm64";
 			case _: "linux-x64";
@@ -115,9 +130,44 @@ class Defines {
 				+ 'From a libwgf checkout, tools/stage_variant.py $platform-$variant stages it.', Context.currentPos());
 		Compiler.define("wgf_home", full);
 		Compiler.define("wgf_lib", lib);
+		if (platform == "android-arm64")
+			android(full);
 		// a release for the web: one module with libwgf's wgf.js, minified (wgf.macro.Stage)
 		if (js && !Context.defined("debug") && !Context.defined("wgf_no_bundle"))
 			Compiler.define("wgf_bundle");
+	}
+
+	/**
+		The NDK an Android build compiles with, for hxcpp: libwgf's pinned one
+		($WGF_HOME/cmake/android-ndk-version.txt), as libwgf finds it: $ANDROID_NDK_ROOT, else
+		ndk/<version> in the SDK ($ANDROID_HOME, else $ANDROID_SDK_ROOT). Also its host's
+		prebuilt folder, which hxcpp 4.3.2 doesn't find in a recent NDK.
+	**/
+	static function android(home:String):Void {
+		final pinned = StringTools.trim(sys.io.File.getContent(Path.join([home, "cmake", "android-ndk-version.txt"])));
+		var ndk = Sys.getEnv("ANDROID_NDK_ROOT");
+		if (ndk == null || ndk == "") {
+			final sdk = [Sys.getEnv("ANDROID_HOME"), Sys.getEnv("ANDROID_SDK_ROOT")].filter(s -> s != null && s != "")[0];
+			if (sdk == null)
+				Context.fatalError('libwgf: an Android build requires the NDK $pinned: set ANDROID_HOME to the SDK it is installed in '
+					+ '(sdkmanager "ndk;$pinned"), or ANDROID_NDK_ROOT to the NDK', Context.currentPos());
+			ndk = Path.join([sdk, "ndk", pinned]);
+		}
+		final properties = Path.join([ndk, "source.properties"]);
+		if (!sys.FileSystem.exists(properties))
+			Context.fatalError('libwgf: no NDK in $ndk (sdkmanager "ndk;$pinned")', Context.currentPos());
+		final revision = ~/Pkg\.Revision\s*=\s*(\S+)/;
+		if (!revision.match(sys.io.File.getContent(properties)) || revision.matched(1) != pinned)
+			Context.fatalError('libwgf: the NDK in $ndk isn\'t $pinned, the one libwgf is built with', Context.currentPos());
+		final prebuilt = Path.join([ndk, "toolchains", "llvm", "prebuilt"]);
+		final hosts = sys.FileSystem.readDirectory(prebuilt).filter(name -> sys.FileSystem.isDirectory(Path.join([prebuilt, name])));
+		if (hosts.length != 1)
+			Context.fatalError('libwgf: the NDK in $ndk doesn\'t have one prebuilt host in $prebuilt', Context.currentPos());
+		Compiler.define("ANDROID_NDK_ROOT", ndk);
+		Compiler.define("ANDROID_HOST", hosts[0]);
+		// hxcpp 4.3.2 strips with the NDK's old GNU strip, which r22 and later don't have:
+		// wgf.macro.Android strips a release library with LLVM's as it packs it
+		Compiler.define("nostrip");
 	}
 
 	/** Stops the build unless `home`, a staged libwgf, is the libwgf the binding was made from. **/

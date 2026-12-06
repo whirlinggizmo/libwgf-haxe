@@ -7,13 +7,16 @@ package is `wgf` (`-lib libwgf`, `import wgf.*`).
 - **On the web**, Haxe compiles to JS, which calls libwgf's JS binding (`wgf.js`) on libwgf's
   web host (`wgf-host.js` and `.wasm`).
 - **On the desktop**, hxcpp links libwgf's archive (`libwgf.a`, or `wgf.lib` with MSVC).
+- **On Android**, hxcpp links libwgf's Android archive into a shared library, which the binding
+  packs as an APK ("Android", below).
 
 Both come from the libwgf that **`WGF_HOME`** names: an unpacked release of libwgf, or a
 libwgf checkout's `dist/` (staged by its `tools/stage_variant.py`). That is the only setting.
 A build picks its variant there, `lib/<platform>/<variant>/`:
 
-- the platform is the target's: `wasm32` for the web; for hxcpp the system's, `linux-x64`,
-  `macos-arm64`, or `windows-x64-msvc` (`windows-x64-mingw` with `-D mingw`);
+- the platform is the target's: `wasm32` for the web; `android-arm64` for Android
+  (`-D android`); otherwise for hxcpp the system's, `linux-x64`, `macos-arm64`, or
+  `windows-x64-msvc` (`windows-x64-mingw` with `-D mingw`);
 - the variant is `release`, or `debug` with `-debug`, and `-headless` is added with
   `-D wgf_headless` (no window or audio device).
 
@@ -65,9 +68,10 @@ haxelib run libwgf init mygame
 cd mygame
 haxe build.web.hxml -debug       # the web: bin/web/, served by any static server
 haxe build.native.hxml -debug    # the desktop: bin/native/Main-debug (hxcpp's name with -debug)
+haxe build.android.hxml          # Android: bin/android/mygame.apk ("Android", below)
 ```
 
-`init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `src/Main.hx`, `assets/`,
+`init` writes `common.hxml`, `build.web.hxml`, `build.native.hxml`, `build.android.hxml`, `src/Main.hx`, `assets/`,
 and a smoke autopilot file, from `template/`. Build files are named `<action>.<platform>.hxml`,
 and each includes `common.hxml`, which holds what they share. The files don't name a libwgf.
 Without `-debug`, a build is against libwgf's release variants: that is the one to ship.
@@ -115,6 +119,44 @@ class Main {
 - **Behaviors:** a class extending `wgf.Behavior`, registered by its behavior's name
   (`Behavior.register("Rock", Rock.new)`), is made for each behavior of that name on an actor
   (an actor may have several), told of its actor's triggers, and ended with it or its actor.
+
+## Android
+
+`haxe build.android.hxml` (`-D android -D HXCPP_ARM64`) builds for 64-bit ARM, Android 8.0
+(API 26) or later, with OpenGL ES 3. hxcpp links the application and libwgf's
+`lib/android-arm64/<variant>/libwgf.a` into one shared library. `wgf.macro.Android` packs it
+as `bin/android/<folder>.apk`, signed with Android's debug key, and prints how to install it
+on a device and start it:
+
+```sh
+adb install -r bin/android/mygame.apk
+adb shell am start -n org.libwgf.mygame/android.app.NativeActivity
+adb logcat -s libwgf stdout      # what it logs, and what it prints
+```
+
+- **What it requires:**
+  - the Android SDK, `ANDROID_HOME`;
+  - in the SDK, the NDK libwgf is built with (`$WGF_HOME/cmake/android-ndk-version.txt`,
+    27.3.13750724: `sdkmanager "ndk;27.3.13750724"`), or `ANDROID_NDK_ROOT` set to it;
+  - build-tools 35.0.0 and platform android-35, which pack the APK;
+  - a JDK: keytool makes the debug key once, in `~/.android/debug.keystore`, and apksigner
+    runs on Java.
+- **The APK:** its activity is Android's NativeActivity, which calls libwgf's entry, so there
+  isn't any Java. The application's `assets/` is in the APK, where libwgf's root is on Android,
+  so it reads `assets` as on the desktop. Its saved files are in its own files directory.
+- **Defines:** `-D wgf_android_package=<id>` is its application id (default
+  `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and
+  `-D wgf_android_orientation=landscape` (or `portrait`) its screen.
+- **Variants:** `release`, or `debug` with `-debug`. libwgf doesn't stage a headless Android
+  variant. A release library is stripped as it is packed.
+- **hxcpp:** 4.3.2, haxelib's release, builds for Android only with its compile cache off
+  (`HXCPP_COMPILE_CACHE` unset in `~/.hxcpp_config.xml`). With the cache, it archives its runtime
+  with the NDK's old GNU `ar`, which NDK r22 and later don't have, and the binding can't change
+  that. hxcpp from git uses LLVM's. The binding works around 4.3.2's other two problems:
+  it names the NDK's host folder, and strips with LLVM's `llvm-strip` itself.
+- **Not yet:** a release key (the APK is signed with the debug key); Android's gamepads, tilt,
+  and safe area, which libwgf doesn't read there yet (its ROADMAP, "Android"). A game whose
+  controls are keys needs touch controls of its own to be played on a phone.
 
 ## The binding's tools
 

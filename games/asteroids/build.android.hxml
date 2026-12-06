@@ -1,0 +1,7 @@
+# Asteroids, on Android: `haxe build.android.hxml` writes bin/android/asteroids.apk.
+common.hxml
+-D android
+-D HXCPP_ARM64
+-D wgf_emitters
+-D wgf_android_orientation=landscape
+--cpp bin/android

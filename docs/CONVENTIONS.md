@@ -47,8 +47,9 @@ Exceptions:
 ## hxml files (Rob, 2026-11-30)
 
 An application's builds are `.hxml` files named `<action>.<platform>.hxml`. The platforms are
-`web` (JS, on libwgf's web host) and `native` (hxcpp). Today the one action is `build`:
-`build.web.hxml` and `build.native.hxml`.
+`web` (JS, on libwgf's web host), `native` (hxcpp, on the desktop), and `android` (hxcpp, an
+APK). Today the one action is `build`: `build.web.hxml`, `build.native.hxml`, and
+`build.android.hxml`.
 
 - **`common.hxml`** holds what every file shares: `-lib libwgf`, `-cp src`, `--main`, and the
   staging macro (`wgf.macro.Stage.files()`). Each file includes it on a line of its own.
@@ -64,6 +65,7 @@ An application's builds are `.hxml` files named `<action>.<platform>.hxml`. The 
 common.hxml          -lib libwgf, -cp src, --main Main, --macro wgf.macro.Stage.files()
 build.web.hxml       common.hxml, -D js-es=6, -dce full, --js bin/web/<name>.js
 build.native.hxml    common.hxml, -D HXCPP_M64, -D wgf_emitters ..., --cpp bin/native
+build.android.hxml   common.hxml, -D android, -D HXCPP_ARM64, -D wgf_emitters ..., --cpp bin/android
 ```
 
 The template, the examples, and the games all follow this, and `init` writes it.

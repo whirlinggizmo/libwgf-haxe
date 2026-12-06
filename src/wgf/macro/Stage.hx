@@ -60,6 +60,8 @@ class Stage {
 			if (home == null || lib == null)
 				Context.fatalError("libwgf: WGF_HOME names the libwgf a build is for", Context.currentPos());
 			copy(Path.join([home, "THIRD_PARTY_NOTICES.md"]), Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]));
+			if (Context.defined("android"))
+				Android.pack(dir, assets);
 			if (!js)
 				return;
 			final bundled = Context.defined("wgf_bundle");

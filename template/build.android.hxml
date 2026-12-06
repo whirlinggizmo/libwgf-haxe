@@ -1,0 +1,9 @@
+# @NAME@ on Android: `haxe build.android.hxml` writes bin/android/@NAME@.apk (wgf.macro.Android),
+# signed with Android's debug key. hxcpp builds it with the Android NDK libwgf was built with.
+# It links libwgf's android-arm64 release variant from WGF_HOME, or with -debug its debug one.
+# The build says how to install and start it on a device over adb. -D wgf_android_package
+# sets its application id, and -D wgf_android_orientation=landscape (or portrait) its screen.
+common.hxml
+-D android
+-D HXCPP_ARM64
+--cpp bin/android

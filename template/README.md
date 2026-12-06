@@ -6,6 +6,7 @@ A game on [libwgf](https://github.com/whirlinggizmo/libwgf), in Haxe, through it
 ```sh
 haxe build.web.hxml       # the web: bin/web/, served by any static server (index.html)
 haxe build.native.hxml     # the desktop: bin/native/Main (Main.exe on Windows; Main-debug with -debug)
+haxe build.android.hxml    # Android: bin/android/@NAME@.apk
 ```
 
 A build uses the libwgf `WGF_HOME` names: an unpacked release of libwgf, or a libwgf
@@ -14,8 +15,12 @@ against libwgf's release variant, or its debug one with `-debug`.
 
 Each build puts `assets/` beside the application, and `libwgf-THIRD_PARTY_NOTICES.md`, which
 credits the code libwgf contains: ship it with the game. The web build also puts libwgf's host
-and JS binding there (`wgf.macro.Stage`). `common.hxml` holds what both builds share, and each
-`build.<platform>.hxml` includes it.
+and JS binding there (`wgf.macro.Stage`), and the Android build packs an APK. `common.hxml`
+holds what the builds share, and each `build.<platform>.hxml` includes it.
+
+The Android build requires the Android SDK (`ANDROID_HOME`) with the NDK libwgf is built with,
+and a JDK: the binding's README, "Android", lists them. It prints how to install the APK on a
+device and start it over adb.
 
 `src/Main.hx` sets an 800 by 600 design, fitted to any window or screen with bars
 (`Presentation.set`; libwgf's `wgf_presentation.h` has the other modes). Draw in those
