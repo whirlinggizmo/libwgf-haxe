@@ -118,7 +118,9 @@ class Main {
   application at `globalThis.wgfJs`.
 - **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64`.
   The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC, or
-  MinGW's with `-D mingw`). `-D wgf_headless` selects a headless variant.
+  MinGW's with `-D mingw`). `-D wgf_headless` selects a headless variant. A release link
+  drops the code that isn't called (`--gc-sections`, `-dead_strip` on macOS; `project/Build.xml`),
+  as libwgf's own release links do: Asteroids' executable is about 10% smaller.
 - **Defines:** the binding's are listed by `haxe --help-user-defines`, each with what it does
   (`wgf.macro.Defines`, registered by `extraParams.hxml`). `-D wgf_autopilot` makes a build an
   autopilot can fly: natively, the file `LIBWGF_AUTOPILOT` names is flown.

@@ -41,6 +41,14 @@
 			<flag value="/INCLUDE:wgf_emitter2d_create" if="MSVC_VER"/>
 			<flag value="-Wl,-u,wgf_emitter2d_create" unless="MSVC_VER"/>
 		</section>
+		<!-- A release link drops what isn't called: libwgf is compiled a function and a datum to
+		     a section (-ffunction-sections -fdata-sections), and its own release links pass
+		     --gc-sections; Apple's linker spells it -dead_strip. MSVC's release link already
+		     discards them (/OPT:REF). -->
+		<section unless="debug">
+			<flag value="-Wl,-dead_strip" if="macos"/>
+			<flag value="-Wl,--gc-sections" unless="MSVC_VER || macos"/>
+		</section>
 		<section if="windows">
 			<lib name="kernel32.lib" if="MSVC_VER"/>
 			<lib name="user32.lib" if="MSVC_VER"/>
