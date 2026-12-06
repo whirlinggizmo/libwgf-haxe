@@ -19,7 +19,10 @@ using StringTools;
 	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar;
 	- the library under lib/arm64-v8a/;
 	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
-	  APK's own files, so the application reads `assets` as it does on the desktop.
+	  APK's own files, so `assets` is read as on the desktop;
+	- with `-D wgf_autopilot`, the application's autopilot/ too, as assets/autopilot/: an
+	  autopilot is named by the intent's `autopilot` extra, read from the APK
+	  (`--es autopilot autopilot/<file>`).
 
 	Then zipalign, and apksigner with Android's own debug key, `~/.android/debug.keystore`. The
 	JDK's keytool makes the key when there isn't one.
@@ -77,9 +80,14 @@ class Android {
 			.replace("{target_sdk}", Std.string(TARGET_SDK)));
 		// the APK's assets/ is libwgf's root: the application's assets/ goes in it as assets/
 		final files = Path.join([work, "files"]);
-		final hasAssets = FileSystem.exists(assets) && FileSystem.isDirectory(assets);
+		var hasAssets = FileSystem.exists(assets) && FileSystem.isDirectory(assets);
 		if (hasAssets)
 			copyTree(assets, Path.join([files, "assets"]));
+		// a build an autopilot may fly: its autopilot files, which the intent names
+		if (Context.defined("wgf_autopilot") && FileSystem.exists("autopilot") && FileSystem.isDirectory("autopilot")) {
+			copyTree("autopilot", Path.join([files, "autopilot"]));
+			hasAssets = true;
+		}
 		// aapt2 writes the APK's files to a folder (its zip's padded extra fields aren't haxe.zip's
 		// to read), and they are zipped here with the library
 		final linked = Path.join([work, "linked"]);
@@ -109,7 +117,8 @@ class Android {
 			"--key-pass", 'pass:$KEY_PASSWORD', "--out", apk, aligned]);
 		removeTree(work);
 		Sys.println('libwgf: $apk ($id, ${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
-			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity');
+			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity'
+			+ (Context.defined("wgf_autopilot") ? ' [--es autopilot autopilot/<file>]' : ''));
 	}
 
 	/** The library hxcpp linked (lib<name>-64.so, the newest), and its name in the APK. **/

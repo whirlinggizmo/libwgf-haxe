@@ -12,7 +12,7 @@ haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/lap.autopilot bin/native/Main-debug   # the recorded lap, headless
 ```
 
-By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node and natively.
+By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node, natively, and on an Android device over adb.
 
 - **The track** is written by `tools/GenTrack.hx` (`haxe -cp tools --run GenTrack`, from this folder) from its layout: straights and corners on the kit's 16 m grid (the same bytes every time and on every system: its trigonometry is its own, from IEEE arithmetic alone; `--check` fails when a file is stale). These are written:
   - `assets/track/section_0.scene` to `section_7.scene`: what streams in, each eighth of the loop's kit pieces (road, barriers, gates, trees), its trackside props (cones along every corner, flags, light posts, banner towers, the grandstands and checkered flags at the start), and its signs (chevrons, distance boards, turn numbers, sponsors' boards, the gantry's name and lap board), sprites of `assets/signs/signs.png` and text.

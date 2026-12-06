@@ -28,10 +28,11 @@ using StringTools;
 	                  track, its packed shaders, with libwgf's wgf-pack-shader); and each built
 	                  for release on the web, its host trimmed to its calls (skipped, saying
 	                  why, without the Emscripten libwgf is built with)
-	  android         each game built for Android (-debug, lib/android-arm64/debug/), its APK
-	                  verified; with one device over adb, installed and started, and its log
-	                  read for an error (skipped, saying why, without the SDK, the NDK, or
-	                  libwgf's android-arm64 variant)
+	  android         each game built for Android (-debug -D wgf_autopilot,
+	                  lib/android-arm64/debug/), its APK verified; with one device over adb,
+	                  installed, its playthrough flown there, and its log read for an error
+	                  (skipped, saying why, without the SDK, the NDK, or libwgf's
+	                  android-arm64 variant)
 
 	WGF_HOME is an unpacked release of libwgf, or a libwgf checkout's dist/. Every build is
 	-debug -D wgf_headless, so the variants are lib/<platform>/debug-headless/ and
@@ -47,6 +48,9 @@ class Check {
 
 	/** The autopilot a project is checked by, where it isn't autopilot/playthrough.autopilot or, without one, smoke.autopilot. **/
 	static final PLAYTHROUGHS = ['racer' => 'lap.autopilot'];
+
+	/** The longest an Android flight is waited for, in seconds: the playthroughs run in real time there. **/
+	static inline final ANDROID_FLIGHT = 300;
 	static inline final TAIL = 40; // lines of a failure's output shown
 	static inline final NOTICES = 'libwgf-THIRD_PARTY_NOTICES.md';
 	/** The executable a -debug build writes: hxcpp names it Main-debug. **/
@@ -271,6 +275,16 @@ class Check {
 		return null;
 	}
 
+	/** An autopilot's verdict in a device's log, PASS or FAIL, or null before it is written (its other lines are progress). **/
+	static function landed(log:String):Null<String> {
+		var found = null;
+		for (line in log.split('\n'))
+			for (word in ['PASS', 'FAIL'])
+				if (line.indexOf('wgf_autopilot: ' + word) >= 0)
+					found = word;
+		return found;
+	}
+
 	static function flown(output:String):Bool {
 		final v = verdict(output, 'wgf_autopilot: ');
 		return v != null && v.startsWith('PASS');
@@ -370,10 +384,12 @@ class Check {
 	}
 
 	/**
-		Each game built for Android, as its user builds it (`haxe build.android.hxml -debug`), and
-		its APK verified by apksigner. With one device over adb, each is installed and started,
-		and fails if it isn't running a few seconds later or its log has an error or a file that
-		couldn't be loaded. The builds don't read the user's hxcpp config: hxcpp 4.3.2 can't
+		Each game built for Android, as its user builds it (`haxe build.android.hxml -debug`) with
+		`-D wgf_autopilot`, and its APK verified by apksigner. With one device over adb, each is
+		installed, and started with its playthrough (packed in the APK, named by the intent's
+		`autopilot` extra). It fails unless the autopilot's verdict is PASS, written to the log
+		within ANDROID_FLIGHT seconds, or when the log has an error or a file that couldn't be
+		loaded. The builds don't read the user's hxcpp config: hxcpp 4.3.2 can't
 		archive its compile cache's runtime with a recent NDK (the README's "Android").
 	**/
 	function stepAndroid():Bool {
@@ -404,7 +420,7 @@ class Check {
 			final apk = Path.join([dir, 'bin', 'android', '$name.apk']);
 			if (FileSystem.exists(apk))
 				FileSystem.deleteFile(apk);
-			final built = Tool.run('haxe', ['build.android.hxml', '-debug'], dir);
+			final built = Tool.run('haxe', ['build.android.hxml', '-debug', '-D', 'wgf_autopilot'], dir);
 			if (!show('$label (android: built, ${FileSystem.exists(apk) ? Std.int(FileSystem.stat(apk).size / 1024) + ' KB' : 'no APK'})',
 				built.code == 0 && FileSystem.exists(apk), built.output)) {
 				ok = false;
@@ -422,16 +438,30 @@ class Check {
 				ok = false;
 				continue;
 			}
+			// its playthrough flown on the device, packed in the APK (wgf.macro.Android), its
+			// verdict read from the log: until it is written, the application ends, or the time is up
+			final autopilot = playthrough(dir);
+			final what = autopilot == null ? null : Path.withoutDirectory(autopilot);
 			Tool.run(adb, ['logcat', '-c']);
-			Tool.run(adb, ['shell', 'am', 'start', '-S', '-n', '$id/android.app.NativeActivity']);
-			Sys.sleep(6);
-			final running = Tool.run(adb, ['shell', 'pidof', id]).output.trim() != '';
-			final log = Tool.run(adb, ['logcat', '-d', '-s', 'libwgf', 'stdout', 'DEBUG']).output;
+			Tool.run(adb, ['shell', 'am', 'start', '-S', '-n', '$id/android.app.NativeActivity']
+				.concat(what == null ? [] : ['--es', 'autopilot', 'autopilot/$what']));
+			var log = '', running = true, waited = 0;
+			do {
+				Sys.sleep(2);
+				waited += 2;
+				log = Tool.run(adb, ['logcat', '-d', '-s', 'libwgf', 'stdout', 'DEBUG']).output;
+				running = Tool.run(adb, ['shell', 'pidof', id]).output.trim() != '';
+			} while (what == null ? waited < 6 : running && landed(log) == null && waited < ANDROID_FLIGHT);
 			Tool.run(adb, ['shell', 'am', 'force-stop', id]);
 			final bad = log.split('\n').filter(l -> l.indexOf('[ERROR') >= 0 || l.indexOf("couldn't be finished") >= 0
 				|| l.indexOf('failed to load') >= 0 || l.indexOf(' F DEBUG') >= 0);
-			ok = show('$label (android: started on the device, running 6 s later, its log without an error)', running && bad.length == 0,
-				(running ? '' : 'not running 6 s after it started\n') + bad.join('\n')) && ok;
+			if (what == null)
+				ok = show('$label (android: started on the device, running 6 s later, its log without an error)', running && bad.length == 0,
+					(running ? '' : 'not running 6 s after it started\n') + bad.join('\n')) && ok;
+			else
+				ok = show('$label (android: $what flown on the device, its log without an error)', landed(log) == 'PASS' && bad.length == 0,
+					(landed(log) != null ? '' : running ? 'no verdict after ${ANDROID_FLIGHT} s\n' : 'it ended without a verdict\n')
+					+ bad.join('\n') + '\n' + log.split('\n').slice(-40).join('\n')) && ok;
 		}
 		Sys.putEnv('HXCPP_CONFIG', kept);
 		return ok;

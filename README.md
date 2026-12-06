@@ -155,6 +155,10 @@ adb logcat -s libwgf stdout      # what is logged and printed
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and
   `-D wgf_android_orientation=landscape` (or `portrait`) its screen.
+- **An autopilot:** with `-D wgf_autopilot`, the application's `autopilot/` is packed in the
+  APK too. An autopilot is named by the intent's `autopilot` extra, as `LIBWGF_AUTOPILOT` names
+  one on the desktop, and its verdict is written to the log:
+  `adb shell am start -S -n <id>/android.app.NativeActivity --es autopilot autopilot/smoke.autopilot`.
 - **Variants:** `release`, or `debug` with `-debug`. A headless Android variant isn't staged
   by libwgf. A release library is stripped as it is packed.
 - **hxcpp:** 4.3.2, haxelib's release, builds for Android only with its compile cache off
@@ -186,7 +190,8 @@ They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or fro
   - every example and game, built with its `build.web.hxml` and `build.native.hxml`, its
     playthrough flown under node and natively, and the games' tools run with `--check`;
   - with libwgf's Android variant and the SDK, each game's APK, built and verified; with one
-    device over adb, it is installed and started there, and its log read.
+    device over adb, it is installed, its playthrough flown there in real time, and its log
+    read for the verdict and for errors.
 
   The binding's own builds are put in `build/check/`, with a haxelib repository of their own
   there. The projects are built into their own `bin/`.

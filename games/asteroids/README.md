@@ -14,7 +14,7 @@ haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main-debug   # the playthrough, headless
 ```
 
-By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node and natively.
+By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node, natively, and on an Android device over adb.
 
 - `src/`: `Main` (the states, waves, score, the screens), `Ship`, `Rock`, `Bullet` (each a behavior, wgf.Behavior), `Sounds`.
 - `assets/scenes/asteroids.scene`: the prefabs -- the ship, three rocks, the bullet, the explosion -- with their components. They are moved, wrapped, aged, and overlapped by the ecs; intent is set by the scripts.

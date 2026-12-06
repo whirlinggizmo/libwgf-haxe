@@ -12,7 +12,7 @@ haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot
 LIBWGF_AUTOPILOT=autopilot/playthrough.autopilot bin/native/Main-debug   # the playthrough, headless
 ```
 
-By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node and natively.
+By the binding's check (`haxelib run libwgf check --only games`) it is built for the web, the desktop, and Android, and its playthrough is flown under node, natively, and on an Android device over adb.
 
 - **Run options:** `--enemies=N` (N alive from the start, the cap held there), `--seed=N` (the spawns' seed: the same seed plays the same enemies), `--frames=N` (quit after N frames), `--play` (past the title); on the web, `?enemies=200&seed=1`.
 - **For helix's `take_screenshots.py`:** the desktop build's executable (`bin/native/Main`) with `assets/` beside it. Play is at (495, 561) on its title in a 1280 by 720 window.
