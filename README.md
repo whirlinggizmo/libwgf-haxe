@@ -154,9 +154,11 @@ adb logcat -s libwgf stdout      # what it logs, and what it prints
   with the NDK's old GNU `ar`, which NDK r22 and later don't have, and the binding can't change
   that. hxcpp from git uses LLVM's. The binding works around 4.3.2's other two problems:
   it names the NDK's host folder, and strips with LLVM's `llvm-strip` itself.
-- **Not yet:** a release key (the APK is signed with the debug key); Android's gamepads, tilt,
-  and safe area, which libwgf doesn't read there yet (its ROADMAP, "Android"). A game whose
-  controls are keys needs touch controls of its own to be played on a phone.
+- **On the phone:** gamepads, tilt, orientation, the safe area, a keyboard's keys, and the
+  on-screen keyboard for a UI's text field are read as on the other platforms. Fullscreen is
+  immersive mode, on by default: `Window.requestFullscreen(false)` shows the system bars.
+- **Not yet:** a release key (the APK is signed with the debug key). A game whose controls are
+  keys requires touch controls of its own to be played on a phone.
 
 ## The binding's tools
 
