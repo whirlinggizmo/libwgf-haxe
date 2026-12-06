@@ -37,6 +37,8 @@ class Main {
 	static var newBest = false;
 	static var stickRegion = new Vec4(-1, -1, -1, -1);
 	static final visible = new Vec4();
+	// the visible area less what a phone's cutout and rounded corners cover: the HUD, screens, and buttons are laid out in it
+	static final safe = new Vec4();
 	static final screen = new Vec3();
 	static final stickAt = new Vec2();
 	static final knobAt = new Vec2();
@@ -176,25 +178,27 @@ class Main {
 	}
 
 	/**
-		The touch controls, bound to the visible area as it is now (again when the window
-		changes): the pause button at the top right, the switch button at the bottom right,
-		and the stick anywhere else, in two regions around those corners, so a finger on a
-		button never moves her.
+		The touch controls, bound to the safe area as it is now (again when the window, or the
+		side a phone's cutout is on, changes): the pause button at the top right, the switch
+		button at the bottom right, and the stick anywhere else, in two regions around those
+		corners, so a finger on a button never moves her.
 	**/
 	static function bindTouch() {
 		Presentation.getVisible(visible);
-		if (visible.x == stickRegion.x && visible.y == stickRegion.y && visible.z == stickRegion.z && visible.w == stickRegion.w)
+		Presentation.getSafeVisible(safe);
+		if (safe.x == stickRegion.x && safe.y == stickRegion.y && safe.z == stickRegion.z && safe.w == stickRegion.w)
 			return;
-		stickRegion.x = visible.x;
-		stickRegion.y = visible.y;
-		stickRegion.z = visible.z;
-		stickRegion.w = visible.w;
+		stickRegion.x = safe.x;
+		stickRegion.y = safe.y;
+		stickRegion.z = safe.z;
+		stickRegion.w = safe.w;
 		for (a in ["stick_x", "stick_y", "stick2_x", "stick2_y", "touch_pause", "touch_switch"])
 			Action.clear(a);
 		final b = touchButtons();
 		final column = b.size + 2 * b.margin;
-		final right = visible.x + visible.z;
-		Action.bindTouchStick("stick_x", "stick_y", visible.x, visible.y, visible.z - column, visible.w, 70);
+		final right = safe.x + safe.z;
+		// the stick's region reaches the screen's edges; the buttons' column is the safe area's
+		Action.bindTouchStick("stick_x", "stick_y", visible.x, visible.y, right - column - visible.x, visible.w, 70);
 		Action.bindTouchStick("stick2_x", "stick2_y", right - column, b.pauseY + b.size + b.margin, column,
 			b.switchY - b.margin - (b.pauseY + b.size + b.margin), 70);
 		Action.bindTouch("touch_pause", right - b.size - b.margin, b.pauseY, b.size, b.size);
@@ -206,8 +210,8 @@ class Main {
 		return {
 			size: size,
 			margin: margin,
-			pauseY: visible.y + 100,
-			switchY: visible.y + visible.w - size - 100
+			pauseY: safe.y + 100,
+			switchY: safe.y + safe.w - size - 100
 		};
 	}
 
@@ -338,6 +342,7 @@ class Main {
 		if (state != State.LOADING)
 			drawWorldExtras();
 		Presentation.getVisible(visible);
+		Presentation.getSafeVisible(safe);
 		switch state {
 			case State.LOADING:
 				loadingScreen();
@@ -405,7 +410,7 @@ class Main {
 	// ---- the screens ------------------------------------------------------------------------
 
 	static function loadingScreen() {
-		final cx = visible.x + visible.z / 2, cy = visible.y + visible.w / 2;
+		final cx = safe.x + safe.z / 2, cy = safe.y + safe.w / 2;
 		final white = Color.get(ColorStock.WHITE);
 		Draw.textAligned(0, "Wardens", cx, cy - 40, 48, white, TextHalign.CENTER, TextValign.MIDDLE);
 		Draw.rectangle(cx - 200, cy + 10, 400, 14, Color.make(50, 44, 40, 255));
@@ -414,12 +419,12 @@ class Main {
 
 	static function titleScreen() {
 		Menu.begin(State.TITLE, false);
-		final cx = visible.x + visible.z / 2;
-		Menu.shadowed("Wardens", cx, visible.y + 60, 84, Color.make(250, 230, 190, 255), TextHalign.CENTER, TextValign.TOP);
-		Menu.shadowed('Best: ${Menu.clock(Save.best)}', cx, visible.y + 168, 30, Color.make(230, 215, 190, 255), TextHalign.CENTER,
+		final cx = safe.x + safe.z / 2;
+		Menu.shadowed("Wardens", cx, safe.y + 60, 84, Color.make(250, 230, 190, 255), TextHalign.CENTER, TextValign.TOP);
+		Menu.shadowed('Best: ${Menu.clock(Save.best)}', cx, safe.y + 168, 30, Color.make(230, 215, 190, 255), TextHalign.CENTER,
 			TextValign.TOP);
 		final bw = 260.0, bh = 62.0;
-		final by = visible.y + visible.w - 190;
+		final by = safe.y + safe.w - 190;
 		if (Menu.button("Play", cx - bw - 20, by, bw, bh))
 			startPlay();
 		if (Menu.button("Quit", cx + 20, by, bw, bh, App.canQuit()))
@@ -429,7 +434,7 @@ class Main {
 	static function pauseScreen() {
 		Menu.begin(State.PAUSED, false);
 		final w = 420.0, h = 450.0;
-		final x = visible.x + (visible.z - w) / 2, y = visible.y + (visible.w - h) / 2;
+		final x = safe.x + (safe.z - w) / 2, y = safe.y + (safe.w - h) / 2;
 		Draw.rectangle(visible.x, visible.y, visible.z, visible.w, Color.make(0, 0, 0, 110));
 		Menu.panel(x, y, w, h);
 		Draw.textAligned(Assets.font, "Paused", x + w / 2, y + 30, 40, Menu.dark, TextHalign.CENTER, TextValign.TOP);
@@ -457,12 +462,12 @@ class Main {
 	static function levelUpScreen() {
 		Menu.begin(State.LEVEL_UP, true);
 		Draw.rectangle(visible.x, visible.y, visible.z, visible.w, Color.make(0, 0, 0, 90));
-		final cx = visible.x + visible.z / 2;
-		Menu.shadowed('Level ${game.level}!', cx, visible.y + 90, 48, Color.make(250, 230, 190, 255), TextHalign.CENTER,
+		final cx = safe.x + safe.z / 2;
+		Menu.shadowed('Level ${game.level}!', cx, safe.y + 90, 48, Color.make(250, 230, 190, 255), TextHalign.CENTER,
 			TextValign.TOP);
-		Menu.shadowed("Choose one", cx, visible.y + 148, 22, Color.make(230, 215, 190, 255), TextHalign.CENTER, TextValign.TOP);
+		Menu.shadowed("Choose one", cx, safe.y + 148, 22, Color.make(230, 215, 190, 255), TextHalign.CENTER, TextValign.TOP);
 		final w = 280.0, h = 330.0, gap = 36.0;
-		final x0 = cx - (3 * w + 2 * gap) / 2, y = visible.y + (visible.w - h) / 2 + 40;
+		final x0 = cx - (3 * w + 2 * gap) / 2, y = safe.y + (safe.w - h) / 2 + 40;
 		for (i in 0...cards.length) {
 			if (Menu.card(cards[i], x0 + i * (w + gap), y, w, h)) {
 				game.apply(cards[i]);
@@ -480,7 +485,7 @@ class Main {
 	static function gameOverScreen() {
 		Menu.begin(State.GAME_OVER, false);
 		final w = 480.0, h = 470.0;
-		final x = visible.x + (visible.z - w) / 2, y = visible.y + (visible.w - h) / 2;
+		final x = safe.x + (safe.z - w) / 2, y = safe.y + (safe.w - h) / 2;
 		Draw.rectangle(visible.x, visible.y, visible.z, visible.w, Color.make(0, 0, 0, 120));
 		Menu.panel(x, y, w, h);
 		final c = x + w / 2;
@@ -507,11 +512,11 @@ class Main {
 	// ---- the HUD ----------------------------------------------------------------------------
 
 	static function hud() {
-		final left = visible.x, top = visible.y, right = visible.x + visible.z, bottom = visible.y + visible.w;
+		final left = safe.x, top = safe.y, right = safe.x + safe.z, bottom = safe.y + safe.w;
 		final light = Color.make(245, 235, 215, 255);
 		// the experience bar along the top, the level's number at its left
-		final barX = left + 96, barW = visible.z - 96 - 16, barH = 18.0;
-		Draw.rectangle(left, top, visible.z, 30, Color.make(16, 12, 10, 200));
+		final barX = left + 96, barW = safe.z - 96 - 16, barH = 18.0;
+		Draw.rectangle(visible.x, top, visible.z, 30, Color.make(16, 12, 10, 200));
 		Draw.rectangle(barX, top + 6, barW, barH, Color.make(40, 34, 30, 255));
 		Draw.rectangle(barX, top + 6, barW * Math.min(1, game.xp / game.xpToNext()), barH, Color.make(90, 220, 120, 255));
 		Draw.rectangleLines(barX, top + 6, barW, barH, 1, Color.make(120, 100, 80, 255));
@@ -524,7 +529,7 @@ class Main {
 		// her gear at the bottom: head, body, legs, feet, each its outfit's icon with its slot's; then her weapons
 		final size = 52.0, gap = 8.0;
 		final count = 4 + (game.hasGun ? 2 : 1);
-		var x = left + (visible.z - (count * size + (count - 1) * gap + 16)) / 2;
+		var x = left + (safe.z - (count * size + (count - 1) * gap + 16)) / 2;
 		final y = bottom - size - 18;
 		Menu.panel(x - 10, y - 10, count * size + (count - 1) * gap + 36, size + 20);
 		for (s in 0...4) {
@@ -546,7 +551,7 @@ class Main {
 		if (!touched)
 			return;
 		final b = touchButtons();
-		final right = visible.x + visible.z;
+		final right = safe.x + safe.z;
 		final bx = right - b.size - b.margin;
 		Menu.drawButton("II", bx, b.pauseY, b.size, b.size, Action.isDown("touch_pause") ? Menu.PRESSED : Menu.NORMAL, 28);
 		if (game.hasGun) {

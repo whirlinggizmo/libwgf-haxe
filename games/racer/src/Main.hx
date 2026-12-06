@@ -284,13 +284,17 @@ class Main {
 	#end
 
 	static final visible = new Vec4();
+	static final safe = new Vec4();
 	static final panel = new Vec4();
 
 	static function hud() {
 		final white = Color.get(ColorStock.WHITE);
 		final shade = Color.make(0, 0, 0, 140);
 		final v = Presentation.getVisible(visible); // under EXPAND, past the design on a wide page
-		final left = v.x + 24, top = v.y + 20, right = v.x + v.z - 24, bottom = v.y + v.w - 24;
+		// the panels, the mirror, and the text are laid out in the safe area, clear of a phone's
+		// cutout and rounded corners; the effect's kept boxes are relative to the visible area
+		final s = Presentation.getSafeVisible(safe);
+		final left = s.x + 24, top = s.y + 20, right = s.x + s.z - 24, bottom = s.y + s.w - 24;
 		if (state == State.LOADING) {
 			loadingScreen();
 			return;
@@ -307,18 +311,18 @@ class Main {
 		Draw.textAligned(0, '$kmh', right, bottom - 22, 56, white, TextHalign.RIGHT, TextValign.BOTTOM);
 		Draw.textAligned(0, 'km/h', right, bottom, 18, white, TextHalign.RIGHT, TextValign.BOTTOM);
 		Draw.text(0, 'checkpoint ${Laps.passed == 0 ? 0 : (Laps.next == 0 ? Track.CHECKPOINTS : Laps.next)}/${Track.CHECKPOINTS}', left, top + 92, 16, Color.get(ColorStock.LIGHTGRAY));
-		Mirror.show(v);
+		Mirror.show(s);
 		if (Mirror.shown)
 			SpeedEffect.keep(v, 2, Mirror.rect);
 		else
 			SpeedEffect.clearKeep(2);
 		if (state == State.READY)
-			Draw.textAligned(0, 'press ${Action.getBindingText("throttle", 0)} to start', v.x + v.z / 2, v.y + v.w * 0.35, 40, white,
+			Draw.textAligned(0, 'press ${Action.getBindingText("throttle", 0)} to start', s.x + s.z / 2, s.y + s.w * 0.35, 40, white,
 				TextHalign.CENTER, TextValign.MIDDLE);
 		if (state == State.COUNTDOWN)
-			Draw.textAligned(0, '${Math.ceil(countdown)}', v.x + v.z / 2, v.y + v.w * 0.35, 120, white, TextHalign.CENTER, TextValign.MIDDLE);
+			Draw.textAligned(0, '${Math.ceil(countdown)}', s.x + s.z / 2, s.y + s.w * 0.35, 120, white, TextHalign.CENTER, TextValign.MIDDLE);
 		else if (state == State.RACING && Laps.passed <= 1 && Laps.current < 1.5)
-			Draw.textAligned(0, "GO", v.x + v.z / 2, v.y + v.w * 0.35, 120, Color.get(ColorStock.LIME), TextHalign.CENTER, TextValign.MIDDLE);
+			Draw.textAligned(0, "GO", s.x + s.z / 2, s.y + s.w * 0.35, 120, Color.get(ColorStock.LIME), TextHalign.CENTER, TextValign.MIDDLE);
 		if (state == State.RESULTS)
 			results();
 	}
