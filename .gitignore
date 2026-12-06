@@ -3,3 +3,5 @@ export/
 bin/
 out/
 __pycache__/
+*.keystore
+*.jks

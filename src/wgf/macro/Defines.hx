@@ -72,6 +72,26 @@ class Defines {
 			params: ["any|landscape|portrait"]
 		},
 		{
+			define: "wgf_android_version_code",
+			doc: "An Android build's version code, the number a store requires to grow with each upload (default 1).",
+			params: ["n"]
+		},
+		{
+			define: "wgf_android_version_name",
+			doc: "An Android build's version as shown (default 1.0).",
+			params: ["text"]
+		},
+		{
+			define: "wgf_android_keystore",
+			doc: "The keystore of the release key an Android build's APK is signed with (with wgf_android_key_alias); its passwords are read from WGF_APK_STORE_PASSWORD, and WGF_APK_KEY_PASSWORD where the key's differs. Without it, Android's debug key.",
+			params: ["path"]
+		},
+		{
+			define: "wgf_android_key_alias",
+			doc: "The release key's alias in wgf_android_keystore.",
+			params: ["alias"]
+		},
+		{
 			define: "wgf_headless",
 			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which doesn't require a window or audio device."
 		},

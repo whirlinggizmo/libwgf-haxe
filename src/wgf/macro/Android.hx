@@ -24,12 +24,21 @@ using StringTools;
 	  autopilot is named by the intent's `autopilot` extra, read from the APK
 	  (`--es autopilot autopilot/<file>`).
 
-	Then zipalign, and apksigner with Android's own debug key, `~/.android/debug.keystore`. The
-	JDK's keytool makes the key when there isn't one.
+	Then zipalign, and apksigner. By default the APK is signed with Android's own debug key,
+	`~/.android/debug.keystore`, made by the JDK's keytool when it isn't there, and is
+	debuggable. A release key is named by `wgf_android_keystore` and `wgf_android_key_alias`,
+	as libwgf's own packing names one: its passwords are read from the environment,
+	WGF_APK_STORE_PASSWORD, and WGF_APK_KEY_PASSWORD where the key's differs, and are passed to
+	apksigner by name (`env:`), so they don't appear in a command or a log. An APK signed with a
+	release key isn't debuggable, as a store requires.
 
 	    -D wgf_android_package=<id>      its application id (default org.libwgf.<folder>)
 	    -D wgf_android_label=<text>      its name on the launcher (default <folder>)
 	    -D wgf_android_orientation=any|landscape|portrait   (default any)
+	    -D wgf_android_version_code=<n>  the number a store requires to grow with each upload (default 1)
+	    -D wgf_android_version_name=<text>   the version shown (default 1.0)
+	    -D wgf_android_keystore=<path>   a release key's keystore (relative to the application's folder)
+	    -D wgf_android_key_alias=<alias> the key's alias in it
 
 	It requires the Android SDK ($ANDROID_HOME) with build-tools 35.0.0 and platform android-35,
 	libwgf's own, and a JDK (keytool, and java for apksigner).
@@ -56,6 +65,11 @@ class Android {
 			case "portrait": "sensorPortrait";
 			case other: fail('wgf_android_orientation=$other: any, landscape, or portrait');
 		}
+		final versionCode = defined("wgf_android_version_code", "1");
+		if (!~/^[1-9][0-9]{0,9}$/.match(versionCode) || Std.parseFloat(versionCode) > 2100000000)
+			fail('wgf_android_version_code=$versionCode isn\'t a version code (a whole number from 1 to 2100000000)');
+		final versionName = defined("wgf_android_version_name", "1.0");
+		final key = releaseKey();
 		final sdk = [Sys.getEnv("ANDROID_HOME"), Sys.getEnv("ANDROID_SDK_ROOT")].filter(s -> s != null && s != "")[0];
 		if (sdk == null)
 			fail("packing an APK requires the Android SDK: set ANDROID_HOME");
@@ -76,6 +90,9 @@ class Android {
 			.replace("{label}", StringTools.htmlEscape(defined("wgf_android_label", folder), true))
 			.replace("{library}", library.name)
 			.replace("{orientation}", orientation)
+			.replace("{version_code}", versionCode)
+			.replace("{version_name}", StringTools.htmlEscape(versionName, true))
+			.replace("{debuggable}", key == null ? "true" : "false")
 			.replace("{min_sdk}", Std.string(MIN_SDK))
 			.replace("{target_sdk}", Std.string(TARGET_SDK)));
 		// the APK's assets/ is libwgf's root: the application's assets/ goes in it as assets/
@@ -112,11 +129,16 @@ class Android {
 		final aligned = Path.join([work, "aligned.apk"]);
 		run(zipalign, ["-f", "-p", "4", added, aligned]);
 		final apk = Path.join([dir, folder + ".apk"]);
-		final store = keystore();
-		run(apksigner, ["sign", "--ks", store, "--ks-pass", 'pass:$KEY_PASSWORD', "--ks-key-alias", "androiddebugkey",
-			"--key-pass", 'pass:$KEY_PASSWORD', "--out", apk, aligned]);
+		if (key == null) {
+			final store = keystore();
+			run(apksigner, ["sign", "--ks", store, "--ks-pass", 'pass:$KEY_PASSWORD', "--ks-key-alias", "androiddebugkey",
+				"--key-pass", 'pass:$KEY_PASSWORD', "--out", apk, aligned]);
+		} else
+			run(apksigner, ["sign", "--ks", key.store, "--ks-pass", "env:WGF_APK_STORE_PASSWORD", "--ks-key-alias", key.alias,
+				"--key-pass", 'env:${key.password}', "--out", apk, aligned]);
 		removeTree(work);
-		Sys.println('libwgf: $apk ($id, ${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
+		Sys.println('libwgf: $apk ($id ${versionName} (${versionCode}), ${key == null ? "the debug key" : "signed with " + key.alias}, '
+			+ '${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
 			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity'
 			+ (Context.defined("wgf_autopilot") ? ' [--es autopilot autopilot/<file>]' : ''));
 	}
@@ -137,6 +159,29 @@ class Android {
 			fail('no lib<name>-64.so in $dir: an Android build is -D android -D HXCPP_ARM64');
 		pattern.match(best);
 		return {path: Path.join([dir, best]), name: pattern.matched(1)};
+	}
+
+	/**
+		The release key the build names, or null for the debug key: its keystore, its alias, and
+		the environment variable that holds the key's password.
+	**/
+	static function releaseKey():Null<{store:String, alias:String, password:String}> {
+		final store = Context.definedValue("wgf_android_keystore"), alias = Context.definedValue("wgf_android_key_alias");
+		if (store == null && alias == null)
+			return null;
+		if (store == null || store == "" || store == "1")
+			fail("wgf_android_key_alias requires wgf_android_keystore, the keystore it is in");
+		if (alias == null || alias == "" || alias == "1")
+			fail("wgf_android_keystore requires wgf_android_key_alias, the key's alias in it");
+		final path = FileSystem.fullPath(store);
+		if (!FileSystem.exists(path))
+			fail('the keystore $path isn\'t there');
+		final given = Sys.getEnv("WGF_APK_STORE_PASSWORD");
+		if (given == null || given == "")
+			fail("a release key requires its keystore's password in the environment variable WGF_APK_STORE_PASSWORD "
+				+ "(and the key's in WGF_APK_KEY_PASSWORD where it differs)");
+		final keyGiven = Sys.getEnv("WGF_APK_KEY_PASSWORD");
+		return {store: path, alias: alias, password: keyGiven != null && keyGiven != "" ? "WGF_APK_KEY_PASSWORD" : "WGF_APK_STORE_PASSWORD"};
 	}
 
 	/** Android's debug key, ~/.android/debug.keystore, made once. **/
@@ -233,11 +278,11 @@ class Android {
 
 	static final MANIFEST = '<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}"
-          android:versionCode="1" android:versionName="1.0">
+          android:versionCode="{version_code}" android:versionName="{version_name}">
     <uses-sdk android:minSdkVersion="{min_sdk}" android:targetSdkVersion="{target_sdk}"/>
     <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
     <application android:label="{label}" android:hasCode="false" android:extractNativeLibs="false"
-                 android:debuggable="true">
+                 android:debuggable="{debuggable}">
         <activity android:name="android.app.NativeActivity" android:exported="true"
                   android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
                   android:screenOrientation="{orientation}"

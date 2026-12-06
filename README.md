@@ -134,8 +134,9 @@ class Main {
 `haxe build.android.hxml` (`-D android -D HXCPP_ARM64`) is built for 64-bit ARM, Android 8.0
 (API 26) or later, with OpenGL ES 3. The application and libwgf's
 `lib/android-arm64/<variant>/libwgf.a` are linked by hxcpp into one shared library. It is
-packed by `wgf.macro.Android` as `bin/android/<folder>.apk`, signed with Android's debug key,
-and the commands to install it on a device and start it are printed:
+packed by `wgf.macro.Android` as `bin/android/<folder>.apk`, signed with Android's debug key
+or a release key ("Signing", below), and the commands to install it on a device and start it
+are printed:
 
 ```sh
 adb install -r bin/android/mygame.apk
@@ -157,6 +158,20 @@ adb logcat -s libwgf stdout      # what is logged and printed
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and
   `-D wgf_android_orientation=landscape` (or `portrait`) its screen.
+  `-D wgf_android_version_code=<n>` is the number a store requires to grow with each upload
+  (default 1), and `-D wgf_android_version_name=<text>` the version shown (default 1.0).
+- **Signing:** by default the APK is signed with Android's debug key, and is debuggable. A
+  release key is named by `-D wgf_android_keystore=<path>` and `-D wgf_android_key_alias=<alias>`,
+  as libwgf's own packing names one. Its passwords are read from the environment,
+  `WGF_APK_STORE_PASSWORD`, and `WGF_APK_KEY_PASSWORD` where the key's differs: they are passed
+  to apksigner by name, so they don't appear in a command, an hxml file, or a log. An APK
+  signed with a release key isn't debuggable, as a store requires. A keystore is made once
+  with the JDK's keytool, and is kept out of the repository:
+
+  ```sh
+  keytool -genkeypair -keystore release.keystore -alias mygame -keyalg RSA -keysize 2048 -validity 10000
+  WGF_APK_STORE_PASSWORD=... haxe build.android.hxml -D wgf_android_keystore=release.keystore -D wgf_android_key_alias=mygame
+  ```
 - **An autopilot:** with `-D wgf_autopilot`, the application's `autopilot/` is packed in the
   APK too. An autopilot is named by the intent's `autopilot` extra, as `LIBWGF_AUTOPILOT` names
   one on the desktop, and its verdict is written to the log:
@@ -172,8 +187,8 @@ adb logcat -s libwgf stdout      # what is logged and printed
 - **On the phone:** gamepads, tilt, orientation, the safe area, a keyboard's keys, and the
   on-screen keyboard for a UI's text field are read as on the other platforms. Fullscreen is
   immersive mode, on by default: the system bars are shown by `Window.requestFullscreen(false)`.
-- **Not yet:** a release key (the APK is signed with the debug key). A game whose controls are
-  keys requires touch controls of its own to be played on a phone.
+- **Not yet:** a game whose controls are keys requires touch controls of its own to be played
+  on a phone.
 
 ## The binding's tools
 
