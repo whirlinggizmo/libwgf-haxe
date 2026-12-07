@@ -146,8 +146,11 @@ import wgf.impl.Raw;
 	      is behind it. Turn it off for a glow or a sky.
 	    - Receiving (default: on): shadows darken the model.
 
-	    Each setting is the model's own. In a glTF file's tree, each node's model has its own
-	    setting. A hidden model doesn't cast anything, and its see-through parts never cast.
+	    Set on a glTF file's root, a setting applies to the whole file's tree: a node casts only
+	    where both its root and its own model cast, and receives only where both receive. So
+	    receiving turned off on a character's root turns it off for every part of it, and a node's
+	    own setting still turns one part off alone. A hidden model doesn't cast anything, and its
+	    see-through parts never cast.
 	**/
 	public inline function setShadowCasting(casting:Bool):Bool
 		return Raw.wgf_model_set_shadow_casting(this, casting);
@@ -178,6 +181,30 @@ import wgf.impl.Raw;
 	**/
 	public inline function isShadowReceiving():Bool
 		return Raw.wgf_model_is_shadow_receiving(this);
+
+	/**
+	    Sets or gets what the model casts (default: MESH).
+
+	    A BLOB is a flat ellipse at the model's origin (a character's feet), as wide as the model's
+	    box, drawn into the shadow map in place of its meshes; the model still receives shadows as
+	    it is set to. A blob costs a few dozen vertices where a character's meshes cost thousands, so
+	    a crowd's shadows cost little more than none. Set on a glTF file's root, the shape applies
+	    to its whole tree, which casts one blob. Casting turned off (wgf_model_set_shadow_casting)
+	    casts nothing, a blob neither.
+
+	    set_shadow_shape returns false for a handle that isn't a model, or a shape that isn't a
+	    wgf_shadow_shape_t (logged).
+	**/
+	public inline function setShadowShape(shape:ShadowShape):Bool
+		return Raw.wgf_model_set_shadow_shape(this, shape);
+
+	/**
+	    Sets or gets what the model casts (default: MESH).
+
+	    See Model.setShadowShape for the rest.
+	**/
+	public inline function getShadowShape():ShadowShape
+		return Raw.wgf_model_get_shadow_shape(this);
 
 	/**
 	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.

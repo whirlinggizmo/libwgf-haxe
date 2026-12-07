@@ -516,6 +516,9 @@ class Main {
 		expect(model.isShadowCasting() && model.setShadowCasting(false) && !model.isShadowCasting()
 			&& model.isShadowReceiving() && model.setShadowReceiving(false) && !model.isShadowReceiving()
 			&& model.setShadowCasting(true) && model.setShadowReceiving(true), "a model's shadows, cast and received");
+		expect(model.getShadowShape() == ShadowShape.MESH && model.setShadowShape(ShadowShape.BLOB)
+			&& model.getShadowShape() == ShadowShape.BLOB && !model.setShadowShape(cast 7)
+			&& model.setShadowShape(ShadowShape.MESH), "what a model casts, its meshes by default, a shape that isn't one refused");
 		Resource.release(cube);
 		final car:Actor = Model.create(0);
 		car.setParent(stage3d);

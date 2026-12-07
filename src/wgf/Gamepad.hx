@@ -20,6 +20,9 @@ import wgf.impl.Raw;
     - Windows: XInput.
     - Web: the browser's Gamepad API, which lists a pad only once one of its buttons is
       pressed on the page.
+    - Android: the activity's input events, in Android's standard pad layout. A pad is listed
+      once input is sent from it. Its Back or Menu key, where it has one, is left to Android.
+      Rumble isn't supported.
     - macOS: no pads yet.
 **/
 class Gamepad {
