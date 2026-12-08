@@ -4,9 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Light's calls, on a Actor: `var x:Light = handle` provides them, and a Light is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Light's calls, on an Actor: `var x:Light = handle` provides them, and a Light is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Light(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Light(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Light. **/
 	@:from static inline function ofView<T:Actor>(view:T):Light
 		return cast view;

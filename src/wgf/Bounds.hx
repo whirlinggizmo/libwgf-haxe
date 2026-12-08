@@ -4,9 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Bounds's calls, on a Actor: `var x:Bounds = handle` provides them, and a Bounds is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Bounds's calls, on an Actor: `var x:Bounds = handle` provides them, and a Bounds is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Bounds(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Bounds(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Bounds. **/
 	@:from static inline function ofView<T:Actor>(view:T):Bounds
 		return cast view;

@@ -15,9 +15,9 @@ import wgf.impl.Raw;
 
     Text is an actor (wgf_actor.h): place, parent, and destroy it with the actor calls.
 
-    Text's calls, on a Actor: `var x:Text = handle` provides them, and a Text is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Text's calls, on an Actor: `var x:Text = handle` provides them, and a Text is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Text(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Text(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Text. **/
 	@:from static inline function ofView<T:Actor>(view:T):Text
 		return cast view;

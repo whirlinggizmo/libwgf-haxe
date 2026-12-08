@@ -28,9 +28,9 @@ import wgf.impl.Raw;
     A scene hears the stage's changes as world events (wgf_world.h): SCENE_ENTER as it comes to the
     top, SCENE_EXIT as it leaves it. A binding's behaviors on a scene hear them.
 
-    Scene's calls, on a Actor: `var x:Scene = handle` provides them, and a Scene is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Scene's calls, on an Actor: `var x:Scene = handle` provides them, and a Scene is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Scene(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Scene(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Scene. **/
 	@:from static inline function ofView<T:Actor>(view:T):Scene
 		return cast view;

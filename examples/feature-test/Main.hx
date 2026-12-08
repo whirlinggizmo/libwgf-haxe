@@ -943,6 +943,15 @@ class Main {
 			"no assets; a layer removed");
 		Stage.draw();
 		Stage.setLoadingScene(cast 0);
+		{ // resources owned by an actor: released when it is destroyed
+			final before = Resource.getOwner(), level = Actor.create();
+			expect(before == (play : Handle) && Resource.setOwner(play), "the scene on top made the owner by the stage");
+			expect(Resource.setOwner(level) && Resource.getOwner() == (level : Handle), "an actor set as the owner");
+			final owned = Mesh.createCube(7, 8, 9);
+			expect((owned : Handle).isAlive() && Resource.setOwner(before), "a mesh created under it; the owner set back");
+			level.destroy(ActorDestroy.DESTROY_CHILDREN);
+			expect(!(owned : Handle).isAlive() && !Resource.setOwner(level), "freed with its owner, which is refused as an owner once destroyed");
+		}
 		whole = Scene.createFromFile("scenes/whole.scene");
 		expect(!whole.isNone() && !whole.getFile().isNone() && play.getFile().isNone() && Scene.createFromFile("").isNone(),
 			"a scene made from a file, with its file; one built in code without; an empty path refused");

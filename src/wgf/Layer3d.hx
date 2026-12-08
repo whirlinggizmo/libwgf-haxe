@@ -19,9 +19,9 @@ import wgf.impl.Raw;
     models are black until it has some. Lighting happens in linear space, and is tone mapped
     to the screen.
 
-    Layer3d's calls, on a Actor: `var x:Layer3d = handle` provides them, and a Layer3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Layer3d's calls, on an Actor: `var x:Layer3d = handle` provides them, and a Layer3d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Layer3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Layer3d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Layer3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Layer3d
 		return cast view;

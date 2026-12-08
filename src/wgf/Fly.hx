@@ -30,9 +30,9 @@ import wgf.impl.Raw;
     - Every flown camera moves by the same input, so fly one at a time.
     - A camera that also follows (wgf_follow.h) is placed by both.
 
-    Fly's calls, on a Actor: `var x:Fly = handle` provides them, and a Fly is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Fly's calls, on an Actor: `var x:Fly = handle` provides them, and a Fly is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Fly(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Fly(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Fly. **/
 	@:from static inline function ofView<T:Actor>(view:T):Fly
 		return cast view;

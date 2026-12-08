@@ -36,9 +36,9 @@ import wgf.impl.Raw;
     An emitter retains a reference to its texture. Emitters are actors (wgf_actor.h): place, parent,
     and destroy them with the actor calls.
 
-    Emitter2d's calls, on a Actor: `var x:Emitter2d = handle` provides them, and a Emitter2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Emitter2d's calls, on an Actor: `var x:Emitter2d = handle` provides them, and a Emitter2d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Emitter2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Emitter2d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Emitter2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Emitter2d
 		return cast view;

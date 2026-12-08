@@ -26,9 +26,9 @@ import wgf.impl.Raw;
     Either kind of camera shakes. wgf_follow_shake adds trauma (0 to 1), which is lost over
     time. The view is thrown by the trauma's square, so small shakes are gentle.
 
-    Follow's calls, on a Actor: `var x:Follow = handle` provides them, and a Follow is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Follow's calls, on an Actor: `var x:Follow = handle` provides them, and a Follow is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Follow(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Follow(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Follow. **/
 	@:from static inline function ofView<T:Actor>(view:T):Follow
 		return cast view;

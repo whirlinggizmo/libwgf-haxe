@@ -13,9 +13,9 @@ import wgf.impl.Raw;
     A layer is an actor (wgf_actor.h). Its own transform moves every actor on it, and
     wgf_actor_destroy ends it.
 
-    Layer2d's calls, on a Actor: `var x:Layer2d = handle` provides them, and a Layer2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Layer2d's calls, on an Actor: `var x:Layer2d = handle` provides them, and a Layer2d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Layer2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Layer2d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Layer2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Layer2d
 		return cast view;

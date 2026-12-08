@@ -7,9 +7,9 @@ import wgf.impl.Raw;
     A lifetime (WGF_COMPONENT_LIFETIME): seconds left, counted down each tick. At 0 the
     actor is destroyed. Default: 1 second.
 
-    Lifetime's calls, on a Actor: `var x:Lifetime = handle` provides them, and a Lifetime is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Lifetime's calls, on an Actor: `var x:Lifetime = handle` provides them, and a Lifetime is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Lifetime(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Lifetime(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Lifetime. **/
 	@:from static inline function ofView<T:Actor>(view:T):Lifetime
 		return cast view;

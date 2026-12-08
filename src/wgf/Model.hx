@@ -12,9 +12,9 @@ import wgf.impl.Raw;
     - Place it with the actor calls.
     - On a 2D layer it doesn't draw anything.
 
-    Model's calls, on a Actor: `var x:Model = handle` provides them, and a Model is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Model's calls, on an Actor: `var x:Model = handle` provides them, and a Model is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Model(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Model(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Model. **/
 	@:from static inline function ofView<T:Actor>(view:T):Model
 		return cast view;

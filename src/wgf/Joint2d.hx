@@ -4,9 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    Joint2d's calls, on a Actor: `var x:Joint2d = handle` provides them, and a Joint2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Joint2d's calls, on an Actor: `var x:Joint2d = handle` provides them, and a Joint2d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Joint2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Joint2d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Joint2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Joint2d
 		return cast view;

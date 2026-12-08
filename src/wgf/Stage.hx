@@ -52,6 +52,12 @@ import wgf.impl.Raw;
 	    - replace_scene returns false as push_scene does, or without a scene to replace.
 
 	    All of them return false while a change runs.
+
+	    As a change is made, the scene then on top is set as the resource owner (wgf_resource_set_owner;
+	    none for an empty stack). So what your game creates while a scene is on top is released when
+	    that scene is destroyed, without a release for each. A popped scene is retained, with what it
+	    owns, until you destroy it. Set the owner yourself for what is created before a scene is
+	    pushed, such as a level built ahead.
 	**/
 	public static inline function pushScene(scene:Actor):Bool
 		return Raw.wgf_stage_push_scene(scene);

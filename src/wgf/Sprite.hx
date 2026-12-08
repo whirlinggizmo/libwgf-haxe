@@ -27,9 +27,9 @@ import wgf.impl.Raw;
 
     A sprite on a 3D layer doesn't cast a shadow, and is unlit.
 
-    Sprite's calls, on a Actor: `var x:Sprite = handle` provides them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Sprite's calls, on an Actor: `var x:Sprite = handle` provides them, and a Sprite is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Sprite(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Sprite(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Sprite. **/
 	@:from static inline function ofView<T:Actor>(view:T):Sprite
 		return cast view;

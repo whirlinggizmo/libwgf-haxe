@@ -312,12 +312,13 @@ class Gen {
 		for (o in over) {
 			final haxe = o.haxe, kind = o.kind;
 			final mine = own(haxe);
+			final a = ~/^[AEIOU]/.match(kind) ? 'an' : 'a';
 			modules.push({
 				name: haxe,
-				text: header + docBlock((mine != '' ? mine + '\n\n' : '') + '$haxe\'s calls, on a $kind: `var x:$haxe = handle` '
-					+ 'provides them, and a $haxe is still a $kind; it starts as 0, none, as a $kind does. '
-					+ 'Another view of a $kind converts to it too.', '')
-					+ '@:dce @:forward abstract $haxe($kind) from $kind from Int to $kind {\n'
+				text: header + docBlock((mine != '' ? mine + '\n\n' : '') + '$haxe\'s calls, on $a $kind: `var x:$haxe = handle` '
+					+ 'provides them, and a $haxe is still $a $kind; it starts as 0, none, as $a $kind does. '
+					+ 'Another view of $a $kind converts to it too. It is passed where a Handle is accepted, as $a $kind is.', '')
+					+ '@:dce @:forward abstract $haxe($kind) from $kind from Int to $kind to wgf.Handle {\n'
 					// Haxe doesn't chain two conversions, so a view to the kind to this one is made one
 					+ '\t/** Any other view of a $kind, as a $haxe. **/\n'
 					+ '\t@:from static inline function ofView<T:$kind>(view:T):$haxe\n'

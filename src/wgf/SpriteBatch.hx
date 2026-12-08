@@ -23,9 +23,9 @@ import wgf.impl.Raw;
     - with size 0 (the region's size) and region 0 (the whole texture);
     - unturned, and white.
 
-    SpriteBatch's calls, on a Actor: `var x:SpriteBatch = handle` provides them, and a SpriteBatch is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    SpriteBatch's calls, on an Actor: `var x:SpriteBatch = handle` provides them, and a SpriteBatch is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract SpriteBatch(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract SpriteBatch(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a SpriteBatch. **/
 	@:from static inline function ofView<T:Actor>(view:T):SpriteBatch
 		return cast view;

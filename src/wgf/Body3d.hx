@@ -19,9 +19,9 @@ import wgf.impl.Raw;
     - Each is reported to both, with the other's layer.
     - A behavior hears it as onTriggerEnter.
 
-    Body3d's calls, on a Actor: `var x:Body3d = handle` provides them, and a Body3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Body3d's calls, on an Actor: `var x:Body3d = handle` provides them, and a Body3d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Body3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Body3d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Body3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Body3d
 		return cast view;

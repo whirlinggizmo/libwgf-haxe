@@ -30,9 +30,9 @@ import wgf.impl.Raw;
     Read the states inside a tick or a frame. Their edges are since the previous tick, or the
     previous frame, as keys' are.
 
-    Pointer's calls, on a Actor: `var x:Pointer = handle` provides them, and a Pointer is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Pointer's calls, on an Actor: `var x:Pointer = handle` provides them, and a Pointer is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Pointer(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Pointer(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Pointer. **/
 	@:from static inline function ofView<T:Actor>(view:T):Pointer
 		return cast view;

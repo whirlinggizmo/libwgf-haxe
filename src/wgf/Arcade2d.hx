@@ -48,9 +48,9 @@ import wgf.impl.Raw;
 
     Every call returns false (or 0) for an actor without an arcade body.
 
-    Arcade2d's calls, on a Actor: `var x:Arcade2d = handle` provides them, and a Arcade2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
+    Arcade2d's calls, on an Actor: `var x:Arcade2d = handle` provides them, and a Arcade2d is still an Actor; it starts as 0, none, as an Actor does. Another view of an Actor converts to it too. It is passed where a Handle is accepted, as an Actor is.
 **/
-@:dce @:forward abstract Arcade2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Arcade2d(Actor) from Actor from Int to Actor to wgf.Handle {
 	/** Any other view of a Actor, as a Arcade2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Arcade2d
 		return cast view;

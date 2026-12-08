@@ -1075,10 +1075,12 @@ class Reach {
 		"wgf_replay_stop",
 		"wgf_replay_stop_recording",
 		"wgf_resource_get_load_budget",
+		"wgf_resource_get_owner",
 		"wgf_resource_get_path",
 		"wgf_resource_get_status",
 		"wgf_resource_release",
 		"wgf_resource_set_load_budget",
+		"wgf_resource_set_owner",
 		"wgf_scene_add_layer",
 		"wgf_scene_create",
 		"wgf_scene_create_from_file",
@@ -1641,7 +1643,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1632) 0];
+	static final counts:Array<Int> = [for (_ in 0...1634) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;
