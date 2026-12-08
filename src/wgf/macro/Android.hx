@@ -18,7 +18,7 @@ using StringTools;
 	sokol_app's entry in libwgf, so there isn't any Java. The APK holds:
 	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar. Where
 	  libwgf's download client is linked (an application that turns fetching on), the INTERNET
-	  permission is asked for, and http is allowed in a debuggable APK alone;
+	  permission is asked for, and http beside https unless `wgf_android_http=refuse`;
 	- the library under lib/arm64-v8a/;
 	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
 	  APK's own files, so `assets` is read as on the desktop;
@@ -41,6 +41,7 @@ using StringTools;
 	    -D wgf_android_version_name=<text>   the version shown (default 1.0)
 	    -D wgf_android_keystore=<path>   a release key's keystore (relative to the application's folder)
 	    -D wgf_android_key_alias=<alias> the key's alias in it
+	    -D wgf_android_http=allow|refuse whether plain http is downloaded beside https (default allow)
 
 	It requires the Android SDK ($ANDROID_HOME) with build-tools 35.0.0 and platform android-35,
 	libwgf's own, and a JDK (keytool, and java for apksigner).
@@ -67,6 +68,11 @@ class Android {
 			case "portrait": "sensorPortrait";
 			case other: fail('wgf_android_orientation=$other: any, landscape, or portrait');
 		}
+		final http = switch defined("wgf_android_http", "allow") {
+			case "allow": true;
+			case "refuse": false;
+			case other: fail('wgf_android_http=$other: allow or refuse');
+		}
 		final versionCode = defined("wgf_android_version_code", "1");
 		if (!~/^[1-9][0-9]{0,9}$/.match(versionCode) || Std.parseFloat(versionCode) > 2100000000)
 			fail('wgf_android_version_code=$versionCode isn\'t a version code (a whole number from 1 to 2100000000)');
@@ -89,12 +95,12 @@ class Android {
 		FileSystem.createDirectory(work);
 		// libwgf's download client (java.net.HttpURLConnection, through JNI) is linked only where
 		// an application downloads: the INTERNET permission is asked for only then, as by
-		// libwgf's own packing, and http is allowed only in a debuggable APK
+		// libwgf's own packing, and http is allowed unless refused (Android refuses it by default)
 		final downloads = contains(File.getBytes(library.path), haxe.io.Bytes.ofString(HTTP_CLIENT));
 		final manifest = Path.join([work, "AndroidManifest.xml"]);
 		File.saveContent(manifest, MANIFEST.replace("{package}", id)
 			.replace("{permissions}", downloads ? '\n    <uses-permission android:name="android.permission.INTERNET"/>' : "")
-			.replace("{cleartext}", downloads && key == null ? "true" : "false")
+			.replace("{cleartext}", downloads && http ? "true" : "false")
 			.replace("{label}", StringTools.htmlEscape(defined("wgf_android_label", folder), true))
 			.replace("{library}", library.name)
 			.replace("{orientation}", orientation)

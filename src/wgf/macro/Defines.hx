@@ -82,6 +82,11 @@ class Defines {
 			params: ["text"]
 		},
 		{
+			define: "wgf_android_http",
+			doc: "Whether an Android build downloads plain http beside https: allow (the default) or refuse, as libwgf's own packing's HTTP option.",
+			params: ["allow|refuse"]
+		},
+		{
 			define: "wgf_android_keystore",
 			doc: "The keystore of the release key an Android build's APK is signed with (with wgf_android_key_alias); its passwords are read from WGF_APK_STORE_PASSWORD, and WGF_APK_KEY_PASSWORD where the key's differs. Without it, Android's debug key.",
 			params: ["path"]

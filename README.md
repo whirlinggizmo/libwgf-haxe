@@ -158,7 +158,7 @@ adb logcat -s libwgf stdout      # what is logged and printed
 - **Downloads:** with fetching on (`Asset.setFetching(true)`), files are downloaded by
   libwgf's own client. The INTERNET permission is asked for when that client is linked in the
   library. For now that is every APK, since the binding's hxcpp calls link all of libwgf.
-  http is allowed only in a debuggable APK, so a shipped game downloads over https.
+  Plain http is allowed beside https by default; `-D wgf_android_http=refuse` refuses it.
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and
   `-D wgf_android_orientation=landscape` (or `portrait`) its screen.
