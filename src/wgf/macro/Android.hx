@@ -16,7 +16,9 @@ using StringTools;
 
 	The APK's activity is Android's own NativeActivity, which loads the library and calls
 	sokol_app's entry in libwgf, so there isn't any Java. The APK holds:
-	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar;
+	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar. Where
+	  libwgf's download client is linked (an application that turns fetching on), the INTERNET
+	  permission is asked for, and http is allowed in a debuggable APK alone;
 	- the library under lib/arm64-v8a/;
 	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
 	  APK's own files, so `assets` is read as on the desktop;
@@ -85,8 +87,14 @@ class Android {
 		final work = Path.join([dir, "apk"]);
 		removeTree(work);
 		FileSystem.createDirectory(work);
+		// libwgf's download client (java.net.HttpURLConnection, through JNI) is linked only where
+		// an application downloads: the INTERNET permission is asked for only then, as by
+		// libwgf's own packing, and http is allowed only in a debuggable APK
+		final downloads = contains(File.getBytes(library.path), haxe.io.Bytes.ofString(HTTP_CLIENT));
 		final manifest = Path.join([work, "AndroidManifest.xml"]);
 		File.saveContent(manifest, MANIFEST.replace("{package}", id)
+			.replace("{permissions}", downloads ? '\n    <uses-permission android:name="android.permission.INTERNET"/>' : "")
+			.replace("{cleartext}", downloads && key == null ? "true" : "false")
 			.replace("{label}", StringTools.htmlEscape(defined("wgf_android_label", folder), true))
 			.replace("{library}", library.name)
 			.replace("{orientation}", orientation)
@@ -141,6 +149,18 @@ class Android {
 			+ '${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
 			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity'
 			+ (Context.defined("wgf_autopilot") ? ' [--es autopilot autopilot/<file>]' : ''));
+	}
+
+	/** Returns whether `bytes` contains `what` (a library isn't text to search as a string). **/
+	static function contains(bytes:haxe.io.Bytes, what:haxe.io.Bytes):Bool {
+		final first = what.get(0), last = bytes.length - what.length;
+		var i = 0;
+		while (i <= last) {
+			if (bytes.get(i) == first && bytes.sub(i, what.length).compare(what) == 0)
+				return true;
+			i++;
+		}
+		return false;
 	}
 
 	/** The library hxcpp linked (lib<name>-64.so, the newest), and its name in the APK. **/
@@ -276,13 +296,16 @@ class Android {
 			FileSystem.deleteFile(path);
 	}
 
+	/** The class libwgf's download client is, named in the library only where it is linked. **/
+	static final HTTP_CLIENT = "java/net/HttpURLConnection";
+
 	static final MANIFEST = '<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}"
           android:versionCode="{version_code}" android:versionName="{version_name}">
     <uses-sdk android:minSdkVersion="{min_sdk}" android:targetSdkVersion="{target_sdk}"/>
-    <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+    <uses-feature android:glEsVersion="0x00030000" android:required="true"/>{permissions}
     <application android:label="{label}" android:hasCode="false" android:extractNativeLibs="false"
-                 android:debuggable="{debuggable}">
+                 android:debuggable="{debuggable}" android:usesCleartextTraffic="{cleartext}">
         <activity android:name="android.app.NativeActivity" android:exported="true"
                   android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
                   android:screenOrientation="{orientation}"

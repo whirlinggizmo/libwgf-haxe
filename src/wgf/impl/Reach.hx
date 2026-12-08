@@ -148,6 +148,7 @@ class Reach {
 		"wgf_asset_get_manifest",
 		"wgf_asset_group_add",
 		"wgf_asset_group_create",
+		"wgf_asset_is_fetch_by_application",
 		"wgf_asset_is_fetching",
 		"wgf_asset_is_reload_enabled",
 		"wgf_asset_ping_get_milliseconds",
@@ -155,6 +156,7 @@ class Reach {
 		"wgf_asset_reload",
 		"wgf_asset_set_cache_dir",
 		"wgf_asset_set_cache_mode",
+		"wgf_asset_set_fetch_by_application",
 		"wgf_asset_set_fetch_timeout",
 		"wgf_asset_set_fetching",
 		"wgf_asset_set_host",
@@ -1637,7 +1639,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1628) 0];
+	static final counts:Array<Int> = [for (_ in 0...1630) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

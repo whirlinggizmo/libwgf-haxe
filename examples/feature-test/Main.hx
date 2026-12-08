@@ -325,6 +325,12 @@ class Main {
 		Asset.getCacheDir();
 		Asset.setFetching(false);
 		expect(!Asset.isFetching(), "fetching off");
+		// natively a downloader of the application's own is chosen; on the web the browser downloads
+		final byApplication = Asset.setFetchByApplication(true);
+		expect(!byApplication || Asset.isFetchByApplication(), "downloads by the application");
+		final request = Asset.fetchNext(); // nothing is requested with fetching off
+		Asset.setFetchByApplication(false);
+		expect(!Asset.isFetchByApplication(), "downloads by libwgf");
 		// the web's fetch doesn't have a timeout of its own: there the call doesn't store anything, and says so
 		final timed = Asset.setFetchTimeout(10);
 		expect(timed ? near(Asset.getFetchTimeout(), 10) : Asset.getFetchTimeout() >= 0, "the fetch timeout");
@@ -338,7 +344,6 @@ class Main {
 		group = Asset.groupCreate();
 		expect(Asset.groupAdd(group, Asset.ensure("sounds/click_004.ogg", null, 0)), "a group");
 		ping = Asset.pingHost("../assets", 1000);
-		final request = Asset.fetchNext(); // nothing is fetched natively by an application that didn't ask
 		Asset.fetchGetUrl(request);
 		Asset.fetchGetDest(request);
 		Asset.fetchIsPing(request);

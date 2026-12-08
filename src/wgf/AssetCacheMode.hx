@@ -24,7 +24,7 @@ package wgf;
                   stored isn't used or deleted. For development.
 
     Natively, downloads in the cache directory are used as they are, in every mode. Asking
-    the server requires headers the application's fetcher doesn't carry. (Manifests do work
+    the server requires headers a native download doesn't carry. (Manifests do work
     natively; see below.)
 
     FORCE_FETCH is a plain GET in every mode, and fails without an answer. A mode applies to
