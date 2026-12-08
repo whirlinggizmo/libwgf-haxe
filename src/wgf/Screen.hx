@@ -47,7 +47,7 @@ import wgf.impl.Raw;
     Each event carries the other screen (0 for none) as its second value. A binding's behaviors
     on a screen hear them.
 **/
-class Screen {
+@:dce class Screen {
 	/**
 	    Creates a screen: an actor at the top of its own tree, off the stack and switched off.
 	    Returns 0 when there isn't room for another actor.

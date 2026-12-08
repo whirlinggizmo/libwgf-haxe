@@ -15,7 +15,7 @@ import wgf.impl.Raw;
     of 0 or less draws a hairline one logical pixel wide. A polyline's corners are mitred.
     Where a sharp corner's miter would reach past four thicknesses, the corner is bevelled.
 **/
-class Draw {
+@:dce class Draw {
 	/**
 	    Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain
 	    anything.

@@ -9,7 +9,7 @@ import wgf.impl.Raw;
     A read reports what changed since the previous tick, or the previous frame. Positions are in
     logical pixels from the window's top-left, with y down, as gfx draws.
 **/
-class Mouse {
+@:dce class Mouse {
 	/**
 	    Returns where the pointer is: where it last moved over the window.
 	**/

@@ -9,7 +9,7 @@ import wgf.impl.Raw;
 
     Lifetime's calls, on a Actor: `var x:Lifetime = handle` provides them, and a Lifetime is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Lifetime(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Lifetime(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Lifetime. **/
 	@:from static inline function ofView<T:Actor>(view:T):Lifetime
 		return cast view;

@@ -27,7 +27,7 @@ import wgf.impl.Raw;
     an application can create everything at once and never wait. The status is for what an
     application wants to show, such as a loading screen.
 **/
-class Resource {
+@:dce class Resource {
 	/**
 	    Returns a resource's status: PENDING, READY, or FAILED, for a resource of any kind.
 	    Returns NONE for a handle that isn't a resource.

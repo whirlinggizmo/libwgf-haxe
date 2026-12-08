@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Time {
+@:dce class Time {
 	/**
 	    Returns the seconds since the runtime started.
 

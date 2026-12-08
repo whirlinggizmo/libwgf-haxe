@@ -25,7 +25,7 @@ import wgf.impl.Raw;
       Rumble isn't supported.
     - macOS: no pads yet.
 **/
-class Gamepad {
+@:dce class Gamepad {
 	/**
 	    Returns whether pad `pad` (0 to 3) is connected.
 	**/

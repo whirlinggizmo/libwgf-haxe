@@ -8,7 +8,7 @@ import wgf.impl.Raw;
     frame loop. An application runs through it. See
     https://github.com/whirlinggizmo/libwgf/blob/main/docs/ARCHITECTURE.md, "app".
 **/
-class App {
+@:dce class App {
 	/**
 	    Lets an autopilot fly this run, or returns whether that is enabled. Call it before
 	    wgf_app_run, as a build that is tested or checked does.

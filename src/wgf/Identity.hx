@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Identity {
+@:dce class Identity {
 	/**
 	    Sets or gets the application's identity: its company and product names.
 

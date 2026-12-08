@@ -18,7 +18,7 @@ import wgf.impl.Raw;
 
     Camera3d's calls, on a Actor: `var x:Camera3d = handle` provides them, and a Camera3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Camera3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Camera3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Camera3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Camera3d
 		return cast view;

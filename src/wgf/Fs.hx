@@ -55,7 +55,7 @@ import wgf.impl.Raw;
     - Destroying a task that is still pending allows it to finish and discards its result, so a
       write is never lost.
 **/
-class Fs {
+@:dce class Fs {
 	/**
 	    Sets or gets the root that paths resolve against.
 

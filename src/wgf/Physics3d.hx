@@ -18,7 +18,7 @@ import wgf.impl.Raw;
     vehicle component is refused (logged once), whether it is added or is a scene's line. A
     game whose scene has bodies sets the gravity before it loads the scene.
 **/
-class Physics3d {
+@:dce class Physics3d {
 	/**
 	    Enables characters (WGF_BODY3D_TYPE_CHARACTER in wgf_body3d.h, Jolt's CharacterVirtual), or
 	    gets whether they are enabled.

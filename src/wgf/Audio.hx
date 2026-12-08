@@ -8,7 +8,7 @@ import wgf.impl.Raw;
 
     These calls don't start audio. The first sound does (wgf_sound.h).
 **/
-class Audio {
+@:dce class Audio {
 	/**
 	    Sets or gets the volume of every voice, multiplied into each voice's own.
 

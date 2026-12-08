@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class World {
+@:dce class World {
 	/**
 	    Returns how many events wait, or pops the oldest off the queue.
 

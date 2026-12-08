@@ -38,7 +38,7 @@ import wgf.impl.Raw;
     Read actions inside a tick or a frame, as keys are. Pressed and released mean since the
     previous tick, or the previous frame.
 **/
-class Action {
+@:dce class Action {
 	/**
 	    Adds a binding to `action`, making the action with its first binding.
 

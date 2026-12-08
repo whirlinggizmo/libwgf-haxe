@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Input {
+@:dce class Input {
 	/**
 	    Returns the characters typed since the previous tick or frame, in order, as one UTF-8
 	    string.

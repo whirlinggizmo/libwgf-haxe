@@ -35,7 +35,7 @@ import wgf.impl.Raw;
 
     Recording and playing happen one at a time.
 **/
-class Replay {
+@:dce class Replay {
 	/**
 	    Starts recording, from the next frame.
 

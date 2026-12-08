@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Ease {
+@:dce class Ease {
 	/**
 	    Returns `t` eased by `easing`.
 

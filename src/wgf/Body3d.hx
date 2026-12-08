@@ -21,7 +21,7 @@ import wgf.impl.Raw;
 
     Body3d's calls, on a Actor: `var x:Body3d = handle` provides them, and a Body3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Body3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Body3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Body3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Body3d
 		return cast view;

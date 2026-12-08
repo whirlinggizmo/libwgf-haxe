@@ -29,6 +29,11 @@ using StringTools;
 	                        over a kind for each section whose calls accept that kind first; an enum abstract
 	                        per enum; the other calls as statics of their header's class
 
+	The typed API's classes and hxcpp's Raw are marked @:dce: a member an application doesn't call
+	isn't compiled (Haxe's default eliminates dead code in its standard library alone), so the
+	libwgf behind it isn't linked. hxcpp registers a class's every function for reflection, so
+	a function that was compiled would be retained by the linker with all it calls.
+
 	One member per exported call, or listed in Mapping.SKIPPED with why. A call it can't map stops it, named.
 **/
 class Gen {
@@ -299,7 +304,7 @@ class Gen {
 			modules.push({
 				name: haxe,
 				text: header + docBlock((o != '' ? o + '\n\n' : '') + 'A handle of kind $ctype ($where): 0 is none.', '')
-					+ 'abstract $haxe(Int) from Int to Int$to {\n'
+					+ '@:dce abstract $haxe(Int) from Int to Int$to {\n'
 					+ '\t/** Whether this isn\'t a handle (0); right on every target, where `== null` is not. **/\n'
 					+ '\tpublic inline function isNone():Bool\n\t\treturn this == 0;\n\n' + alive + items.join('\n') + '}\n'
 			});
@@ -312,7 +317,7 @@ class Gen {
 				text: header + docBlock((mine != '' ? mine + '\n\n' : '') + '$haxe\'s calls, on a $kind: `var x:$haxe = handle` '
 					+ 'provides them, and a $haxe is still a $kind; it starts as 0, none, as a $kind does. '
 					+ 'Another view of a $kind converts to it too.', '')
-					+ '@:forward abstract $haxe($kind) from $kind from Int to $kind {\n'
+					+ '@:dce @:forward abstract $haxe($kind) from $kind from Int to $kind {\n'
 					// Haxe doesn't chain two conversions, so a view to the kind to this one is made one
 					+ '\t/** Any other view of a $kind, as a $haxe. **/\n'
 					+ '\t@:from static inline function ofView<T:$kind>(view:T):$haxe\n'
@@ -324,7 +329,7 @@ class Gen {
 				continue;
 			modules.push({
 				name: haxe,
-				text: header + docBlock(own(haxe), '') + 'class $haxe {\n' + members[haxe].join('\n') + '}\n'
+				text: header + docBlock(own(haxe), '') + '@:dce class $haxe {\n' + members[haxe].join('\n') + '}\n'
 			});
 		}
 		final names = [for (m in modules) m.name => true];
@@ -385,7 +390,7 @@ class Gen {
 				+ '/** Each exported C call for hxcpp: the call written out, its arguments cast. **/\n'
 				+ '@:cppFileCode("$includes#include <string.h>\\n")\n'
 				+ '@:buildXml("<include name=\'$${wgf_binding}/project/Build.xml\' if=\'wgf_binding\'/>'
-				+ '<include name=\'$${haxelib:libwgf}/project/Build.xml\' unless=\'wgf_binding\'/>")\nclass Raw {\n'
+				+ '<include name=\'$${haxelib:libwgf}/project/Build.xml\' unless=\'wgf_binding\'/>")\n@:dce class Raw {\n'
 				+ [for (f in funcs) cppRaw(f)].join('') + '}\n'
 		});
 		files.push({

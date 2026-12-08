@@ -25,7 +25,7 @@ import wgf.impl.Raw;
 
     SpriteBatch's calls, on a Actor: `var x:SpriteBatch = handle` provides them, and a SpriteBatch is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract SpriteBatch(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract SpriteBatch(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a SpriteBatch. **/
 	@:from static inline function ofView<T:Actor>(view:T):SpriteBatch
 		return cast view;

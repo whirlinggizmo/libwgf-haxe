@@ -6,7 +6,7 @@ import wgf.impl.Raw;
 /**
     Joint2d's calls, on a Actor: `var x:Joint2d = handle` provides them, and a Joint2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Joint2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Joint2d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Joint2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Joint2d
 		return cast view;

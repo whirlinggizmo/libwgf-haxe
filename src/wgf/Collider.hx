@@ -48,7 +48,7 @@ import wgf.impl.Raw;
 
     Collider's calls, on a Actor: `var x:Collider = handle` provides them, and a Collider is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Collider(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Collider(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Collider. **/
 	@:from static inline function ofView<T:Actor>(view:T):Collider
 		return cast view;

@@ -17,7 +17,7 @@ import wgf.impl.Raw;
     - A name is 1 to 63 bytes of letters, digits, "_", ".", ":", and "-".
     - There are at most 256 probes.
 **/
-class Probe {
+@:dce class Probe {
 	/**
 	    Sets probe `name` to the number `value`, adding the probe the first time.
 

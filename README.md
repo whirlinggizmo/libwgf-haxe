@@ -118,9 +118,12 @@ class Main {
   application at `globalThis.wgfJs`.
 - **The desktop:** `haxe -lib libwgf --main Main --cpp bin/native -D HXCPP_M64`.
   The variant must be built by the toolchain hxcpp uses (libwgf's MSVC presets for MSVC, or
-  MinGW's with `-D mingw`). `-D wgf_headless` selects a headless variant. A release link
-  drops the code that isn't called (`--gc-sections`, `-dead_strip` on macOS; `project/Build.xml`),
-  as libwgf's own release links do: Asteroids' executable is about 10% smaller.
+  MinGW's with `-D mingw`). `-D wgf_headless` selects a headless variant. Only the
+  libwgf calls an application makes are linked: the binding's generated classes are marked
+  `@:dce`, so a call that isn't made isn't compiled, and the libwgf behind it isn't linked. A
+  release link also drops the code that isn't called (`--gc-sections`, `-dead_strip` on macOS;
+  `project/Build.xml`), as libwgf's own release links do. Asteroids' release executable is
+  3.8 MB.
 - **Defines:** the binding's are listed by `haxe --help-user-defines`, each with what it does
   (`wgf.macro.Defines`, registered by `extraParams.hxml`). `-D wgf_autopilot` makes a build an
   autopilot can fly: natively, the file `LIBWGF_AUTOPILOT` names is flown.
@@ -157,7 +160,7 @@ adb logcat -s libwgf stdout      # what is logged and printed
   application's own files directory.
 - **Downloads:** with fetching on (`Asset.setFetching(true)`), files are downloaded by
   libwgf's own client. The INTERNET permission is asked for when that client is linked in the
-  library. For now that is every APK, since the binding's hxcpp calls link all of libwgf.
+  library, which it is only for an application that calls `Asset.setFetching`.
   Plain http is allowed beside https by default; `-D wgf_android_http=refuse` refuses it.
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and

@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Color {
+@:dce class Color {
 	/**
 	    Returns the stock color `stock` names, or 0 (transparent) for a value that doesn't name one.
 	**/

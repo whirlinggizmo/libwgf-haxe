@@ -25,7 +25,7 @@ import wgf.impl.Raw;
       5     the time: how far along a ray or sweep, from 0 at its start to 1 at its end
             (0 for an overlap)
 **/
-class Collide2d {
+@:dce class Collide2d {
 	/**
 	    Overlap tests. Each returns true if its two shapes overlap, and fills `hit`.
 

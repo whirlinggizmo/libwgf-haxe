@@ -13,7 +13,7 @@ import wgf.impl.Raw;
 
     Camera2d's calls, on a Actor: `var x:Camera2d = handle` provides them, and a Camera2d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Camera2d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Camera2d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Camera2d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Camera2d
 		return cast view;

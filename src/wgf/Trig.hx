@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Trig {
+@:dce class Trig {
 	/**
 	    Returns the sine, cosine, or tangent of an angle in radians, with the same bits on every target.
 

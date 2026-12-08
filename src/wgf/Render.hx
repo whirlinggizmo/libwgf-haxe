@@ -8,7 +8,7 @@ import wgf.impl.Raw;
 
     A frame is recorded while the application's frame callback runs, and drawn when it returns.
 **/
-class Render {
+@:dce class Render {
 	/**
 	    Sets or gets the color each frame starts cleared to (default: black).
 	**/

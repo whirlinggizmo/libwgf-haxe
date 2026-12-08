@@ -21,7 +21,7 @@ import wgf.impl.Raw;
     - Once requested, readings are taken as each frame ends. An application that never requests it
       doesn't link any of the tilt's code.
 **/
-class Tilt {
+@:dce class Tilt {
 	/**
 	    Asks for the tilt.
 

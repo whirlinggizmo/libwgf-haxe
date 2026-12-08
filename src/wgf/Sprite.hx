@@ -29,7 +29,7 @@ import wgf.impl.Raw;
 
     Sprite's calls, on a Actor: `var x:Sprite = handle` provides them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Sprite(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Sprite(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Sprite. **/
 	@:from static inline function ofView<T:Actor>(view:T):Sprite
 		return cast view;

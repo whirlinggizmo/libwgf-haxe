@@ -12,7 +12,7 @@ import wgf.impl.Raw;
     passes one string. C code formats with the wgf_log_<level> macros, such as wgf_log_debug,
     from wgf_log.h.
 **/
-class Log {
+@:dce class Log {
 	/**
 	    Logging to stderr, or to the browser console on the web.
 

@@ -24,7 +24,7 @@ import wgf.impl.Raw;
       7        the time: how far along the ray, in lengths of its direction (0 for an overlap,
                and 0 for a ray starting inside)
 **/
-class Collide3d {
+@:dce class Collide3d {
 	/**
 	    Point tests. Each returns whether the point px, py, pz is inside the box or the sphere.
 	**/

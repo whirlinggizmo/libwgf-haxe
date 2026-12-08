@@ -15,7 +15,7 @@ import wgf.impl.Raw;
     Simulation that must replay draws from here. Effects that only look random, such as a
     particle's spin, may draw from here too.
 **/
-class Random {
+@:dce class Random {
 	/**
 	    Starts the sequence again from `seed`. A seed's sequence is the same everywhere.
 	**/

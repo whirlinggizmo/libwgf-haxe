@@ -3,7 +3,7 @@ package wgf;
 
 import wgf.impl.Raw;
 
-class Debug {
+@:dce class Debug {
 	/**
 	    Shows, hides, or reports the frame-rate overlay, for an application under development.
 

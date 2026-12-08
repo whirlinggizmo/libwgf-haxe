@@ -15,7 +15,7 @@ import wgf.impl.Raw;
 
     Motion's calls, on a Actor: `var x:Motion = handle` provides them, and a Motion is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Motion(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Motion(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Motion. **/
 	@:from static inline function ofView<T:Actor>(view:T):Motion
 		return cast view;

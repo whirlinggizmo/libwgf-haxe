@@ -32,7 +32,7 @@ import wgf.impl.Raw;
 
     Pointer's calls, on a Actor: `var x:Pointer = handle` provides them, and a Pointer is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Pointer(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Pointer(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Pointer. **/
 	@:from static inline function ofView<T:Actor>(view:T):Pointer
 		return cast view;

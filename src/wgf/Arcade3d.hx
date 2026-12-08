@@ -50,7 +50,7 @@ import wgf.impl.Raw;
 
     Arcade3d's calls, on a Actor: `var x:Arcade3d = handle` provides them, and a Arcade3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Arcade3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Arcade3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Arcade3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Arcade3d
 		return cast view;

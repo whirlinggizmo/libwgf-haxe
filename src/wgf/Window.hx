@@ -11,7 +11,7 @@ import wgf.impl.Raw;
     where the platform can. Sizes are in logical pixels: gfx draws at the display's density
     inside them (wgf_render_get_dpi_scale).
 **/
-class Window {
+@:dce class Window {
 	/**
 	    Sets or gets the window's title (default: "libwgf").
 

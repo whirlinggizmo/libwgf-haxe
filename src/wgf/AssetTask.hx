@@ -9,7 +9,7 @@ import wgf.impl.Raw;
 
     A handle of kind wgf_asset_task_t (libwgf/asset/include/wgf_asset.h): 0 is none.
 **/
-abstract AssetTask(Int) from Int to Int to wgf.Handle {
+@:dce abstract AssetTask(Int) from Int to Int to wgf.Handle {
 	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
 	public inline function isNone():Bool
 		return this == 0;

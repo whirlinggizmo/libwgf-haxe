@@ -44,7 +44,7 @@ import wgf.impl.Raw;
 
     Emitter3d's calls, on a Actor: `var x:Emitter3d = handle` provides them, and a Emitter3d is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Emitter3d(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Emitter3d(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Emitter3d. **/
 	@:from static inline function ofView<T:Actor>(view:T):Emitter3d
 		return cast view;

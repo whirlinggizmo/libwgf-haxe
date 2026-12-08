@@ -25,7 +25,7 @@ import wgf.impl.Raw;
     component is refused (logged once), whether it is added or is a scene's line. A game whose
     scene has bodies sets the gravity before it loads the scene.
 **/
-class Physics2d {
+@:dce class Physics2d {
 	/**
 	    Sets or gets how many of a stage's units are a meter (default: 1). A game in pixels sets
 	    its own, such as 32 or 64, so that a crate of 32 pixels is a crate of a meter to Box2D.

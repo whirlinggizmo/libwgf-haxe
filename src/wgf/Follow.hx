@@ -28,7 +28,7 @@ import wgf.impl.Raw;
 
     Follow's calls, on a Actor: `var x:Follow = handle` provides them, and a Follow is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:forward abstract Follow(Actor) from Actor from Int to Actor {
+@:dce @:forward abstract Follow(Actor) from Actor from Int to Actor {
 	/** Any other view of a Actor, as a Follow. **/
 	@:from static inline function ofView<T:Actor>(view:T):Follow
 		return cast view;

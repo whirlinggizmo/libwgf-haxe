@@ -64,7 +64,7 @@ import wgf.impl.Raw;
 
     Documents (wgf_document.h): the ui's calls for all of them.
 **/
-class Ui {
+@:dce class Ui {
 	/**
 	    Begins the frame's UI, with the screen's safe area at its logical size as the root. Returns false when
 	    a UI is already begun, or outside a frame.

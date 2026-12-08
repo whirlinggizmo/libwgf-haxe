@@ -100,7 +100,7 @@ import wgf.impl.Raw;
       A ping queries only whether the host answered, and doesn't have a destination (see
       wgf_asset_ping_host).
 **/
-class Asset {
+@:dce class Asset {
 	/**
 	    Sets the asset host that relative paths resolve against.
 

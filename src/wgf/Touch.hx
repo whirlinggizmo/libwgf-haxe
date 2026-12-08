@@ -22,7 +22,7 @@ import wgf.impl.Raw;
 
     Use them for zooming, panning, and turning a view by touch.
 **/
-class Touch {
+@:dce class Touch {
 	/**
 	    Returns the number of fingers down, plus those lifted since the previous tick or frame.
 	**/

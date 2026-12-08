@@ -54,7 +54,7 @@ import wgf.impl.Raw;
 
     A handle of kind wgf_actor_t (libwgf/gfx/include/wgf_actor.h): 0 is none.
 **/
-abstract Actor(Int) from Int to Int to wgf.Handle {
+@:dce abstract Actor(Int) from Int to Int to wgf.Handle {
 	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
 	public inline function isNone():Bool
 		return this == 0;

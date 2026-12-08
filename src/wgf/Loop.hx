@@ -9,7 +9,7 @@ import wgf.impl.Raw;
     Frames run as fast as the display shows them. Ticks run at a fixed rate, on the
     runtime's tick clock, which is fed the frames' time.
 **/
-class Loop {
+@:dce class Loop {
 	/**
 	    Returns the seconds since the previous frame, at most 0.1.
 

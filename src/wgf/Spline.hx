@@ -16,7 +16,7 @@ import wgf.impl.Raw;
       BEZIER_QUADRATIC  start, control, end; each next one starts at the last's end (3, 5, 7...)
       BEZIER_CUBIC      start, control, control, end, and so on in the same way (4, 7, 10...)
 **/
-class Spline {
+@:dce class Spline {
 	/**
 	    Returns how many segments `count` floats of points make for `kind`.
 

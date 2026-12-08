@@ -15,7 +15,7 @@ import wgf.impl.Raw;
     The immediate UI lays out there by itself. A game made for one orientation constrains the phone
     to it (wgf_presentation_set_orientation).
 **/
-class Presentation {
+@:dce class Presentation {
 	/**
 	    How a game's design resolution is fitted to the window or the screen.
 
