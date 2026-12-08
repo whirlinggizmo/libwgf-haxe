@@ -14,8 +14,8 @@ using StringTools;
 	Puts what an application runs with beside it, once Haxe has written it: `haxe build.web.hxml` produces
 	a folder that runs as it is.
 
-	    --macro wgf.macro.Stage.files()                assets/ copied beside the application
-	    --macro wgf.macro.Stage.files("data", "page")  other folders as its assets/ and its page's
+	    --macro wgf.macro.Build.assemble()                assets/ copied beside the application
+	    --macro wgf.macro.Build.assemble("data", "page")  other folders as its assets/ and its page's
 
 	It copies libwgf's THIRD_PARTY_NOTICES.md beside the application as
 	libwgf-THIRD_PARTY_NOTICES.md: it credits the code libwgf vendors, and an application ships it.
@@ -26,8 +26,8 @@ using StringTools;
 	A file is copied only when it is new or changed.
 
 	A release build for the web (no -debug) is trimmed: the host keeps only the calls the
-	application makes. Stage finds them in the application Haxe wrote (each call left after
-	dead code elimination) and runs libwgf's trim step,
+	application makes. They are found in the application Haxe wrote (each call left after
+	dead code elimination), and libwgf's trim step is run,
 	$WGF_HOME/tools/trim_host.py, which links the host again from libwgf's release archive
 	with link-time optimization. That requires the Emscripten libwgf is built with, and Python to
 	start it (emcc is Python too). Without them the build ships the full host and wgf.js, and
@@ -37,7 +37,7 @@ using StringTools;
 
 	A release build for the web is also one module (`wgf_bundle`, which wgf.macro.Defines sets):
 	libwgf's whole wgf.js and the application's JS, each call a plain call from one into the
-	other. Stage puts them together and minifies the module with Emscripten's terser, which
+	other. They are put together, and the module is minified with Emscripten's terser, which
 	drops every call the application doesn't make, so the application's file holds the only
 	JS binding it needs. Beside it, wgf.js is a stand-in: a page calls its attach(host) before
 	loading the application, as it would call wgf.js's, and the stand-in hands the host on to
@@ -45,9 +45,10 @@ using StringTools;
 	so. `-D wgf_no_bundle` ships the two files apart, as a debug build does.
 **/
 @:noCompletion
-class Stage {
+class Build {
 	#if macro
-	public static function files(assets = "assets", page = "web"):Void {
+	/** Assembles the application's folder once Haxe has written it; `assets` and `page` name its assets' folder and its page's. **/
+	public static function assemble(assets = "assets", page = "web"):Void {
 		Context.onAfterGenerate(() -> {
 			final out = Compiler.getOutput();
 			final js = Context.defined("js");
@@ -147,7 +148,7 @@ class Stage {
 
 	/** wgf.js beside a release application, whose module holds libwgf's wgf.js itself. **/
 	static final STAND_IN = "// libwgf's JS binding is inside the application's own module (a release build, made\n"
-		+ "// by libwgf-haxe's wgf.macro.Stage). A page calls attach(host) on this before it loads\n"
+		+ "// by libwgf-haxe's wgf.macro.Build). A page calls attach(host) on this before it loads\n"
 		+ "// the application, as it would on wgf.js, and this hands the host on to the module.\n"
 		+ "export function attach(host) { globalThis.wgfHost = host; }\n"
 		+ "export function isAttached() { return globalThis.wgfHost !== undefined; }\n";
@@ -158,7 +159,7 @@ class Stage {
 	**/
 	static function bundle(program:String, home:String):Void {
 		final binding = ~/^export /gm.replace(File.getContent(Path.join([home, "js", "wgf.js"])), "");
-		final glue = "\n// the host the page handed wgf.js's stand-in (wgf.macro.Stage)\nattach(globalThis.wgfHost);\n";
+		final glue = "\n// the host the page handed wgf.js's stand-in (wgf.macro.Build)\nattach(globalThis.wgfHost);\n";
 		File.saveContent(program, binding + glue + File.getContent(program));
 		final tools = emscripten();
 		if (tools == null) {

@@ -11,7 +11,7 @@ using StringTools;
 
 /**
 	Packs an Android build (`-D android -D HXCPP_ARM64`) as an APK, once hxcpp has linked it:
-	wgf.macro.Stage calls it. The APK is `<folder>.apk` beside the library, named for the
+	wgf.macro.Build calls it. The APK is `<folder>.apk` beside the library, named for the
 	application's folder.
 
 	The APK's activity is Android's own NativeActivity, which loads the library and calls

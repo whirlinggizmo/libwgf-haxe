@@ -110,9 +110,9 @@ class Main {
 
 ### Building by hand
 
-- **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full --macro wgf.macro.Stage.files()`.
+- **The web:** `haxe -lib libwgf --main Main --js bin/web/main.js -D js-es=6 -dce full --macro wgf.macro.Build.assemble()`.
   The host, `wgf.js`, `assets/`, and libwgf's notices are copied beside the application by
-  `wgf.macro.Stage`. An application's `web/` folder, when there is one, is its page and is
+  `wgf.macro.Build`. An application's `web/` folder, when there is one, is its page and is
   copied in too. Without one, `index.html` is written the first time. By the page, the host is
   made, the JS binding attached, and the application loaded; the binding is found by the
   application at `globalThis.wgfJs`.
@@ -241,7 +241,7 @@ Then `libwgf-api.json` and `src/wgf/` are committed together.
   top says, the generator is edited, not the files). `impl/Raw.js.hx` and `impl/Raw.cpp.hx` are
   the C calls for each target. `impl/BuiltVersion.hx` is the libwgf the binding was made from.
 - Written by hand: `src/wgf/Runtime.hx`, `Behavior.hx`, `Vec2.hx`, `Vec3.hx`, `Vec4.hx`,
-  `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Stage`,
+  `impl/Host.js.hx`, `impl/Host.cpp.hx`, and `macro/` (the defines, the pin's check, `Build`,
   the web page it writes, and `Android`, the APK's packing).
 - `project/Build.xml`: hxcpp's link of the staged archive.
 - `test/`: the binding's test, and `node.mjs`, by which an application built for JS is run

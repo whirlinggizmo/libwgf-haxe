@@ -20,8 +20,8 @@ import haxe.macro.Context;
 	- the variant is `debug` with `-debug`, else `release`, and `-headless` is added with
 	  `-D wgf_headless`.
 
-	It defines `wgf_home` and `wgf_lib` (that folder) for hxcpp's build file and the staging,
-	and `wgf_bundle` for a release build for the web (wgf.macro.Stage).
+	It defines `wgf_home` and `wgf_lib` (that folder) for hxcpp's build file and wgf.macro.Build,
+	and `wgf_bundle` for a release build for the web (wgf.macro.Build).
 **/
 @:noCompletion
 class Defines {
@@ -46,15 +46,15 @@ class Defines {
 		},
 		{
 			define: "wgf_full_host",
-			doc: "A release build for the web ships libwgf's full host and wgf.js, without trying to trim them to the application's calls (wgf.macro.Stage)."
+			doc: "A release build for the web ships libwgf's full host and wgf.js, without trying to trim them to the application's calls (wgf.macro.Build)."
 		},
 		{
 			define: "wgf_no_bundle",
-			doc: "A release build for the web ships the application's JS and libwgf's wgf.js as two files, unminified, rather than as one minified module (wgf.macro.Stage)."
+			doc: "A release build for the web ships the application's JS and libwgf's wgf.js as two files, unminified, rather than as one minified module (wgf.macro.Build)."
 		},
 		{
 			define: "wgf_bundle",
-			doc: "Set by the binding for a release build for the web (without -D wgf_no_bundle): each C call is a plain call into libwgf's wgf.js, which wgf.macro.Stage makes one module with the application's JS. Not set by hand."
+			doc: "Set by the binding for a release build for the web (without -D wgf_no_bundle): each C call is a plain call into libwgf's wgf.js, which wgf.macro.Build makes one module with the application's JS. Not set by hand."
 		},
 		{
 			define: "wgf_android_package",
@@ -157,7 +157,7 @@ class Defines {
 		Compiler.define("wgf_lib", lib);
 		if (platform == "android-arm64")
 			android(full);
-		// a release for the web: one module with libwgf's wgf.js, minified (wgf.macro.Stage)
+		// a release for the web: one module with libwgf's wgf.js, minified (wgf.macro.Build)
 		if (js && !Context.defined("debug") && !Context.defined("wgf_no_bundle"))
 			Compiler.define("wgf_bundle");
 	}

@@ -358,7 +358,7 @@ class Check {
 
 	/**
 		A game built for release on the web: one module with libwgf's wgf.js, and its host trimmed
-		to its calls by libwgf's trim step (wgf.macro.Stage), smaller than the full one. Skipped, saying why, where the step
+		to its calls by libwgf's trim step (wgf.macro.Build), smaller than the full one. Skipped, saying why, where the step
 		can't run (no Emscripten, or not libwgf's, or no Python).
 	**/
 	function stepTrim(label:String, dir:String, name:String):Bool {

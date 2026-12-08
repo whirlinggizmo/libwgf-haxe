@@ -23,7 +23,7 @@ class Host {
 	**/
 	public static function initial():haxe.DynamicAccess<Dynamic> {
 		#if wgf_bundle
-		// one module with libwgf's wgf.js (wgf.macro.Stage): it attached its host before this
+		// one module with libwgf's wgf.js (wgf.macro.Build): it attached its host before this
 		// ran, and the calls are plain, so there is nothing to go through
 		attached = true;
 		return {};

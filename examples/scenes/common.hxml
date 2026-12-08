@@ -2,4 +2,4 @@
 -lib libwgf
 -cp src
 --main Main
---macro wgf.macro.Stage.files()
+--macro wgf.macro.Build.assemble()

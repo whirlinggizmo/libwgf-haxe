@@ -30,7 +30,7 @@ Exceptions:
   Emscripten, and emcc is itself Python (one is brought by emsdk on Windows), so wherever
   trimming can run, Python is installed already. The step is staged by libwgf in Python, in
   `$WGF_HOME/tools/`, so one copy of its link and trim logic is kept. It is run by
-  `wgf.macro.Stage`; without Emscripten (its exit code 3), or without Python to start it, the
+  `wgf.macro.Build`; without Emscripten (its exit code 3), or without Python to start it, the
   full host is shipped, and a warning says so. It isn't required for anything else.
 - **`Drive` records only on Linux.** The keys are typed into the game's window with xdotool
   under X. Its other modes (`--race`, `--bench`, `--wall`) run anywhere. Whether that stands as
@@ -53,7 +53,7 @@ APK). Today the one action is `build`: `build.web.hxml`, `build.native.hxml`, an
 `build.android.hxml`.
 
 - **`common.hxml`** holds what every file shares: `-lib libwgf`, `-cp src`, `--main`, and the
-  staging macro (`wgf.macro.Stage.files()`). It is included by each file on a line of its own.
+  macro that assembles the application's folder (`wgf.macro.Build.assemble()`). It is included by each file on a line of its own.
 - **`<action>.common.hxml`** holds what one action's platforms share, when they share more
   than `common.hxml` does (`build.common.hxml`). It is included by that action's files in place
   of `common.hxml`, and it includes `common.hxml`. It is added only when there is something to
@@ -64,7 +64,7 @@ APK). Today the one action is `build`: `build.web.hxml`, `build.native.hxml`, an
   is selected by the target, `-debug`, and `-D wgf_headless`.
 
 ```
-common.hxml          -lib libwgf, -cp src, --main Main, --macro wgf.macro.Stage.files()
+common.hxml          -lib libwgf, -cp src, --main Main, --macro wgf.macro.Build.assemble()
 build.web.hxml       common.hxml, -D js-es=6, -dce full, --js bin/web/<name>.js
 build.native.hxml    common.hxml, -D HXCPP_M64, -D wgf_emitters ..., --cpp bin/native
 build.android.hxml   common.hxml, -D android, -D HXCPP_ARM64, -D wgf_emitters ..., --cpp bin/android

@@ -121,7 +121,7 @@ class Gen {
 					after.push('Host.signed($safe);'); // handles back unsigned: Haxe's Ints again
 			}
 		}
-		// a release build for the web is one module with libwgf's wgf.js (wgf.macro.Stage): each
+		// a release build for the web is one module with libwgf's wgf.js (wgf.macro.Build): each
 		// call there is plain, marked for the trim to find; elsewhere it goes through the binding
 		final key = '#if wgf_bundle js.Syntax.code("/*wgf:call*/${f.name}") #else Raw.binding["${f.name}"] #end';
 		final body = [];

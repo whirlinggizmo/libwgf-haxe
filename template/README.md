@@ -15,7 +15,7 @@ libwgf's release variant is used, or its debug one with `-debug`.
 
 `assets/` is put beside the application by each build, with `libwgf-THIRD_PARTY_NOTICES.md`,
 which credits the code libwgf contains: it is shipped with the game. For the web, libwgf's host
-and JS binding are put there too (`wgf.macro.Stage`); for Android, an APK is packed.
+and JS binding are put there too (`wgf.macro.Build`); for Android, an APK is packed.
 `common.hxml` holds what the builds share, and each `build.<platform>.hxml` includes it.
 
 The Android build requires the Android SDK (`ANDROID_HOME`) with the NDK libwgf is built with,
