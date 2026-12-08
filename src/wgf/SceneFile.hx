@@ -14,6 +14,12 @@ import wgf.impl.Raw;
     - A prefab is a tree stored in the file to create at run time, as often as you want, such as a
       rock or a bullet.
 
+    A scene file can also describe a whole scene (wgf_scene.h): its layers (a top actor with a
+    `layer2d` or `layer3d` line), their cameras and lights, and the scene's own settings (a top
+    actor with a `scene` line). wgf_scene_create_from_file makes that scene. Such a file isn't
+    instantiated, because a layer is never placed under a parent; its prefabs are spawned as any
+    file's are (wgf_scene_get_file).
+
     The file is text, a line per fact, so a scene file diffs and merges. wgf_world_dump writes the
     simulated actors in the same format.
 
@@ -50,6 +56,9 @@ import wgf.impl.Raw;
     - a value of the wrong shape
     - a path without a parent above it
     - a block inside another
+    - a layer, or the `scene` line's block, in a prefab or inside another actor; a second `scene`
+      block; an actor under the `scene` block; in a file that describes a scene, a top actor that
+      isn't a layer
     - a file at version 1 (https://github.com/whirlinggizmo/libwgf/blob/main/tools/update_scene.py
       updates one)
 
@@ -146,8 +155,9 @@ import wgf.impl.Raw;
 	    Makes the scene file's top actors' trees, in file order, under `parent` (0 for none).
 
 	    Each actor is created as the file specifies, and each behavior's CREATED is raised. Returns the
-	    number of top actors created. Returns 0 for a scene file that isn't READY, or a `parent` that isn't
-	    an actor (0 is allowed).
+	    number of top actors created. Returns 0 for a scene file that isn't READY, a `parent` that isn't
+	    an actor (0 is allowed), or a file that describes a whole scene (logged: wgf_scene_create_from_file
+	    makes it).
 	**/
 	public inline function instantiate(parent:Actor):Int
 		return Raw.wgf_scene_file_instantiate(this, parent);

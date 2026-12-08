@@ -1081,6 +1081,7 @@ class Reach {
 		"wgf_resource_set_load_budget",
 		"wgf_scene_add_layer",
 		"wgf_scene_create",
+		"wgf_scene_create_from_file",
 		"wgf_scene_file_create",
 		"wgf_scene_file_enable_arcade2d",
 		"wgf_scene_file_enable_arcade3d",
@@ -1096,6 +1097,7 @@ class Reach {
 		"wgf_scene_file_is_reload_enabled",
 		"wgf_scene_file_spawn_objects",
 		"wgf_scene_get_assets",
+		"wgf_scene_get_file",
 		"wgf_scene_get_layer",
 		"wgf_scene_get_layer_count",
 		"wgf_scene_is_opaque",
@@ -1639,7 +1641,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1630) 0];
+	static final counts:Array<Int> = [for (_ in 0...1632) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

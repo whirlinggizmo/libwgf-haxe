@@ -1,0 +1,20 @@
+wgf-scene 2
+# A whole scene: its own settings, then its layers in the order they draw, each with its actors.
+
+actor pause
+  scene opaque=false pausing=true
+end
+
+actor backdrop
+  layer2d camera=@view
+end
+actor backdrop/view
+  camera2d zoom=2
+end
+actor backdrop/box
+  shape2d rectangle=20,10 color=#66CCFF
+end
+
+actor hud
+  layer2d
+end

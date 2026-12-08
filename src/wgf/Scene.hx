@@ -12,8 +12,10 @@ import wgf.impl.Raw;
     roots: they belong to the scene without being its children. Every other actor of the scene
     hangs under its layers.
 
-    A scene is built in code, by these calls. A scene file (wgf_scene_file.h) is a file of actor
-    trees and prefabs, instantiated under a scene's layers.
+    A scene is built in code, by these calls, or made from a scene file that describes it
+    (wgf_scene_create_from_file): its layers, their cameras and lights, their actors, and its own
+    settings. A scene file without layers is content for a scene built in code, instantiated under
+    its layers (wgf_scene_file.h).
 
     Where a scene is on the stage's stack decides whether it runs and is drawn (wgf_stage.h):
     - A scene off the stack is switched off and paused, with its layers (wgf_actor_set_enabled:
@@ -39,6 +41,44 @@ import wgf.impl.Raw;
 	**/
 	public static inline function create():Scene
 		return ((Raw.wgf_scene_create() : Actor) : Scene);
+
+	/**
+	    Creates the scene that the scene file at `path` describes, and starts loading the file.
+
+	    The file describes a scene when it has a layer (a top actor with a `layer2d` or `layer3d` line)
+	    or a `scene` line (see "Scene files" of
+	    https://github.com/whirlinggizmo/libwgf/blob/main/docs/BUILDING.md).
+
+	    The scene is returned at once, off the stack, and can be pushed at once. It is built when its
+	    file is READY, which is now for a file already loaded, and otherwise on a later frame:
+	    - Its `scene` line's settings are applied to it, and that block's behaviors are added to it.
+	    - Its layers are created in file order, with everything under them, and added to it.
+	    - Each layer's `camera=` is found among that layer's actors.
+
+	    A change to the scene (wgf_stage.h) waits until it is built, as it waits for the scene's
+	    assets. SCENE_ENTER is raised after that.
+
+	    The scene owns what its file made:
+	    - Destroying the scene destroys its layers, with their actors, and releases the file.
+	    - The same path twice makes two scenes of one file.
+
+	    A file that fails to load, or doesn't describe a scene, leaves the scene without layers, with
+	    an error logged. With scene file reload enabled (wgf_scene_file_enable_reload), a saved file
+	    changes the scene in place: its settings, and its layers as its actors.
+
+	    Returns 0 for a `path` that is NULL or empty, or when there isn't room for another scene file
+	    or actor.
+	**/
+	public static inline function createFromFile(path:String):Scene
+		return ((Raw.wgf_scene_create_from_file(path) : Actor) : Scene);
+
+	/**
+	    Returns the scene file a scene was made from, to find its prefabs (wgf_scene_file_find_prefab)
+	    or read its status (wgf_resource_get_status). The scene holds the reference: don't release it.
+	    Returns 0 for a scene built in code, or an actor that isn't a scene.
+	**/
+	public inline function getFile():SceneFile
+		return Raw.wgf_scene_get_file(this);
 
 	/**
 	    Adds, removes, or lists a scene's layers, drawn in the order added (at most 8).

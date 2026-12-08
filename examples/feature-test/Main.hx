@@ -67,6 +67,8 @@ class Main {
 	static var voice:Voice;
 	static var scene:SceneFile;
 	static var instantiated = false;
+	static var whole:Scene;
+	static var wholeBuilt = false;
 	static var tasks:Array<FsTask> = [];
 	static var ensure:AssetTask;
 	static var group:AssetTask;
@@ -941,6 +943,9 @@ class Main {
 			"no assets; a layer removed");
 		Stage.draw();
 		Stage.setLoadingScene(cast 0);
+		whole = Scene.createFromFile("scenes/whole.scene");
+		expect(!whole.isNone() && !whole.getFile().isNone() && play.getFile().isNone() && Scene.createFromFile("").isNone(),
+			"a scene made from a file, with its file; one built in code without; an empty path refused");
 	}
 
 	static function ecs():Void {
@@ -1410,7 +1415,15 @@ class Main {
 			Behavior.tag("Spark");
 			expect(World.dump().indexOf("wgf-scene 2") == 0, "the world dumped");
 		}
-		if (frames >= 30 && instantiated && step > 3 && menuDone && !reported
+		if (!wholeBuilt && Resource.getStatus(whole.getFile()) == ResourceStatus.READY && whole.getLayerCount() > 0) {
+			wholeBuilt = true;
+			final backdrop:Layer2d = cast whole.getLayer(0);
+			expect(whole.getLayerCount() == 2 && !whole.isOpaque() && whole.isPausing() && (whole : Actor).getName() == "pause",
+				"the file's scene built: its two layers, its settings, its name");
+			expect(!backdrop.getCamera().isNone() && backdrop.getCamera() == backdrop.find("view") && !backdrop.find("box").isNone(),
+				"its first layer's camera and actors");
+		}
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1421,7 +1434,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, storage step $step)');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step)');
 			finish();
 		}
 	}
