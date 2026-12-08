@@ -67,10 +67,13 @@
 		</section>
 		<!-- Android: a shared library an APK's NativeActivity loads. sokol_app's activity entry
 		     kept; EGL, OpenGL ES 3, AAudio, and the APK's files (libwgf's own list). hxcpp's
-		     toolchain targets API 21, and AAudio is 26's, libwgf's own minimum: linked for 26. -->
+		     toolchain targets API 21, and AAudio is 26's, libwgf's own minimum: linked for 26.
+		     Its segments are aligned for 16 KB pages, which a device may have from Android 15 on
+		     (a Pixel 9 warns of a library aligned for 4 KB); it is loaded on 4 KB pages too. -->
 		<section if="android">
 			<flag value="--target=aarch64-linux-android26"/>
 			<flag value="-Wl,-u,ANativeActivity_onCreate"/>
+			<flag value="-Wl,-z,max-page-size=16384"/>
 			<lib name="-landroid"/>
 			<lib name="-lEGL"/>
 			<lib name="-lGLESv3"/>

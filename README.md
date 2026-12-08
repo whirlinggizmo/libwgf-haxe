@@ -158,6 +158,10 @@ adb logcat -s libwgf stdout      # what is logged and printed
   there isn't any Java. The application's `assets/` is packed in the APK, which is libwgf's
   root on Android, so `assets` is read as on the desktop. Saved files are kept in the
   application's own files directory.
+- **16 KB pages:** the library is linked, and stored in the APK, aligned for 16 KB pages,
+  which a device may have from Android 15 on. It is loaded on a device with 4 KB pages too.
+  A library linked before this is linked again once its `lib*-64.so` in `bin/android/` is
+  deleted.
 - **Downloads:** with fetching on (`Asset.setFetching(true)`), files are downloaded by
   libwgf's own client. The INTERNET permission is asked for when that client is linked in the
   library, which it is only for an application that calls `Asset.setFetching`.

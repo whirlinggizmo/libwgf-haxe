@@ -141,7 +141,8 @@ class Android {
 		new haxe.zip.Writer(out).write(entries);
 		out.close();
 		final aligned = Path.join([work, "aligned.apk"]);
-		run(zipalign, ["-f", "-p", "4", added, aligned]);
+		// the stored library on a 16 KB boundary, for a device with 16 KB pages
+		run(zipalign, ["-f", "-P", "16", "4", added, aligned]);
 		final apk = Path.join([dir, folder + ".apk"]);
 		if (key == null) {
 			final store = keystore();
