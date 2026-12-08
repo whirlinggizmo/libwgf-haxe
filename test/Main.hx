@@ -61,7 +61,7 @@ class Main {
 	static var gameAt = 0;
 	static var suspendDone = false;
 	static var frames = 0;
-	static var world:Stage2d;
+	static var world:Layer2d;
 	static var a:Actor;
 	static var b:Actor;
 	static var write:FsTask;
@@ -79,8 +79,8 @@ class Main {
 	static function init():Void {
 		expect(Version.get() == '${BuiltVersion.MAJOR}.${BuiltVersion.MINOR}.${BuiltVersion.PATCH}',
 			"the version");
-		world = Stage2d.create();
-		expect(!world.isNone() && world.getKind() == ActorKind.STAGE2D, "a handle, and an enum back");
+		world = Layer2d.create();
+		expect(!world.isNone() && world.getKind() == ActorKind.LAYER2D, "a handle, and an enum back");
 
 		// text both ways, UTF-8 included; null where C accepts NULL
 		a = Actor.create();
@@ -232,23 +232,23 @@ class Main {
 			suspendDone = true;
 		}
 		// the byte span's write, then its read: each waited on, as a page's storage takes a while
-		if (frames > 300 && stage < 3) {
+		if (frames > 300 && step < 3) {
 			expect(false, "the write and the read done in 300 frames");
-			stage = 3;
+			step = 3;
 		}
-		if (stage == 0 && write.getStatus() != FsTaskStatus.PENDING) {
+		if (step == 0 && write.getStatus() != FsTaskStatus.PENDING) {
 			expect(write.getStatus() == FsTaskStatus.DONE, "the write done");
 			write.destroy();
 			write = Fs.read("binding/test.bin");
-			stage = 1;
-		} else if (stage == 1 && write.getStatus() != FsTaskStatus.PENDING) {
+			step = 1;
+		} else if (step == 1 && write.getStatus() != FsTaskStatus.PENDING) {
 			expect(write.getStatus() == FsTaskStatus.DONE, "the read done");
 			final data = write.getData();
 			expect(data.length == 14 && data.get(5) == 0 && data.getString(6, 8) == "and more", "a byte span out");
 			write.destroy();
-			stage = 2;
+			step = 2;
 		}
-		if (destroyedAt > 0 && frames >= destroyedAt + 6 && stage >= 2 && suspendDone && !reported) {
+		if (destroyedAt > 0 && frames >= destroyedAt + 6 && step >= 2 && suspendDone && !reported) {
 			reported = true;
 			if (App.canQuit())
 				App.quit();
@@ -257,7 +257,7 @@ class Main {
 		}
 	}
 
-	static var stage = 0;
+	static var step = 0;
 	static var reported = false;
 	static var destroyedAt = 0;
 

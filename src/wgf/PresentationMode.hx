@@ -5,7 +5,7 @@ package wgf;
     How a game's design resolution is fitted to the window or the screen.
 
     A game is written for a design resolution. Its logical coordinates stay the design's at any
-    window size and in fullscreen. That applies to drawing, 2D stages, the UI, the pointer and
+    window size and in fullscreen. That applies to drawing, 2D layers, the UI, the pointer and
     touches (mapped back into those coordinates), and an autopilot's mouse. It works the same
     on the desktop, in a resized browser window, and in fullscreen.
 

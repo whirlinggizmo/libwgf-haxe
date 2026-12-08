@@ -20,8 +20,8 @@ class Main {
 	public static inline var WIDTH = 960;
 	public static inline var HEIGHT = 720;
 
-	public static var world:Stage2d;
-	public static var scene:Scene;
+	public static var world:Layer2d;
+	public static var scene:SceneFile;
 	// the scene's prefabs, found once it has loaded and kept: what is spawned, without a lookup
 	public static var rockPrefabs:Array<Prefab> = [];
 	public static var bulletPrefab:Prefab = 0;
@@ -50,8 +50,8 @@ class Main {
 	static function init() {
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(6, 8, 14, 255));
-		world = Stage2d.create();
-		scene = Scene.create("scenes/asteroids.scene");
+		world = Layer2d.create();
+		scene = SceneFile.create("scenes/asteroids.scene");
 		sounds = new Sounds();
 		Behavior.register("Ship", e -> new Ship(e));
 		Behavior.register("Rock", e -> new Rock(e));

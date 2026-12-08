@@ -8,8 +8,8 @@ import wgf.*;
 	crate. Change the level by editing the file: this code only does these things.
 
 	- It loads the scene, a resource, and waits for it to be READY.
-	- It instantiates the scene under a 2D stage.
-	- It finds the dropper by name on the stage, and the dropper's label by its path.
+	- It instantiates the scene under a 2D layer.
+	- It finds the dropper by name on the layer, and the dropper's label by its path.
 	- It spawns the crate prefab under the dropper, on a key press and every second.
 	- It registers `Patrol`, the behavior the file names on the dropper.
 
@@ -23,8 +23,8 @@ import wgf.*;
 class Main {
 	static inline var DROP_EVERY = 1.0; // seconds between the crates that drop on their own
 
-	static var stage:Stage2d;
-	static var scene:Scene;
+	static var layer:Layer2d;
+	static var scene:SceneFile;
 	static var loaded = false;
 	static var crate:Prefab = 0; // found once the scene is READY, and kept
 	static var dropper:Actor = 0;
@@ -33,7 +33,7 @@ class Main {
 	static var clock = 0.0;
 
 	static function main() {
-		Window.setTitle("libwgf scene (Haxe)");
+		Window.setTitle("libwgf scene file (Haxe)");
 		// The design size, fitted to any window or page. A desktop window opens at this size.
 		Presentation.set(PresentationMode.FIT, 800, 450);
 		Window.setFlags(WindowFlag.MSAA);
@@ -43,10 +43,10 @@ class Main {
 	static function init() {
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(150, 196, 230, 255));
-		stage = Stage2d.create();
+		layer = Layer2d.create();
 		Behavior.register("Patrol", actor -> new Patrol(actor));
-		Scene.enableArcade2d(); // the level's player is an arcade2d line, applied only once enabled
-		scene = Scene.create("level.scene"); // PENDING now: it loads while the frames go on
+		SceneFile.enableArcade2d(); // the level's player is an arcade2d line, applied only once enabled
+		scene = SceneFile.create("level.scene"); // PENDING now: it loads while the frames go on
 		publish();
 	}
 
@@ -60,7 +60,7 @@ class Main {
 			if (Keyboard.isPressed(KeyboardKey.SPACE) || clock >= DROP_EVERY)
 				drop();
 		}
-		stage.draw();
+		layer.draw();
 		hud();
 		publish();
 	}
@@ -68,8 +68,8 @@ class Main {
 	/** The scene is READY: its actors made, and what the application needs from it found once. **/
 	static function start() {
 		loaded = true;
-		scene.instantiate(stage);
-		dropper = stage.find("dropper"); // by name, anywhere on the stage
+		scene.instantiate(layer);
+		dropper = layer.find("dropper"); // by name, anywhere on the layer
 		label = dropper.find("label"); // by path, from the dropper
 		crate = scene.prefab("crate");
 	}
@@ -77,7 +77,7 @@ class Main {
 	static function drop() {
 		clock = 0;
 		final at = dropper.getPosition();
-		crate.spawnAt(stage, at.x, at.y + 24, 0, 0);
+		crate.spawnAt(layer, at.x, at.y + 24, 0, 0);
 		spawned++;
 		(label : Text).setString('dropped $spawned');
 	}

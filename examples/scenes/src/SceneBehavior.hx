@@ -1,18 +1,18 @@
 import wgf.*;
 
 /**
-	A screen's behavior: it makes the screen's 2D stage, and puts shapes and text on it.
+	A scene's behavior: it makes the scene's 2D layer, and puts shapes and text on it.
 
-	Every actor of a screen hangs under one of its stages, so the screen switches, pauses,
+	Every actor of a scene hangs under one of its layers, so the scene switches, pauses,
 	and draws them together.
 **/
-class ScreenBehavior extends Behavior {
-	final stage:Stage2d;
+class SceneBehavior extends Behavior {
+	final layer:Layer2d;
 
-	public function new(screen:Actor) {
-		super(screen);
-		stage = Stage2d.create();
-		Screen.addStage(screen, stage);
+	public function new(scene:Scene) {
+		super(scene);
+		layer = Layer2d.create();
+		scene.addLayer(layer);
 	}
 
 	function rect(x:Float, y:Float, width:Float, height:Float, color:Int):Shape2d {
@@ -31,7 +31,7 @@ class ScreenBehavior extends Behavior {
 	function place(shape:Shape2d, x:Float, y:Float, color:Int):Shape2d {
 		shape.setColor(color);
 		shape.setPosition(x, y, 0);
-		shape.setParent(stage);
+		shape.setParent(layer);
 		return shape;
 	}
 
@@ -43,7 +43,7 @@ class ScreenBehavior extends Behavior {
 		text.setColor(color);
 		text.setAlign(TextHalign.CENTER, TextValign.MIDDLE);
 		text.setPosition(x, y, 0);
-		text.setParent(stage);
+		text.setParent(layer);
 		return text;
 	}
 }

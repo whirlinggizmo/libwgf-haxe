@@ -2,7 +2,7 @@
 package wgf;
 
 /**
-    How a sprite on a 3D stage faces. On a 2D stage, a sprite lies in the stage, turned by its
+    How a sprite on a 3D layer faces. On a 2D layer, a sprite lies in the layer, turned by its
     actor.
 **/
 enum abstract SpriteFacing(Int) from Int to Int {

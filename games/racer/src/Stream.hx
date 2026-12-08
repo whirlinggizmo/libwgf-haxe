@@ -28,14 +28,14 @@ class Stream {
 	static final count = TrackData.SECTIONS;
 	static final status = [for (_ in 0...TrackData.SECTIONS) Status.WAITING];
 	static final files:Array<AssetTask> = [for (_ in 0...TrackData.SECTIONS) 0];
-	static final scenes:Array<Scene> = [for (_ in 0...TrackData.SECTIONS) 0];
+	static final scenes:Array<SceneFile> = [for (_ in 0...TrackData.SECTIONS) 0];
 	static final reached = [for (_ in 0...TrackData.SECTIONS) false];
 	static final held:Map<String, Handle> = []; // each section's kit pieces and textures, by path
-	static var stage:Stage3d = 0;
+	static var layer:Layer3d = 0;
 
 	/** Ask for the start's files: the loading screen's bar is their progress. **/
-	public static function begin(on:Stage3d) {
-		stage = on;
+	public static function begin(on:Layer3d) {
+		layer = on;
 		loading = Asset.groupCreate();
 		for (path in START_FILES)
 			Asset.groupAdd(loading, Asset.ensure(path, null, 0));
@@ -110,7 +110,7 @@ class Stream {
 					busy = true;
 					final s = Resource.getStatus(scenes[n]);
 					if (s == ResourceStatus.READY) {
-						scenes[n].instantiate(stage);
+						scenes[n].instantiate(layer);
 						status[n] = Status.PLACED;
 					} else if (s == ResourceStatus.FAILED) {
 						status[n] = Status.READY; // nothing to wait for: the collision is whole without it
@@ -150,7 +150,7 @@ class Stream {
 
 	static function load(n:Int) {
 		final sectionFiles = TrackData.sectionFiles[n];
-		scenes[n] = Scene.create(sectionFiles[0]);
+		scenes[n] = SceneFile.create(sectionFiles[0]);
 		// hold each kit piece's mesh and each texture it brings (shared by path with the
 		// models and sprites its scene makes), so that they are seen loaded
 		for (k in 1...sectionFiles.length) {

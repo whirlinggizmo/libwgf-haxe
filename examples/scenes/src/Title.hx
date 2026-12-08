@@ -1,10 +1,10 @@
 import wgf.*;
 
 /**
-	The title screen. Each time it comes to the top, its heading drops in on a bounce and
+	The title scene. Each time it comes to the top, its heading drops in on a bounce and
 	its ring springs open. A square turns on a looping tween the whole time.
 **/
-class Title extends ScreenBehavior {
+class Title extends SceneBehavior {
 	static inline var HEADING_Y = 120;
 
 	final heading:Text;
@@ -12,12 +12,12 @@ class Title extends ScreenBehavior {
 	var drop:Tween = 0;
 	var spring:Tween = 0;
 
-	public function new(screen:Actor) {
-		super(screen);
+	public function new(scene:Actor) {
+		super(scene);
 		final cx = Main.WIDTH / 2;
 		rect(0, 0, Main.WIDTH, Main.HEIGHT, Color.make(30, 45, 100, 255));
 		heading = label("SCREENS", cx, HEADING_Y, 64, Color.get(ColorStock.GOLD));
-		label("a screen stack, and tweens", cx, 180, 20, Color.get(ColorStock.SKYBLUE));
+		label("a scene stack, and tweens", cx, 180, 20, Color.get(ColorStock.SKYBLUE));
 
 		ring = circle(cx, 290, 56, Color.get(ColorStock.SKYBLUE));
 		ring.setOutline(6);
@@ -30,7 +30,7 @@ class Title extends ScreenBehavior {
 			Color.get(ColorStock.LIGHTGRAY));
 	}
 
-	override function onScreenEnter(from:Actor) {
+	override function onSceneEnter(from:Actor) {
 		if (drop.isAlive()) // the last time's, if it still runs
 			drop.destroy();
 		if (spring.isAlive())
@@ -44,6 +44,6 @@ class Title extends ScreenBehavior {
 	}
 
 	override function onFrame(dt:Float) {
-		Probe.setValue("screens.heading_y", heading.getPosition().y);
+		Probe.setValue("scenes.heading_y", heading.getPosition().y);
 	}
 }

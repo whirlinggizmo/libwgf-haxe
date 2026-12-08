@@ -14,10 +14,10 @@ import wgf.*;
 	libwgf measures its JS port by size. Here it is checked by its smoke autopilot.
 **/
 class Main {
-	static var world:Stage3d;
+	static var world:Layer3d;
 	static var camera:Camera3d;
 	static var hero:Model;
-	static var overlay:Stage2d;
+	static var overlay:Layer2d;
 	static var spark:Sprite;
 	static var gem:Sheet;
 	static var tile:Sprite;
@@ -52,11 +52,11 @@ class Main {
 		Asset.setHost("assets");
 		Render.setClearColor(Color.get(ColorStock.BLACK));
 
-		// 3D: a lit stage, the hero on it
+		// 3D: a lit layer, the hero on it
 		camera = Camera3d.create();
 		camera.setPosition(6, 4, 6);
 		camera.lookAt(0, 1.5, 0, 0, 1, 0);
-		world = Stage3d.create();
+		world = Layer3d.create();
 		world.setCamera(camera);
 		camera.setParent(world);
 		world.setAmbient(Color.get(ColorStock.WHITE), 0.3);
@@ -79,7 +79,7 @@ class Main {
 		Render.addEffect(effect);
 
 		// 2D: tiles and a sprite from a sheet under a 2D camera, then the text
-		overlay = Stage2d.create();
+		overlay = Layer2d.create();
 		final camera2d = Camera2d.create();
 		camera2d.setZoom(1);
 		camera2d.setParent(overlay);

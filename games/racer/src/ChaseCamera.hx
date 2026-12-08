@@ -19,11 +19,11 @@ class ChaseCamera {
 	var yaw = 0.0;
 	var yawVelocity = 0.0;
 
-	public function new(stage:Stage3d) {
+	public function new(layer:Layer3d) {
 		camera = Camera3d.create();
 		camera.setFov(65 * Math.PI / 180);
 		camera.setClip(0.1, 800);
-		stage.setCamera(camera);
+		layer.setCamera(camera);
 	}
 
 	/** Behind the car at once, no spring: the race's start. **/

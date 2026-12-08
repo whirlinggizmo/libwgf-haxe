@@ -38,7 +38,7 @@ class Mapping {
 
 	/** A call whose member has another name than its C name produces. **/
 	public static final MEMBER_NAMES:Map<String, String> = [
-		'wgf_scene_find_prefab' => 'prefab', // scene.prefab("bullet"), then bullet.spawnAt(...)
+		'wgf_scene_file_find_prefab' => 'prefab', // file.prefab("bullet"), then bullet.spawnAt(...)
 	];
 
 	public final api:Api;

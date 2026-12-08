@@ -20,7 +20,7 @@ package wgf.impl;
 }
 
 /** Each exported C call for hxcpp: the call written out, its arguments cast. **/
-@:cppFileCode("#include <wgf_collide2d.h>\n#include <wgf_collide3d.h>\n#include <wgf_ease.h>\n#include <wgf_mat4.h>\n#include <wgf_quat.h>\n#include <wgf_scalar.h>\n#include <wgf_spline.h>\n#include <wgf_trig.h>\n#include <wgf_vec2.h>\n#include <wgf_vec3.h>\n#include <wgf_vec4.h>\n#include <wgf.h>\n#include <wgf_fs.h>\n#include <wgf_handle.h>\n#include <wgf_identity.h>\n#include <wgf_log.h>\n#include <wgf_play_state.h>\n#include <wgf_probe.h>\n#include <wgf_random.h>\n#include <wgf_resource.h>\n#include <wgf_time.h>\n#include <wgf_action.h>\n#include <wgf_gamepad.h>\n#include <wgf_input.h>\n#include <wgf_keyboard.h>\n#include <wgf_mouse.h>\n#include <wgf_tilt.h>\n#include <wgf_touch.h>\n#include <wgf_window.h>\n#include <wgf_asset.h>\n#include <wgf_text_buffer.h>\n#include <wgf_actor.h>\n#include <wgf_camera2d.h>\n#include <wgf_camera3d.h>\n#include <wgf_color.h>\n#include <wgf_cubemap.h>\n#include <wgf_draw.h>\n#include <wgf_emitter2d.h>\n#include <wgf_emitter3d.h>\n#include <wgf_environment.h>\n#include <wgf_fly.h>\n#include <wgf_follow.h>\n#include <wgf_font.h>\n#include <wgf_image.h>\n#include <wgf_light.h>\n#include <wgf_material.h>\n#include <wgf_mesh.h>\n#include <wgf_model.h>\n#include <wgf_pointer.h>\n#include <wgf_presentation.h>\n#include <wgf_render.h>\n#include <wgf_shader.h>\n#include <wgf_shape2d.h>\n#include <wgf_shape3d.h>\n#include <wgf_sheet.h>\n#include <wgf_sprite.h>\n#include <wgf_sprite_batch.h>\n#include <wgf_stage2d.h>\n#include <wgf_stage3d.h>\n#include <wgf_text.h>\n#include <wgf_texture.h>\n#include <wgf_tilemap.h>\n#include <wgf_tilemap_layer.h>\n#include <wgf_audio.h>\n#include <wgf_bus.h>\n#include <wgf_sound.h>\n#include <wgf_voice.h>\n#include <wgf_arcade2d.h>\n#include <wgf_arcade3d.h>\n#include <wgf_behavior.h>\n#include <wgf_bounds.h>\n#include <wgf_collider.h>\n#include <wgf_component.h>\n#include <wgf_lifetime.h>\n#include <wgf_motion.h>\n#include <wgf_scene.h>\n#include <wgf_screen.h>\n#include <wgf_tween.h>\n#include <wgf_world.h>\n#include <wgf_body2d.h>\n#include <wgf_joint2d.h>\n#include <wgf_physics2d.h>\n#include <wgf_body3d.h>\n#include <wgf_physics3d.h>\n#include <wgf_vehicle.h>\n#include <wgf_document.h>\n#include <wgf_ui.h>\n#include <wgf_app.h>\n#include <wgf_debug.h>\n#include <wgf_loop.h>\n#include <wgf_replay.h>\n#include <string.h>\n")
+@:cppFileCode("#include <wgf_collide2d.h>\n#include <wgf_collide3d.h>\n#include <wgf_ease.h>\n#include <wgf_mat4.h>\n#include <wgf_quat.h>\n#include <wgf_scalar.h>\n#include <wgf_spline.h>\n#include <wgf_trig.h>\n#include <wgf_vec2.h>\n#include <wgf_vec3.h>\n#include <wgf_vec4.h>\n#include <wgf.h>\n#include <wgf_fs.h>\n#include <wgf_handle.h>\n#include <wgf_identity.h>\n#include <wgf_log.h>\n#include <wgf_play_state.h>\n#include <wgf_probe.h>\n#include <wgf_random.h>\n#include <wgf_resource.h>\n#include <wgf_time.h>\n#include <wgf_action.h>\n#include <wgf_gamepad.h>\n#include <wgf_input.h>\n#include <wgf_keyboard.h>\n#include <wgf_mouse.h>\n#include <wgf_tilt.h>\n#include <wgf_touch.h>\n#include <wgf_window.h>\n#include <wgf_asset.h>\n#include <wgf_text_buffer.h>\n#include <wgf_actor.h>\n#include <wgf_camera2d.h>\n#include <wgf_camera3d.h>\n#include <wgf_color.h>\n#include <wgf_cubemap.h>\n#include <wgf_draw.h>\n#include <wgf_emitter2d.h>\n#include <wgf_emitter3d.h>\n#include <wgf_environment.h>\n#include <wgf_fly.h>\n#include <wgf_follow.h>\n#include <wgf_font.h>\n#include <wgf_image.h>\n#include <wgf_layer2d.h>\n#include <wgf_layer3d.h>\n#include <wgf_light.h>\n#include <wgf_material.h>\n#include <wgf_mesh.h>\n#include <wgf_model.h>\n#include <wgf_pointer.h>\n#include <wgf_presentation.h>\n#include <wgf_render.h>\n#include <wgf_shader.h>\n#include <wgf_shape2d.h>\n#include <wgf_shape3d.h>\n#include <wgf_sheet.h>\n#include <wgf_sprite.h>\n#include <wgf_sprite_batch.h>\n#include <wgf_text.h>\n#include <wgf_texture.h>\n#include <wgf_tilemap.h>\n#include <wgf_tilemap_layer.h>\n#include <wgf_audio.h>\n#include <wgf_bus.h>\n#include <wgf_sound.h>\n#include <wgf_voice.h>\n#include <wgf_arcade2d.h>\n#include <wgf_arcade3d.h>\n#include <wgf_behavior.h>\n#include <wgf_bounds.h>\n#include <wgf_collider.h>\n#include <wgf_component.h>\n#include <wgf_lifetime.h>\n#include <wgf_motion.h>\n#include <wgf_scene.h>\n#include <wgf_scene_file.h>\n#include <wgf_stage.h>\n#include <wgf_tween.h>\n#include <wgf_world.h>\n#include <wgf_body2d.h>\n#include <wgf_joint2d.h>\n#include <wgf_physics2d.h>\n#include <wgf_body3d.h>\n#include <wgf_physics3d.h>\n#include <wgf_vehicle.h>\n#include <wgf_document.h>\n#include <wgf_ui.h>\n#include <wgf_app.h>\n#include <wgf_debug.h>\n#include <wgf_loop.h>\n#include <wgf_replay.h>\n#include <string.h>\n")
 @:buildXml("<include name='${wgf_binding}/project/Build.xml' if='wgf_binding'/><include name='${haxelib:libwgf}/project/Build.xml' unless='wgf_binding'/>")
 @:dce class Raw {
 	public static function wgf_collide2d_rect_rect(ax:Float, ay:Float, aw:Float, ah:Float, bx:Float, by:Float, bw:Float, bh:Float, hit:Array<Float>):Bool {
@@ -372,7 +372,7 @@ package wgf.impl;
 	}
 	public static function wgf_spline_get_segment_count(kind:Int, points:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1151);
+		Reach.hit(1163);
 		#end
 		final pointsFloats = Host.floats(points, true);
 		final arg2 = points == null ? 0 : points.length;
@@ -381,7 +381,7 @@ package wgf.impl;
 	}
 	public static function wgf_spline_get_point(kind:Int, points:Array<Float>, t:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1150);
+		Reach.hit(1162);
 		#end
 		final pointsFloats = Host.floats(points, true);
 		final arg2 = points == null ? 0 : points.length;
@@ -572,156 +572,156 @@ package wgf.impl;
 	}
 	public static function wgf_log_set_level(level:Int):Void {
 		#if wgf_reach
-		Reach.hit(796);
+		Reach.hit(827);
 		#end
 		untyped __cpp__("::wgf_log_set_level((wgf_log_level_t){0})", level);
 	}
 	public static function wgf_log_get_level():Int {
 		#if wgf_reach
-		Reach.hit(792);
+		Reach.hit(823);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_log_get_level()");
 		return value;
 	}
 	public static function wgf_log_set_history(count:Int):Bool {
 		#if wgf_reach
-		Reach.hit(795);
+		Reach.hit(826);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_log_set_history((int){0})", count);
 		return value;
 	}
 	public static function wgf_log_get_history():Int {
 		#if wgf_reach
-		Reach.hit(788);
+		Reach.hit(819);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_log_get_history()");
 		return value;
 	}
 	public static function wgf_log_get_history_count():Int {
 		#if wgf_reach
-		Reach.hit(789);
+		Reach.hit(820);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_log_get_history_count()");
 		return value;
 	}
 	public static function wgf_log_get_history_line(index:Int):String {
 		#if wgf_reach
-		Reach.hit(791);
+		Reach.hit(822);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_log_get_history_line((int){0}))", index);
 		return value;
 	}
 	public static function wgf_log_get_history_level(index:Int):Int {
 		#if wgf_reach
-		Reach.hit(790);
+		Reach.hit(821);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_log_get_history_level((int){0})", index);
 		return value;
 	}
 	public static function wgf_log_clear_history():Void {
 		#if wgf_reach
-		Reach.hit(787);
+		Reach.hit(818);
 		#end
 		untyped __cpp__("::wgf_log_clear_history()");
 	}
 	public static function wgf_log_message(level:Int, text:String):Void {
 		#if wgf_reach
-		Reach.hit(793);
+		Reach.hit(824);
 		#end
 		untyped __cpp__("::wgf_log_message((wgf_log_level_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", level, text);
 	}
 	public static function wgf_log_message_source(level:Int, file:String, line:Int, text:String):Void {
 		#if wgf_reach
-		Reach.hit(794);
+		Reach.hit(825);
 		#end
 		untyped __cpp__("::wgf_log_message_source((wgf_log_level_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (int){2}, ({3}.raw_ptr() ? {3}.utf8_str() : (const char *)0))", level, file, line, text);
 	}
 	public static function wgf_probe_set_value(name:String, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(985);
+		Reach.hit(1016);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_probe_set_value(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0), (double){1})", name, value);
 		return value;
 	}
 	public static function wgf_probe_get_value(name:String):Float {
 		#if wgf_reach
-		Reach.hit(982);
+		Reach.hit(1013);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_probe_get_value(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", name);
 		return value;
 	}
 	public static function wgf_probe_has_value(name:String):Bool {
 		#if wgf_reach
-		Reach.hit(983);
+		Reach.hit(1014);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_probe_has_value(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", name);
 		return value;
 	}
 	public static function wgf_probe_set_text(name:String, text:String):Bool {
 		#if wgf_reach
-		Reach.hit(984);
+		Reach.hit(1015);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_probe_set_text(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0), ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", name, text);
 		return value;
 	}
 	public static function wgf_probe_get_text(name:String):String {
 		#if wgf_reach
-		Reach.hit(981);
+		Reach.hit(1012);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_probe_get_text(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0)))", name);
 		return value;
 	}
 	public static function wgf_probe_get_count():Int {
 		#if wgf_reach
-		Reach.hit(979);
+		Reach.hit(1010);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_probe_get_count()");
 		return value;
 	}
 	public static function wgf_probe_get_name(index:Int):String {
 		#if wgf_reach
-		Reach.hit(980);
+		Reach.hit(1011);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_probe_get_name((int){0}))", index);
 		return value;
 	}
 	public static function wgf_random_set_seed(seed:Int):Void {
 		#if wgf_reach
-		Reach.hit(998);
+		Reach.hit(1029);
 		#end
 		untyped __cpp__("::wgf_random_set_seed((int){0})", seed);
 	}
 	public static function wgf_random_get_seed():Int {
 		#if wgf_reach
-		Reach.hit(992);
+		Reach.hit(1023);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_random_get_seed()");
 		return value;
 	}
 	public static function wgf_random_get_float():Float {
 		#if wgf_reach
-		Reach.hit(988);
+		Reach.hit(1019);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_random_get_float()");
 		return value;
 	}
 	public static function wgf_random_get_range(min:Float, max:Float):Float {
 		#if wgf_reach
-		Reach.hit(991);
+		Reach.hit(1022);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_random_get_range((float){0}, (float){1})", min, max);
 		return value;
 	}
 	public static function wgf_random_get_int(min:Int, max:Int):Int {
 		#if wgf_reach
-		Reach.hit(990);
+		Reach.hit(1021);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_random_get_int((int){0}, (int){1})", min, max);
 		return value;
 	}
 	public static function wgf_random_shuffle(values:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(999);
+		Reach.hit(1030);
 		#end
 		final arg1 = values == null ? 0 : values.length;
 		final value:Int = untyped __cpp__("(int)::wgf_random_shuffle(({0}.mPtr ? (int *){0}->getBase() : (int *)0), (int){1})", values, arg1);
@@ -729,55 +729,55 @@ package wgf.impl;
 	}
 	public static function wgf_random_create(seed:Int):Int {
 		#if wgf_reach
-		Reach.hit(986);
+		Reach.hit(1017);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_random_create((int){0})", seed);
 		return value;
 	}
 	public static function wgf_random_destroy(generator:Int):Void {
 		#if wgf_reach
-		Reach.hit(987);
+		Reach.hit(1018);
 		#end
 		untyped __cpp__("::wgf_random_destroy((wgf_generator_t){0})", generator);
 	}
 	public static function wgf_random_set_generator_seed(generator:Int, seed:Int):Bool {
 		#if wgf_reach
-		Reach.hit(997);
+		Reach.hit(1028);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_random_set_generator_seed((wgf_generator_t){0}, (int){1})", generator, seed);
 		return value;
 	}
 	public static function wgf_random_get_generator_seed(generator:Int):Int {
 		#if wgf_reach
-		Reach.hit(989);
+		Reach.hit(1020);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_random_get_generator_seed((wgf_generator_t){0})", generator);
 		return value;
 	}
 	public static function wgf_random_next_float(generator:Int):Float {
 		#if wgf_reach
-		Reach.hit(993);
+		Reach.hit(1024);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_random_next_float((wgf_generator_t){0})", generator);
 		return value;
 	}
 	public static function wgf_random_next_range(generator:Int, min:Float, max:Float):Float {
 		#if wgf_reach
-		Reach.hit(995);
+		Reach.hit(1026);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_random_next_range((wgf_generator_t){0}, (float){1}, (float){2})", generator, min, max);
 		return value;
 	}
 	public static function wgf_random_next_int(generator:Int, min:Int, max:Int):Int {
 		#if wgf_reach
-		Reach.hit(994);
+		Reach.hit(1025);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_random_next_int((wgf_generator_t){0}, (int){1}, (int){2})", generator, min, max);
 		return value;
 	}
 	public static function wgf_random_next_shuffle(generator:Int, values:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(996);
+		Reach.hit(1027);
 		#end
 		final arg2 = values == null ? 0 : values.length;
 		final value:Int = untyped __cpp__("(int)::wgf_random_next_shuffle((wgf_generator_t){0}, ({1}.mPtr ? (int *){1}->getBase() : (int *)0), (int){2})", generator, values, arg2);
@@ -785,35 +785,35 @@ package wgf.impl;
 	}
 	public static function wgf_resource_get_status(resource:Int):Int {
 		#if wgf_reach
-		Reach.hit(1038);
+		Reach.hit(1069);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_resource_get_status((wgf_handle_t){0})", resource);
 		return value;
 	}
 	public static function wgf_resource_get_path(resource:Int):String {
 		#if wgf_reach
-		Reach.hit(1037);
+		Reach.hit(1068);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_resource_get_path((wgf_handle_t){0}))", resource);
 		return value;
 	}
 	public static function wgf_resource_release(resource:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1039);
+		Reach.hit(1070);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_resource_release((wgf_handle_t){0})", resource);
 		return value;
 	}
 	public static function wgf_resource_set_load_budget(milliseconds:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1040);
+		Reach.hit(1071);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_resource_set_load_budget((float){0})", milliseconds);
 		return value;
 	}
 	public static function wgf_resource_get_load_budget():Float {
 		#if wgf_reach
-		Reach.hit(1036);
+		Reach.hit(1067);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_resource_get_load_budget()");
 		return value;
@@ -1204,7 +1204,7 @@ package wgf.impl;
 	}
 	public static function wgf_mouse_get_position(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(925);
+		Reach.hit(956);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_mouse_get_position()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -1214,14 +1214,14 @@ package wgf.impl;
 	}
 	public static function wgf_mouse_is_over_window():Bool {
 		#if wgf_reach
-		Reach.hit(930);
+		Reach.hit(961);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_over_window()");
 		return value;
 	}
 	public static function wgf_mouse_get_delta(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(924);
+		Reach.hit(955);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_mouse_get_delta()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -1231,7 +1231,7 @@ package wgf.impl;
 	}
 	public static function wgf_mouse_get_wheel(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(926);
+		Reach.hit(957);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_mouse_get_wheel()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -1241,68 +1241,68 @@ package wgf.impl;
 	}
 	public static function wgf_mouse_get_button_state(button:Int):Int {
 		#if wgf_reach
-		Reach.hit(922);
+		Reach.hit(953);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mouse_get_button_state((wgf_mouse_button_t){0})", button);
 		return value;
 	}
 	public static function wgf_mouse_is_down(button:Int):Bool {
 		#if wgf_reach
-		Reach.hit(928);
+		Reach.hit(959);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_down((wgf_mouse_button_t){0})", button);
 		return value;
 	}
 	public static function wgf_mouse_is_pressed(button:Int):Bool {
 		#if wgf_reach
-		Reach.hit(931);
+		Reach.hit(962);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_pressed((wgf_mouse_button_t){0})", button);
 		return value;
 	}
 	public static function wgf_mouse_is_released(button:Int):Bool {
 		#if wgf_reach
-		Reach.hit(932);
+		Reach.hit(963);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_released((wgf_mouse_button_t){0})", button);
 		return value;
 	}
 	public static function wgf_mouse_set_locked(locked:Bool):Void {
 		#if wgf_reach
-		Reach.hit(935);
+		Reach.hit(966);
 		#end
 		untyped __cpp__("::wgf_mouse_set_locked((bool){0})", locked);
 	}
 	public static function wgf_mouse_is_locked():Bool {
 		#if wgf_reach
-		Reach.hit(929);
+		Reach.hit(960);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_locked()");
 		return value;
 	}
 	public static function wgf_mouse_set_cursor_visible(visible:Bool):Void {
 		#if wgf_reach
-		Reach.hit(934);
+		Reach.hit(965);
 		#end
 		untyped __cpp__("::wgf_mouse_set_cursor_visible((bool){0})", visible);
 	}
 	public static function wgf_mouse_is_cursor_visible():Bool {
 		#if wgf_reach
-		Reach.hit(927);
+		Reach.hit(958);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_is_cursor_visible()");
 		return value;
 	}
 	public static function wgf_mouse_set_cursor(cursor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(933);
+		Reach.hit(964);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_mouse_set_cursor((wgf_mouse_cursor_t){0})", cursor);
 		return value;
 	}
 	public static function wgf_mouse_get_cursor():Int {
 		#if wgf_reach
-		Reach.hit(923);
+		Reach.hit(954);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mouse_get_cursor()");
 		return value;
@@ -2944,119 +2944,119 @@ package wgf.impl;
 	}
 	public static function wgf_shader_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1087);
+		Reach.hit(1099);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shader_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_material_create(shading:Int):Int {
 		#if wgf_reach
-		Reach.hit(817);
+		Reach.hit(848);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_create((wgf_material_shading_t){0})", shading);
 		return value;
 	}
 	public static function wgf_material_create_custom(shader:Int):Int {
 		#if wgf_reach
-		Reach.hit(818);
+		Reach.hit(849);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_create_custom((wgf_shader_t){0})", shader);
 		return value;
 	}
 	public static function wgf_material_get_shader(material:Int):Int {
 		#if wgf_reach
-		Reach.hit(824);
+		Reach.hit(855);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_shader((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_material_set_shading(material:Int, shading:Int):Bool {
 		#if wgf_reach
-		Reach.hit(840);
+		Reach.hit(871);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_shading((wgf_material_t){0}, (wgf_material_shading_t){1})", material, shading);
 		return value;
 	}
 	public static function wgf_material_get_shading(material:Int):Int {
 		#if wgf_reach
-		Reach.hit(825);
+		Reach.hit(856);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_shading((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_material_set_alpha_mode(material:Int, mode:Int, cutoff:Float):Bool {
 		#if wgf_reach
-		Reach.hit(834);
+		Reach.hit(865);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_alpha_mode((wgf_material_t){0}, (wgf_alpha_mode_t){1}, (float){2})", material, mode, cutoff);
 		return value;
 	}
 	public static function wgf_material_get_alpha_mode(material:Int):Int {
 		#if wgf_reach
-		Reach.hit(820);
+		Reach.hit(851);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_alpha_mode((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_material_get_alpha_cutoff(material:Int):Float {
 		#if wgf_reach
-		Reach.hit(819);
+		Reach.hit(850);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_material_get_alpha_cutoff((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_material_set_double_sided(material:Int, double_sided:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(837);
+		Reach.hit(868);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_double_sided((wgf_material_t){0}, (bool){1})", material, double_sided);
 		return value;
 	}
 	public static function wgf_material_is_double_sided(material:Int):Bool {
 		#if wgf_reach
-		Reach.hit(833);
+		Reach.hit(864);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_is_double_sided((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_material_set_int(material:Int, name:String, value:Int):Bool {
 		#if wgf_reach
-		Reach.hit(839);
+		Reach.hit(870);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_int((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (int){2})", material, name, value);
 		return value;
 	}
 	public static function wgf_material_get_int(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(823);
+		Reach.hit(854);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_int((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_set_float(material:Int, name:String, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(838);
+		Reach.hit(869);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_float((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (float){2})", material, name, value);
 		return value;
 	}
 	public static function wgf_material_get_float(material:Int, name:String):Float {
 		#if wgf_reach
-		Reach.hit(822);
+		Reach.hit(853);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_material_get_float((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_set_vec2(material:Int, name:String, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(843);
+		Reach.hit(874);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_vec2((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (float){2}, (float){3})", material, name, x, y);
 		return value;
 	}
 	public static function wgf_material_get_vec2(material:Int, name:String, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(830);
+		Reach.hit(861);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_material_get_vec2((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		final out = into != null ? into : new wgf.Vec2();
@@ -3066,14 +3066,14 @@ package wgf.impl;
 	}
 	public static function wgf_material_set_vec3(material:Int, name:String, x:Float, y:Float, z:Float):Bool {
 		#if wgf_reach
-		Reach.hit(844);
+		Reach.hit(875);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_vec3((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (float){2}, (float){3}, (float){4})", material, name, x, y, z);
 		return value;
 	}
 	public static function wgf_material_get_vec3(material:Int, name:String, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(831);
+		Reach.hit(862);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_material_get_vec3((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		final out = into != null ? into : new wgf.Vec3();
@@ -3084,14 +3084,14 @@ package wgf.impl;
 	}
 	public static function wgf_material_set_vec4(material:Int, name:String, x:Float, y:Float, z:Float, w:Float):Bool {
 		#if wgf_reach
-		Reach.hit(845);
+		Reach.hit(876);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_vec4((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (float){2}, (float){3}, (float){4}, (float){5})", material, name, x, y, z, w);
 		return value;
 	}
 	public static function wgf_material_get_vec4(material:Int, name:String, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(832);
+		Reach.hit(863);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_material_get_vec4((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		final out = into != null ? into : new wgf.Vec4();
@@ -3103,104 +3103,104 @@ package wgf.impl;
 	}
 	public static function wgf_material_set_color(material:Int, name:String, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(835);
+		Reach.hit(866);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_color((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (wgf_color_t){2})", material, name, color);
 		return value;
 	}
 	public static function wgf_material_set_texture(material:Int, name:String, texture:Int):Bool {
 		#if wgf_reach
-		Reach.hit(841);
+		Reach.hit(872);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_texture((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (wgf_texture_t){2})", material, name, texture);
 		return value;
 	}
 	public static function wgf_material_get_texture(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(826);
+		Reach.hit(857);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_texture((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_set_cubemap(material:Int, name:String, cubemap:Int):Bool {
 		#if wgf_reach
-		Reach.hit(836);
+		Reach.hit(867);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_cubemap((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (wgf_cubemap_t){2})", material, name, cubemap);
 		return value;
 	}
 	public static function wgf_material_get_cubemap(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(821);
+		Reach.hit(852);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_cubemap((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_set_texture_sampling(material:Int, name:String, wrap_u:Int, wrap_v:Int, filter:Int):Bool {
 		#if wgf_reach
-		Reach.hit(842);
+		Reach.hit(873);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_material_set_texture_sampling((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (wgf_texture_wrap_t){2}, (wgf_texture_wrap_t){3}, (wgf_texture_filter_t){4})", material, name, wrap_u, wrap_v, filter);
 		return value;
 	}
 	public static function wgf_material_get_texture_wrap_u(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(828);
+		Reach.hit(859);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_texture_wrap_u((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_get_texture_wrap_v(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(829);
+		Reach.hit(860);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_texture_wrap_v((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_material_get_texture_filter(material:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(827);
+		Reach.hit(858);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_material_get_texture_filter((wgf_material_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", material, name);
 		return value;
 	}
 	public static function wgf_sheet_create_grid(texture:Int, frame_width:Int, frame_height:Int, count:Int, margin:Int, spacing:Int):Int {
 		#if wgf_reach
-		Reach.hit(1126);
+		Reach.hit(1138);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_create_grid((wgf_texture_t){0}, (int){1}, (int){2}, (int){3}, (int){4}, (int){5})", texture, frame_width, frame_height, count, margin, spacing);
 		return value;
 	}
 	public static function wgf_sheet_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1125);
+		Reach.hit(1137);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_sheet_destroy(sheet:Int):Void {
 		#if wgf_reach
-		Reach.hit(1127);
+		Reach.hit(1139);
 		#end
 		untyped __cpp__("::wgf_sheet_destroy((wgf_sheet_t){0})", sheet);
 	}
 	public static function wgf_sheet_get_texture(sheet:Int):Int {
 		#if wgf_reach
-		Reach.hit(1136);
+		Reach.hit(1148);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_get_texture((wgf_sheet_t){0})", sheet);
 		return value;
 	}
 	public static function wgf_sheet_get_frame_count(sheet:Int):Int {
 		#if wgf_reach
-		Reach.hit(1134);
+		Reach.hit(1146);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_get_frame_count((wgf_sheet_t){0})", sheet);
 		return value;
 	}
 	public static function wgf_sheet_get_frame(sheet:Int, index:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1133);
+		Reach.hit(1145);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_sheet_get_frame((wgf_sheet_t){0}, (int){1})", sheet, index);
 		final out = into != null ? into : new wgf.Vec4();
@@ -3212,21 +3212,21 @@ package wgf.impl;
 	}
 	public static function wgf_sheet_get_frame_name(sheet:Int, index:Int):String {
 		#if wgf_reach
-		Reach.hit(1135);
+		Reach.hit(1147);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_sheet_get_frame_name((wgf_sheet_t){0}, (int){1}))", sheet, index);
 		return value;
 	}
 	public static function wgf_sheet_find_frame(sheet:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1129);
+		Reach.hit(1141);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_find_frame((wgf_sheet_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", sheet, name);
 		return value;
 	}
 	public static function wgf_sheet_add_clip(sheet:Int, name:String, frames:Array<Int>, seconds:Float, direction:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1124);
+		Reach.hit(1136);
 		#end
 		final arg3 = frames == null ? 0 : frames.length;
 		final value:Bool = untyped __cpp__("(bool)::wgf_sheet_add_clip((wgf_sheet_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), ({2}.mPtr ? (const int *){2}->getBase() : (const int *)0), (int){3}, (float){4}, (wgf_sheet_direction_t){5})", sheet, name, frames, arg3, seconds, direction);
@@ -3234,70 +3234,70 @@ package wgf.impl;
 	}
 	public static function wgf_sheet_get_clip_count(sheet:Int):Int {
 		#if wgf_reach
-		Reach.hit(1130);
+		Reach.hit(1142);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_get_clip_count((wgf_sheet_t){0})", sheet);
 		return value;
 	}
 	public static function wgf_sheet_get_clip_name(sheet:Int, index:Int):String {
 		#if wgf_reach
-		Reach.hit(1132);
+		Reach.hit(1144);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_sheet_get_clip_name((wgf_sheet_t){0}, (int){1}))", sheet, index);
 		return value;
 	}
 	public static function wgf_sheet_find_clip(sheet:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1128);
+		Reach.hit(1140);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_find_clip((wgf_sheet_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", sheet, name);
 		return value;
 	}
 	public static function wgf_sheet_set_clip_event(sheet:Int, clip:String, place:Int, event:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1137);
+		Reach.hit(1149);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sheet_set_clip_event((wgf_sheet_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (int){2}, (int){3})", sheet, clip, place, event);
 		return value;
 	}
 	public static function wgf_sheet_get_clip_event(sheet:Int, clip:String, place:Int):Int {
 		#if wgf_reach
-		Reach.hit(1131);
+		Reach.hit(1143);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sheet_get_clip_event((wgf_sheet_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (int){2})", sheet, clip, place);
 		return value;
 	}
 	public static function wgf_sprite_create(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1172);
+		Reach.hit(1184);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_create((wgf_texture_t){0})", texture);
 		return value;
 	}
 	public static function wgf_sprite_set_texture(sprite:Int, texture:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1207);
+		Reach.hit(1219);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_texture((wgf_actor_t){0}, (wgf_texture_t){1})", sprite, texture);
 		return value;
 	}
 	public static function wgf_sprite_get_texture(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1189);
+		Reach.hit(1201);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_texture((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_source(sprite:Int, x:Float, y:Float, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1206);
+		Reach.hit(1218);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_source((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4})", sprite, x, y, width, height);
 		return value;
 	}
 	public static function wgf_sprite_get_source(sprite:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1188);
+		Reach.hit(1200);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_sprite_get_source((wgf_actor_t){0})", sprite);
 		final out = into != null ? into : new wgf.Vec4();
@@ -3309,14 +3309,14 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_set_size(sprite:Int, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1205);
+		Reach.hit(1217);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_size((wgf_actor_t){0}, (float){1}, (float){2})", sprite, width, height);
 		return value;
 	}
 	public static function wgf_sprite_get_size(sprite:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1187);
+		Reach.hit(1199);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_sprite_get_size((wgf_actor_t){0})", sprite);
 		final out = into != null ? into : new wgf.Vec2();
@@ -3326,14 +3326,14 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_set_pivot(sprite:Int, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1203);
+		Reach.hit(1215);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_pivot((wgf_actor_t){0}, (float){1}, (float){2})", sprite, x, y);
 		return value;
 	}
 	public static function wgf_sprite_get_pivot(sprite:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1185);
+		Reach.hit(1197);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_sprite_get_pivot((wgf_actor_t){0})", sprite);
 		final out = into != null ? into : new wgf.Vec2();
@@ -3343,14 +3343,14 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_set_nine_slice(sprite:Int, left:Float, top:Float, right:Float, bottom:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1201);
+		Reach.hit(1213);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_nine_slice((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4})", sprite, left, top, right, bottom);
 		return value;
 	}
 	public static function wgf_sprite_get_nine_slice(sprite:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1183);
+		Reach.hit(1195);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_sprite_get_nine_slice((wgf_actor_t){0})", sprite);
 		final out = into != null ? into : new wgf.Vec4();
@@ -3362,175 +3362,175 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_set_tint(sprite:Int, tint:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1208);
+		Reach.hit(1220);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_tint((wgf_actor_t){0}, (wgf_color_t){1})", sprite, tint);
 		return value;
 	}
 	public static function wgf_sprite_get_tint(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1190);
+		Reach.hit(1202);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_tint((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_alpha_mode(sprite:Int, mode:Int, cutoff:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1195);
+		Reach.hit(1207);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_alpha_mode((wgf_actor_t){0}, (wgf_alpha_mode_t){1}, (float){2})", sprite, mode, cutoff);
 		return value;
 	}
 	public static function wgf_sprite_get_alpha_mode(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1174);
+		Reach.hit(1186);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_alpha_mode((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_get_alpha_cutoff(sprite:Int):Float {
 		#if wgf_reach
-		Reach.hit(1173);
+		Reach.hit(1185);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sprite_get_alpha_cutoff((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_material(sprite:Int, material:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1200);
+		Reach.hit(1212);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_material((wgf_actor_t){0}, (wgf_material_t){1})", sprite, material);
 		return value;
 	}
 	public static function wgf_sprite_get_material(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1182);
+		Reach.hit(1194);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_material((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_pick_alpha(sprite:Int, threshold:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1202);
+		Reach.hit(1214);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_pick_alpha((wgf_actor_t){0}, (float){1})", sprite, threshold);
 		return value;
 	}
 	public static function wgf_sprite_get_pick_alpha(sprite:Int):Float {
 		#if wgf_reach
-		Reach.hit(1184);
+		Reach.hit(1196);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sprite_get_pick_alpha((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_facing(sprite:Int, facing:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1199);
+		Reach.hit(1211);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_facing((wgf_actor_t){0}, (wgf_sprite_facing_t){1})", sprite, facing);
 		return value;
 	}
 	public static function wgf_sprite_get_facing(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1181);
+		Reach.hit(1193);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_facing((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_depth_offset(sprite:Int, offset:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1198);
+		Reach.hit(1210);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_depth_offset((wgf_actor_t){0}, (float){1})", sprite, offset);
 		return value;
 	}
 	public static function wgf_sprite_get_depth_offset(sprite:Int):Float {
 		#if wgf_reach
-		Reach.hit(1180);
+		Reach.hit(1192);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sprite_get_depth_offset((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_sheet(sprite:Int, sheet:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1204);
+		Reach.hit(1216);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_sheet((wgf_actor_t){0}, (wgf_sheet_t){1})", sprite, sheet);
 		return value;
 	}
 	public static function wgf_sprite_get_sheet(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1186);
+		Reach.hit(1198);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_sheet((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_play_clip(sprite:Int, name:String, loop:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1192);
+		Reach.hit(1204);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_play_clip((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (bool){2})", sprite, name, loop);
 		return value;
 	}
 	public static function wgf_sprite_pause_clip(sprite:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1191);
+		Reach.hit(1203);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_pause_clip((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_resume_clip(sprite:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1194);
+		Reach.hit(1206);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_resume_clip((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_stop_clip(sprite:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1209);
+		Reach.hit(1221);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_stop_clip((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_get_clip_state(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1179);
+		Reach.hit(1191);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_clip_state((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_get_clip(sprite:Int):String {
 		#if wgf_reach
-		Reach.hit(1175);
+		Reach.hit(1187);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_sprite_get_clip((wgf_actor_t){0}))", sprite);
 		return value;
 	}
 	public static function wgf_sprite_get_clip_frame(sprite:Int):Int {
 		#if wgf_reach
-		Reach.hit(1177);
+		Reach.hit(1189);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_get_clip_frame((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_set_clip_speed(sprite:Int, speed:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1197);
+		Reach.hit(1209);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_clip_speed((wgf_actor_t){0}, (float){1})", sprite, speed);
 		return value;
 	}
 	public static function wgf_sprite_get_clip_speed(sprite:Int):Float {
 		#if wgf_reach
-		Reach.hit(1178);
+		Reach.hit(1190);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sprite_get_clip_speed((wgf_actor_t){0})", sprite);
 		return value;
 	}
 	public static function wgf_sprite_pop_clip_events(sprite:Int, out:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1193);
+		Reach.hit(1205);
 		#end
 		final arg2 = out == null ? 0 : out.length;
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_pop_clip_events((wgf_actor_t){0}, ({1}.mPtr ? (int *){1}->getBase() : (int *)0), (int){2})", sprite, out, arg2);
@@ -3538,14 +3538,14 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_set_clip_facing(sprite:Int, facing:String):Bool {
 		#if wgf_reach
-		Reach.hit(1196);
+		Reach.hit(1208);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_set_clip_facing((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", sprite, facing);
 		return value;
 	}
 	public static function wgf_sprite_get_clip_facing(sprite:Int):String {
 		#if wgf_reach
-		Reach.hit(1176);
+		Reach.hit(1188);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_sprite_get_clip_facing((wgf_actor_t){0}))", sprite);
 		return value;
@@ -5650,240 +5650,469 @@ package wgf.impl;
 		final value:Bool = untyped __cpp__("(bool)::wgf_texture_write_image((wgf_texture_t){0}, (wgf_image_t){1})", texture, image);
 		return value;
 	}
-	public static function wgf_light_create(type:Int):Int {
+	public static function wgf_layer2d_create():Int {
+		#if wgf_reach
+		Reach.hit(759);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer2d_create()");
+		return value;
+	}
+	public static function wgf_layer2d_draw(layer:Int):Void {
+		#if wgf_reach
+		Reach.hit(760);
+		#end
+		untyped __cpp__("::wgf_layer2d_draw((wgf_actor_t){0})", layer);
+	}
+	public static function wgf_layer2d_set_camera(layer:Int, camera:Int):Bool {
+		#if wgf_reach
+		Reach.hit(765);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer2d_set_camera((wgf_actor_t){0}, (wgf_actor_t){1})", layer, camera);
+		return value;
+	}
+	public static function wgf_layer2d_get_camera(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(762);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer2d_get_camera((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer2d_world_to_screen(layer:Int, x:Float, y:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
+		#if wgf_reach
+		Reach.hit(766);
+		#end
+		final value:CVec2 = untyped __cpp__("::wgf_layer2d_world_to_screen((wgf_actor_t){0}, (float){1}, (float){2})", layer, x, y);
+		final out = into != null ? into : new wgf.Vec2();
+		out.x = value.x;
+		out.y = value.y;
+		return out;
+	}
+	public static function wgf_layer2d_screen_to_world(layer:Int, x:Float, y:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
+		#if wgf_reach
+		Reach.hit(764);
+		#end
+		final value:CVec2 = untyped __cpp__("::wgf_layer2d_screen_to_world((wgf_actor_t){0}, (float){1}, (float){2})", layer, x, y);
+		final out = into != null ? into : new wgf.Vec2();
+		out.x = value.x;
+		out.y = value.y;
+		return out;
+	}
+	public static function wgf_layer2d_pick(layer:Int, x:Float, y:Float, hit:Array<Float>):Int {
+		#if wgf_reach
+		Reach.hit(763);
+		#end
+		final hitFloats = Host.floats(hit, false);
+		final arg4 = hit == null ? 0 : hit.length;
+		final value:Int = untyped __cpp__("(int)::wgf_layer2d_pick((wgf_actor_t){0}, (float){1}, (float){2}, ({3}.mPtr ? (float *){3}->getBase() : (float *)0), (int){4})", layer, x, y, hitFloats, arg4);
+		Host.floatsBack(hitFloats, hit);
+		return value;
+	}
+	public static function wgf_layer2d_find(layer:Int, name:String):Int {
 		#if wgf_reach
 		Reach.hit(761);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer2d_find((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", layer, name);
+		return value;
+	}
+	public static function wgf_layer3d_create():Int {
+		#if wgf_reach
+		Reach.hit(767);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_create()");
+		return value;
+	}
+	public static function wgf_layer3d_draw(layer:Int):Void {
+		#if wgf_reach
+		Reach.hit(768);
+		#end
+		untyped __cpp__("::wgf_layer3d_draw((wgf_actor_t){0})", layer);
+	}
+	public static function wgf_layer3d_draw_with(layer:Int, camera:Int):Void {
+		#if wgf_reach
+		Reach.hit(769);
+		#end
+		untyped __cpp__("::wgf_layer3d_draw_with((wgf_actor_t){0}, (wgf_actor_t){1})", layer, camera);
+	}
+	public static function wgf_layer3d_set_camera(layer:Int, camera:Int):Bool {
+		#if wgf_reach
+		Reach.hit(786);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_camera((wgf_actor_t){0}, (wgf_actor_t){1})", layer, camera);
+		return value;
+	}
+	public static function wgf_layer3d_get_camera(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(775);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_get_camera((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_find(layer:Int, name:String):Int {
+		#if wgf_reach
+		Reach.hit(770);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_find((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", layer, name);
+		return value;
+	}
+	public static function wgf_layer3d_pick(layer:Int, x:Float, y:Float, hit:Array<Float>):Int {
+		#if wgf_reach
+		Reach.hit(782);
+		#end
+		final hitFloats = Host.floats(hit, false);
+		final arg4 = hit == null ? 0 : hit.length;
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_pick((wgf_actor_t){0}, (float){1}, (float){2}, ({3}.mPtr ? (float *){3}->getBase() : (float *)0), (int){4})", layer, x, y, hitFloats, arg4);
+		Host.floatsBack(hitFloats, hit);
+		return value;
+	}
+	public static function wgf_layer3d_pick_ray(layer:Int, ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Int {
+		#if wgf_reach
+		Reach.hit(783);
+		#end
+		final hitFloats = Host.floats(hit, false);
+		final arg8 = hit == null ? 0 : hit.length;
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_pick_ray((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4}, (float){5}, (float){6}, ({7}.mPtr ? (float *){7}->getBase() : (float *)0), (int){8})", layer, ox, oy, oz, dx, dy, dz, hitFloats, arg8);
+		Host.floatsBack(hitFloats, hit);
+		return value;
+	}
+	public static function wgf_layer3d_set_ambient(layer:Int, color:Int, intensity:Float):Bool {
+		#if wgf_reach
+		Reach.hit(784);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_ambient((wgf_actor_t){0}, (wgf_color_t){1}, (float){2})", layer, color, intensity);
+		return value;
+	}
+	public static function wgf_layer3d_get_ambient_color(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(771);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_get_ambient_color((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_get_ambient_intensity(layer:Int):Float {
+		#if wgf_reach
+		Reach.hit(772);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_layer3d_get_ambient_intensity((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_set_tonemap(layer:Int, tonemap:Int, exposure:Float):Bool {
+		#if wgf_reach
+		Reach.hit(789);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_tonemap((wgf_actor_t){0}, (wgf_layer3d_tonemap_t){1}, (float){2})", layer, tonemap, exposure);
+		return value;
+	}
+	public static function wgf_layer3d_get_tonemap(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(780);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_get_tonemap((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_get_exposure(layer:Int):Float {
+		#if wgf_reach
+		Reach.hit(779);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_layer3d_get_exposure((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_set_environment(layer:Int, environment:Int, intensity:Float, rotation:Float):Bool {
+		#if wgf_reach
+		Reach.hit(788);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_environment((wgf_actor_t){0}, (wgf_environment_t){1}, (float){2}, (float){3})", layer, environment, intensity, rotation);
+		return value;
+	}
+	public static function wgf_layer3d_get_environment(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(776);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_get_environment((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_get_environment_intensity(layer:Int):Float {
+		#if wgf_reach
+		Reach.hit(777);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_layer3d_get_environment_intensity((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_get_environment_rotation(layer:Int):Float {
+		#if wgf_reach
+		Reach.hit(778);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_layer3d_get_environment_rotation((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_set_background(layer:Int, environment:Int, blur:Float):Bool {
+		#if wgf_reach
+		Reach.hit(785);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_background((wgf_actor_t){0}, (wgf_environment_t){1}, (float){2})", layer, environment, blur);
+		return value;
+	}
+	public static function wgf_layer3d_get_background(layer:Int):Int {
+		#if wgf_reach
+		Reach.hit(773);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_layer3d_get_background((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_get_background_blur(layer:Int):Float {
+		#if wgf_reach
+		Reach.hit(774);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_layer3d_get_background_blur((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_layer3d_set_culling(layer:Int, culling:Bool):Bool {
+		#if wgf_reach
+		Reach.hit(787);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_set_culling((wgf_actor_t){0}, (bool){1})", layer, culling);
+		return value;
+	}
+	public static function wgf_layer3d_is_culling(layer:Int):Bool {
+		#if wgf_reach
+		Reach.hit(781);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_layer3d_is_culling((wgf_actor_t){0})", layer);
+		return value;
+	}
+	public static function wgf_light_create(type:Int):Int {
+		#if wgf_reach
+		Reach.hit(792);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_create((wgf_light_type_t){0})", type);
 		return value;
 	}
 	public static function wgf_light_get_type(light:Int):Int {
 		#if wgf_reach
-		Reach.hit(774);
+		Reach.hit(805);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_get_type((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_color(light:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(776);
+		Reach.hit(807);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_color((wgf_actor_t){0}, (wgf_color_t){1})", light, color);
 		return value;
 	}
 	public static function wgf_light_get_color(light:Int):Int {
 		#if wgf_reach
-		Reach.hit(762);
+		Reach.hit(793);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_get_color((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_intensity(light:Int, intensity:Float):Bool {
 		#if wgf_reach
-		Reach.hit(777);
+		Reach.hit(808);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_intensity((wgf_actor_t){0}, (float){1})", light, intensity);
 		return value;
 	}
 	public static function wgf_light_get_intensity(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(763);
+		Reach.hit(794);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_intensity((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_range(light:Int, range:Float):Bool {
 		#if wgf_reach
-		Reach.hit(778);
+		Reach.hit(809);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_range((wgf_actor_t){0}, (float){1})", light, range);
 		return value;
 	}
 	public static function wgf_light_get_range(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(764);
+		Reach.hit(795);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_range((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_spot_cone(light:Int, inner:Float, outer:Float):Bool {
 		#if wgf_reach
-		Reach.hit(786);
+		Reach.hit(817);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_spot_cone((wgf_actor_t){0}, (float){1}, (float){2})", light, inner, outer);
 		return value;
 	}
 	public static function wgf_light_get_spot_inner_angle(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(772);
+		Reach.hit(803);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_spot_inner_angle((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_get_spot_outer_angle(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(773);
+		Reach.hit(804);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_spot_outer_angle((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_casting(light:Int, casting:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(780);
+		Reach.hit(811);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_casting((wgf_actor_t){0}, (bool){1})", light, casting);
 		return value;
 	}
 	public static function wgf_light_is_shadow_casting(light:Int):Bool {
 		#if wgf_reach
-		Reach.hit(775);
+		Reach.hit(806);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_is_shadow_casting((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_distance(light:Int, distance:Float):Bool {
 		#if wgf_reach
-		Reach.hit(782);
+		Reach.hit(813);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_distance((wgf_actor_t){0}, (float){1})", light, distance);
 		return value;
 	}
 	public static function wgf_light_get_shadow_distance(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(768);
+		Reach.hit(799);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_shadow_distance((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_map_size(light:Int, size:Int):Bool {
 		#if wgf_reach
-		Reach.hit(784);
+		Reach.hit(815);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_map_size((wgf_actor_t){0}, (int){1})", light, size);
 		return value;
 	}
 	public static function wgf_light_get_shadow_map_size(light:Int):Int {
 		#if wgf_reach
-		Reach.hit(770);
+		Reach.hit(801);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_get_shadow_map_size((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_strength(light:Int, strength:Float):Bool {
 		#if wgf_reach
-		Reach.hit(785);
+		Reach.hit(816);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_strength((wgf_actor_t){0}, (float){1})", light, strength);
 		return value;
 	}
 	public static function wgf_light_get_shadow_strength(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(771);
+		Reach.hit(802);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_shadow_strength((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_filter(light:Int, filter:Int):Bool {
 		#if wgf_reach
-		Reach.hit(783);
+		Reach.hit(814);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_filter((wgf_actor_t){0}, (wgf_light_shadow_filter_t){1})", light, filter);
 		return value;
 	}
 	public static function wgf_light_get_shadow_filter(light:Int):Int {
 		#if wgf_reach
-		Reach.hit(769);
+		Reach.hit(800);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_get_shadow_filter((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_color(light:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(781);
+		Reach.hit(812);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_color((wgf_actor_t){0}, (wgf_color_t){1})", light, color);
 		return value;
 	}
 	public static function wgf_light_get_shadow_color(light:Int):Int {
 		#if wgf_reach
-		Reach.hit(767);
+		Reach.hit(798);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_light_get_shadow_color((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_set_shadow_bias(light:Int, constant:Float, slope:Float):Bool {
 		#if wgf_reach
-		Reach.hit(779);
+		Reach.hit(810);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_light_set_shadow_bias((wgf_actor_t){0}, (float){1}, (float){2})", light, constant, slope);
 		return value;
 	}
 	public static function wgf_light_get_shadow_bias_constant(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(765);
+		Reach.hit(796);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_shadow_bias_constant((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_light_get_shadow_bias_slope(light:Int):Float {
 		#if wgf_reach
-		Reach.hit(766);
+		Reach.hit(797);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_light_get_shadow_bias_slope((wgf_actor_t){0})", light);
 		return value;
 	}
 	public static function wgf_mesh_create_plane(width:Float, length:Float, subdivisions:Int):Int {
 		#if wgf_reach
-		Reach.hit(853);
+		Reach.hit(884);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_plane((float){0}, (float){1}, (int){2})", width, length, subdivisions);
 		return value;
 	}
 	public static function wgf_mesh_create_cube(width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(849);
+		Reach.hit(880);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cube((float){0}, (float){1}, (float){2})", width, height, length);
 		return value;
 	}
 	public static function wgf_mesh_create_sphere(radius:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(854);
+		Reach.hit(885);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_sphere((float){0}, (int){1}, (int){2})", radius, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_cylinder(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(850);
+		Reach.hit(881);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cylinder((float){0}, (float){1}, (int){2})", radius, height, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_cone(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(848);
+		Reach.hit(879);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cone((float){0}, (float){1}, (int){2})", radius, height, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_capsule(radius:Float, height:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(847);
+		Reach.hit(878);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_capsule((float){0}, (float){1}, (int){2}, (int){3})", radius, height, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_torus(radius:Float, thickness:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(855);
+		Reach.hit(886);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_torus((float){0}, (float){1}, (int){2}, (int){3})", radius, thickness, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_triangles(positions:Array<Float>, normals:Array<Float>, uvs:Array<Float>, indices:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(856);
+		Reach.hit(887);
 		#end
 		final positionsFloats = Host.floats(positions, true);
 		final normalsFloats = Host.floats(normals, true);
@@ -5897,7 +6126,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_create_heightmap(heights:Array<Float>, columns:Int, width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(851);
+		Reach.hit(882);
 		#end
 		final heightsFloats = Host.floats(heights, true);
 		final arg1 = heights == null ? 0 : heights.length;
@@ -5906,7 +6135,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_set_positions(mesh:Int, positions:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(868);
+		Reach.hit(899);
 		#end
 		final positionsFloats = Host.floats(positions, true);
 		final arg2 = positions == null ? 0 : positions.length;
@@ -5915,7 +6144,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_set_normals(mesh:Int, normals:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(867);
+		Reach.hit(898);
 		#end
 		final normalsFloats = Host.floats(normals, true);
 		final arg2 = normals == null ? 0 : normals.length;
@@ -5924,7 +6153,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_set_uvs(mesh:Int, uvs:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(869);
+		Reach.hit(900);
 		#end
 		final uvsFloats = Host.floats(uvs, true);
 		final arg2 = uvs == null ? 0 : uvs.length;
@@ -5933,7 +6162,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_set_colors(mesh:Int, colors:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(866);
+		Reach.hit(897);
 		#end
 		final colorsFloats = Host.floats(colors, true);
 		final arg2 = colors == null ? 0 : colors.length;
@@ -5942,14 +6171,14 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_vertex_count(mesh:Int):Int {
 		#if wgf_reach
-		Reach.hit(865);
+		Reach.hit(896);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_get_vertex_count((wgf_mesh_t){0})", mesh);
 		return value;
 	}
 	public static function wgf_mesh_get_positions(mesh:Int, positions:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(863);
+		Reach.hit(894);
 		#end
 		final positionsFloats = Host.floats(positions, false);
 		final arg2 = positions == null ? 0 : positions.length;
@@ -5959,7 +6188,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_normals(mesh:Int, normals:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(862);
+		Reach.hit(893);
 		#end
 		final normalsFloats = Host.floats(normals, false);
 		final arg2 = normals == null ? 0 : normals.length;
@@ -5969,7 +6198,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_uvs(mesh:Int, uvs:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(864);
+		Reach.hit(895);
 		#end
 		final uvsFloats = Host.floats(uvs, false);
 		final arg2 = uvs == null ? 0 : uvs.length;
@@ -5979,7 +6208,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_colors(mesh:Int, colors:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(859);
+		Reach.hit(890);
 		#end
 		final colorsFloats = Host.floats(colors, false);
 		final arg2 = colors == null ? 0 : colors.length;
@@ -5989,14 +6218,14 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(846);
+		Reach.hit(877);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_mesh_create_merged(meshes:Array<Int>, skeleton:Int):Int {
 		#if wgf_reach
-		Reach.hit(852);
+		Reach.hit(883);
 		#end
 		final arg1 = meshes == null ? 0 : meshes.length;
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_merged(({0}.mPtr ? (const wgf_mesh_t *){0}->getBase() : (const wgf_mesh_t *)0), (int){1}, (wgf_mesh_t){2})", meshes, arg1, skeleton);
@@ -6004,21 +6233,21 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_material_count(mesh:Int):Int {
 		#if wgf_reach
-		Reach.hit(861);
+		Reach.hit(892);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_get_material_count((wgf_mesh_t){0})", mesh);
 		return value;
 	}
 	public static function wgf_mesh_get_material(mesh:Int, slot:Int):Int {
 		#if wgf_reach
-		Reach.hit(860);
+		Reach.hit(891);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_get_material((wgf_mesh_t){0}, (int){1})", mesh, slot);
 		return value;
 	}
 	public static function wgf_mesh_get_bounds_min(mesh:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(858);
+		Reach.hit(889);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_mesh_get_bounds_min((wgf_mesh_t){0})", mesh);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6029,7 +6258,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_get_bounds_max(mesh:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(857);
+		Reach.hit(888);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_mesh_get_bounds_max((wgf_mesh_t){0})", mesh);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6040,294 +6269,294 @@ package wgf.impl;
 	}
 	public static function wgf_model_create(mesh:Int):Int {
 		#if wgf_reach
-		Reach.hit(870);
+		Reach.hit(901);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_create((wgf_mesh_t){0})", mesh);
 		return value;
 	}
 	public static function wgf_model_set_mesh(model:Int, mesh:Int):Bool {
 		#if wgf_reach
-		Reach.hit(906);
+		Reach.hit(937);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_mesh((wgf_actor_t){0}, (wgf_mesh_t){1})", model, mesh);
 		return value;
 	}
 	public static function wgf_model_get_mesh(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(889);
+		Reach.hit(920);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_mesh((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_tint(model:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(910);
+		Reach.hit(941);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_tint((wgf_actor_t){0}, (wgf_color_t){1})", model, color);
 		return value;
 	}
 	public static function wgf_model_get_tint(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(891);
+		Reach.hit(922);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_tint((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_instance_value(model:Int, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(904);
+		Reach.hit(935);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_instance_value((wgf_actor_t){0}, (float){1})", model, value);
 		return value;
 	}
 	public static function wgf_model_get_instance_value(model:Int):Float {
 		#if wgf_reach
-		Reach.hit(884);
+		Reach.hit(915);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_instance_value((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_material(model:Int, slot:Int, material:Int):Bool {
 		#if wgf_reach
-		Reach.hit(905);
+		Reach.hit(936);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_material((wgf_actor_t){0}, (int){1}, (wgf_material_t){2})", model, slot, material);
 		return value;
 	}
 	public static function wgf_model_get_material(model:Int, slot:Int):Int {
 		#if wgf_reach
-		Reach.hit(888);
+		Reach.hit(919);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_material((wgf_actor_t){0}, (int){1})", model, slot);
 		return value;
 	}
 	public static function wgf_model_set_shadow_casting(model:Int, casting:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(907);
+		Reach.hit(938);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_shadow_casting((wgf_actor_t){0}, (bool){1})", model, casting);
 		return value;
 	}
 	public static function wgf_model_is_shadow_casting(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(893);
+		Reach.hit(924);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_is_shadow_casting((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_shadow_receiving(model:Int, receiving:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(908);
+		Reach.hit(939);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_shadow_receiving((wgf_actor_t){0}, (bool){1})", model, receiving);
 		return value;
 	}
 	public static function wgf_model_is_shadow_receiving(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(894);
+		Reach.hit(925);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_is_shadow_receiving((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_shadow_shape(model:Int, shape:Int):Bool {
 		#if wgf_reach
-		Reach.hit(909);
+		Reach.hit(940);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_shadow_shape((wgf_actor_t){0}, (wgf_shadow_shape_t){1})", model, shape);
 		return value;
 	}
 	public static function wgf_model_get_shadow_shape(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(890);
+		Reach.hit(921);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_shadow_shape((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_get_animation_count(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(874);
+		Reach.hit(905);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_animation_count((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_get_animation_name(model:Int, animation:Int):String {
 		#if wgf_reach
-		Reach.hit(876);
+		Reach.hit(907);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_model_get_animation_name((wgf_actor_t){0}, (int){1}))", model, animation);
 		return value;
 	}
 	public static function wgf_model_find_animation(model:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(871);
+		Reach.hit(902);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_find_animation((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", model, name);
 		return value;
 	}
 	public static function wgf_model_get_animation_duration(model:Int, animation:Int):Float {
 		#if wgf_reach
-		Reach.hit(875);
+		Reach.hit(906);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_animation_duration((wgf_actor_t){0}, (int){1})", model, animation);
 		return value;
 	}
 	public static function wgf_model_play_animation(model:Int, animation:Int, fade:Float):Bool {
 		#if wgf_reach
-		Reach.hit(897);
+		Reach.hit(928);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_play_animation((wgf_actor_t){0}, (int){1}, (float){2})", model, animation, fade);
 		return value;
 	}
 	public static function wgf_model_get_animation(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(873);
+		Reach.hit(904);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_animation((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_get_animation_weight(model:Int):Float {
 		#if wgf_reach
-		Reach.hit(880);
+		Reach.hit(911);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_animation_weight((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_pause_animation(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(895);
+		Reach.hit(926);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_pause_animation((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_resume_animation(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(899);
+		Reach.hit(930);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_resume_animation((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_stop_animation(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(911);
+		Reach.hit(942);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_stop_animation((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_get_animation_state(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(878);
+		Reach.hit(909);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_animation_state((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_animation_speed(model:Int, speed:Float):Bool {
 		#if wgf_reach
-		Reach.hit(901);
+		Reach.hit(932);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_animation_speed((wgf_actor_t){0}, (float){1})", model, speed);
 		return value;
 	}
 	public static function wgf_model_get_animation_speed(model:Int):Float {
 		#if wgf_reach
-		Reach.hit(877);
+		Reach.hit(908);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_animation_speed((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_animation_loop(model:Int, loop:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(900);
+		Reach.hit(931);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_animation_loop((wgf_actor_t){0}, (bool){1})", model, loop);
 		return value;
 	}
 	public static function wgf_model_is_animation_loop(model:Int):Bool {
 		#if wgf_reach
-		Reach.hit(892);
+		Reach.hit(923);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_is_animation_loop((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_set_animation_time(model:Int, seconds:Float):Bool {
 		#if wgf_reach
-		Reach.hit(902);
+		Reach.hit(933);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_animation_time((wgf_actor_t){0}, (float){1})", model, seconds);
 		return value;
 	}
 	public static function wgf_model_get_animation_time(model:Int):Float {
 		#if wgf_reach
-		Reach.hit(879);
+		Reach.hit(910);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_animation_time((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_play_layer_animation(model:Int, index:Int, animation:Int, bone:String, fade:Float, loop:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(898);
+		Reach.hit(929);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_play_layer_animation((wgf_actor_t){0}, (int){1}, (int){2}, ({3}.raw_ptr() ? {3}.utf8_str() : (const char *)0), (float){4}, (bool){5})", model, index, animation, bone, fade, loop);
 		return value;
 	}
 	public static function wgf_model_stop_layer_animation(model:Int, index:Int, fade:Float):Bool {
 		#if wgf_reach
-		Reach.hit(912);
+		Reach.hit(943);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_stop_layer_animation((wgf_actor_t){0}, (int){1}, (float){2})", model, index, fade);
 		return value;
 	}
 	public static function wgf_model_get_layer_animation(model:Int, index:Int):Int {
 		#if wgf_reach
-		Reach.hit(885);
+		Reach.hit(916);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_layer_animation((wgf_actor_t){0}, (int){1})", model, index);
 		return value;
 	}
 	public static function wgf_model_get_layer_state(model:Int, index:Int):Int {
 		#if wgf_reach
-		Reach.hit(886);
+		Reach.hit(917);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_layer_state((wgf_actor_t){0}, (int){1})", model, index);
 		return value;
 	}
 	public static function wgf_model_get_layer_weight(model:Int, index:Int):Float {
 		#if wgf_reach
-		Reach.hit(887);
+		Reach.hit(918);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_layer_weight((wgf_actor_t){0}, (int){1})", model, index);
 		return value;
 	}
 	public static function wgf_model_sync_animation(model:Int, from:Int):Bool {
 		#if wgf_reach
-		Reach.hit(913);
+		Reach.hit(944);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_sync_animation((wgf_actor_t){0}, (wgf_actor_t){1})", model, from);
 		return value;
 	}
 	public static function wgf_model_find_node(model:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(872);
+		Reach.hit(903);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_find_node((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", model, name);
 		return value;
 	}
 	public static function wgf_model_set_animations(model:Int, clips:Int):Bool {
 		#if wgf_reach
-		Reach.hit(903);
+		Reach.hit(934);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_model_set_animations((wgf_actor_t){0}, (wgf_mesh_t){1})", model, clips);
 		return value;
 	}
 	public static function wgf_model_get_animations(model:Int):Int {
 		#if wgf_reach
-		Reach.hit(881);
+		Reach.hit(912);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_model_get_animations((wgf_actor_t){0})", model);
 		return value;
 	}
 	public static function wgf_model_get_bounds_min(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(883);
+		Reach.hit(914);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_model_get_bounds_min((wgf_actor_t){0})", actor);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6338,7 +6567,7 @@ package wgf.impl;
 	}
 	public static function wgf_model_get_bounds_max(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(882);
+		Reach.hit(913);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_model_get_bounds_max((wgf_actor_t){0})", actor);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6349,7 +6578,7 @@ package wgf.impl;
 	}
 	public static function wgf_model_pick_ray(model:Int, ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(896);
+		Reach.hit(927);
 		#end
 		final hitFloats = Host.floats(hit, false);
 		final arg8 = hit == null ? 0 : hit.length;
@@ -6357,99 +6586,99 @@ package wgf.impl;
 		Host.floatsBack(hitFloats, hit);
 		return value;
 	}
-	public static function wgf_pointer_set_interactive(stage:Int, interactive:Bool):Bool {
+	public static function wgf_pointer_set_interactive(layer:Int, interactive:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(962);
+		Reach.hit(993);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_pointer_set_interactive((wgf_actor_t){0}, (bool){1})", stage, interactive);
+		final value:Bool = untyped __cpp__("(bool)::wgf_pointer_set_interactive((wgf_actor_t){0}, (bool){1})", layer, interactive);
 		return value;
 	}
-	public static function wgf_pointer_is_interactive(stage:Int):Bool {
+	public static function wgf_pointer_is_interactive(layer:Int):Bool {
 		#if wgf_reach
-		Reach.hit(961);
+		Reach.hit(992);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_pointer_is_interactive((wgf_actor_t){0})", stage);
+		final value:Bool = untyped __cpp__("(bool)::wgf_pointer_is_interactive((wgf_actor_t){0})", layer);
 		return value;
 	}
 	public static function wgf_pointer_get_hovered():Int {
 		#if wgf_reach
-		Reach.hit(958);
+		Reach.hit(989);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_pointer_get_hovered()");
 		return value;
 	}
 	public static function wgf_pointer_get_hover_state(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(957);
+		Reach.hit(988);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_pointer_get_hover_state((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_pointer_get_press_state(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(959);
+		Reach.hit(990);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_pointer_get_press_state((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_pointer_is_clicked(actor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(960);
+		Reach.hit(991);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_pointer_is_clicked((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_pointer_get_held():Int {
 		#if wgf_reach
-		Reach.hit(956);
+		Reach.hit(987);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_pointer_get_held()");
 		return value;
 	}
 	public static function wgf_presentation_set(mode:Int, width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(975);
+		Reach.hit(1006);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_presentation_set((wgf_presentation_mode_t){0}, (int){1}, (int){2})", mode, width, height);
 		return value;
 	}
 	public static function wgf_presentation_get_mode():Int {
 		#if wgf_reach
-		Reach.hit(967);
+		Reach.hit(998);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_presentation_get_mode()");
 		return value;
 	}
 	public static function wgf_presentation_set_bar_color(color:Int):Void {
 		#if wgf_reach
-		Reach.hit(976);
+		Reach.hit(1007);
 		#end
 		untyped __cpp__("::wgf_presentation_set_bar_color((wgf_color_t){0})", color);
 	}
 	public static function wgf_presentation_get_bar_color():Int {
 		#if wgf_reach
-		Reach.hit(965);
+		Reach.hit(996);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_presentation_get_bar_color()");
 		return value;
 	}
 	public static function wgf_presentation_get_width():Int {
 		#if wgf_reach
-		Reach.hit(973);
+		Reach.hit(1004);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_presentation_get_width()");
 		return value;
 	}
 	public static function wgf_presentation_get_height():Int {
 		#if wgf_reach
-		Reach.hit(966);
+		Reach.hit(997);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_presentation_get_height()");
 		return value;
 	}
 	public static function wgf_presentation_get_visible(into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(972);
+		Reach.hit(1003);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_presentation_get_visible()");
 		final out = into != null ? into : new wgf.Vec4();
@@ -6461,7 +6690,7 @@ package wgf.impl;
 	}
 	public static function wgf_presentation_get_safe_visible(into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(970);
+		Reach.hit(1001);
 		#end
 		final value:CVec4 = untyped __cpp__("::wgf_presentation_get_safe_visible()");
 		final out = into != null ? into : new wgf.Vec4();
@@ -6473,35 +6702,35 @@ package wgf.impl;
 	}
 	public static function wgf_presentation_set_orientation(orientation:Int):Bool {
 		#if wgf_reach
-		Reach.hit(977);
+		Reach.hit(1008);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_presentation_set_orientation((wgf_window_orientation_t){0})", orientation);
 		return value;
 	}
 	public static function wgf_presentation_get_orientation():Int {
 		#if wgf_reach
-		Reach.hit(968);
+		Reach.hit(999);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_presentation_get_orientation()");
 		return value;
 	}
 	public static function wgf_presentation_is_orientation_correct():Bool {
 		#if wgf_reach
-		Reach.hit(974);
+		Reach.hit(1005);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_presentation_is_orientation_correct()");
 		return value;
 	}
 	public static function wgf_presentation_set_portrait(width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(978);
+		Reach.hit(1009);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_presentation_set_portrait((int){0}, (int){1})", width, height);
 		return value;
 	}
 	public static function wgf_presentation_get_portrait(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(969);
+		Reach.hit(1000);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_presentation_get_portrait()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -6511,198 +6740,198 @@ package wgf.impl;
 	}
 	public static function wgf_presentation_get_scale():Float {
 		#if wgf_reach
-		Reach.hit(971);
+		Reach.hit(1002);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_presentation_get_scale()");
 		return value;
 	}
 	public static function wgf_render_set_clear_color(color:Int):Void {
 		#if wgf_reach
-		Reach.hit(1020);
+		Reach.hit(1051);
 		#end
 		untyped __cpp__("::wgf_render_set_clear_color((wgf_color_t){0})", color);
 	}
 	public static function wgf_render_get_clear_color():Int {
 		#if wgf_reach
-		Reach.hit(1005);
+		Reach.hit(1036);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_clear_color()");
 		return value;
 	}
 	public static function wgf_render_get_width():Int {
 		#if wgf_reach
-		Reach.hit(1013);
+		Reach.hit(1044);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_width()");
 		return value;
 	}
 	public static function wgf_render_get_height():Int {
 		#if wgf_reach
-		Reach.hit(1010);
+		Reach.hit(1041);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_height()");
 		return value;
 	}
 	public static function wgf_render_get_dpi_scale():Float {
 		#if wgf_reach
-		Reach.hit(1006);
+		Reach.hit(1037);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_render_get_dpi_scale()");
 		return value;
 	}
 	public static function wgf_render_set_3d_scale(scale:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1019);
+		Reach.hit(1050);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_set_3d_scale((float){0})", scale);
 		return value;
 	}
 	public static function wgf_render_get_3d_scale():Float {
 		#if wgf_reach
-		Reach.hit(1004);
+		Reach.hit(1035);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_render_get_3d_scale()");
 		return value;
 	}
 	public static function wgf_render_get_draw_calls():Int {
 		#if wgf_reach
-		Reach.hit(1007);
+		Reach.hit(1038);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_draw_calls()");
 		return value;
 	}
 	public static function wgf_render_get_triangle_count():Float {
 		#if wgf_reach
-		Reach.hit(1012);
+		Reach.hit(1043);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_render_get_triangle_count()");
 		return value;
 	}
 	public static function wgf_render_get_gpu_bytes():Float {
 		#if wgf_reach
-		Reach.hit(1009);
+		Reach.hit(1040);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_render_get_gpu_bytes()");
 		return value;
 	}
 	public static function wgf_render_is_context_lost():Bool {
 		#if wgf_reach
-		Reach.hit(1014);
+		Reach.hit(1045);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_is_context_lost()");
 		return value;
 	}
 	public static function wgf_render_is_context_restored():Bool {
 		#if wgf_reach
-		Reach.hit(1015);
+		Reach.hit(1046);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_is_context_restored()");
 		return value;
 	}
 	public static function wgf_render_begin_target(target:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1001);
+		Reach.hit(1032);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_begin_target((wgf_texture_t){0})", target);
 		return value;
 	}
 	public static function wgf_render_end_target():Void {
 		#if wgf_reach
-		Reach.hit(1003);
+		Reach.hit(1034);
 		#end
 		untyped __cpp__("::wgf_render_end_target()");
 	}
 	public static function wgf_render_read_screen():Int {
 		#if wgf_reach
-		Reach.hit(1018);
+		Reach.hit(1049);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_read_screen()");
 		return value;
 	}
 	public static function wgf_render_set_target_clear_color(target:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1021);
+		Reach.hit(1052);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_set_target_clear_color((wgf_texture_t){0}, (wgf_color_t){1})", target, color);
 		return value;
 	}
 	public static function wgf_render_get_target_clear_color(target:Int):Int {
 		#if wgf_reach
-		Reach.hit(1011);
+		Reach.hit(1042);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_target_clear_color((wgf_texture_t){0})", target);
 		return value;
 	}
 	public static function wgf_render_add_effect(material:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1000);
+		Reach.hit(1031);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_render_add_effect((wgf_material_t){0})", material);
 		return value;
 	}
 	public static function wgf_render_clear_effects():Void {
 		#if wgf_reach
-		Reach.hit(1002);
+		Reach.hit(1033);
 		#end
 		untyped __cpp__("::wgf_render_clear_effects()");
 	}
 	public static function wgf_render_get_effect_count():Int {
 		#if wgf_reach
-		Reach.hit(1008);
+		Reach.hit(1039);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_render_get_effect_count()");
 		return value;
 	}
 	public static function wgf_render_push_clip(x:Float, y:Float, width:Float, height:Float):Void {
 		#if wgf_reach
-		Reach.hit(1017);
+		Reach.hit(1048);
 		#end
 		untyped __cpp__("::wgf_render_push_clip((float){0}, (float){1}, (float){2}, (float){3})", x, y, width, height);
 	}
 	public static function wgf_render_pop_clip():Void {
 		#if wgf_reach
-		Reach.hit(1016);
+		Reach.hit(1047);
 		#end
 		untyped __cpp__("::wgf_render_pop_clip()");
 	}
 	public static function wgf_shape2d_create():Int {
 		#if wgf_reach
-		Reach.hit(1088);
+		Reach.hit(1100);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape2d_create()");
 		return value;
 	}
 	public static function wgf_shape2d_get_kind(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1091);
+		Reach.hit(1103);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape2d_get_kind((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape2d_set_rectangle(shape:Int, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1107);
+		Reach.hit(1119);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_rectangle((wgf_actor_t){0}, (float){1}, (float){2})", shape, width, height);
 		return value;
 	}
 	public static function wgf_shape2d_set_circle(shape:Int, radius:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1100);
+		Reach.hit(1112);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_circle((wgf_actor_t){0}, (float){1})", shape, radius);
 		return value;
 	}
 	public static function wgf_shape2d_set_line(shape:Int, x0:Float, y0:Float, x1:Float, y1:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1103);
+		Reach.hit(1115);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_line((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4})", shape, x0, y0, x1, y1);
 		return value;
 	}
 	public static function wgf_shape2d_set_polygon(shape:Int, points:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(1106);
+		Reach.hit(1118);
 		#end
 		final pointsFloats = Host.floats(points, true);
 		final arg2 = points == null ? 0 : points.length;
@@ -6711,7 +6940,7 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_get_size(shape:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1099);
+		Reach.hit(1111);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_shape2d_get_size((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec2();
@@ -6721,14 +6950,14 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_get_radius(shape:Int):Float {
 		#if wgf_reach
-		Reach.hit(1098);
+		Reach.hit(1110);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_shape2d_get_radius((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape2d_get_line_start(shape:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1093);
+		Reach.hit(1105);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_shape2d_get_line_start((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec2();
@@ -6738,7 +6967,7 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_get_line_end(shape:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1092);
+		Reach.hit(1104);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_shape2d_get_line_end((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec2();
@@ -6748,14 +6977,14 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_get_point_count(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1096);
+		Reach.hit(1108);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape2d_get_point_count((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape2d_get_points(shape:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1097);
+		Reach.hit(1109);
 		#end
 		final outFloats = Host.floats(out, false);
 		final arg2 = out == null ? 0 : out.length;
@@ -6765,14 +6994,14 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_set_pivot(shape:Int, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1105);
+		Reach.hit(1117);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_pivot((wgf_actor_t){0}, (float){1}, (float){2})", shape, x, y);
 		return value;
 	}
 	public static function wgf_shape2d_get_pivot(shape:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1095);
+		Reach.hit(1107);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_shape2d_get_pivot((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec2();
@@ -6782,98 +7011,98 @@ package wgf.impl;
 	}
 	public static function wgf_shape2d_set_outline(shape:Int, thickness:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1104);
+		Reach.hit(1116);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_outline((wgf_actor_t){0}, (float){1})", shape, thickness);
 		return value;
 	}
 	public static function wgf_shape2d_get_outline(shape:Int):Float {
 		#if wgf_reach
-		Reach.hit(1094);
+		Reach.hit(1106);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_shape2d_get_outline((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape2d_set_corner_radius(shape:Int, radius:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1102);
+		Reach.hit(1114);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_corner_radius((wgf_actor_t){0}, (float){1})", shape, radius);
 		return value;
 	}
 	public static function wgf_shape2d_get_corner_radius(shape:Int):Float {
 		#if wgf_reach
-		Reach.hit(1090);
+		Reach.hit(1102);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_shape2d_get_corner_radius((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape2d_set_color(shape:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1101);
+		Reach.hit(1113);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape2d_set_color((wgf_actor_t){0}, (wgf_color_t){1})", shape, color);
 		return value;
 	}
 	public static function wgf_shape2d_get_color(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1089);
+		Reach.hit(1101);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape2d_get_color((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape3d_create():Int {
 		#if wgf_reach
-		Reach.hit(1108);
+		Reach.hit(1120);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape3d_create()");
 		return value;
 	}
 	public static function wgf_shape3d_get_kind(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1110);
+		Reach.hit(1122);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape3d_get_kind((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape3d_set_cube(shape:Int, width:Float, height:Float, length:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1119);
+		Reach.hit(1131);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_cube((wgf_actor_t){0}, (float){1}, (float){2}, (float){3})", shape, width, height, length);
 		return value;
 	}
 	public static function wgf_shape3d_set_sphere(shape:Int, radius:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1123);
+		Reach.hit(1135);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_sphere((wgf_actor_t){0}, (float){1})", shape, radius);
 		return value;
 	}
 	public static function wgf_shape3d_set_rectangle(shape:Int, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1122);
+		Reach.hit(1134);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_rectangle((wgf_actor_t){0}, (float){1}, (float){2})", shape, width, height);
 		return value;
 	}
 	public static function wgf_shape3d_set_circle(shape:Int, radius:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1117);
+		Reach.hit(1129);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_circle((wgf_actor_t){0}, (float){1})", shape, radius);
 		return value;
 	}
 	public static function wgf_shape3d_set_line(shape:Int, x0:Float, y0:Float, z0:Float, x1:Float, y1:Float, z1:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1120);
+		Reach.hit(1132);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_line((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4}, (float){5}, (float){6})", shape, x0, y0, z0, x1, y1, z1);
 		return value;
 	}
 	public static function wgf_shape3d_set_line_strip(shape:Int, points:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(1121);
+		Reach.hit(1133);
 		#end
 		final pointsFloats = Host.floats(points, true);
 		final arg2 = points == null ? 0 : points.length;
@@ -6882,14 +7111,14 @@ package wgf.impl;
 	}
 	public static function wgf_shape3d_get_point_count(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1113);
+		Reach.hit(1125);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape3d_get_point_count((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape3d_get_points(shape:Int, points:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1114);
+		Reach.hit(1126);
 		#end
 		final pointsFloats = Host.floats(points, false);
 		final arg2 = points == null ? 0 : points.length;
@@ -6899,7 +7128,7 @@ package wgf.impl;
 	}
 	public static function wgf_shape3d_get_size(shape:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(1116);
+		Reach.hit(1128);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_shape3d_get_size((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6910,14 +7139,14 @@ package wgf.impl;
 	}
 	public static function wgf_shape3d_get_radius(shape:Int):Float {
 		#if wgf_reach
-		Reach.hit(1115);
+		Reach.hit(1127);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_shape3d_get_radius((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_shape3d_get_line_start(shape:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(1112);
+		Reach.hit(1124);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_shape3d_get_line_start((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6928,7 +7157,7 @@ package wgf.impl;
 	}
 	public static function wgf_shape3d_get_line_end(shape:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(1111);
+		Reach.hit(1123);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_shape3d_get_line_end((wgf_actor_t){0})", shape);
 		final out = into != null ? into : new wgf.Vec3();
@@ -6939,56 +7168,56 @@ package wgf.impl;
 	}
 	public static function wgf_shape3d_set_color(shape:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1118);
+		Reach.hit(1130);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_shape3d_set_color((wgf_actor_t){0}, (wgf_color_t){1})", shape, color);
 		return value;
 	}
 	public static function wgf_shape3d_get_color(shape:Int):Int {
 		#if wgf_reach
-		Reach.hit(1109);
+		Reach.hit(1121);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_shape3d_get_color((wgf_actor_t){0})", shape);
 		return value;
 	}
 	public static function wgf_sprite_batch_create(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1152);
+		Reach.hit(1164);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_create((wgf_texture_t){0})", texture);
 		return value;
 	}
 	public static function wgf_sprite_batch_set_texture(batch:Int, texture:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1170);
+		Reach.hit(1182);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_batch_set_texture((wgf_actor_t){0}, (wgf_texture_t){1})", batch, texture);
 		return value;
 	}
 	public static function wgf_sprite_batch_get_texture(batch:Int):Int {
 		#if wgf_reach
-		Reach.hit(1161);
+		Reach.hit(1173);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_get_texture((wgf_actor_t){0})", batch);
 		return value;
 	}
 	public static function wgf_sprite_batch_set_count(batch:Int, count:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1164);
+		Reach.hit(1176);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_batch_set_count((wgf_actor_t){0}, (int){1})", batch, count);
 		return value;
 	}
 	public static function wgf_sprite_batch_get_count(batch:Int):Int {
 		#if wgf_reach
-		Reach.hit(1155);
+		Reach.hit(1167);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_get_count((wgf_actor_t){0})", batch);
 		return value;
 	}
 	public static function wgf_sprite_batch_set_positions(batch:Int, first:Int, positions:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1166);
+		Reach.hit(1178);
 		#end
 		final positionsFloats = Host.floats(positions, true);
 		final arg3 = positions == null ? 0 : positions.length;
@@ -6997,7 +7226,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_get_positions(batch:Int, first:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1157);
+		Reach.hit(1169);
 		#end
 		final outFloats = Host.floats(out, false);
 		final arg3 = out == null ? 0 : out.length;
@@ -7007,7 +7236,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_sizes(batch:Int, first:Int, sizes:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1169);
+		Reach.hit(1181);
 		#end
 		final sizesFloats = Host.floats(sizes, true);
 		final arg3 = sizes == null ? 0 : sizes.length;
@@ -7016,7 +7245,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_get_sizes(batch:Int, first:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1160);
+		Reach.hit(1172);
 		#end
 		final outFloats = Host.floats(out, false);
 		final arg3 = out == null ? 0 : out.length;
@@ -7026,7 +7255,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_rotations(batch:Int, first:Int, radians:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1168);
+		Reach.hit(1180);
 		#end
 		final radiansFloats = Host.floats(radians, true);
 		final arg3 = radians == null ? 0 : radians.length;
@@ -7035,7 +7264,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_get_rotations(batch:Int, first:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1159);
+		Reach.hit(1171);
 		#end
 		final outFloats = Host.floats(out, false);
 		final arg3 = out == null ? 0 : out.length;
@@ -7045,7 +7274,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_regions(batch:Int, first:Int, regions:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1167);
+		Reach.hit(1179);
 		#end
 		final regionsFloats = Host.floats(regions, true);
 		final arg3 = regions == null ? 0 : regions.length;
@@ -7054,7 +7283,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_get_regions(batch:Int, first:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1158);
+		Reach.hit(1170);
 		#end
 		final outFloats = Host.floats(out, false);
 		final arg3 = out == null ? 0 : out.length;
@@ -7064,7 +7293,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_tints(batch:Int, first:Int, tints:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1171);
+		Reach.hit(1183);
 		#end
 		final arg3 = tints == null ? 0 : tints.length;
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_set_tints((wgf_actor_t){0}, (int){1}, ({2}.mPtr ? (const wgf_color_t *){2}->getBase() : (const wgf_color_t *)0), (int){3})", batch, first, tints, arg3);
@@ -7072,7 +7301,7 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_get_tints(batch:Int, first:Int, out:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1162);
+		Reach.hit(1174);
 		#end
 		final arg3 = out == null ? 0 : out.length;
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_get_tints((wgf_actor_t){0}, (int){1}, ({2}.mPtr ? (wgf_color_t *){2}->getBase() : (wgf_color_t *)0), (int){3})", batch, first, out, arg3);
@@ -7080,14 +7309,14 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_pivot(batch:Int, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1165);
+		Reach.hit(1177);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_batch_set_pivot((wgf_actor_t){0}, (float){1}, (float){2})", batch, x, y);
 		return value;
 	}
 	public static function wgf_sprite_batch_get_pivot(batch:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1156);
+		Reach.hit(1168);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_sprite_batch_get_pivot((wgf_actor_t){0})", batch);
 		final out = into != null ? into : new wgf.Vec2();
@@ -7097,252 +7326,23 @@ package wgf.impl;
 	}
 	public static function wgf_sprite_batch_set_alpha_mode(batch:Int, mode:Int, cutoff:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1163);
+		Reach.hit(1175);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sprite_batch_set_alpha_mode((wgf_actor_t){0}, (wgf_alpha_mode_t){1}, (float){2})", batch, mode, cutoff);
 		return value;
 	}
 	public static function wgf_sprite_batch_get_alpha_mode(batch:Int):Int {
 		#if wgf_reach
-		Reach.hit(1154);
+		Reach.hit(1166);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sprite_batch_get_alpha_mode((wgf_actor_t){0})", batch);
 		return value;
 	}
 	public static function wgf_sprite_batch_get_alpha_cutoff(batch:Int):Float {
 		#if wgf_reach
-		Reach.hit(1153);
+		Reach.hit(1165);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sprite_batch_get_alpha_cutoff((wgf_actor_t){0})", batch);
-		return value;
-	}
-	public static function wgf_stage2d_create():Int {
-		#if wgf_reach
-		Reach.hit(1210);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage2d_create()");
-		return value;
-	}
-	public static function wgf_stage2d_draw(stage:Int):Void {
-		#if wgf_reach
-		Reach.hit(1211);
-		#end
-		untyped __cpp__("::wgf_stage2d_draw((wgf_actor_t){0})", stage);
-	}
-	public static function wgf_stage2d_set_camera(stage:Int, camera:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1216);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage2d_set_camera((wgf_actor_t){0}, (wgf_actor_t){1})", stage, camera);
-		return value;
-	}
-	public static function wgf_stage2d_get_camera(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1213);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage2d_get_camera((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage2d_world_to_screen(stage:Int, x:Float, y:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
-		#if wgf_reach
-		Reach.hit(1217);
-		#end
-		final value:CVec2 = untyped __cpp__("::wgf_stage2d_world_to_screen((wgf_actor_t){0}, (float){1}, (float){2})", stage, x, y);
-		final out = into != null ? into : new wgf.Vec2();
-		out.x = value.x;
-		out.y = value.y;
-		return out;
-	}
-	public static function wgf_stage2d_screen_to_world(stage:Int, x:Float, y:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
-		#if wgf_reach
-		Reach.hit(1215);
-		#end
-		final value:CVec2 = untyped __cpp__("::wgf_stage2d_screen_to_world((wgf_actor_t){0}, (float){1}, (float){2})", stage, x, y);
-		final out = into != null ? into : new wgf.Vec2();
-		out.x = value.x;
-		out.y = value.y;
-		return out;
-	}
-	public static function wgf_stage2d_pick(stage:Int, x:Float, y:Float, hit:Array<Float>):Int {
-		#if wgf_reach
-		Reach.hit(1214);
-		#end
-		final hitFloats = Host.floats(hit, false);
-		final arg4 = hit == null ? 0 : hit.length;
-		final value:Int = untyped __cpp__("(int)::wgf_stage2d_pick((wgf_actor_t){0}, (float){1}, (float){2}, ({3}.mPtr ? (float *){3}->getBase() : (float *)0), (int){4})", stage, x, y, hitFloats, arg4);
-		Host.floatsBack(hitFloats, hit);
-		return value;
-	}
-	public static function wgf_stage2d_find(stage:Int, name:String):Int {
-		#if wgf_reach
-		Reach.hit(1212);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage2d_find((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", stage, name);
-		return value;
-	}
-	public static function wgf_stage3d_create():Int {
-		#if wgf_reach
-		Reach.hit(1218);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_create()");
-		return value;
-	}
-	public static function wgf_stage3d_draw(stage:Int):Void {
-		#if wgf_reach
-		Reach.hit(1219);
-		#end
-		untyped __cpp__("::wgf_stage3d_draw((wgf_actor_t){0})", stage);
-	}
-	public static function wgf_stage3d_draw_with(stage:Int, camera:Int):Void {
-		#if wgf_reach
-		Reach.hit(1220);
-		#end
-		untyped __cpp__("::wgf_stage3d_draw_with((wgf_actor_t){0}, (wgf_actor_t){1})", stage, camera);
-	}
-	public static function wgf_stage3d_set_camera(stage:Int, camera:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1237);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_camera((wgf_actor_t){0}, (wgf_actor_t){1})", stage, camera);
-		return value;
-	}
-	public static function wgf_stage3d_get_camera(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1226);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_get_camera((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_find(stage:Int, name:String):Int {
-		#if wgf_reach
-		Reach.hit(1221);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_find((wgf_actor_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", stage, name);
-		return value;
-	}
-	public static function wgf_stage3d_pick(stage:Int, x:Float, y:Float, hit:Array<Float>):Int {
-		#if wgf_reach
-		Reach.hit(1233);
-		#end
-		final hitFloats = Host.floats(hit, false);
-		final arg4 = hit == null ? 0 : hit.length;
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_pick((wgf_actor_t){0}, (float){1}, (float){2}, ({3}.mPtr ? (float *){3}->getBase() : (float *)0), (int){4})", stage, x, y, hitFloats, arg4);
-		Host.floatsBack(hitFloats, hit);
-		return value;
-	}
-	public static function wgf_stage3d_pick_ray(stage:Int, ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Int {
-		#if wgf_reach
-		Reach.hit(1234);
-		#end
-		final hitFloats = Host.floats(hit, false);
-		final arg8 = hit == null ? 0 : hit.length;
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_pick_ray((wgf_actor_t){0}, (float){1}, (float){2}, (float){3}, (float){4}, (float){5}, (float){6}, ({7}.mPtr ? (float *){7}->getBase() : (float *)0), (int){8})", stage, ox, oy, oz, dx, dy, dz, hitFloats, arg8);
-		Host.floatsBack(hitFloats, hit);
-		return value;
-	}
-	public static function wgf_stage3d_set_ambient(stage:Int, color:Int, intensity:Float):Bool {
-		#if wgf_reach
-		Reach.hit(1235);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_ambient((wgf_actor_t){0}, (wgf_color_t){1}, (float){2})", stage, color, intensity);
-		return value;
-	}
-	public static function wgf_stage3d_get_ambient_color(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1222);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_get_ambient_color((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_get_ambient_intensity(stage:Int):Float {
-		#if wgf_reach
-		Reach.hit(1223);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_stage3d_get_ambient_intensity((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_set_tonemap(stage:Int, tonemap:Int, exposure:Float):Bool {
-		#if wgf_reach
-		Reach.hit(1240);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_tonemap((wgf_actor_t){0}, (wgf_stage3d_tonemap_t){1}, (float){2})", stage, tonemap, exposure);
-		return value;
-	}
-	public static function wgf_stage3d_get_tonemap(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1231);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_get_tonemap((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_get_exposure(stage:Int):Float {
-		#if wgf_reach
-		Reach.hit(1230);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_stage3d_get_exposure((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_set_environment(stage:Int, environment:Int, intensity:Float, rotation:Float):Bool {
-		#if wgf_reach
-		Reach.hit(1239);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_environment((wgf_actor_t){0}, (wgf_environment_t){1}, (float){2}, (float){3})", stage, environment, intensity, rotation);
-		return value;
-	}
-	public static function wgf_stage3d_get_environment(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1227);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_get_environment((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_get_environment_intensity(stage:Int):Float {
-		#if wgf_reach
-		Reach.hit(1228);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_stage3d_get_environment_intensity((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_get_environment_rotation(stage:Int):Float {
-		#if wgf_reach
-		Reach.hit(1229);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_stage3d_get_environment_rotation((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_set_background(stage:Int, environment:Int, blur:Float):Bool {
-		#if wgf_reach
-		Reach.hit(1236);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_background((wgf_actor_t){0}, (wgf_environment_t){1}, (float){2})", stage, environment, blur);
-		return value;
-	}
-	public static function wgf_stage3d_get_background(stage:Int):Int {
-		#if wgf_reach
-		Reach.hit(1224);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_stage3d_get_background((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_get_background_blur(stage:Int):Float {
-		#if wgf_reach
-		Reach.hit(1225);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_stage3d_get_background_blur((wgf_actor_t){0})", stage);
-		return value;
-	}
-	public static function wgf_stage3d_set_culling(stage:Int, culling:Bool):Bool {
-		#if wgf_reach
-		Reach.hit(1238);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_set_culling((wgf_actor_t){0}, (bool){1})", stage, culling);
-		return value;
-	}
-	public static function wgf_stage3d_is_culling(stage:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1232);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_stage3d_is_culling((wgf_actor_t){0})", stage);
 		return value;
 	}
 	public static function wgf_tilemap_create(path:String):Int {
@@ -8031,21 +8031,21 @@ package wgf.impl;
 	}
 	public static function wgf_sound_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1139);
+		Reach.hit(1151);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sound_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_sound_create_streamed(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1141);
+		Reach.hit(1153);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sound_create_streamed(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_sound_create_from_samples(samples:Array<Float>, channels:Int, sample_rate:Int):Int {
 		#if wgf_reach
-		Reach.hit(1140);
+		Reach.hit(1152);
 		#end
 		final samplesFloats = Host.floats(samples, true);
 		final arg1 = samples == null ? 0 : samples.length;
@@ -8054,63 +8054,63 @@ package wgf.impl;
 	}
 	public static function wgf_sound_add_segment(sound:Int, name:String, start:Float, end:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1138);
+		Reach.hit(1150);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_add_segment((wgf_sound_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0), (float){2}, (float){3})", sound, name, start, end);
 		return value;
 	}
 	public static function wgf_sound_play(sound:Int, volume:Float, pitch:Float, pan:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1146);
+		Reach.hit(1158);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_play((wgf_sound_t){0}, (float){1}, (float){2}, (float){3})", sound, volume, pitch, pan);
 		return value;
 	}
 	public static function wgf_sound_set_polyphony(sound:Int, count:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1148);
+		Reach.hit(1160);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_set_polyphony((wgf_sound_t){0}, (int){1})", sound, count);
 		return value;
 	}
 	public static function wgf_sound_get_polyphony(sound:Int):Int {
 		#if wgf_reach
-		Reach.hit(1144);
+		Reach.hit(1156);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sound_get_polyphony((wgf_sound_t){0})", sound);
 		return value;
 	}
 	public static function wgf_sound_set_suspendable(sound:Int, suspendable:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1149);
+		Reach.hit(1161);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_set_suspendable((wgf_sound_t){0}, (bool){1})", sound, suspendable);
 		return value;
 	}
 	public static function wgf_sound_is_suspendable(sound:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1145);
+		Reach.hit(1157);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_is_suspendable((wgf_sound_t){0})", sound);
 		return value;
 	}
 	public static function wgf_sound_set_bus(sound:Int, bus:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1147);
+		Reach.hit(1159);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_sound_set_bus((wgf_sound_t){0}, (wgf_bus_t){1})", sound, bus);
 		return value;
 	}
 	public static function wgf_sound_get_bus(sound:Int):Int {
 		#if wgf_reach
-		Reach.hit(1142);
+		Reach.hit(1154);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_sound_get_bus((wgf_sound_t){0})", sound);
 		return value;
 	}
 	public static function wgf_sound_get_duration(sound:Int):Float {
 		#if wgf_reach
-		Reach.hit(1143);
+		Reach.hit(1155);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_sound_get_duration((wgf_sound_t){0})", sound);
 		return value;
@@ -9071,28 +9071,28 @@ package wgf.impl;
 	}
 	public static function wgf_lifetime_set_seconds(actor:Int, seconds:Float):Bool {
 		#if wgf_reach
-		Reach.hit(760);
+		Reach.hit(791);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_lifetime_set_seconds((wgf_actor_t){0}, (float){1})", actor, seconds);
 		return value;
 	}
 	public static function wgf_lifetime_get_seconds(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(759);
+		Reach.hit(790);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_lifetime_get_seconds((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_motion_set_velocity(actor:Int, x:Float, y:Float, z:Float):Bool {
 		#if wgf_reach
-		Reach.hit(921);
+		Reach.hit(952);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_motion_set_velocity((wgf_actor_t){0}, (float){1}, (float){2}, (float){3})", actor, x, y, z);
 		return value;
 	}
 	public static function wgf_motion_get_velocity(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(917);
+		Reach.hit(948);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_motion_get_velocity((wgf_actor_t){0})", actor);
 		final out = into != null ? into : new wgf.Vec3();
@@ -9103,14 +9103,14 @@ package wgf.impl;
 	}
 	public static function wgf_motion_set_spin(actor:Int, x:Float, y:Float, z:Float):Bool {
 		#if wgf_reach
-		Reach.hit(920);
+		Reach.hit(951);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_motion_set_spin((wgf_actor_t){0}, (float){1}, (float){2}, (float){3})", actor, x, y, z);
 		return value;
 	}
 	public static function wgf_motion_get_spin(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(916);
+		Reach.hit(947);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_motion_get_spin((wgf_actor_t){0})", actor);
 		final out = into != null ? into : new wgf.Vec3();
@@ -9121,364 +9121,364 @@ package wgf.impl;
 	}
 	public static function wgf_motion_set_damping(actor:Int, damping:Float):Bool {
 		#if wgf_reach
-		Reach.hit(918);
+		Reach.hit(949);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_motion_set_damping((wgf_actor_t){0}, (float){1})", actor, damping);
 		return value;
 	}
 	public static function wgf_motion_get_damping(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(914);
+		Reach.hit(945);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_motion_get_damping((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_motion_set_max_speed(actor:Int, speed:Float):Bool {
 		#if wgf_reach
-		Reach.hit(919);
+		Reach.hit(950);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_motion_set_max_speed((wgf_actor_t){0}, (float){1})", actor, speed);
 		return value;
 	}
 	public static function wgf_motion_get_max_speed(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(915);
+		Reach.hit(946);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_motion_get_max_speed((wgf_actor_t){0})", actor);
 		return value;
 	}
-	public static function wgf_scene_enable_reload():Bool {
+	public static function wgf_scene_create():Int {
 		#if wgf_reach
-		Reach.hit(1044);
+		Reach.hit(1073);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_enable_reload()");
+		final value:Int = untyped __cpp__("(int)::wgf_scene_create()");
 		return value;
 	}
-	public static function wgf_scene_is_reload_enabled():Bool {
+	public static function wgf_scene_add_layer(scene:Int, layer:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1053);
+		Reach.hit(1072);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_reload_enabled()");
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_add_layer((wgf_actor_t){0}, (wgf_actor_t){1})", scene, layer);
 		return value;
 	}
-	public static function wgf_scene_enable_arcade2d():Bool {
+	public static function wgf_scene_remove_layer(scene:Int, layer:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1042);
+		Reach.hit(1094);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_enable_arcade2d()");
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_remove_layer((wgf_actor_t){0}, (wgf_actor_t){1})", scene, layer);
 		return value;
 	}
-	public static function wgf_scene_is_arcade2d_enabled():Bool {
+	public static function wgf_scene_get_layer_count(scene:Int):Int {
 		#if wgf_reach
-		Reach.hit(1051);
+		Reach.hit(1090);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_arcade2d_enabled()");
+		final value:Int = untyped __cpp__("(int)::wgf_scene_get_layer_count((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_scene_enable_arcade3d():Bool {
+	public static function wgf_scene_get_layer(scene:Int, index:Int):Int {
 		#if wgf_reach
-		Reach.hit(1043);
+		Reach.hit(1089);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_enable_arcade3d()");
+		final value:Int = untyped __cpp__("(int)::wgf_scene_get_layer((wgf_actor_t){0}, (int){1})", scene, index);
 		return value;
 	}
-	public static function wgf_scene_is_arcade3d_enabled():Bool {
+	public static function wgf_scene_set_opaque(scene:Int, opaque:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1052);
+		Reach.hit(1096);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_arcade3d_enabled()");
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_set_opaque((wgf_actor_t){0}, (bool){1})", scene, opaque);
 		return value;
 	}
-	public static function wgf_scene_create(path:String):Int {
+	public static function wgf_scene_is_opaque(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1041);
+		Reach.hit(1091);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_opaque((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_scene_instantiate(scene:Int, parent:Int):Int {
+	public static function wgf_scene_set_pausing(scene:Int, pausing:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1050);
+		Reach.hit(1097);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_instantiate((wgf_scene_t){0}, (wgf_actor_t){1})", scene, parent);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_set_pausing((wgf_actor_t){0}, (bool){1})", scene, pausing);
 		return value;
 	}
-	public static function wgf_scene_find_prefab(scene:Int, name:String):Int {
+	public static function wgf_scene_is_pausing(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1045);
+		Reach.hit(1092);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_find_prefab((wgf_scene_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", scene, name);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_pausing((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_scene_get_actor_count(scene:Int):Int {
+	public static function wgf_scene_set_assets(scene:Int, task:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1046);
+		Reach.hit(1095);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_get_actor_count((wgf_scene_t){0})", scene);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_set_assets((wgf_actor_t){0}, (wgf_asset_task_t){1})", scene, task);
 		return value;
 	}
-	public static function wgf_scene_get_prefab_count(scene:Int):Int {
+	public static function wgf_scene_get_assets(scene:Int):Int {
 		#if wgf_reach
-		Reach.hit(1047);
+		Reach.hit(1088);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_get_prefab_count((wgf_scene_t){0})", scene);
+		final value:Int = untyped __cpp__("(int)::wgf_scene_get_assets((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_scene_get_prefab_name(scene:Int, index:Int):String {
+	public static function wgf_scene_set_wait_loads(scene:Int, wait:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1048);
+		Reach.hit(1098);
 		#end
-		final value:String = untyped __cpp__("::String(::wgf_scene_get_prefab_name((wgf_scene_t){0}, (int){1}))", scene, index);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_set_wait_loads((wgf_actor_t){0}, (bool){1})", scene, wait);
 		return value;
 	}
-	public static function wgf_scene_has_prefab(scene:Int, name:String):Bool {
+	public static function wgf_scene_is_wait_loads(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1049);
+		Reach.hit(1093);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_scene_has_prefab((wgf_scene_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", scene, name);
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_is_wait_loads((wgf_actor_t){0})", scene);
+		return value;
+	}
+	public static function wgf_scene_file_enable_reload():Bool {
+		#if wgf_reach
+		Reach.hit(1077);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_enable_reload()");
+		return value;
+	}
+	public static function wgf_scene_file_is_reload_enabled():Bool {
+		#if wgf_reach
+		Reach.hit(1086);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_is_reload_enabled()");
+		return value;
+	}
+	public static function wgf_scene_file_enable_arcade2d():Bool {
+		#if wgf_reach
+		Reach.hit(1075);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_enable_arcade2d()");
+		return value;
+	}
+	public static function wgf_scene_file_is_arcade2d_enabled():Bool {
+		#if wgf_reach
+		Reach.hit(1084);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_is_arcade2d_enabled()");
+		return value;
+	}
+	public static function wgf_scene_file_enable_arcade3d():Bool {
+		#if wgf_reach
+		Reach.hit(1076);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_enable_arcade3d()");
+		return value;
+	}
+	public static function wgf_scene_file_is_arcade3d_enabled():Bool {
+		#if wgf_reach
+		Reach.hit(1085);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_is_arcade3d_enabled()");
+		return value;
+	}
+	public static function wgf_scene_file_create(path:String):Int {
+		#if wgf_reach
+		Reach.hit(1074);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
+		return value;
+	}
+	public static function wgf_scene_file_instantiate(scene_file:Int, parent:Int):Int {
+		#if wgf_reach
+		Reach.hit(1083);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_instantiate((wgf_scene_file_t){0}, (wgf_actor_t){1})", scene_file, parent);
+		return value;
+	}
+	public static function wgf_scene_file_find_prefab(scene_file:Int, name:String):Int {
+		#if wgf_reach
+		Reach.hit(1078);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_find_prefab((wgf_scene_file_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", scene_file, name);
+		return value;
+	}
+	public static function wgf_scene_file_get_actor_count(scene_file:Int):Int {
+		#if wgf_reach
+		Reach.hit(1079);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_get_actor_count((wgf_scene_file_t){0})", scene_file);
+		return value;
+	}
+	public static function wgf_scene_file_get_prefab_count(scene_file:Int):Int {
+		#if wgf_reach
+		Reach.hit(1080);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_get_prefab_count((wgf_scene_file_t){0})", scene_file);
+		return value;
+	}
+	public static function wgf_scene_file_get_prefab_name(scene_file:Int, index:Int):String {
+		#if wgf_reach
+		Reach.hit(1081);
+		#end
+		final value:String = untyped __cpp__("::String(::wgf_scene_file_get_prefab_name((wgf_scene_file_t){0}, (int){1}))", scene_file, index);
+		return value;
+	}
+	public static function wgf_scene_file_has_prefab(scene_file:Int, name:String):Bool {
+		#if wgf_reach
+		Reach.hit(1082);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_scene_file_has_prefab((wgf_scene_file_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", scene_file, name);
 		return value;
 	}
 	public static function wgf_prefab_spawn(prefab:Int, parent:Int):Int {
 		#if wgf_reach
-		Reach.hit(963);
+		Reach.hit(994);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_prefab_spawn((wgf_prefab_t){0}, (wgf_actor_t){1})", prefab, parent);
 		return value;
 	}
 	public static function wgf_prefab_spawn_at(prefab:Int, parent:Int, x:Float, y:Float, z:Float, angle:Float):Int {
 		#if wgf_reach
-		Reach.hit(964);
+		Reach.hit(995);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_prefab_spawn_at((wgf_prefab_t){0}, (wgf_actor_t){1}, (float){2}, (float){3}, (float){4}, (float){5})", prefab, parent, x, y, z, angle);
 		return value;
 	}
-	public static function wgf_scene_spawn_objects(scene:Int, layer:Int):Int {
+	public static function wgf_scene_file_spawn_objects(scene_file:Int, layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1054);
+		Reach.hit(1087);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_scene_spawn_objects((wgf_scene_t){0}, (wgf_actor_t){1})", scene, layer);
+		final value:Int = untyped __cpp__("(int)::wgf_scene_file_spawn_objects((wgf_scene_file_t){0}, (wgf_actor_t){1})", scene_file, layer);
 		return value;
 	}
-	public static function wgf_screen_create():Int {
+	public static function wgf_stage_push_scene(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1056);
+		Reach.hit(1235);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_create()");
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_push_scene((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_screen_add_stage(screen:Int, stage:Int):Bool {
+	public static function wgf_stage_pop_scene():Bool {
 		#if wgf_reach
-		Reach.hit(1055);
+		Reach.hit(1234);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_add_stage((wgf_actor_t){0}, (wgf_actor_t){1})", screen, stage);
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_pop_scene()");
 		return value;
 	}
-	public static function wgf_screen_remove_stage(screen:Int, stage:Int):Bool {
+	public static function wgf_stage_replace_scene(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1077);
+		Reach.hit(1236);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_remove_stage((wgf_actor_t){0}, (wgf_actor_t){1})", screen, stage);
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_replace_scene((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_screen_get_stage_count(screen:Int):Int {
+	public static function wgf_stage_get_top_scene():Int {
 		#if wgf_reach
-		Reach.hit(1065);
+		Reach.hit(1228);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_stage_count((wgf_actor_t){0})", screen);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_top_scene()");
 		return value;
 	}
-	public static function wgf_screen_get_stage(screen:Int, index:Int):Int {
+	public static function wgf_stage_get_scene_count():Int {
 		#if wgf_reach
-		Reach.hit(1064);
+		Reach.hit(1227);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_stage((wgf_actor_t){0}, (int){1})", screen, index);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_scene_count()");
 		return value;
 	}
-	public static function wgf_screen_push(screen:Int):Bool {
+	public static function wgf_stage_get_scene(index:Int):Int {
 		#if wgf_reach
-		Reach.hit(1076);
+		Reach.hit(1226);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_push((wgf_actor_t){0})", screen);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_scene((int){0})", index);
 		return value;
 	}
-	public static function wgf_screen_pop():Bool {
+	public static function wgf_stage_draw():Void {
 		#if wgf_reach
-		Reach.hit(1075);
+		Reach.hit(1222);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_pop()");
+		untyped __cpp__("::wgf_stage_draw()");
+	}
+	public static function wgf_stage_set_transition(kind:Int, seconds:Float):Bool {
+		#if wgf_reach
+		Reach.hit(1238);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_set_transition((wgf_transition_t){0}, (float){1})", kind, seconds);
 		return value;
 	}
-	public static function wgf_screen_replace(screen:Int):Bool {
+	public static function wgf_stage_get_transition():Int {
 		#if wgf_reach
-		Reach.hit(1078);
+		Reach.hit(1229);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_replace((wgf_actor_t){0})", screen);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_transition()");
 		return value;
 	}
-	public static function wgf_screen_get_top():Int {
+	public static function wgf_stage_get_transition_seconds():Float {
 		#if wgf_reach
-		Reach.hit(1066);
+		Reach.hit(1232);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_top()");
+		final value:Float = untyped __cpp__("(double)::wgf_stage_get_transition_seconds()");
 		return value;
 	}
-	public static function wgf_screen_get_count():Int {
+	public static function wgf_stage_set_transition_color(color:Int):Void {
 		#if wgf_reach
-		Reach.hit(1061);
+		Reach.hit(1239);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_count()");
+		untyped __cpp__("::wgf_stage_set_transition_color((wgf_color_t){0})", color);
+	}
+	public static function wgf_stage_get_transition_color():Int {
+		#if wgf_reach
+		Reach.hit(1230);
+		#end
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_transition_color()");
 		return value;
 	}
-	public static function wgf_screen_get(index:Int):Int {
+	public static function wgf_stage_set_transition_ease(ease:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1058);
+		Reach.hit(1240);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get((int){0})", index);
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_set_transition_ease((wgf_easing_t){0})", ease);
 		return value;
 	}
-	public static function wgf_screen_set_opaque(screen:Int, opaque:Bool):Bool {
+	public static function wgf_stage_get_transition_ease():Int {
 		#if wgf_reach
-		Reach.hit(1081);
+		Reach.hit(1231);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_opaque((wgf_actor_t){0}, (bool){1})", screen, opaque);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_transition_ease()");
 		return value;
 	}
-	public static function wgf_screen_is_opaque(screen:Int):Bool {
+	public static function wgf_stage_is_changing():Bool {
 		#if wgf_reach
-		Reach.hit(1072);
+		Reach.hit(1233);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_is_opaque((wgf_actor_t){0})", screen);
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_is_changing()");
 		return value;
 	}
-	public static function wgf_screen_set_pausing(screen:Int, pausing:Bool):Bool {
+	public static function wgf_stage_get_change_progress():Float {
 		#if wgf_reach
-		Reach.hit(1082);
+		Reach.hit(1223);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_pausing((wgf_actor_t){0}, (bool){1})", screen, pausing);
+		final value:Float = untyped __cpp__("(double)::wgf_stage_get_change_progress()");
 		return value;
 	}
-	public static function wgf_screen_is_pausing(screen:Int):Bool {
+	public static function wgf_stage_set_loading_scene(scene:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1073);
+		Reach.hit(1237);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_is_pausing((wgf_actor_t){0})", screen);
+		final value:Bool = untyped __cpp__("(bool)::wgf_stage_set_loading_scene((wgf_actor_t){0})", scene);
 		return value;
 	}
-	public static function wgf_screen_draw():Void {
+	public static function wgf_stage_get_loading_scene():Int {
 		#if wgf_reach
-		Reach.hit(1057);
+		Reach.hit(1225);
 		#end
-		untyped __cpp__("::wgf_screen_draw()");
-	}
-	public static function wgf_screen_set_transition(kind:Int, seconds:Float):Bool {
-		#if wgf_reach
-		Reach.hit(1083);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_transition((wgf_transition_t){0}, (float){1})", kind, seconds);
+		final value:Int = untyped __cpp__("(int)::wgf_stage_get_loading_scene()");
 		return value;
 	}
-	public static function wgf_screen_get_transition():Int {
+	public static function wgf_stage_get_load_progress():Float {
 		#if wgf_reach
-		Reach.hit(1067);
+		Reach.hit(1224);
 		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_transition()");
-		return value;
-	}
-	public static function wgf_screen_get_transition_seconds():Float {
-		#if wgf_reach
-		Reach.hit(1070);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_screen_get_transition_seconds()");
-		return value;
-	}
-	public static function wgf_screen_set_transition_color(color:Int):Void {
-		#if wgf_reach
-		Reach.hit(1084);
-		#end
-		untyped __cpp__("::wgf_screen_set_transition_color((wgf_color_t){0})", color);
-	}
-	public static function wgf_screen_get_transition_color():Int {
-		#if wgf_reach
-		Reach.hit(1068);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_transition_color()");
-		return value;
-	}
-	public static function wgf_screen_set_transition_ease(ease:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1085);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_transition_ease((wgf_easing_t){0})", ease);
-		return value;
-	}
-	public static function wgf_screen_get_transition_ease():Int {
-		#if wgf_reach
-		Reach.hit(1069);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_transition_ease()");
-		return value;
-	}
-	public static function wgf_screen_is_changing():Bool {
-		#if wgf_reach
-		Reach.hit(1071);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_is_changing()");
-		return value;
-	}
-	public static function wgf_screen_get_change_progress():Float {
-		#if wgf_reach
-		Reach.hit(1060);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_screen_get_change_progress()");
-		return value;
-	}
-	public static function wgf_screen_set_assets(screen:Int, task:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1079);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_assets((wgf_actor_t){0}, (wgf_asset_task_t){1})", screen, task);
-		return value;
-	}
-	public static function wgf_screen_get_assets(screen:Int):Int {
-		#if wgf_reach
-		Reach.hit(1059);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_assets((wgf_actor_t){0})", screen);
-		return value;
-	}
-	public static function wgf_screen_set_wait_loads(screen:Int, wait:Bool):Bool {
-		#if wgf_reach
-		Reach.hit(1086);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_wait_loads((wgf_actor_t){0}, (bool){1})", screen, wait);
-		return value;
-	}
-	public static function wgf_screen_is_wait_loads(screen:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1074);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_is_wait_loads((wgf_actor_t){0})", screen);
-		return value;
-	}
-	public static function wgf_screen_set_loading_screen(screen:Int):Bool {
-		#if wgf_reach
-		Reach.hit(1080);
-		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_screen_set_loading_screen((wgf_actor_t){0})", screen);
-		return value;
-	}
-	public static function wgf_screen_get_loading_screen():Int {
-		#if wgf_reach
-		Reach.hit(1063);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_screen_get_loading_screen()");
-		return value;
-	}
-	public static function wgf_screen_get_load_progress():Float {
-		#if wgf_reach
-		Reach.hit(1062);
-		#end
-		final value:Float = untyped __cpp__("(double)::wgf_screen_get_load_progress()");
+		final value:Float = untyped __cpp__("(double)::wgf_stage_get_load_progress()");
 		return value;
 	}
 	public static function wgf_tween_create(from:Float, to:Float, seconds:Float, easing:Int):Int {
@@ -10157,28 +10157,28 @@ package wgf.impl;
 	}
 	public static function wgf_physics2d_set_units_per_meter(units:Float):Bool {
 		#if wgf_reach
-		Reach.hit(944);
+		Reach.hit(975);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics2d_set_units_per_meter((float){0})", units);
 		return value;
 	}
 	public static function wgf_physics2d_get_units_per_meter():Float {
 		#if wgf_reach
-		Reach.hit(940);
+		Reach.hit(971);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_physics2d_get_units_per_meter()");
 		return value;
 	}
 	public static function wgf_physics2d_set_gravity(x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(943);
+		Reach.hit(974);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics2d_set_gravity((float){0}, (float){1})", x, y);
 		return value;
 	}
 	public static function wgf_physics2d_get_gravity(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(939);
+		Reach.hit(970);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_physics2d_get_gravity()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -10186,15 +10186,15 @@ package wgf.impl;
 		out.y = value.y;
 		return out;
 	}
-	public static function wgf_physics2d_draw_bodies(stage:Int, color:Int):Void {
+	public static function wgf_physics2d_draw_bodies(layer:Int, color:Int):Void {
 		#if wgf_reach
-		Reach.hit(938);
+		Reach.hit(969);
 		#end
-		untyped __cpp__("::wgf_physics2d_draw_bodies((wgf_actor_t){0}, (wgf_color_t){1})", stage, color);
+		untyped __cpp__("::wgf_physics2d_draw_bodies((wgf_actor_t){0}, (wgf_color_t){1})", layer, color);
 	}
 	public static function wgf_physics2d_cast_ray(x:Float, y:Float, dx:Float, dy:Float, distance:Float, mask:Int, actors:Array<Int>, hits:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(937);
+		Reach.hit(968);
 		#end
 		final hitsFloats = Host.floats(hits, false);
 		final arg7 = actors == null ? 0 : actors.length;
@@ -10205,7 +10205,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics2d_cast_circle(x:Float, y:Float, radius:Float, dx:Float, dy:Float, distance:Float, mask:Int, actors:Array<Int>, hits:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(936);
+		Reach.hit(967);
 		#end
 		final hitsFloats = Host.floats(hits, false);
 		final arg8 = actors == null ? 0 : actors.length;
@@ -10216,7 +10216,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics2d_overlap_circle(x:Float, y:Float, radius:Float, mask:Int, actors:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(942);
+		Reach.hit(973);
 		#end
 		final arg5 = actors == null ? 0 : actors.length;
 		final value:Int = untyped __cpp__("(int)::wgf_physics2d_overlap_circle((float){0}, (float){1}, (float){2}, (int){3}, ({4}.mPtr ? (wgf_actor_t *){4}->getBase() : (wgf_actor_t *)0), (int){5})", x, y, radius, mask, actors, arg5);
@@ -10224,7 +10224,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics2d_overlap_box(x:Float, y:Float, width:Float, height:Float, mask:Int, actors:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(941);
+		Reach.hit(972);
 		#end
 		final arg6 = actors == null ? 0 : actors.length;
 		final value:Int = untyped __cpp__("(int)::wgf_physics2d_overlap_box((float){0}, (float){1}, (float){2}, (float){3}, (int){4}, ({5}.mPtr ? (wgf_actor_t *){5}->getBase() : (wgf_actor_t *)0), (int){6})", x, y, width, height, mask, actors, arg6);
@@ -10490,42 +10490,42 @@ package wgf.impl;
 	}
 	public static function wgf_physics3d_enable_characters():Bool {
 		#if wgf_reach
-		Reach.hit(948);
+		Reach.hit(979);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics3d_enable_characters()");
 		return value;
 	}
 	public static function wgf_physics3d_is_characters_enabled():Bool {
 		#if wgf_reach
-		Reach.hit(951);
+		Reach.hit(982);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics3d_is_characters_enabled()");
 		return value;
 	}
 	public static function wgf_physics3d_enable_vehicles():Bool {
 		#if wgf_reach
-		Reach.hit(949);
+		Reach.hit(980);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics3d_enable_vehicles()");
 		return value;
 	}
 	public static function wgf_physics3d_is_vehicles_enabled():Bool {
 		#if wgf_reach
-		Reach.hit(952);
+		Reach.hit(983);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics3d_is_vehicles_enabled()");
 		return value;
 	}
 	public static function wgf_physics3d_set_gravity(x:Float, y:Float, z:Float):Bool {
 		#if wgf_reach
-		Reach.hit(955);
+		Reach.hit(986);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_physics3d_set_gravity((float){0}, (float){1}, (float){2})", x, y, z);
 		return value;
 	}
 	public static function wgf_physics3d_get_gravity(into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(950);
+		Reach.hit(981);
 		#end
 		final value:CVec3 = untyped __cpp__("::wgf_physics3d_get_gravity()");
 		final out = into != null ? into : new wgf.Vec3();
@@ -10536,13 +10536,13 @@ package wgf.impl;
 	}
 	public static function wgf_physics3d_draw_bodies(color:Int):Void {
 		#if wgf_reach
-		Reach.hit(947);
+		Reach.hit(978);
 		#end
 		untyped __cpp__("::wgf_physics3d_draw_bodies((wgf_color_t){0})", color);
 	}
 	public static function wgf_physics3d_cast_ray(x:Float, y:Float, z:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Int>, hits:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(945);
+		Reach.hit(976);
 		#end
 		final hitsFloats = Host.floats(hits, false);
 		final arg9 = actors == null ? 0 : actors.length;
@@ -10553,7 +10553,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics3d_cast_sphere(x:Float, y:Float, z:Float, radius:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Int>, hits:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(946);
+		Reach.hit(977);
 		#end
 		final hitsFloats = Host.floats(hits, false);
 		final arg10 = actors == null ? 0 : actors.length;
@@ -10564,7 +10564,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics3d_overlap_sphere(x:Float, y:Float, z:Float, radius:Float, mask:Int, actors:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(954);
+		Reach.hit(985);
 		#end
 		final arg6 = actors == null ? 0 : actors.length;
 		final value:Int = untyped __cpp__("(int)::wgf_physics3d_overlap_sphere((float){0}, (float){1}, (float){2}, (float){3}, (int){4}, ({5}.mPtr ? (wgf_actor_t *){5}->getBase() : (wgf_actor_t *)0), (int){6})", x, y, z, radius, mask, actors, arg6);
@@ -10572,7 +10572,7 @@ package wgf.impl;
 	}
 	public static function wgf_physics3d_overlap_box(x:Float, y:Float, z:Float, width:Float, height:Float, depth:Float, mask:Int, actors:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(953);
+		Reach.hit(984);
 		#end
 		final arg8 = actors == null ? 0 : actors.length;
 		final value:Int = untyped __cpp__("(int)::wgf_physics3d_overlap_box((float){0}, (float){1}, (float){2}, (float){3}, (float){4}, (float){5}, (int){6}, ({7}.mPtr ? (wgf_actor_t *){7}->getBase() : (wgf_actor_t *)0), (int){8})", x, y, z, width, height, depth, mask, actors, arg8);
@@ -11768,231 +11768,231 @@ package wgf.impl;
 	}
 	public static function wgf_loop_get_frame_delta_time():Float {
 		#if wgf_reach
-		Reach.hit(800);
+		Reach.hit(831);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_frame_delta_time()");
 		return value;
 	}
 	public static function wgf_loop_set_tick_rate(hz:Int):Void {
 		#if wgf_reach
-		Reach.hit(814);
+		Reach.hit(845);
 		#end
 		untyped __cpp__("::wgf_loop_set_tick_rate((int){0})", hz);
 	}
 	public static function wgf_loop_get_tick_rate():Int {
 		#if wgf_reach
-		Reach.hit(804);
+		Reach.hit(835);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_loop_get_tick_rate()");
 		return value;
 	}
 	public static function wgf_loop_get_tick_delta_time():Float {
 		#if wgf_reach
-		Reach.hit(802);
+		Reach.hit(833);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_tick_delta_time()");
 		return value;
 	}
 	public static function wgf_loop_get_tick_fraction():Float {
 		#if wgf_reach
-		Reach.hit(803);
+		Reach.hit(834);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_tick_fraction()");
 		return value;
 	}
 	public static function wgf_loop_set_time_scale(scale:Float):Void {
 		#if wgf_reach
-		Reach.hit(816);
+		Reach.hit(847);
 		#end
 		untyped __cpp__("::wgf_loop_set_time_scale((float){0})", scale);
 	}
 	public static function wgf_loop_get_time_scale():Float {
 		#if wgf_reach
-		Reach.hit(806);
+		Reach.hit(837);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_time_scale()");
 		return value;
 	}
 	public static function wgf_loop_set_suspended(suspended:Bool):Void {
 		#if wgf_reach
-		Reach.hit(812);
+		Reach.hit(843);
 		#end
 		untyped __cpp__("::wgf_loop_set_suspended((bool){0})", suspended);
 	}
 	public static function wgf_loop_is_suspended():Bool {
 		#if wgf_reach
-		Reach.hit(808);
+		Reach.hit(839);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_loop_is_suspended()");
 		return value;
 	}
 	public static function wgf_loop_is_suspended_now():Bool {
 		#if wgf_reach
-		Reach.hit(809);
+		Reach.hit(840);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_loop_is_suspended_now()");
 		return value;
 	}
 	public static function wgf_loop_set_tick_while_suspended(tick:Bool):Void {
 		#if wgf_reach
-		Reach.hit(815);
+		Reach.hit(846);
 		#end
 		untyped __cpp__("::wgf_loop_set_tick_while_suspended((bool){0})", tick);
 	}
 	public static function wgf_loop_is_tick_while_suspended():Bool {
 		#if wgf_reach
-		Reach.hit(810);
+		Reach.hit(841);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_loop_is_tick_while_suspended()");
 		return value;
 	}
 	public static function wgf_loop_get_time():Float {
 		#if wgf_reach
-		Reach.hit(805);
+		Reach.hit(836);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_time()");
 		return value;
 	}
 	public static function wgf_loop_get_delta_time():Float {
 		#if wgf_reach
-		Reach.hit(797);
+		Reach.hit(828);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_delta_time()");
 		return value;
 	}
 	public static function wgf_loop_set_suspend_unfocused(suspend:Bool):Void {
 		#if wgf_reach
-		Reach.hit(811);
+		Reach.hit(842);
 		#end
 		untyped __cpp__("::wgf_loop_set_suspend_unfocused((bool){0})", suspend);
 	}
 	public static function wgf_loop_is_suspend_unfocused():Bool {
 		#if wgf_reach
-		Reach.hit(807);
+		Reach.hit(838);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_loop_is_suspend_unfocused()");
 		return value;
 	}
 	public static function wgf_loop_set_target_fps(fps:Int):Void {
 		#if wgf_reach
-		Reach.hit(813);
+		Reach.hit(844);
 		#end
 		untyped __cpp__("::wgf_loop_set_target_fps((int){0})", fps);
 	}
 	public static function wgf_loop_get_target_fps():Int {
 		#if wgf_reach
-		Reach.hit(801);
+		Reach.hit(832);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_loop_get_target_fps()");
 		return value;
 	}
 	public static function wgf_loop_get_fps():Float {
 		#if wgf_reach
-		Reach.hit(798);
+		Reach.hit(829);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_fps()");
 		return value;
 	}
 	public static function wgf_loop_get_frame_cost():Float {
 		#if wgf_reach
-		Reach.hit(799);
+		Reach.hit(830);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_loop_get_frame_cost()");
 		return value;
 	}
 	public static function wgf_replay_start_recording():Bool {
 		#if wgf_reach
-		Reach.hit(1033);
+		Reach.hit(1064);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_start_recording()");
 		return value;
 	}
 	public static function wgf_replay_stop_recording():Bool {
 		#if wgf_reach
-		Reach.hit(1035);
+		Reach.hit(1066);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_stop_recording()");
 		return value;
 	}
 	public static function wgf_replay_is_recording():Bool {
 		#if wgf_reach
-		Reach.hit(1029);
+		Reach.hit(1060);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_is_recording()");
 		return value;
 	}
 	public static function wgf_replay_get_recording():String {
 		#if wgf_reach
-		Reach.hit(1025);
+		Reach.hit(1056);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_replay_get_recording())");
 		return value;
 	}
 	public static function wgf_replay_get_recording_frame_count():Int {
 		#if wgf_reach
-		Reach.hit(1026);
+		Reach.hit(1057);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_replay_get_recording_frame_count()");
 		return value;
 	}
 	public static function wgf_replay_clear_recording():Void {
 		#if wgf_reach
-		Reach.hit(1022);
+		Reach.hit(1053);
 		#end
 		untyped __cpp__("::wgf_replay_clear_recording()");
 	}
 	public static function wgf_replay_play(text:String):Bool {
 		#if wgf_reach
-		Reach.hit(1031);
+		Reach.hit(1062);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_play(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", text);
 		return value;
 	}
 	public static function wgf_replay_pause():Bool {
 		#if wgf_reach
-		Reach.hit(1030);
+		Reach.hit(1061);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_pause()");
 		return value;
 	}
 	public static function wgf_replay_resume():Bool {
 		#if wgf_reach
-		Reach.hit(1032);
+		Reach.hit(1063);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_resume()");
 		return value;
 	}
 	public static function wgf_replay_stop():Bool {
 		#if wgf_reach
-		Reach.hit(1034);
+		Reach.hit(1065);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_stop()");
 		return value;
 	}
 	public static function wgf_replay_get_state():Int {
 		#if wgf_reach
-		Reach.hit(1027);
+		Reach.hit(1058);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_replay_get_state()");
 		return value;
 	}
 	public static function wgf_replay_get_frame():Int {
 		#if wgf_reach
-		Reach.hit(1023);
+		Reach.hit(1054);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_replay_get_frame()");
 		return value;
 	}
 	public static function wgf_replay_get_frame_count():Int {
 		#if wgf_reach
-		Reach.hit(1024);
+		Reach.hit(1055);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_replay_get_frame_count()");
 		return value;
 	}
 	public static function wgf_replay_has_real_press():Bool {
 		#if wgf_reach
-		Reach.hit(1028);
+		Reach.hit(1059);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_replay_has_real_press()");
 		return value;

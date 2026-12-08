@@ -2,48 +2,44 @@
 package wgf;
 
 /**
-    Screens and scene flow: a game as a stack of screens, such as a title, play, a pause menu,
-    and game over. There isn't a callback.
-
-    A screen is an actor, and your game's behaviors for it go on it. Its stages, 2D and 3D, are
-    added to it in the order they draw. Stages are always roots: they belong to the screen
-    without being its children. Every other actor of the screen hangs under its stages.
+    The stage: the one stack of scenes (wgf_scene.h) a game is shown as, and the change from one
+    to the next. There isn't a callback, and there is one stage.
 
     The stack:
-    - push places a screen on top.
-    - pop removes the top screen.
-    - replace swaps the top screen for another.
+    - push places a scene on top.
+    - pop removes the top scene.
+    - replace swaps the top scene for another.
 
-    The top screen runs. The screens under it run or pause:
-    - A screen under one that pauses (the default) is paused, with its stages
+    The top scene runs. The scenes under it run or pause:
+    - A scene under one that pauses (the default) is paused, with its layers
       (wgf_actor_set_paused: drawn, but stopped).
-    - A screen under one that doesn't pause, such as a HUD laid over play, runs on.
-    - What a paused screen's stages contain waits with them: their actors' motion, behaviors, and
-      tweens. A number's tween (wgf_tween_create) doesn't belong to a stage, and runs on.
-    - A screen off the stack is switched off and paused, with its stages (wgf_actor_set_enabled:
+    - A scene under one that doesn't pause, such as a HUD laid over play, runs on.
+    - What a paused scene's layers contain waits with them: their actors' motion, behaviors, and
+      tweens. A number's tween (wgf_tween_create) doesn't belong to a layer, and runs on.
+    - A scene off the stack is switched off and paused, with its layers (wgf_actor_set_enabled:
       not drawn, and nothing under them moving). It is retained for your game to push again or
       destroy.
 
-    wgf_screen_draw draws what is shown. It draws from the bottom up, each screen's stages in
-    their order, but not a screen under an opaque one (the default). It then draws the
+    wgf_stage_draw draws what is shown. It draws from the bottom up, each scene's layers in
+    their order, but not a scene under an opaque one (the default). It then draws the
     transition's cover.
 
     A change runs through the transition that is set (none to start, so changes happen at once).
     - It covers the frame over half its seconds, applies the change at the middle, and uncovers
       over the other half. Each half runs on the ease.
-    - A screen can wait for assets: a group (set_assets, wgf_asset.h), or every load pending
-      (set_wait_loads: the textures and meshes created as it was built). The change to it happens
-      only once they have settled.
-    - Meanwhile the stack remains covered. The loading screen (set_loading_screen) is drawn over
+    - A scene can wait for assets: a group (wgf_scene_set_assets), or every load pending
+      (wgf_scene_set_wait_loads: the textures and meshes created as it was built). The change to
+      it happens only once they have settled.
+    - Meanwhile the stack remains covered. The loading scene (set_loading_scene) is drawn over
       the cover, and its progress can be read.
     - While a change runs, another change is refused (false).
 
     Each change is reported as world events (wgf_world.h):
-    - SCREEN_ENTER for the screen that comes to the top.
-    - SCREEN_EXIT for the one that leaves the top: pushed under, popped, or replaced.
+    - SCENE_ENTER for the scene that comes to the top.
+    - SCENE_EXIT for the one that leaves the top: pushed under, popped, or replaced.
 
-    Each event carries the other screen (0 for none) as its second value. A binding's behaviors
-    on a screen hear them.
+    Each event carries the other scene (0 for none) as its second value. A binding's behaviors
+    on a scene hear them.
 **/
 enum abstract Transition(Int) from Int to Int {
 	var NONE = 0;

@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A sprite batch: one actor that draws many quads of one texture on a 2D stage, in one draw.
+    A sprite batch: one actor that draws many quads of one texture on a 2D layer, in one draw.
 
     Use a batch when there are too many quads to make each an actor: bullets, a crowd, or a
     bunnymark's bunnies. Each quad has a position, a size, a turn, a region of the texture, and
@@ -16,7 +16,7 @@ import wgf.impl.Raw;
 
     - While the texture is PENDING, the batch doesn't draw anything.
     - Once the texture has FAILED, it draws the placeholder checker over every quad.
-    - A batch on a 3D stage doesn't draw anything.
+    - A batch on a 3D layer doesn't draw anything.
 
     A quad created by set_count starts like this, until written:
     - at 0, 0;
@@ -118,7 +118,7 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the quads' turns about their pivots, in radians. There is one float a quad
-	    (`count` floats, for `count` quads). On a 2D stage they turn clockwise, as an actor's turn
+	    (`count` floats, for `count` quads). On a 2D layer they turn clockwise, as an actor's turn
 	    does.
 	**/
 	public inline function setRotations(first:Int, radians:Array<Float>):Int
@@ -126,7 +126,7 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the quads' turns about their pivots, in radians. There is one float a quad
-	    (`count` floats, for `count` quads). On a 2D stage they turn clockwise, as an actor's turn
+	    (`count` floats, for `count` quads). On a 2D layer they turn clockwise, as an actor's turn
 	    does.
 
 	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.

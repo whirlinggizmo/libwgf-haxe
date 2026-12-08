@@ -5,7 +5,7 @@ import wgf.*;
 	(Stream), driven on physics (Drive: a Jolt wheeled vehicle, physics3d's), a chase camera,
 	checkpoints in order and lap times, and a HUD of drawn text.
 
-	What the framework does: the stage draws the track, car, and trees; physics drives the
+	What the framework does: the layer draws the track, car, and trees; physics drives the
 	car on the track's static body from the intent, the ecs draws it between ticks, and the
 	checkpoints' sensors raise their triggers. What
 	this does: the race's states, the camera, the HUD.
@@ -44,8 +44,8 @@ class Main {
 	static inline var MIRROR = true;
 	static inline var EFFECT = true;
 
-	public static var stage:Stage3d;
-	public static var scene:Scene;
+	public static var layer:Layer3d;
+	public static var scene:SceneFile;
 	public static var car:Null<Car> = null;
 	public static var state = State.LOADING;
 
@@ -54,7 +54,7 @@ class Main {
 	static var showBodies = false;
 	static var placed = false;
 	static var sky:Environment = 0;
-	static var track:Scene = 0;
+	static var track:SceneFile = 0;
 	static var recoveries = 0;
 	static var storage:FsTask = 0;
 	static var failed = false; // a scene didn't load: said on the loading screen, which stays
@@ -76,14 +76,14 @@ class Main {
 		Loop.setTickRate(60); // the car's intent and the ecs, at a fixed rate
 
 		Physics3d.setGravity(0, -9.81, 0); // physics started: before the scene's bodies load
-		stage = Stage3d.create();
-		stage.setTonemap(Stage3dTonemap.NEUTRAL, EXPOSURE);
+		layer = Layer3d.create();
+		layer.setTonemap(Layer3dTonemap.NEUTRAL, EXPOSURE);
 		// the sun: aimed along the sky's own sun (25 degrees up, 40 from -z toward +x, the
 		// panorama unturned), so the light, the shadows, and the bright disc in the sky agree
 		final sun = Light.create(LightType.DIRECTIONAL);
 		sun.setIntensity(SUN);
 		sun.setColor(Color.make(255, 240, 220, 255));
-		sun.setParent(stage); // a light is an actor on the stage
+		sun.setParent(layer); // a light is an actor on the layer
 		sun.lookAt(-SUN_X, -SUN_Y, -SUN_Z, 0, 1, 0); // shining down its -z, from the origin, away from the sky's sun
 		// the sun casts: one map fitted around what the chase camera sees, SHADOW_DISTANCE out
 		sun.setShadowCasting(true);
@@ -91,7 +91,7 @@ class Main {
 		sun.setShadowMapSize(2048);
 		sun.setShadowStrength(0.85);
 
-		camera = new ChaseCamera(stage);
+		camera = new ChaseCamera(layer);
 		if (EFFECT)
 			SpeedEffect.create();
 
@@ -135,7 +135,7 @@ class Main {
 	}
 
 	static function spawn() {
-		scene.spawnPrefab("car", stage);
+		scene.spawnPrefab("car", layer);
 	}
 
 	/** The car on the grid, behind the line, waiting for the start (or counting down to it). **/
@@ -197,7 +197,7 @@ class Main {
 
 	/** The start gantry's board: the lap the car is on, the last one called, then the finish. **/
 	static function gantryBoard() {
-		if (gantry == 0 && (gantry = (stage : Actor).find("gantry_board/lap")) == 0)
+		if (gantry == 0 && (gantry = (layer : Actor).find("gantry_board/lap")) == 0)
 			return;
 		final lap = Std.int(Math.min(Laps.lap, Laps.LAPS));
 		final says = state == State.RESULTS ? "FINISH" : (lap == Laps.LAPS && Laps.LAPS > 1 ? "FINAL LAP" : 'LAP $lap / ${Laps.LAPS}');
@@ -221,26 +221,26 @@ class Main {
 			storage.destroy();
 			storage = 0;
 			Asset.setManifest("manifest.json"); // a second visit reads everything from the cache
-			Stream.begin(stage); // the start's files, behind the loading screen
+			Stream.begin(layer); // the start's files, behind the loading screen
 		}
 		if (!Stream.filesLocal())
 			return;
 		if (sky == 0) {
-			// the sky: one panorama lighting the stage (soft light all around, and what glossy
+			// the sky: one panorama lighting the layer (soft light all around, and what glossy
 			// surfaces reflect) and drawn behind it; it takes the place of a flat ambient light
 			sky = Environment.create("sky/sky.hdr");
-			stage.setEnvironment(sky, SKY_LIGHT, 0);
-			stage.setBackground(sky, 0);
-			scene = Scene.create("scenes/racer.scene");
-			track = Scene.create("scenes/track.scene");
+			layer.setEnvironment(sky, SKY_LIGHT, 0);
+			layer.setBackground(sky, 0);
+			scene = SceneFile.create("scenes/racer.scene");
+			track = SceneFile.create("scenes/track.scene");
 		}
 		failed = Resource.getStatus(scene) == ResourceStatus.FAILED || Resource.getStatus(track) == ResourceStatus.FAILED;
 		if (!placed && Resource.getStatus(scene) == ResourceStatus.READY && Resource.getStatus(track) == ResourceStatus.READY) {
-			track.instantiate(stage);
+			track.instantiate(layer);
 			placed = true;
 		}
 		Stream.update(GRID);
-		if (placed && Track.collisionPlaced(stage) && Actor.countWithBehavior("Checkpoint") == Track.CHECKPOINTS
+		if (placed && Track.collisionPlaced(layer) && Actor.countWithBehavior("Checkpoint") == Track.CHECKPOINTS
 			&& Stream.gridReady() && car == null && Resource.getStatus(sky) != ResourceStatus.PENDING
 			&& Actor.countWithBehavior("Car") == 0)
 			spawn();
@@ -252,8 +252,8 @@ class Main {
 		#end
 		if (car != null)
 			camera.update(car, Loop.getFrameDeltaTime());
-		Mirror.draw(stage, MIRROR && (state == State.COUNTDOWN || state == State.RACING)); // into its target, drawn before the screen
-		stage.draw();
+		Mirror.draw(layer, MIRROR && (state == State.COUNTDOWN || state == State.RACING)); // into its target, drawn before the screen
+		layer.draw();
 		SpeedEffect.update(car == null ? 0 : car.drive.speed, state == State.RACING);
 		if (Action.isPressed("bodies"))
 			showBodies = !showBodies;

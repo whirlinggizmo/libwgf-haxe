@@ -4,13 +4,13 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A model: an actor that shows a mesh on a stage (wgf_stage3d.h), lit by the stage's lights.
+    A model: an actor that shows a mesh on a layer (wgf_layer3d.h), lit by the layer's lights.
 
     - Each of the mesh's material slots is drawn with the mesh's material, or with one of the
       model's own (wgf_material.h).
     - The model retains a reference to its mesh and to its own materials.
     - Place it with the actor calls.
-    - On a 2D stage it doesn't draw anything.
+    - On a 2D layer it doesn't draw anything.
 
     Model's calls, on a Actor: `var x:Model = handle` provides them, and a Model is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -139,7 +139,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_get_material(this, slot);
 
 	/**
-	    Sets or gets whether the model casts and receives shadows, when a light on its stage casts
+	    Sets or gets whether the model casts and receives shadows, when a light on its layer casts
 	    them (see wgf_light_set_shadow_casting).
 
 	    - Casting (default: on): the model is drawn into the light's depth map, so it shadows what
@@ -156,7 +156,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_set_shadow_casting(this, casting);
 
 	/**
-	    Sets or gets whether the model casts and receives shadows, when a light on its stage casts
+	    Sets or gets whether the model casts and receives shadows, when a light on its layer casts
 	    them (see wgf_light_set_shadow_casting).
 
 	    See Model.setShadowCasting for the rest.
@@ -165,7 +165,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_is_shadow_casting(this);
 
 	/**
-	    Sets or gets whether the model casts and receives shadows, when a light on its stage casts
+	    Sets or gets whether the model casts and receives shadows, when a light on its layer casts
 	    them (see wgf_light_set_shadow_casting).
 
 	    See Model.setShadowCasting for the rest.
@@ -174,7 +174,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_set_shadow_receiving(this, receiving);
 
 	/**
-	    Sets or gets whether the model casts and receives shadows, when a light on its stage casts
+	    Sets or gets whether the model casts and receives shadows, when a light on its layer casts
 	    them (see wgf_light_set_shadow_casting).
 
 	    See Model.setShadowCasting for the rest.
@@ -512,10 +512,10 @@ import wgf.impl.Raw;
 	      its pose this frame.
 	    - For a glTF file's root, it tests its file's visible nodes.
 	    - It tests the model whether it is pickable or not (wgf_actor_set_pickable). To find a model
-	      among others, see wgf_stage3d_pick.
+	      among others, see wgf_layer3d_pick.
 
-	    The ray is its origin and its direction, in its stage's space. The direction need not be a
-	    unit vector. The hit goes into `hit` as wgf_stage3d_pick_ray's does, all 0 after a miss.
+	    The ray is its origin and its direction, in its layer's space. The direction need not be a
+	    unit vector. The hit goes into `hit` as wgf_layer3d_pick_ray's does, all 0 after a miss.
 
 	    Returns false for a miss, a handle that isn't a model, a mesh that isn't READY, or a
 	    direction of 0 or not finite.

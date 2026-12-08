@@ -1,5 +1,0 @@
-# libwgf screens (Haxe), on Android: `haxe build.android.hxml` writes bin/android/screens.apk (wgf.macro.Android).
-common.hxml
--D android
--D HXCPP_ARM64
---cpp bin/android

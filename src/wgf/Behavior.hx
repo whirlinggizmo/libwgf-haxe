@@ -41,12 +41,12 @@ class Behavior {
 	**/
 	public function onCreate():Void {}
 
-	/** On a screen (C's wgf_screen.h), it came to the top of the stack: `from` the screen it covers
+	/** On a scene (C's wgf_scene.h), it came to the top of the stage: `from` the scene it covers
 		or replaced (none for none). **/
-	public function onScreenEnter(from:Actor):Void {}
+	public function onSceneEnter(from:Actor):Void {}
 
-	/** On a screen, it left the top: `to` the screen now there (none for none). **/
-	public function onScreenExit(to:Actor):Void {}
+	/** On a scene, it left the top: `to` the scene now there (none for none). **/
+	public function onSceneExit(to:Actor):Void {}
 
 	/** Each tick, before the application's, with the tick's length in seconds. **/
 	public function onTick(dt:Float):Void {}
@@ -201,16 +201,16 @@ class Behavior {
 								else
 									behavior.onTriggerExit(second, layer);
 							}
-					case WorldEvent.SCREEN_ENTER | WorldEvent.SCREEN_EXIT:
+					case WorldEvent.SCENE_ENTER | WorldEvent.SCENE_EXIT:
 						final list = live.get(actor);
 						if (list != null)
 							for (behavior in list.copy()) {
 								if (!liveNow(behavior) || !actor.isAlive())
 									break;
-								if (kind == WorldEvent.SCREEN_ENTER)
-									behavior.onScreenEnter(second);
+								if (kind == WorldEvent.SCENE_ENTER)
+									behavior.onSceneEnter(second);
 								else
-									behavior.onScreenExit(second);
+									behavior.onSceneExit(second);
 							}
 					case WorldEvent.CONTACT_BEGIN | WorldEvent.CONTACT_END:
 						final list = live.get(actor);
@@ -286,7 +286,7 @@ class Behavior {
 	}
 
 	/** Each tick and each frame: every live behavior, but those on an actor paused in the tree (it or
-		one above it paused, as a screen under the top one; or the game suspended, and it suspendable). **/
+		one above it paused, as a scene under the top one; or the game suspended, and it suspendable). **/
 	public static function tickAll(dt:Float):Void {
 		poll();
 		for (behavior in order.copy())

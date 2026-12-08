@@ -4,230 +4,143 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A scene: a text file of actor trees and prefabs, loaded as a resource.
+    A scene: one part of a game that is shown and run as a whole, such as a title, play, a pause
+    menu, or game over. The stage (wgf_stage.h) holds a stack of them and changes between them.
 
-    The trees contain actors with their kinds, components, and behaviors. A scene loads like any
-    resource (wgf_resource.h): on create it is PENDING, then READY, or FAILED with each bad line
-    logged.
+    A scene is an actor, and your game's behaviors for it go on it. Its layers, 2D and 3D
+    (wgf_layer2d.h, wgf_layer3d.h), are added to it in the order they draw. Layers are always
+    roots: they belong to the scene without being its children. Every other actor of the scene
+    hangs under its layers.
 
-    - Instantiating a scene creates its trees.
-    - A prefab is a tree stored in the file to create at run time, as often as you want, such as a
-      rock or a bullet.
+    A scene is built in code, by these calls. A scene file (wgf_scene_file.h) is a file of actor
+    trees and prefabs, instantiated under a scene's layers.
 
-    The file is text, a line per fact, so a scene diffs and merges. wgf_world_dump writes the
-    simulated actors in the same format.
+    Where a scene is on the stage's stack decides whether it runs and is drawn (wgf_stage.h):
+    - A scene off the stack is switched off and paused, with its layers (wgf_actor_set_enabled:
+      not drawn, and nothing under them moving). It is retained for your game to push again or
+      destroy.
+    - A scene under one that pauses (the default) is paused, with its layers
+      (wgf_actor_set_paused: drawn, but stopped). One under a scene that doesn't pause runs on.
+    - A scene under an opaque one (the default) isn't drawn.
 
-    The format, `wgf-scene 2`, is described in "Scene files" of
-    https://github.com/whirlinggizmo/libwgf/blob/main/docs/BUILDING.md:
-    - Flat `actor` and `prefab` blocks, each naming its parent by path (`prefab ship/flame`).
-    - In each block, a kind line, component lines, and behavior lines.
-    - A behavior's parameters may refer to other actors by name or path (`target=@start_gate`,
-      see wgf_behavior_get_param_actor).
+    A scene hears the stage's changes as world events (wgf_world.h): SCENE_ENTER as it comes to the
+    top, SCENE_EXIT as it leaves it. A binding's behaviors on a scene hear them.
 
-    A block under a glTF file's model (`model path=`) that names one of the file's nodes is
-    that node. Its lines are applied to the node, and the blocks under it are created, once the
-    file has loaded. A block that doesn't name a node is a new actor there, also created then. The
-    scene is retained until then, and the references in that tree are found then.
-
-    A scene loads again in place (wgf_asset_reload) when its file is saved, where scene reload
-    is enabled (wgf_scene_enable_reload) before the scene's actors are created. Its blocks are
-    matched to the new file's by their paths, and what the scene created follows:
-    - An actor whose block the new file has retains its handle, and only what the file changed is
-      changed on it: a setting of a new value, a component or a behavior added or removed, a
-      behavior's parameter. What the game did to it (moved it, set its velocity) stays, but
-      where the file changed that same setting. A setting the new file drops is left as it is.
-    - An actor whose block is gone is destroyed, with its children. A glTF file's node is left.
-    - An actor whose block's kind changed (a shape changed to a sprite) is created again, a new
-      handle.
-    - A block new to the file is created under each actor of its parent's block, and a new top
-      block under each parent the scene was instantiated under.
-    - A prefab's handle follows its prefab by its name. One the file no longer has is released,
-      and spawning it returns 0. The prefab's spawned copies change as the scene's actors do.
-    - A file that doesn't load preserves the scene as it was, with its bad lines logged.
-
-    Every refusal FAILS the scene, logging the line with its number. The refusals are:
-    - an unknown line, kind, component, or key
-    - a value of the wrong shape
-    - a path without a parent above it
-    - a block inside another
-    - a file at version 1 (https://github.com/whirlinggizmo/libwgf/blob/main/tools/update_scene.py
-      updates one)
-
-    A handle of kind wgf_scene_t (libwgf/ecs/include/wgf_scene.h): 0 is none.
+    Scene's calls, on a Actor: `var x:Scene = handle` provides them, and a Scene is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
-@:dce abstract Scene(Int) from Int to Int to wgf.Handle {
-	/** Whether this isn't a handle (0); right on every target, where `== null` is not. **/
-	public inline function isNone():Bool
-		return this == 0;
-
-	/** Whether this refers to something alive: false for none, and for what was destroyed or released (wgf_handle_is_alive). Ask it first where a handle may be dead. **/
-	public inline function isAlive():Bool
-		return (this : Handle).isAlive();
+@:dce @:forward abstract Scene(Actor) from Actor from Int to Actor {
+	/** Any other view of a Actor, as a Scene. **/
+	@:from static inline function ofView<T:Actor>(view:T):Scene
+		return cast view;
 
 	/**
-	    Enables loading scenes again in place, or reports whether it is enabled.
-
-	    - It enables reload for every other kind too (wgf_asset_enable_reload), which scene reload
-	      requires: an application that reloads only its other assets calls that alone.
-	    - The wgf tool's own builds call it; a game's export doesn't, and doesn't carry any of
-	      scene reload's code where the linker drops what isn't called (the web).
-	    - Call it before the scenes' actors are created: what a scene creates is recorded from then on.
-	    - Without it, a scene's file saved isn't loaded again in place: the application loads it again
-	      itself, or starts over.
-
-	    Returns true.
+	    Creates a scene: an actor at the top of its own tree, off the stack and switched off.
+	    Returns 0 when there isn't room for another actor.
 	**/
-	public static inline function enableReload():Bool
-		return Raw.wgf_scene_enable_reload();
+	public static inline function create():Scene
+		return ((Raw.wgf_scene_create() : Actor) : Scene);
 
 	/**
-	    Enables loading scenes again in place, or reports whether it is enabled.
+	    Adds, removes, or lists a scene's layers, drawn in the order added (at most 8).
 
-	    See Scene.enableReload for the rest.
+	    - add_layer returns false for an actor that isn't a scene, one that isn't a layer, or a
+	      layer the scene already has.
+	    - remove_layer returns false for a layer the scene doesn't have.
+
+	    A layer that is destroyed leaves its scene.
 	**/
-	public static inline function isReloadEnabled():Bool
-		return Raw.wgf_scene_is_reload_enabled();
+	public inline function addLayer(layer:Actor):Bool
+		return Raw.wgf_scene_add_layer(this, layer);
 
 	/**
-	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
-	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
-	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+	    Adds, removes, or lists a scene's layers, drawn in the order added (at most 8).
 
-	    - Call it before the scenes' actors are created.
-	    - Without it, each of those lines and every collider's box is skipped, with one error logged:
-	      the actor doesn't receive the body, and a collider keeps the shape it had.
-	    - An application that loads scenes without calling one doesn't carry that arcade body's system,
-	      or box colliders' meetings, where the linker drops what isn't called (the web).
-	    - Each stays enabled until the application exits.
-
-	    Returns true.
+	    See Scene.addLayer for the rest.
 	**/
-	public static inline function enableArcade2d():Bool
-		return Raw.wgf_scene_enable_arcade2d();
+	public inline function removeLayer(layer:Actor):Bool
+		return Raw.wgf_scene_remove_layer(this, layer);
 
 	/**
-	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
-	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
-	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+	    Adds, removes, or lists a scene's layers, drawn in the order added (at most 8).
 
-	    See Scene.enableArcade2d for the rest.
+	    See Scene.addLayer for the rest.
 	**/
-	public static inline function isArcade2dEnabled():Bool
-		return Raw.wgf_scene_is_arcade2d_enabled();
+	public inline function getLayerCount():Int
+		return Raw.wgf_scene_get_layer_count(this);
 
 	/**
-	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
-	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
-	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+	    Adds, removes, or lists a scene's layers, drawn in the order added (at most 8).
 
-	    See Scene.enableArcade2d for the rest.
+	    See Scene.addLayer for the rest.
 	**/
-	public static inline function enableArcade3d():Bool
-		return Raw.wgf_scene_enable_arcade3d();
+	public inline function getLayer(index:Int):Actor
+		return Raw.wgf_scene_get_layer(this, index);
 
 	/**
-	    Enables a scene's arcade bodies, or reports whether they are enabled. wgf_scene_enable_arcade2d
-	    enables its `arcade2d` lines (wgf_arcade2d.h). wgf_scene_enable_arcade3d enables its `arcade3d`
-	    lines (wgf_arcade3d.h) and a collider's `box` (wgf_collider.h), the 3D body's solids.
+	    Sets or gets whether a scene is opaque, and whether it is pausing.
 
-	    See Scene.enableArcade2d for the rest.
+	    - opaque: a scene under it isn't drawn (default: on). Turn it off for a pause menu over the
+	      game.
+	    - pausing: the scenes under it are paused (default: on). Turn it off for a HUD over play.
+
+	    Returns false for an actor that isn't a scene.
 	**/
-	public static inline function isArcade3dEnabled():Bool
-		return Raw.wgf_scene_is_arcade3d_enabled();
+	public inline function setOpaque(opaque:Bool):Bool
+		return Raw.wgf_scene_set_opaque(this, opaque);
 
 	/**
-	    Creates the scene at `path`, and starts loading it. The same path again returns the same
-	    scene, with one more reference. Returns 0 only when there isn't room for another scene.
+	    Sets or gets whether a scene is opaque, and whether it is pausing.
+
+	    See Scene.setOpaque for the rest.
 	**/
-	public static inline function create(path:String):Scene
-		return Raw.wgf_scene_create(path);
+	public inline function isOpaque():Bool
+		return Raw.wgf_scene_is_opaque(this);
 
 	/**
-	    Makes the scene's top actors' trees, in file order, under `parent` (0 for none).
+	    Sets or gets whether a scene is opaque, and whether it is pausing.
 
-	    Each actor is created as the file specifies, and each behavior's CREATED is raised. Returns the
-	    number of top actors created. Returns 0 for a scene that isn't READY, or a `parent` that isn't
-	    an actor (0 is allowed).
+	    See Scene.setOpaque for the rest.
 	**/
-	public inline function instantiate(parent:Actor):Int
-		return Raw.wgf_scene_instantiate(this, parent);
+	public inline function setPausing(pausing:Bool):Bool
+		return Raw.wgf_scene_set_pausing(this, pausing);
 
 	/**
-	    Returns the prefab `name` of a READY scene, to spawn. It returns the same handle on each call.
+	    Sets or gets whether a scene is opaque, and whether it is pausing.
 
-	    Returns 0 for a scene that isn't READY, or a prefab it doesn't have. A released scene's
-	    prefabs are released with it, and their handles go stale.
+	    See Scene.setOpaque for the rest.
 	**/
-	public inline function prefab(name:String):Prefab
-		return Raw.wgf_scene_find_prefab(this, name);
+	public inline function isPausing():Bool
+		return Raw.wgf_scene_is_pausing(this);
 
 	/**
-	    Returns what the file contains, once the scene is READY.
-
-	    - get_actor_count returns the number of top actors in the file: those without a parent
-	      there, whatever they are. It is not how many actors are simulated now
-	      (wgf_actor_get_count).
-	    - get_prefab_count returns the number of prefabs.
-	    - get_prefab_name returns each prefab's name in file order, or "" past the end.
-
-	    They return 0 and "" until the scene is READY.
+	    Sets or gets what `scene` waits for before the stage changes to it: an asset task (a group of
+	    its files, made local), or 0 for none. Returns false for an actor that isn't a scene, or a
+	    handle that isn't a task.
 	**/
-	public inline function getActorCount():Int
-		return Raw.wgf_scene_get_actor_count(this);
+	public inline function setAssets(task:AssetTask):Bool
+		return Raw.wgf_scene_set_assets(this, task);
 
 	/**
-	    Returns what the file contains, once the scene is READY.
-
-	    See Scene.getActorCount for the rest.
+	    Sets or gets what `scene` waits for before the stage changes to it: an asset task (a group of
+	    its files, made local), or 0 for none. Returns false for an actor that isn't a scene, or a
+	    handle that isn't a task.
 	**/
-	public inline function getPrefabCount():Int
-		return Raw.wgf_scene_get_prefab_count(this);
+	public inline function getAssets():AssetTask
+		return Raw.wgf_scene_get_assets(this);
 
 	/**
-	    Returns what the file contains, once the scene is READY.
-
-	    See Scene.getActorCount for the rest.
+	    Sets or gets whether a change to `scene` also waits for every load pending in your game
+	    (default: off): the textures and meshes created as it was built. Returns false for an actor
+	    that isn't a scene.
 	**/
-	public inline function getPrefabName(index:Int):String
-		return Raw.wgf_scene_get_prefab_name(this, index);
+	public inline function setWaitLoads(wait:Bool):Bool
+		return Raw.wgf_scene_set_wait_loads(this, wait);
 
 	/**
-	    Returns what the file contains, once the scene is READY.
-
-	    See Scene.getActorCount for the rest.
+	    Sets or gets whether a change to `scene` also waits for every load pending in your game
+	    (default: off): the textures and meshes created as it was built. Returns false for an actor
+	    that isn't a scene.
 	**/
-	public inline function hasPrefab(name:String):Bool
-		return Raw.wgf_scene_has_prefab(this, name);
-
-	/**
-	    Makes actors from a placed Tiled map's object layer (wgf_tilemap_layer.h).
-
-	    For each object whose class (wgf_tilemap_get_object_class) names one of the scene's
-	    prefabs, that prefab is spawned under the layer (see wgf_prefab_spawn_at):
-	    - It is placed at the object's middle (wgf_tilemap_get_object_middle). That is a point
-	      object's point, a polygon's or polyline's place, or a tile object's tile as drawn.
-	    - It replaces a tile object's sprite, which is destroyed.
-	    - It is turned as the object is.
-	    - It is named for the object, when the object has a name.
-	    - It is hidden when Tiled hides the object.
-	    - Each of the object's custom properties is set, as text, as a parameter of each behavior
-	      on its top actor (wgf_tilemap_get_property). A value starting with '@' is a reference
-	      (wgf_behavior.h). This happens before the binding receives their CREATED.
-
-	    Objects without a class, or a class the scene doesn't have a prefab of, are left for your
-	    game to read.
-
-	    Returns the number spawned. Returns 0 for a scene that isn't READY, or an actor that isn't
-	    a placed object layer.
-	**/
-	public inline function spawnObjects(layer:Actor):Int
-		return Raw.wgf_scene_spawn_objects(this, layer);
-
-	/**
-		The prefab `name` found (scene.prefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and snapped when a place is given (Prefab.spawnAt), else at the prefab's own transform (Prefab.spawn). It looks the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls return it.
-	**/
-	public inline function spawnPrefab(name:String, parent:Actor, ?x:Float, ?y:Float, ?z:Float, ?angle:Float):Actor {
-		final found:Prefab = prefab(name);
-		return x == null ? found.spawn(parent) : found.spawnAt(parent, x, y ?? 0, z ?? 0, angle ?? 0);
-	}
+	public inline function isWaitLoads():Bool
+		return Raw.wgf_scene_is_wait_loads(this);
 }

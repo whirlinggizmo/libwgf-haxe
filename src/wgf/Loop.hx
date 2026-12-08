@@ -86,7 +86,7 @@ import wgf.impl.Raw;
 	    - Voices hold where they are, and one played while suspended waits to start. Each still
 	      reads PLAYING.
 	    - What is set not suspendable runs on: an actor and everything under it
-	      (wgf_actor_set_suspendable: a pause menu's stage), a number's tween (its fade), a voice
+	      (wgf_actor_set_suspendable: a pause menu's layer), a number's tween (its fade), a voice
 	      (its music), and a sound's plays (its clicks). Ticks still count for them: their
 	      components' systems, tweens, and behaviors tick.
 
@@ -99,8 +99,8 @@ import wgf.impl.Raw;
 	    game picks up where it stopped.
 
 	    Narrower calls stop less: wgf_loop_set_time_scale slows or stops ticks alone (slow
-	    motion), wgf_actor_set_paused stops one tree (a level under a dialog, as wgf_screen.h's
-	    screens do), and wgf_audio_set_paused silences every voice.
+	    motion), wgf_actor_set_paused stops one tree (a level under a dialog, as the stage
+	    does a scene under its top one: wgf_stage.h), and wgf_audio_set_paused silences every voice.
 	**/
 	public static inline function setSuspended(suspended:Bool):Void
 		Raw.wgf_loop_set_suspended(suspended);

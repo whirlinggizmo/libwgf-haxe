@@ -22,7 +22,7 @@ class Main {
 	static inline var CAMERA_PITCH = 0.95993; // 55 degrees down
 	static inline var BAR_HEIGHT = 2.25; // the health bar's height over her feet
 
-	public static var stage:Stage3d;
+	public static var layer:Layer3d;
 	public static var camera:Camera3d;
 	static var game:Game;
 	static var state = State.LOADING;
@@ -66,12 +66,12 @@ class Main {
 		Assets.load();
 		Render.setClearColor(Color.make(22, 20, 26, 255));
 
-		stage = Stage3d.create();
+		layer = Layer3d.create();
 		camera = Camera3d.create();
 		camera.setFov(0.87); // 50 degrees
 		camera.setClip(0.3, 120);
-		stage.setCamera(camera);
-		stage.setTonemap(Stage3dTonemap.NEUTRAL, 0);
+		layer.setCamera(camera);
+		layer.setTonemap(Layer3dTonemap.NEUTRAL, 0);
 		// one sun, and a soft fill from above
 		final sun = Light.create(LightType.DIRECTIONAL);
 		sun.setColor(Color.make(255, 238, 214, 255));
@@ -81,16 +81,16 @@ class Main {
 		sun.setShadowDistance(32);
 		sun.setShadowMapSize(2048);
 		sun.setShadowStrength(0.7);
-		sun.setParent(stage);
+		sun.setParent(layer);
 		final fill = Light.create(LightType.DIRECTIONAL);
 		fill.setColor(Color.make(170, 190, 255, 255));
 		fill.setIntensity(0.7);
 		fill.lookAt(0.05, -1.0, 0.02, 0, 0, -1);
-		fill.setParent(stage);
-		stage.setAmbient(Color.make(150, 160, 190, 255), 0.35);
+		fill.setParent(layer);
+		layer.setAmbient(Color.make(150, 160, 190, 255), 0.35);
 
 		buildArena();
-		game = new Game(stage, enemies, seed);
+		game = new Game(layer, enemies, seed);
 		game.reset();
 		bindControls();
 		Probe.setValue("wardens.ready", 0);
@@ -108,7 +108,7 @@ class Main {
 		ground.setMaterial(-1, stone);
 		Resource.release(stone);
 		ground.setShadowCasting(false);
-		ground.setParent(stage);
+		ground.setParent(layer);
 		final inner = Mesh.createPlane(Game.HALF * 2, Game.HALF * 2, 0);
 		final floor = Model.create(inner);
 		Resource.release(inner);
@@ -120,7 +120,7 @@ class Main {
 		Resource.release(slab);
 		floor.setShadowCasting(false);
 		floor.setPosition(0, 0.005, 0);
-		floor.setParent(stage);
+		floor.setParent(layer);
 
 		// the kit's wall is 4 long (x), 1 thick, 4 high: scaled to 1.2 m high and half thick, ten a side, just outside the edge
 		final wallY = 0.3, wallT = 0.5;
@@ -139,14 +139,14 @@ class Main {
 					default:
 						w.setTransform(out, 0, along, 0, -Math.PI / 2, 0, 1, wallY, wallT);
 				}
-				w.setParent(stage);
+				w.setParent(layer);
 			}
 		}
 		final corner = Game.HALF + 0.4;
 		for (c in [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
 			final p = Model.create(Assets.pillar);
 			p.setTransform(c[0] * corner, 0, c[1] * corner, 0, 0, 0, 0.6, 0.45, 0.6);
-			p.setParent(stage);
+			p.setParent(layer);
 		}
 		// props stand about outside the walls: they don't change anything
 		final spots = [
@@ -156,7 +156,7 @@ class Main {
 		for (s in spots) {
 			final m = Model.create(Assets.props[Std.int(s[2])]);
 			m.setTransform(s[0], 0, s[1], 0, s[0] * 0.7 + s[1], 0, 0.6, 0.6, 0.6);
-			m.setParent(stage);
+			m.setParent(layer);
 		}
 	}
 
@@ -338,7 +338,7 @@ class Main {
 			touched = true;
 		bindTouch();
 		placeCamera(dt);
-		stage.draw();
+		layer.draw();
 		if (state != State.LOADING)
 			drawWorldExtras();
 		Presentation.getVisible(visible);

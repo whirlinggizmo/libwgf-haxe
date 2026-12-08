@@ -90,13 +90,13 @@ class Game {
 	final warnings:Array<Warning> = [];
 	public var alive = 0;
 
-	public function new(stage:Actor, fixedAlive:Int, seed:Int) {
+	public function new(layer:Actor, fixedAlive:Int, seed:Int) {
 		ENEMY_RED = Color.make(255, 70, 60, 255);
 		SPARK_RED = Color.make(255, 50, 30, 255);
 		this.fixedAlive = fixedAlive;
 		this.seed = seed;
 		world = Actor.create();
-		world.setParent(stage);
+		world.setParent(layer);
 		final adventurer = Assets.ADVENTURER;
 		warden = new Character(world, [adventurer, adventurer, adventurer, adventurer], Color.get(ColorStock.WHITE));
 		warden.onBodySwap = (old, now) -> socket(now);

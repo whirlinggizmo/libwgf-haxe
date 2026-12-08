@@ -27,7 +27,7 @@ class Main {
 	static inline var FLOOR = 2;
 	static inline var SENSE = 4;
 
-	static var stage:Stage3d;
+	static var layer:Layer3d;
 	static var camera:Camera3d;
 	static var sensor:Actor;
 	static final pieces:Array<Piece> = [];
@@ -54,16 +54,16 @@ class Main {
 		Physics3d.setGravity(0, -9.81, 0); // physics starts here, before the first body
 		Behavior.register("Sensor", Sensor.new);
 
-		stage = Stage3d.create();
+		layer = Layer3d.create();
 		camera = Camera3d.create();
 		camera.setPosition(0, 7, 12);
 		camera.lookAt(0, 1.5, 0, 0, 1, 0);
-		stage.setCamera(camera);
-		stage.setAmbient(Color.make(150, 170, 200, 255), 0.35);
+		layer.setCamera(camera);
+		layer.setAmbient(Color.make(150, 170, 200, 255), 0.35);
 		final sun = Light.create(LightType.DIRECTIONAL);
 		sun.lookAt(-0.4, -1.0, -0.3, 0, 1, 0);
 		sun.setIntensity(1.2);
-		sun.setParent(stage);
+		sun.setParent(layer);
 
 		// The floor: a static box, its top at y = 0.
 		final slab = Mesh.createCube(20, 1, 20);
@@ -103,7 +103,7 @@ class Main {
 		// The sensor: a body without a model, which the pile falls through on its way down.
 		sensor = Actor.create();
 		sensor.setPosition(0, 2.6, 0);
-		sensor.setParent(stage);
+		sensor.setParent(layer);
 		sensor.addComponent(Component.BODY3D);
 		final sense:Body3d = sensor;
 		sense.setType(Body3dType.SENSOR);
@@ -114,12 +114,12 @@ class Main {
 		reset();
 	}
 
-	/** A model of `mesh` on the stage at (x, y, z), tinted, with a body (a dynamic box until set). **/
+	/** A model of `mesh` on the layer at (x, y, z), tinted, with a body (a dynamic box until set). **/
 	static function body(mesh:Mesh, tint:Int, x:Float, y:Float, z:Float):Body3d {
 		final model = Model.create(mesh);
 		model.setTint(tint);
 		model.setPosition(x, y, z);
-		model.setParent(stage);
+		model.setParent(layer);
 		model.addComponent(Component.BODY3D);
 		return model;
 	}
@@ -183,7 +183,7 @@ class Main {
 	static function frame() {
 		if (App.canQuit() && Keyboard.isPressed(KeyboardKey.ESCAPE))
 			App.quit();
-		stage.draw();
+		layer.draw();
 
 		// The sensor doesn't have a model: its outline is drawn, bright for a moment after each entry.
 		final counter = Behavior.get(sensor, Sensor);

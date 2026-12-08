@@ -1,11 +1,11 @@
 import wgf.*;
 
 /**
-	Sprites and input actions, in Haxe: textured sprites on a 2D stage, and one the player moves.
+	Sprites and input actions, in Haxe: textured sprites on a 2D layer, and one the player moves.
 
 	It shows:
 	- sprites made from two textures, each sized and placed, one turned, one scaled, one tinted
-	- draw order: a 2D stage draws its children in order, so a later one is drawn on top
+	- draw order: a 2D layer draws its children in order, so a later one is drawn on top
 	- input actions (Player.hx): "move_x", "move_y", and "fire", each bound to keys and to a pad
 	- a help line made from the actions' own bindings, as a remap screen would list them
 
@@ -26,7 +26,7 @@ class Main {
 	public static inline var WIDTH = 800;
 	public static inline var HEIGHT = 600;
 
-	static var stage:Stage2d;
+	static var layer:Layer2d;
 	static var black:Texture;
 	static var white:Texture;
 	static var spinner:Sprite;
@@ -53,7 +53,7 @@ class Main {
 		// Textures load in the background. A sprite doesn't draw anything until its texture is ready.
 		black = Texture.create("wg-logo-bw-alpha.png");
 		white = Texture.create("wg-logo-white-alpha.png");
-		stage = Stage2d.create();
+		layer = Layer2d.create();
 		// Added in this order, so drawn in it: the player, last, starts on top of the two it overlaps.
 		spinner = addSprite(black, 250, 330, 220);
 		pulse = addSprite(black, 550, 330, 220);
@@ -61,12 +61,12 @@ class Main {
 		player = new Player(addSprite(white, 0, 0, 110), WIDTH / 2, 360);
 	}
 
-	/** A sprite of `texture`, `size` pixels square, centered on (x, y) on the stage. **/
+	/** A sprite of `texture`, `size` pixels square, centered on (x, y) on the layer. **/
 	static function addSprite(texture:Texture, x:Float, y:Float, size:Float):Sprite {
 		final sprite = Sprite.create(texture); // it holds its own reference to the texture
 		sprite.setSize(size, size);
 		sprite.setPosition(x, y, 0);
-		sprite.setParent(stage);
+		sprite.setParent(layer);
 		return sprite;
 	}
 
@@ -88,7 +88,7 @@ class Main {
 		rainbow.setTint(Color.makeHsv(time * 90, 0.8, 1, 255)); // round the color wheel every 4 s
 		player.update(dt);
 
-		stage.draw();
+		layer.draw();
 		final gray = Color.get(ColorStock.DARKGRAY);
 		Draw.text(0, "Move the orange logo. Fire sends it behind the others, or back in front.", 20, 16, 16, gray);
 		for (i in 0...help.length)

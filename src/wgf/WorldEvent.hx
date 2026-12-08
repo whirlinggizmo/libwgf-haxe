@@ -29,9 +29,9 @@ package wgf;
       CONTACT_BEGIN    two solid bodies beginning to touch (wgf_body3d.h, wgf_body2d.h),
                        reported to each: the actor, the other, and the other's body layer
       CONTACT_END      two solid bodies ceasing to touch, as CONTACT_BEGIN
-      SCREEN_ENTER     a screen coming to the top of the stack (wgf_screen.h): the screen,
+      SCENE_ENTER     a scene coming to the top of the stage's stack (wgf_stage.h): the scene,
                        the one it covers or replaced (0 for none)
-      SCREEN_EXIT      a screen leaving the top: the screen, the one now there (0 for none)
+      SCENE_EXIT      a scene leaving the top: the scene, the one now there (0 for none)
       JOINT_BREAK      a 2D joint pulled past its break force (wgf_joint2d.h): its actor, its
                        target (0 for the world), 0
 
@@ -52,7 +52,7 @@ enum abstract WorldEvent(Int) from Int to Int {
 	var TRIGGER_EXIT = 4;
 	var CONTACT_BEGIN = 5;
 	var CONTACT_END = 6;
-	var SCREEN_ENTER = 7;
-	var SCREEN_EXIT = 8;
+	var SCENE_ENTER = 7;
+	var SCENE_EXIT = 8;
 	var JOINT_BREAK = 9;
 }

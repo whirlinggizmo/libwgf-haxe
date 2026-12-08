@@ -23,14 +23,14 @@ package wgf;
     Shapes:
     - A circle, which is a sphere: its z counts against another circle's. Its radius is scaled
       by the larger of the actor's scale's x and y.
-    - A rectangle, a convex polygon, or a segment, on a 2D stage's plane (x and y, with z
+    - A rectangle, a convex polygon, or a segment, on a 2D layer's plane (x and y, with z
       ignored). Each is scaled by the actor's scale and turned by its turn about z.
-    - A box, for a 3D stage: centered, axis-aligned, and never turned, whatever the actor's
+    - A box, for a 3D layer: centered, axis-aligned, and never turned, whatever the actor's
       turn. It is scaled by the actor's scale, x, y, and z. It meets circles, as spheres, and
       other boxes, but not the plane's shapes: a rectangle, a polygon, or a segment. Its
       meetings are in the application once it calls wgf_collider_set_box, so an application
-      without boxes doesn't link them. A scene's box key calls it, once the application has
-      called wgf_scene_enable_arcade3d (wgf_scene.h).
+      without boxes doesn't link them. A scene file's box key calls it, once the application has
+      called wgf_scene_file_enable_arcade3d (wgf_scene_file.h).
 
     Each shape is about the actor's position moved by its offset. The offset is scaled and
     turned with the shape.

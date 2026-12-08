@@ -4,9 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A 3D particle emitter: an actor that owns many particles, on a 3D stage.
+    A 3D particle emitter: an actor that owns many particles, on a 3D layer.
 
-    Particles are in the stage's units, and each is a quad facing its camera. For 2D emitters, see
+    Particles are in the layer's units, and each is a quad facing its camera. For 2D emitters, see
     wgf_emitter2d.h.
 
     Each particle is decided when it is born, within the ranges set here: where it starts, how fast
@@ -27,7 +27,7 @@ import wgf.impl.Raw;
     - Particles' velocity is turned as the actor is, so a car's dust leaves its back however it
       faces.
 
-    A hidden emitter still spawns, but doesn't draw anything. On its stage, particles draw by their
+    A hidden emitter still spawns, but doesn't draw anything. On its layer, particles draw by their
     alpha mode:
     - OPAQUE and MASK particles are drawn with the opaque models, writing depth.
     - BLEND particles are drawn among the see-through models. The emitter is sorted back to front
@@ -154,7 +154,7 @@ import wgf.impl.Raw;
 	    - burst emits `count` particles at once, where the actor is. It returns false below 0.
 	    - burst_at emits them around (x, y, z) instead, with the emitter's settings, the place in
 	      the space its particles live in, as Godot's emit_particle and Unity's Emit accept it:
-	      - by default, a place in the stage (where an actor at the stage's top level would be at
+	      - by default, a place in the layer (where an actor at the layer's top level would be at
 	        that position). So one emitter produces every kill's sparks, each where it happened,
 	        without being moved.
 	      - with set_local_space, a place in the emitter's own space: moved, turned and scaled
@@ -272,7 +272,7 @@ import wgf.impl.Raw;
 	      direction is in the emitter's own frame, so it turns as its actor does.
 	    - Each particle's direction is spread evenly within a cone of `spread` radians about it (PI:
 	      every way). Its speed is faster or slower by up to `speed_variance` (0..1) of it.
-	    - set_gravity: an acceleration, in stage units a second squared, along the stage's axes
+	    - set_gravity: an acceleration, in layer units a second squared, along the layer's axes
 	      (default: none).
 	**/
 	public inline function setSpawnBox(half_x:Float, half_y:Float, half_z:Float):Bool
@@ -448,7 +448,7 @@ import wgf.impl.Raw;
 	    Sets or gets wander: each particle strays off its path on a smooth course of its own, like
 	    fireflies or dust motes.
 
-	    - `distance` is how far it strays: up to about that many stage units (default: 0, none).
+	    - `distance` is how far it strays: up to about that many layer units (default: 0, none).
 	    - `per_second` is about how many times a second its course turns (default: 1).
 
 	    The course starts on the particle's path. Its motion, for alignment and stretch, includes the
@@ -561,7 +561,7 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets curves over a particle's life: its size and its color.
 
-	    - Size is in stage units. Each particle's size is scaled by up to `variance` (0..1).
+	    - Size is in layer units. Each particle's size is scaled by up to `variance` (0..1).
 	    - Color is a tint, alpha included, so a curve can fade particles out.
 	    - set_size and set_color create two keys, at 0 (birth) and 1 (death).
 	    - For more keys, clear the keys and add up to 8, each at `t` (0..1 of a life).
@@ -836,9 +836,9 @@ import wgf.impl.Raw;
 	    Sets or gets whether the emitter's particles outlive it, as a car's dust outlives the car
 	    (default: off).
 
-	    If the emitter is destroyed while it has particles alive on a stage, directly or with an actor
+	    If the emitter is destroyed while it has particles alive on a layer, directly or with an actor
 	    above it, they finish their lives where they are. The emitter goes on as an actor of its own at
-	    the stage's top, not emitting. It is created in the update before the next frame, and ends (as
+	    the layer's top, not emitting. It is created in the update before the next frame, and ends (as
 	    above) with its last particle.
 	**/
 	public inline function setLingering(lingering:Bool):Bool

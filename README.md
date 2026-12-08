@@ -48,7 +48,7 @@ require their notice with every copy: it is shipped with the application.
 ## The libwgf it targets
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
-libwgf 0.1.0, **api_digest `03b4c20f950a8c74`**, staged in the layout libwgf has had from
+libwgf 0.1.0, **api_digest `0f8a3a4cc0c4dc85`**, staged in the layout libwgf has had from
 f08908d on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
 build is stopped when `$WGF_HOME/libwgf-api.json` has another one, and the error names the
 command to run.
@@ -87,7 +87,7 @@ An application:
 import wgf.*;
 
 class Main {
-	static var world:Stage2d;
+	static var world:Layer2d;
 	static var ship:Shape2d;
 
 	static function main() {
@@ -95,7 +95,7 @@ class Main {
 	}
 
 	static function init() {
-		world = Stage2d.create();
+		world = Layer2d.create();
 		ship = Shape2d.create();
 		ship.setPolygon([16.0, 0, -12, -10, -12, 10]);
 		ship.setParent(world);

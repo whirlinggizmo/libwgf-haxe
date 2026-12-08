@@ -4,14 +4,14 @@ package wgf;
 enum abstract ActorKind(Int) from Int to Int {
 	var NONE = 0;
 	var PLAIN = 1;
-	var STAGE2D = 2;
+	var LAYER2D = 2;
 	var SPRITE = 3;
 	var CAMERA2D = 4;
 	var TEXT = 5;
 	var SHAPE2D = 6;
 	var EMITTER2D = 7;
 	var CAMERA3D = 8;
-	var STAGE3D = 9;
+	var LAYER3D = 9;
 	var LIGHT = 10;
 	var MODEL = 11;
 	var SHAPE3D = 12;

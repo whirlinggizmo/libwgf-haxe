@@ -2,12 +2,12 @@
 package wgf;
 
 /**
-    How a stage's lit colors map to the screen.
+    How a layer's lit colors map to the screen.
 
     Lighting can exceed what a screen shows. Tone mapping rolls off highlights instead of
     clipping them.
 **/
-enum abstract Stage3dTonemap(Int) from Int to Int {
+enum abstract Layer3dTonemap(Int) from Int to Int {
 	var NONE = 0;
 	var NEUTRAL = 1;
 	var ACES = 2;

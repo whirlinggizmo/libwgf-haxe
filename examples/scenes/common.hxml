@@ -1,4 +1,4 @@
-# libwgf screens (Haxe): what every build of it shares.
+# libwgf scenes (Haxe): what every build of it shares.
 -lib libwgf
 -cp src
 --main Main

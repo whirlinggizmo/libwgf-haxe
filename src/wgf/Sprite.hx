@@ -4,8 +4,8 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A sprite: an actor that shows a texture, or a region of one, on a 2D stage, or on a 3D
-    stage as a billboard facing the camera.
+    A sprite: an actor that shows a texture, or a region of one, on a 2D layer, or on a 3D
+    layer as a billboard facing the camera.
 
     Sprites are actors (wgf_actor.h): place, turn, scale, parent, and destroy them with the
     actor calls. A sprite retains a reference to its texture. It drops that reference when it is
@@ -14,9 +14,9 @@ import wgf.impl.Raw;
     - While its texture is PENDING, a sprite doesn't draw anything.
     - Once its texture has FAILED, it draws the placeholder checker.
 
-    On a 2D stage, a sprite is drawn in the stage's units through immediate mode.
+    On a 2D layer, a sprite is drawn in the layer's units through immediate mode.
 
-    On a 3D stage, a sprite is a quad in the stage's units. Its size defaults to 1 by 1 (a size
+    On a 3D layer, a sprite is a quad in the layer's units. Its size defaults to 1 by 1 (a size
     of 0, the default). It faces as its facing specifies, by default the camera (a billboard: a
     coin, a glow, a health bar over a head), and is scaled by its actor. It is culled
     by the box its quad can reach. Sprites are drawn instanced:
@@ -25,7 +25,7 @@ import wgf.impl.Raw;
     - BLEND sprites are drawn among the see-through models, back to front.
     - ADD sprites are drawn after those.
 
-    A sprite on a 3D stage doesn't cast a shadow, and is unlit.
+    A sprite on a 3D layer doesn't cast a shadow, and is unlit.
 
     Sprite's calls, on a Actor: `var x:Sprite = handle` provides them, and a Sprite is still a Actor; it starts as 0, none, as a Actor does. Another view of a Actor converts to it too.
 **/
@@ -78,9 +78,9 @@ import wgf.impl.Raw;
 	    Sets or gets the sprite's size, in its own units.
 
 	    A width or height of 0 or less (the default) means a size isn't set. The sprite then draws
-	    at its region's size in pixels on a 2D stage, and at 1 by 1 on a 3D stage.
+	    at its region's size in pixels on a 2D layer, and at 1 by 1 on a 3D layer.
 
-	    get_size returns the size set, or else the region's size in pixels, on either stage. It
+	    get_size returns the size set, or else the region's size in pixels, on either layer. It
 	    returns 0, 0 while the texture isn't READY and a size isn't set. The setter returns false
 	    for a handle that isn't a sprite.
 	**/
@@ -125,7 +125,7 @@ import wgf.impl.Raw;
 	    - The edges stretch along their length.
 	    - The middle stretches both ways.
 
-	    On a 3D stage, a texel of the borders is 0.01 units (Godot's pixel size and Unity's 100
+	    On a 3D layer, a texel of the borders is 0.01 units (Godot's pixel size and Unity's 100
 	    pixels a unit), times the actor's scale. So a health bar's frame 2 units wide, from a 32 by
 	    32 picture with borders of 8, has corners 0.08 units across.
 
@@ -165,7 +165,7 @@ import wgf.impl.Raw;
 
 	    - OPAQUE draws without blending.
 	    - ADD adds its color.
-	    - MASK draws blended on a 2D stage, since immediate mode doesn't cut anything out.
+	    - MASK draws blended on a 2D layer, since immediate mode doesn't cut anything out.
 
 	    The setter returns false for a handle that isn't a sprite, or a `mode` that isn't an alpha
 	    mode.
@@ -192,10 +192,10 @@ import wgf.impl.Raw;
 		return Raw.wgf_sprite_get_alpha_cutoff(this);
 
 	/**
-	    Sets or gets the material (wgf_material.h) a sprite is drawn with on a 3D stage, as a
+	    Sets or gets the material (wgf_material.h) a sprite is drawn with on a 3D layer, as a
 	    model's part is. 0 (the default) goes back to the texture times the tint.
 
-	    - A PBR material is lit by the stage's lights (the up to 8 reaching it most) and its
+	    - A PBR material is lit by the layer's lights (the up to 8 reaching it most) and its
 	      environment, and shadows fall on it.
 	    - An UNLIT material draws its base color.
 	    - A custom material (wgf_material_create_custom) draws by its shader, with the same lights.
@@ -212,7 +212,7 @@ import wgf.impl.Raw;
 	    - The sprite's facing, size, pivot, and depth offset still determine where it draws.
 
 	    A sprite with a material doesn't cast a shadow, and is drawn whole (no nine-slice). Sprites with
-	    the same texture, material, and lights go up as one draw. A 2D stage doesn't have lights, so
+	    the same texture, material, and lights go up as one draw. A 2D layer doesn't have lights, so
 	    there the material isn't used and the sprite draws as it would without one.
 
 	    The sprite retains a reference to the material. The setter returns false for a handle that
@@ -222,7 +222,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_sprite_set_material(this, material);
 
 	/**
-	    Sets or gets the material (wgf_material.h) a sprite is drawn with on a 3D stage, as a
+	    Sets or gets the material (wgf_material.h) a sprite is drawn with on a 3D layer, as a
 	    model's part is. 0 (the default) goes back to the texture times the tint.
 
 	    See Sprite.setMaterial for the rest.
@@ -232,8 +232,8 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the alpha below which a pick passes through the sprite's texels, so a round
-	    button or a character is hit only where it shows. This applies to picks on a 2D stage
-	    (wgf_stage2d_pick, and the pointer, wgf_pointer.h).
+	    button or a character is hit only where it shows. This applies to picks on a 2D layer
+	    (wgf_layer2d_pick, and the pointer, wgf_pointer.h).
 
 	    `threshold` is 0..1. At 0 (the default), the whole quad is hit.
 
@@ -248,8 +248,8 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets the alpha below which a pick passes through the sprite's texels, so a round
-	    button or a character is hit only where it shows. This applies to picks on a 2D stage
-	    (wgf_stage2d_pick, and the pointer, wgf_pointer.h).
+	    button or a character is hit only where it shows. This applies to picks on a 2D layer
+	    (wgf_layer2d_pick, and the pointer, wgf_pointer.h).
 
 	    See Sprite.setPickAlpha for the rest.
 	**/
@@ -257,22 +257,22 @@ import wgf.impl.Raw;
 		return Raw.wgf_sprite_get_pick_alpha(this);
 
 	/**
-	    Sets or gets how the sprite faces on a 3D stage (default: CAMERA). The setter returns false
+	    Sets or gets how the sprite faces on a 3D layer (default: CAMERA). The setter returns false
 	    for a handle that isn't a sprite, or a `facing` that isn't a facing.
 	**/
 	public inline function setFacing(facing:SpriteFacing):Bool
 		return Raw.wgf_sprite_set_facing(this, facing);
 
 	/**
-	    Sets or gets how the sprite faces on a 3D stage (default: CAMERA). The setter returns false
+	    Sets or gets how the sprite faces on a 3D layer (default: CAMERA). The setter returns false
 	    for a handle that isn't a sprite, or a `facing` that isn't a facing.
 	**/
 	public inline function getFacing():SpriteFacing
 		return Raw.wgf_sprite_get_facing(this);
 
 	/**
-	    Sets or gets how far the sprite is drawn nearer the camera on a 3D stage, along its line of
-	    sight, in stage units (default: 0, where it is).
+	    Sets or gets how far the sprite is drawn nearer the camera on a 3D layer, along its line of
+	    sight, in layer units (default: 0, where it is).
 
 	    The sprite stays in the same place on the screen, but wins the depth test over whatever
 	    shares its place: a bar's fill over its back, or a label over its sprite. A negative
@@ -297,8 +297,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_sprite_set_depth_offset(this, offset);
 
 	/**
-	    Sets or gets how far the sprite is drawn nearer the camera on a 3D stage, along its line of
-	    sight, in stage units (default: 0, where it is).
+	    Sets or gets how far the sprite is drawn nearer the camera on a 3D layer, along its line of
+	    sight, in layer units (default: 0, where it is).
 
 	    See Sprite.setDepthOffset for the rest.
 	**/

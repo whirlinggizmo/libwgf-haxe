@@ -8,7 +8,7 @@ import wgf.impl.Raw;
 
     A path is an asset. Creating a resource from a path goes through here, as does every
     call below. That includes wgf_texture_create, wgf_font_create, wgf_sound_create, and a
-    scene's files. Those calls are what link this layer, so an application that only creates
+    scene file's files. Those calls are what link this layer, so an application that only creates
     generated content doesn't link any of it.
 
     A relative path is looked for under the asset host, which doesn't require setting:
@@ -48,7 +48,7 @@ import wgf.impl.Raw;
     task is DONE once all of them are local.
     - A glTF file's buffers and images are listed, in an application with glTF (one that calls
       wgf_mesh_create).
-    - A scene's files aren't listed yet. To ensure a scene ahead, also ensure the files its
+    - A scene's files aren't listed yet. To ensure a scene file ahead, also ensure the files its
       lines name.
 
     Downloads, natively.
@@ -328,7 +328,7 @@ import wgf.impl.Raw;
 	    - A FAILED resource that now loads becomes READY.
 	    - These load again: a texture (compressed ones too), an image, a cubemap, a glTF mesh
 	      with its images, a sprite sheet, a Tiled map, an environment, a shader, a sound, a
-	      font, a text buffer, a UI document, and a scene (with wgf_scene_enable_reload). Each
+	      font, a text buffer, a UI document, and a scene file (with wgf_scene_file_enable_reload). Each
 	      kind's header describes what is preserved across it.
 	    - A resource still loading is left as it is.
 

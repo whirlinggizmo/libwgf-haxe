@@ -24,7 +24,7 @@ class Main {
 	static inline final FADE = 0.3; // seconds of crossfade into each clip
 	static inline final STEP = 4.0; // seconds of each clip before the next
 
-	static var stage:Stage3d;
+	static var layer:Layer3d;
 	static var camera:Camera3d;
 	static var robot:Model;
 	static var started = false;
@@ -48,16 +48,16 @@ class Main {
 		Render.setClearColor(Color.make(24, 26, 34, 255));
 
 		camera = Camera3d.create();
-		stage = Stage3d.create();
-		stage.setCamera(camera);
-		stage.setAmbient(Color.get(ColorStock.WHITE), 0.35);
+		layer = Layer3d.create();
+		layer.setCamera(camera);
+		layer.setAmbient(Color.get(ColorStock.WHITE), 0.35);
 
 		final sun = Light.create(LightType.DIRECTIONAL);
 		sun.lookAt(-0.4, -1.0, -0.6, 0, 1, 0); // from the origin, shining that way
 		sun.setIntensity(2.5);
 		sun.setShadowCasting(true);
 		sun.setShadowDistance(20);
-		sun.setParent(stage);
+		sun.setParent(layer);
 
 		// The ground: a generated mesh, with a material of its own.
 		final plane = Mesh.createPlane(40, 40, 0);
@@ -68,13 +68,13 @@ class Main {
 		material.setFloat("roughness", 0.9);
 		ground.setMaterial(-1, material); // -1: every slot
 		Resource.release(material);
-		ground.setParent(stage);
+		ground.setParent(layer);
 
 		// The robot: its file starts loading now, and the model draws once it is READY.
 		final mesh = Mesh.create(PATH);
 		robot = Model.create(mesh);
 		Resource.release(mesh);
-		robot.setParent(stage);
+		robot.setParent(layer);
 	}
 
 	/** Once the file is READY: its clips are there, found by name. **/
@@ -119,7 +119,7 @@ class Main {
 		camera.setPosition(9 * Math.sin(angle), 4, 9 * Math.cos(angle));
 		camera.lookAt(0, 1.8, 0, 0, 1, 0);
 
-		stage.draw();
+		layer.draw();
 
 		final white = Color.get(ColorStock.RAYWHITE);
 		final gray = Color.get(ColorStock.LIGHTGRAY);

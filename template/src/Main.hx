@@ -7,7 +7,7 @@ import wgf.*;
 class Main {
 	static var frames = 0;
 	static var flips = 0;
-	static var world:Stage2d;
+	static var world:Layer2d;
 	static var ship:Actor;
 
 	static function main() {
@@ -19,7 +19,7 @@ class Main {
 	static function init() {
 		Asset.setHost("assets"); // the game's files, beside its application everywhere
 		Render.setClearColor(Color.make(12, 14, 22, 255));
-		world = Stage2d.create();
+		world = Layer2d.create();
 		// an actor: a shape, which the ecs moves (its motion's spin); the application only sets its intent
 		final shape = Shape2d.create();
 		shape.setPolygon([18.0, 0, -12, -10, -6, 0, -12, 10]);

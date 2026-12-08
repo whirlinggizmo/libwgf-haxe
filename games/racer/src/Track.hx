@@ -69,7 +69,7 @@ class Track {
 		Whether the collision file's nodes are made, and with them the track's bodies (its
 		scene hides the road and walls: visible=false).
 	**/
-	public static function collisionPlaced(stage:Stage3d):Bool {
-		return (stage : Actor).find("track/road") != 0 && (stage : Actor).find("track/walls") != 0;
+	public static function collisionPlaced(layer:Layer3d):Bool {
+		return (layer : Actor).find("track/road") != 0 && (layer : Actor).find("track/walls") != 0;
 	}
 }

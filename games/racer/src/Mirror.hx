@@ -1,10 +1,10 @@
 import wgf.*;
 
 /**
-	The rear-view mirror: the stage seen from the car looking back, drawn into a render target
+	The rear-view mirror: the layer seen from the car looking back, drawn into a render target
 	on each frame it shows (the countdown and the race), and shown at the top of the screen,
 	wide and short in a dark frame, left-right mirrored as a mirror is. The mirroring is the
-	sprite's: a sprite on a 2D stage of its own, scaled -1 in x (Draw.texture can't flip, a
+	sprite's: a sprite on a 2D layer of its own, scaled -1 in x (Draw.texture can't flip, a
 	camera's scale is ignored, and an effect redraws the screen, not a target).
 
 	Its camera rides on the car, behind the cabin, and sees only the near track (FAR m), so
@@ -35,7 +35,7 @@ class Mirror {
 
 	static var target:Texture = 0;
 	static var camera:Camera3d = 0;
-	static var hud:Stage2d = 0;
+	static var hud:Layer2d = 0;
 	static var sprite:Sprite = 0;
 	static var read:TextureRead = 0;
 	static var asked = false;
@@ -50,7 +50,7 @@ class Mirror {
 		camera.setClip(0.3, FAR);
 		(camera : Actor).setParent(car);
 		(camera : Actor).setPosition(0, 1.05, -2.4); // behind the cabin; unturned it looks down -z, back
-		hud = Stage2d.create();
+		hud = Layer2d.create();
 		sprite = Sprite.create(target);
 		sprite.setSize(SHOWN_WIDTH, SHOWN_HEIGHT);
 		sprite.setAlphaMode(AlphaMode.OPAQUE, 0.5);
@@ -60,13 +60,13 @@ class Mirror {
 	}
 
 	/** Into the target, when it shows this frame: before the screen, whatever the order. **/
-	public static function draw(stage:Stage3d, show:Bool) {
+	public static function draw(layer:Layer3d, show:Bool) {
 		shown = show && target != 0;
 		Probe.setValue("racer.mirror", shown ? 1 : 0);
 		if (!shown)
 			return;
 		if (Render.beginTarget(target)) {
-			stage.drawWith(camera);
+			layer.drawWith(camera);
 			Render.endTarget();
 		}
 		check();

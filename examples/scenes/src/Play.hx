@@ -1,14 +1,14 @@
 import wgf.*;
 
 /**
-	The play screen: a ball bouncing and a block gliding, each on a tween that loops for ever,
+	The play scene: a ball bouncing and a block gliding, each on a tween that loops for ever,
 	and a charge meter filled by a number's tween read each frame.
 
-	When the pause screen covers play, the screen stack pauses play and its stage. The tweens
+	When the pause scene covers play, the stage pauses play and its layer. The tweens
 	of actors on it freeze with them, and so does this behavior: its onFrame isn't called.
 	A number's tween doesn't belong to an actor, so this pauses it.
 **/
-class Play extends ScreenBehavior {
+class Play extends SceneBehavior {
 	static inline var METER_WIDTH = 300;
 
 	public final ball:Shape2d;
@@ -16,8 +16,8 @@ class Play extends ScreenBehavior {
 	final meter:Shape2d;
 	final readout:Text;
 
-	public function new(screen:Actor) {
-		super(screen);
+	public function new(scene:Actor) {
+		super(scene);
 		rect(0, 0, Main.WIDTH, Main.HEIGHT, Color.make(25, 80, 45, 255));
 		rect(0, 354, Main.WIDTH, 4, Color.get(ColorStock.DARKGREEN));
 
@@ -39,7 +39,7 @@ class Play extends ScreenBehavior {
 		label("P: pause    Esc: title", Main.WIDTH / 2, 410, 18, Color.get(ColorStock.LIGHTGRAY));
 	}
 
-	override function onScreenEnter(from:Actor) {
+	override function onSceneEnter(from:Actor) {
 		if (from != Main.pause) { // a new game: the meter starts empty
 			charge.destroy();
 			charge = Tween.create(0, 1, 2.0, Easing.QUAD_IN_OUT);
@@ -49,7 +49,7 @@ class Play extends ScreenBehavior {
 		charge.setPaused(false);
 	}
 
-	override function onScreenExit(to:Actor) {
+	override function onSceneExit(to:Actor) {
 		charge.setPaused(true);
 	}
 

@@ -92,7 +92,7 @@ import wgf.impl.Raw;
 	    Creates a material drawn by `shader` (wgf_shader_create), which may still be loading.
 	    The material retains its own reference to the shader.
 
-	    - With a surface shader, the material draws a stage's models.
+	    - With a surface shader, the material draws a layer's models.
 	    - With a screen effect's shader, the material is added to the frame's effects
 	      (wgf_render_add_effect).
 

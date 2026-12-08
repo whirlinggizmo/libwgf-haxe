@@ -6,7 +6,7 @@ package wgf;
 
     A path is an asset. Creating a resource from a path goes through here, as does every
     call below. That includes wgf_texture_create, wgf_font_create, wgf_sound_create, and a
-    scene's files. Those calls are what link this layer, so an application that only creates
+    scene file's files. Those calls are what link this layer, so an application that only creates
     generated content doesn't link any of it.
 
     A relative path is looked for under the asset host, which doesn't require setting:
@@ -46,7 +46,7 @@ package wgf;
     task is DONE once all of them are local.
     - A glTF file's buffers and images are listed, in an application with glTF (one that calls
       wgf_mesh_create).
-    - A scene's files aren't listed yet. To ensure a scene ahead, also ensure the files its
+    - A scene's files aren't listed yet. To ensure a scene file ahead, also ensure the files its
       lines name.
 **/
 enum abstract AssetTaskStatus(Int) from Int to Int {

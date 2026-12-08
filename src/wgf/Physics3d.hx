@@ -7,7 +7,7 @@ import wgf.impl.Raw;
     Physics in 3D: rigid bodies on actors (wgf_body3d.h), and wheeled vehicles (wgf_vehicle.h).
 
     Physics is simulated in the tick, after your game's tick and the ecs's systems.
-    - There is one world for every 3D stage, and its gravity is set here.
+    - There is one world for every 3D layer, and its gravity is set here.
     - A body's actor moves where the world moves it. It is drawn between ticks, as any
       simulated actor is (wgf_actor.h).
     - The same steps yield the same world, to the bit, on every target. An autopilot's lap is
@@ -15,8 +15,8 @@ import wgf.impl.Raw;
 
     Physics is an optional part: a game that never starts it doesn't link any of it. It starts with
     the first call in this header, or in wgf_body3d.h or wgf_vehicle.h. Until then, a body or
-    vehicle component is refused (logged once), whether it is added or is a scene's line. A
-    game whose scene has bodies sets the gravity before it loads the scene.
+    vehicle component is refused (logged once), whether it is added or is a scene file's line. A
+    game whose scene file has bodies sets the gravity before it loads the scene.
 **/
 @:dce class Physics3d {
 	/**
@@ -25,7 +25,7 @@ import wgf.impl.Raw;
 
 	    Characters are linked on purpose. This call links them, so a game without characters doesn't
 	    carry any of their code (about 42 KB). A game enables them with "characters" in wgf.json's
-	    features. Without it, a character type is refused (logged), in a scene too. Call it any time
+	    features. Without it, a character type is refused (logged), in a scene file too. Call it any time
 	    before the first character.
 	**/
 	public static inline function enableCharacters():Bool
@@ -46,7 +46,7 @@ import wgf.impl.Raw;
 
 	    Vehicles are linked on purpose. This call links them, so a game with physics but without a
 	    car doesn't carry any of their code (about 46 KB). A game enables them with "vehicles" in
-	    wgf.json's features. Without it, a vehicle component is refused (logged), in a scene too.
+	    wgf.json's features. Without it, a vehicle component is refused (logged), in a scene file too.
 	    Call it any time before the first vehicle.
 	**/
 	public static inline function enableVehicles():Bool
@@ -92,7 +92,7 @@ import wgf.impl.Raw;
 	    Casts a ray or a sphere through the world, and returns what it hits.
 
 	    The queries in this header see the bodies as they are now (as of their last tick), in their
-	    3D stage's space. Each meets the bodies whose layer is in `mask` (wgf_body3d_set_layer), and
+	    3D layer's space. Each meets the bodies whose layer is in `mask` (wgf_body3d_set_layer), and
 	    never a sensor. Each starts physics.
 
 	    - The ray starts at `x`, `y`, `z` and goes along `dx`, `dy`, `dz` for `distance`. The

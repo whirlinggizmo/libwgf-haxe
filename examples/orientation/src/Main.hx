@@ -6,7 +6,7 @@ import wgf.*;
 	Pausing: a thing is paused; the game is suspended. `Loop.setSuspended(true)` stops the whole game:
 	- The application's tick isn't called; frames still run and draw, so the pause menu works.
 	- The robot's animation and the sparks hold where they are, and so does the music.
-	- What the menu needs runs on, because it is set not suspendable: its stage (a spinner, turned by
+	- What the menu needs runs on, because it is set not suspendable: its layer (a spinner, turned by
 	  its motion component), its fade (a number's tween), and its click (a sound's plays).
 	- Code in the frame callback that moves the game moves it by `Loop.getDeltaTime()`, which is 0
 	  while suspended, as the camera here does. It doesn't catch up on resume.
@@ -24,10 +24,10 @@ import wgf.*;
 	`haxe build.native.hxml` (bin/native/).
 **/
 class Main {
-	static var stage:Stage3d;
+	static var layer:Layer3d;
 	static var camera:Camera3d;
 	static var robot:Model;
-	static var menu:Stage2d;
+	static var menu:Layer2d;
 	static var spinner:Shape2d;
 	static var fade:Tween = 0;
 	static var music:Voice;
@@ -58,15 +58,15 @@ class Main {
 		Render.setClearColor(Color.make(24, 26, 34, 255));
 
 		camera = Camera3d.create();
-		stage = Stage3d.create();
-		stage.setCamera(camera);
-		stage.setAmbient(Color.get(ColorStock.WHITE), 0.35);
+		layer = Layer3d.create();
+		layer.setCamera(camera);
+		layer.setAmbient(Color.get(ColorStock.WHITE), 0.35);
 		final sun = Light.create(LightType.DIRECTIONAL);
 		sun.lookAt(-0.4, -1.0, -0.6, 0, 1, 0);
 		sun.setIntensity(2.5);
 		sun.setShadowCasting(true);
 		sun.setShadowDistance(20);
-		sun.setParent(stage);
+		sun.setParent(layer);
 		final plane = Mesh.createPlane(40, 40, 0);
 		final ground = Model.create(plane);
 		Resource.release(plane);
@@ -75,16 +75,16 @@ class Main {
 		material.setFloat("roughness", 0.9);
 		ground.setMaterial(-1, material);
 		Resource.release(material);
-		ground.setParent(stage);
+		ground.setParent(layer);
 
 		final mesh = Mesh.create("models/robot.glb");
 		robot = Model.create(mesh);
 		Resource.release(mesh);
-		robot.setParent(stage);
+		robot.setParent(layer);
 
 		// Sparks beside the robot: they hold where they are while the game is suspended.
 		final sparks = Emitter3d.create();
-		sparks.setParent(stage);
+		sparks.setParent(layer);
 		sparks.setPosition(2.2, 0.2, 0);
 		sparks.setRate(60);
 		sparks.setLife(0.6, 1.2);
@@ -94,8 +94,8 @@ class Main {
 		sparks.setColor(Color.make(255, 210, 90, 255), Color.make(255, 90, 30, 0));
 		sparks.setEmitting(true);
 
-		// The pause menu's own stage, not suspendable: its spinner turns while the game is suspended.
-		menu = Stage2d.create();
+		// The pause menu's own layer, not suspendable: its spinner turns while the game is suspended.
+		menu = Layer2d.create();
 		menu.setSuspendable(false);
 		spinner = Shape2d.create();
 		spinner.setPolygon([0.0, -40, 12, -12, 40, 0, 12, 12, 0, 40, -12, 12, -40, 0, -12, -12]);
@@ -148,7 +148,7 @@ class Main {
 		final suspended = paused || turned;
 		camera.setPosition(9 * Math.sin(angle), 4, 9 * Math.cos(angle));
 		camera.lookAt(0, 1.8, 0, 0, 1, 0);
-		stage.draw();
+		layer.draw();
 
 		// The HUD, in the safe area's corners.
 		final safe = Presentation.getSafeVisible();
@@ -156,7 +156,7 @@ class Main {
 		Draw.text(0, 'ticks $ticks   turns $turns', safe.x + 12, safe.y + 10, 18, white);
 		Draw.text(0, paused ? "paused" : (turned ? "suspended: turn the phone" : "running"), safe.x + 12, safe.y + 34, 16, gray);
 
-		// The menu: its stage, faded in on its tween, under the UI's modal.
+		// The menu: its layer, faded in on its tween, under the UI's modal.
 		if (paused) {
 			final shown = Resource.getStatus(fade) != ResourceStatus.NONE ? fade.getValue() : 1.0;
 			final visible = Presentation.getVisible();

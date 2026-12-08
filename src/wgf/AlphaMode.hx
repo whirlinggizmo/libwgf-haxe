@@ -4,13 +4,13 @@ package wgf;
 /**
     How a material, sprite, particle, or 2D drawing uses its alpha.
 
-    On a stage, the modes draw in this order:
+    On a layer, the modes draw in this order:
     - OPAQUE and MASK write depth and are drawn first, unsorted.
     - BLEND is drawn next, sorted back to front.
     - ADD is drawn last. It is for particles only: a material refuses it.
 
     MULTIPLY and PREMULTIPLIED are for 2D drawing only: immediate mode
-    (wgf_draw_set_blend_mode), and sprites on a 2D stage. A sprite on a 3D stage draws them
+    (wgf_draw_set_blend_mode), and sprites on a 2D layer. A sprite on a 3D layer draws them
     as BLEND. Materials, emitters, and sprite batches refuse them.
 **/
 enum abstract AlphaMode(Int) from Int to Int {

@@ -7,7 +7,7 @@ import wgf.*;
 
 	A part's tree (its joints and its skinned mesh) is made once its file is there; the
 	models with meshes in it are collected then (`nodes`), for the tint and the hit flash,
-	which are each model's own. A part swapped for another outfit's is made off the stage,
+	which are each model's own. A part swapped for another outfit's is made off the layer,
 	and put on once its tree is there, playing as the others do (Model.syncAnimation), so the
 	animation doesn't jump.
 **/

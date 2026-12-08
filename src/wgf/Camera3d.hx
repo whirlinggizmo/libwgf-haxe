@@ -105,7 +105,7 @@ import wgf.impl.Raw;
 	/**
 	    Converts between the world and the screen's logical pixels, through the camera as it is now.
 
-	    The world is the camera's tree's root's space. The view fills the visible area, as a stage
+	    The world is the camera's tree's root's space. The view fills the visible area, as a layer
 	    draws it.
 
 	    - world_to_screen returns where a point shows: x and y on the screen, and z its depth. Depth

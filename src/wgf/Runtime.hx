@@ -94,7 +94,7 @@ class Runtime {
 		#if wgf_reload
 		// a build that loads its saved assets again in place (`wgf build`, `run`, and the checks
 		// pass -D wgf_reload); a shipped one doesn't keep anything for a reload
-		Scene.enableReload(); // and the other assets', which it turns on
+		SceneFile.enableReload(); // and the other assets', which it turns on
 		#end
 		return untyped __cpp__("::wgf_app_run(wgf_hx_init, wgf_hx_tick, wgf_hx_frame, wgf_hx_shutdown, (void *)0)");
 		#end

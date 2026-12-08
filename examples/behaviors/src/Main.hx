@@ -28,7 +28,7 @@ class Main {
 	public static inline var BUMPER_LAYER = 1;
 	public static inline var BALL_LAYER = 2;
 
-	public static var world:Stage2d;
+	public static var world:Layer2d;
 	public static var hits = 0;
 
 	static function main() {
@@ -43,7 +43,7 @@ class Main {
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(14, 16, 26, 255));
 		Random.setSeed(7);
-		world = Stage2d.create();
+		world = Layer2d.create();
 
 		// Each name an actor's behavior has is made as this class, at the next tick or frame.
 		Behavior.register("Spawner", Spawner.new);

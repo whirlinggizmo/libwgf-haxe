@@ -142,7 +142,7 @@ import wgf.impl.Raw;
 	    the layer (see wgf_tilemap_instantiate).
 
 	    Returns 0 for an object that isn't a tile, an `object` past the layer's objects, or a sprite
-	    that was destroyed. wgf_scene_spawn_objects destroys a sprite when it spawns a prefab in its
+	    that was destroyed. wgf_scene_file_spawn_objects destroys a sprite when it spawns a prefab in its
 	    place.
 	**/
 	public inline function getObjectActor(object:Int):Actor

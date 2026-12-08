@@ -9,7 +9,7 @@ import wgf.impl.Raw;
 
     It slides along what is solid, and its velocity stops against it. It records what it touches:
     the ground under it, a wall on either side, and a ceiling. Use it for a platformer's player
-    or enemy, or, without gravity, for a top-down character. It works on a 2D stage, where y
+    or enemy, or, without gravity, for a top-down character. It works on a 2D layer, where y
     points down: positive gravity pulls down, and the ground is under it.
 
     Its box is `size`, centered on the actor's position and scaled by the actor's scale. The
@@ -37,8 +37,8 @@ import wgf.impl.Raw;
 
     Its system is in the application once it makes any of this header's calls, so an application
     that doesn't make any doesn't link it. Until then, an arcade body added with
-    wgf_actor_add_component stays where it is. A scene's arcade2d line makes them, once the
-    application has called wgf_scene_enable_arcade2d (wgf_scene.h).
+    wgf_actor_add_component stays where it is. A scene file's arcade2d line makes them, once the
+    application has called wgf_scene_file_enable_arcade2d (wgf_scene_file.h).
 
     Defaults:
     - size 1 by 1
