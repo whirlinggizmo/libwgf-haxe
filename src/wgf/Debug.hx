@@ -3,6 +3,10 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    For an application under development: a frame-rate overlay, and each frame's stats, read as
+    they are or recorded over a run.
+**/
 @:dce class Debug {
 	/**
 	    Shows, hides, or reports the frame-rate overlay, for an application under development.

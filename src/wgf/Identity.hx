@@ -3,6 +3,10 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    The application's identity: its company and product names, which name where its saved files
+    and its downloaded assets are stored natively.
+**/
 @:dce class Identity {
 	/**
 	    Sets or gets the application's identity: its company and product names.

@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    The runtime. app opens the window, starts and drives the layers below it, and runs the
+    The runtime: app opens the window, starts and drives the layers below it, and runs the
     frame loop. An application runs through it. See
     https://github.com/whirlinggizmo/libwgf/blob/main/docs/ARCHITECTURE.md, "app".
 **/

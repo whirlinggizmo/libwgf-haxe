@@ -3,6 +3,11 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    Time: the seconds since the runtime started, on a clock that never goes back.
+
+    A game's steps are the tick's and the frame's, whose times are the loop's (wgf_loop.h).
+**/
 @:dce class Time {
 	/**
 	    Returns the seconds since the runtime started.

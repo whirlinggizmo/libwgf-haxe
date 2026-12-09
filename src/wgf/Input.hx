@@ -3,6 +3,13 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    Input that isn't one device's: the characters typed, the pointer and the keyboard captured,
+    and the clipboard.
+
+    Each device has a header of its own (wgf_keyboard.h, wgf_mouse.h, wgf_touch.h,
+    wgf_gamepad.h). What the player means, by any of them, is an action (wgf_action.h).
+**/
 @:dce class Input {
 	/**
 	    Returns the characters typed since the previous tick or frame, in order, as one UTF-8

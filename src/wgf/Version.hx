@@ -3,6 +3,9 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    The version: libwgf's own, as text and as numbers.
+**/
 @:dce class Version {
 	/**
 	    Returns the libwgf version as "MAJOR.MINOR.PATCH", taken from the repo's VERSION file.

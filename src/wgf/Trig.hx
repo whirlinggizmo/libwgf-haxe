@@ -3,6 +3,10 @@ package wgf;
 
 import wgf.impl.Raw;
 
+/**
+    Trigonometry with the same bits on every target, so a simulation started from the same
+    numbers runs the same natively and in a browser.
+**/
 @:dce class Trig {
 	/**
 	    Returns the sine, cosine, or tangent of an angle in radians, with the same bits on every target.
