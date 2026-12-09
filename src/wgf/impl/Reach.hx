@@ -1088,6 +1088,7 @@ class Reach {
 		"wgf_scene_file_enable_arcade2d",
 		"wgf_scene_file_enable_arcade3d",
 		"wgf_scene_file_enable_reload",
+		"wgf_scene_file_enable_shadows",
 		"wgf_scene_file_find_prefab",
 		"wgf_scene_file_get_actor_count",
 		"wgf_scene_file_get_prefab_count",
@@ -1097,6 +1098,7 @@ class Reach {
 		"wgf_scene_file_is_arcade2d_enabled",
 		"wgf_scene_file_is_arcade3d_enabled",
 		"wgf_scene_file_is_reload_enabled",
+		"wgf_scene_file_is_shadows_enabled",
 		"wgf_scene_file_spawn_objects",
 		"wgf_scene_get_assets",
 		"wgf_scene_get_file",
@@ -1643,7 +1645,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1634) 0];
+	static final counts:Array<Int> = [for (_ in 0...1636) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

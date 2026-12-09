@@ -962,6 +962,7 @@ class Main {
 		Behavior.register("Rock", Rock.new);
 		expect(SceneFile.enableArcade2d() && SceneFile.isArcade2dEnabled() && SceneFile.enableArcade3d() && SceneFile.isArcade3dEnabled(),
 			"a scene's arcade lines enabled");
+		expect(SceneFile.enableShadows() && SceneFile.isShadowsEnabled(), "a scene file's lights' shadows enabled");
 		scene = SceneFile.create("scenes/field.scene");
 		final ship:Actor = Shape2d.create();
 		ship.setParent(world);
