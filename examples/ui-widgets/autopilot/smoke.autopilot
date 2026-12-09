@@ -1,0 +1,11 @@
+wgf-autopilot 1
+# A smoke run: the skinned panel shown on its first page, then the tabs moved to the second
+# page by the keys.
+at 0 wait core.loading == 0
+at 40 expect ui.theme == 2
+at 40 expect ui.page == 0
+at 40 expect ui.asking == 0
+at 50 key tap tab                 # the first press focuses the first widget: the tabs
+at 60 key tap right
+at 70 expect ui.page == 1
+at 80 end

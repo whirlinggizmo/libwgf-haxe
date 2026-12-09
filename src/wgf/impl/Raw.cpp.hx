@@ -1735,7 +1735,7 @@ package wgf.impl;
 		#if wgf_reach
 		Reach.hit(1620);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_flags((int){0})", flags);
+		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_flags((unsigned int){0})", flags);
 		return value;
 	}
 	public static function wgf_window_get_flags():Int {

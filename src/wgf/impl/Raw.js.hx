@@ -1587,7 +1587,7 @@ class Raw {
 		Reach.hit(1581);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_flags") #else Raw.binding["wgf_window_get_flags"] #end();
-		return value;
+		return (value : Int) | 0;
 	}
 	public static function wgf_window_is_transparent():Bool {
 		#if wgf_reach

@@ -38,10 +38,10 @@ class Stream {
 		layer = on;
 		loading = Asset.groupCreate();
 		for (path in START_FILES)
-			Asset.groupAdd(loading, Asset.ensure(path, null, 0));
+			Asset.groupAdd(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 		for (n in 0...FIRST) {
 			for (path in TrackData.sectionFiles[n])
-				Asset.groupAdd(loading, Asset.ensure(path, null, 0));
+				Asset.groupAdd(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 			status[n] = Status.FETCHING;
 		}
 		publish();
@@ -129,7 +129,7 @@ class Stream {
 			if (next >= 0) {
 				final group = Asset.groupCreate();
 				for (path in TrackData.sectionFiles[next])
-					Asset.groupAdd(group, Asset.ensure(path, null, 0));
+					Asset.groupAdd(group, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 				files[next] = group;
 				status[next] = Status.FETCHING;
 			}

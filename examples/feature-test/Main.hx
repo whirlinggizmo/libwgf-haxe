@@ -342,9 +342,9 @@ class Main {
 		Asset.getManifest();
 		expect(Asset.addRedirect("old/", "textures/"), "a redirect");
 		Asset.clearRedirects();
-		ensure = Asset.ensure("textures/tiles.png", null, 0);
+		ensure = Asset.ensure("textures/tiles.png", null, AssetEnsureFlag.NONE);
 		group = Asset.groupCreate();
-		expect(Asset.groupAdd(group, Asset.ensure("sounds/click_004.ogg", null, 0)), "a group");
+		expect(Asset.groupAdd(group, Asset.ensure("sounds/click_004.ogg", null, AssetEnsureFlag.NONE)), "a group");
 		ping = Asset.pingHost("../assets", 1000);
 		Asset.fetchGetUrl(request);
 		Asset.fetchGetDest(request);

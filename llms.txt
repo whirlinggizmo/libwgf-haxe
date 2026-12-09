@@ -107,7 +107,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - **A part of a loaded model: a wheel, a hand, a turret**: `model.findNode` returns the glTF node's actor by its name, moved and parented to as any actor; a scene file addresses it by path (`actor car/wheel_fl`). [Model](src/wgf/Model.hx). Made in [examples/gfx-model/src/Main.hx](examples/gfx-model/src/Main.hx).
 - **Find an actor, or walk the tree**: `actor.find` by a path from a parent, `layer2d.find` and `layer3d.find` by a name anywhere on a layer, `Actor.findWithBehavior`, and `actor.getChildCount` with `actor.getChild`. [Actor](src/wgf/Actor.hx), [Layer2d](src/wgf/Layer2d.hx), [Layer3d](src/wgf/Layer3d.hx). Made in [examples/ecs-scene-file/src/Main.hx](examples/ecs-scene-file/src/Main.hx).
 - **A level, a menu, or a whole scene as a file, not code**: a scene file: `Scene.createFromFile` for a whole scene, `sceneFile.instantiate` for content, `prefab.spawn` for what is created during play. [Scene](src/wgf/Scene.hx), [SceneFile](src/wgf/SceneFile.hx), [Prefab](src/wgf/Prefab.hx). Made in [examples/ecs-scene-from-file/src/Main.hx](examples/ecs-scene-from-file/src/Main.hx).
-- **A pause menu**: the game suspended and a modal over it: `Loop.setSuspended`, then `Ui.beginModal`, its buttons, and `Ui.endModal`, closed where `Ui.isModalCancelled`; or a scene of its own pushed over play (`Stage.pushScene`), not opaque (`scene.setOpaque`). [Loop](src/wgf/Loop.hx), [Ui](src/wgf/Ui.hx), [Stage](src/wgf/Stage.hx), [Scene](src/wgf/Scene.hx). Made in [examples/orientation/src/Main.hx](examples/orientation/src/Main.hx).
+- **A pause menu**: the game suspended and a modal over it: `Loop.setSuspended`, then `Ui.beginModal`, its buttons, and `Ui.endModal`, closed where `Ui.isModalCancelled`; or a scene of its own pushed over play (`Stage.pushScene`), not opaque (`scene.setOpaque`). [Loop](src/wgf/Loop.hx), [Ui](src/wgf/Ui.hx), [Stage](src/wgf/Stage.hx), [Scene](src/wgf/Scene.hx). Made in [examples/ui-widgets/src/Main.hx](examples/ui-widgets/src/Main.hx).
 - **A title screen, game over, the next level**: scenes on the stage: `Stage.pushScene`, `Stage.popScene`, `Stage.replaceScene`, with a transition (`Stage.setTransition`) and a loading scene (`Stage.setLoadingScene`). [Stage](src/wgf/Stage.hx). Made in [examples/ecs-scenes/src/Main.hx](examples/ecs-scenes/src/Main.hx).
 - **One layout for a phone and a desktop**: `Presentation.set`: a design size fitted to any window, and the safe area for a HUD (`Presentation.getSafeVisible`). [Presentation](src/wgf/Presentation.hx). Made in [examples/orientation/src/Main.hx](examples/orientation/src/Main.hx).
 - **Check the game without watching it**: an autopilot file plays it headless, expecting on what the game publishes with `Probe.setValue` and `Probe.setText`. In Haxe, a build with `-D wgf_autopilot` flies the file `LIBWGF_AUTOPILOT` names ("Start here"). [Probe](src/wgf/Probe.hx). Made in [games/racer/src/Main.hx](games/racer/src/Main.hx).
@@ -243,7 +243,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [TextBuffer](src/wgf/TextBuffer.hx): A text buffer: text in memory, UTF-8, which libwgf stores so it isn't passed in each time.
 - [Texture](src/wgf/Texture.hx): A texture: an image on the GPU, loaded from a file.
 - [TextureRead](src/wgf/TextureRead.hx): A texture read back: its pixels in memory.
-- Enums: [AssetCacheMode](src/wgf/AssetCacheMode.hx), [AssetTaskStatus](src/wgf/AssetTaskStatus.hx), [FsTaskStatus](src/wgf/FsTaskStatus.hx), [ResourceStatus](src/wgf/ResourceStatus.hx), [TextureFilter](src/wgf/TextureFilter.hx), [TextureReadStatus](src/wgf/TextureReadStatus.hx), [TextureWrap](src/wgf/TextureWrap.hx).
+- Enums: [AssetCacheMode](src/wgf/AssetCacheMode.hx), [AssetEnsureFlag](src/wgf/AssetEnsureFlag.hx), [AssetTaskStatus](src/wgf/AssetTaskStatus.hx), [FsTaskStatus](src/wgf/FsTaskStatus.hx), [ResourceStatus](src/wgf/ResourceStatus.hx), [TextureFilter](src/wgf/TextureFilter.hx), [TextureReadStatus](src/wgf/TextureReadStatus.hx), [TextureWrap](src/wgf/TextureWrap.hx).
 
 ## Testing and debugging without watching
 
@@ -276,6 +276,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [sprites](examples/sprites/src/Main.hx): Sprites and input actions, in Haxe: textured sprites on a 2D layer, and one the player moves.
 - [ui](examples/ui/src/Main.hx): A game's settings menu, in libwgf's immediate-mode UI.
 - [ui-pinned](examples/ui-pinned/src/Main.hx): The UI pinned over a 3D world, in Haxe: a name tag and a health bar over each of five walkers.
+- [ui-widgets](examples/ui-widgets/src/Main.hx): libwgf's UI widgets, skinned, in Haxe: a settings panel of five pages, drawn from a game's own art.
 
 ## Games: whole ones, each with its scene files, assets, and autopilot files
 

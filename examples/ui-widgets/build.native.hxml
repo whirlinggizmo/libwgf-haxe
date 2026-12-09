@@ -1,0 +1,5 @@
+# libwgf ui-widgets (Haxe), on the desktop: `haxe build.native.hxml` writes
+# bin/native/Main (Main-debug with -debug), its assets beside it (add -D wgf_headless for a headless variant).
+common.hxml
+-D HXCPP_M64
+--cpp bin/native

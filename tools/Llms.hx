@@ -22,8 +22,9 @@ using StringTools;
 	- "Start here" is the template's application (template/src/Main.hx), which the check
 	  builds and flies, so the skeleton shown is one that works.
 	- "What Haxe changes" states what the C names don't: tools/llms.head.md, written by hand.
-	- A worked line names the one of the binding's own examples and games that makes the most
-	  of its calls, found by searching them. Where none does, an example isn't linked: never
+	- A worked line names the binding's example of the name libwgf gives the line's (its
+	  `example`), or else the one of the binding's examples and games that makes the most of
+	  its calls, found by searching them. Where none does, an example isn't linked: never
 	  libwgf's own, which would send the binding's user to another repository.
 
 	A type's line states its purpose alone, not its members: the file is loaded whole by an
@@ -260,7 +261,9 @@ class Llms {
 			if (note != null)
 				how += '. $note';
 			var shown = '';
-			final made = madeIn(entry.calls);
+			// the binding's example of the name libwgf gives the line's; without one, where its calls are made
+			final ours = 'examples/${entry.example}/src/Main.hx';
+			final made = entry.example != '' && FileSystem.exists(Path.join([root, ours])) ? ours : madeIn(entry.calls);
 			// never libwgf's own example: `entry.example` names the one to port where the binding lacks one
 			if (made != null)
 				shown = ' Made in [$made]($made).';
