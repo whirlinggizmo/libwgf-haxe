@@ -13,66 +13,27 @@ import wgf.impl.Raw;
     - The same steps yield the same world, to the bit, on every target. An autopilot's lap is
       the same on the desktop and in a browser.
 
-    Physics is an optional part: a game that never starts it doesn't link any of it. It starts with
-    the first call in this header, or in wgf_body3d.h or wgf_vehicle.h. Until then, a body or
-    vehicle component is refused (logged once), whether it is added or is a scene file's line. A
-    game whose scene file has bodies sets the gravity before it loads the scene.
+    Physics is an optional part, enabled with wgf_app_enable_physics3d (wgf_app.h): an application
+    that doesn't enable it doesn't link any of it. Until then every call in this header, and in
+    wgf_body3d.h and wgf_vehicle.h, is refused (logged once), as a body or vehicle component is,
+    whether it is added or is a scene file's line. Once enabled, physics starts with the first of
+    them. Characters (WGF_BODY3D_TYPE_CHARACTER, Jolt's CharacterVirtual) and vehicles
+    (wgf_vehicle.h, Jolt's VehicleConstraint) are each enabled apart from it
+    (wgf_app_enable_characters, wgf_app_enable_vehicles).
 **/
 @:dce class Physics3d {
 	/**
-	    Enables characters (WGF_BODY3D_TYPE_CHARACTER in wgf_body3d.h, Jolt's CharacterVirtual), or
-	    gets whether they are enabled.
-
-	    Characters are linked on purpose. This call links them, so a game without characters doesn't
-	    carry any of their code (about 42 KB). A game enables them with "characters" in wgf.json's
-	    features. Without it, a character type is refused (logged), in a scene file too. Call it any time
-	    before the first character.
-	**/
-	public static inline function enableCharacters():Bool
-		return Raw.wgf_physics3d_enable_characters();
-
-	/**
-	    Enables characters (WGF_BODY3D_TYPE_CHARACTER in wgf_body3d.h, Jolt's CharacterVirtual), or
-	    gets whether they are enabled.
-
-	    See Physics3d.enableCharacters for the rest.
-	**/
-	public static inline function isCharactersEnabled():Bool
-		return Raw.wgf_physics3d_is_characters_enabled();
-
-	/**
-	    Enables vehicles (wgf_vehicle.h, Jolt's VehicleConstraint), or gets whether they are
-	    enabled.
-
-	    Vehicles are linked on purpose. This call links them, so a game with physics but without a
-	    car doesn't carry any of their code (about 46 KB). A game enables them with "vehicles" in
-	    wgf.json's features. Without it, a vehicle component is refused (logged), in a scene file too.
-	    Call it any time before the first vehicle.
-	**/
-	public static inline function enableVehicles():Bool
-		return Raw.wgf_physics3d_enable_vehicles();
-
-	/**
-	    Enables vehicles (wgf_vehicle.h, Jolt's VehicleConstraint), or gets whether they are
-	    enabled.
-
-	    See Physics3d.enableVehicles for the rest.
-	**/
-	public static inline function isVehiclesEnabled():Bool
-		return Raw.wgf_physics3d_is_vehicles_enabled();
-
-	/**
 	    Sets or gets the world's gravity, in units a second squared (default: 0, -9.81, 0, with y
-	    up and units in meters). Setting it starts physics. The setter returns false only when
-	    physics couldn't start (logged).
+	    up and units in meters). Setting it starts physics. The setter returns false when physics
+	    isn't enabled, or couldn't start (each logged).
 	**/
 	public static inline function setGravity(x:Float, y:Float, z:Float):Bool
 		return Raw.wgf_physics3d_set_gravity(x, y, z);
 
 	/**
 	    Sets or gets the world's gravity, in units a second squared (default: 0, -9.81, 0, with y
-	    up and units in meters). Setting it starts physics. The setter returns false only when
-	    physics couldn't start (logged).
+	    up and units in meters). Setting it starts physics. The setter returns false when physics
+	    isn't enabled, or couldn't start (each logged).
 	**/
 	public static inline function getGravity(?into:wgf.Vec3):wgf.Vec3
 		return Raw.wgf_physics3d_get_gravity(into);

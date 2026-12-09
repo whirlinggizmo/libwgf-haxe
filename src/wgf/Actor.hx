@@ -466,8 +466,11 @@ import wgf.impl.Raw;
 	    Returns false for a handle that isn't an actor, or a component that isn't one.
 	    remove_component also returns false for a component the actor doesn't have.
 
-	    A body or a vehicle belongs to physics (wgf_physics3d.h, wgf_physics2d.h), an optional part.
-	    Adding one before its physics has started is refused (logged once).
+	    A body, a joint, or a vehicle belongs to physics (wgf_physics3d.h, wgf_physics2d.h), and an
+	    arcade body to its system (wgf_arcade2d.h, wgf_arcade3d.h): each an optional part, enabled
+	    with its call in wgf_app.h (wgf_app_enable_physics3d and the rest). Adding one before its part
+	    is enabled is refused (returns false, logged once). Adding a body, a joint, or a vehicle
+	    starts its physics.
 	**/
 	public inline function addComponent(component:Component):Bool
 		return Raw.wgf_actor_add_component(this, component);

@@ -48,6 +48,8 @@ class Main {
 	}
 
 	static function init() {
+		// the scene file's emitter lines: off until enabled, first in init (wgf_app.h)
+		App.enableEmitters();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(6, 8, 14, 255));
 		world = Layer2d.create();

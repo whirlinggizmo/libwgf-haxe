@@ -22,8 +22,8 @@ import wgf.*;
 	- Escape: a flown camera is landed; otherwise it quits, where quitting means anything
 	  (not in a browser).
 
-	glTF's loading is linked because `Mesh.create` is called here. A game whose models are
-	named only in its scene files (`model path=`) requires `-D wgf_gltf`.
+	glTF's loading is an optional part: `App.enableGltf()` is called first in init, here and
+	in a game whose models are named only in its scene files (`model path=`).
 
 	Build it with `haxe build.web.hxml` (bin/web/) or
 	`haxe build.native.hxml` (bin/native/).
@@ -52,6 +52,8 @@ class Main {
 	}
 
 	static function init() {
+		// the car is a glTF file: off until enabled, first in init (wgf_app.h)
+		App.enableGltf();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(20, 22, 28, 255));
 

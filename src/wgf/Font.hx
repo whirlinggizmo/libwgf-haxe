@@ -50,34 +50,15 @@ import wgf.impl.Raw;
 	      file specifies from then on. Text actors, the UI, and documents lay their text out again.
 	    - A file that can't be loaded preserves the font as it was, with one error logged.
 
+	    Bitmap fonts are an optional part, enabled with wgf_app_enable_bitmap_fonts (wgf_app.h), so an
+	    application with TrueType fonts alone doesn't carry what reads their files.
+
 	    Returns 0 only if there isn't room for another font. A font that can't be loaded FAILED.
-	    A bitmap font also FAILED for a channel-packed .fnt, a page or number out of range, a
-	    character given twice, or no glyphs.
+	    A bitmap font also FAILED where bitmap fonts aren't enabled (logged), and for a channel-packed
+	    .fnt, a page or number out of range, a character given twice, or no glyphs.
 	**/
 	public static inline function create(path:String):Font
 		return Raw.wgf_font_create(path);
-
-	/**
-	    Enables bitmap fonts (a .fnt, or an image of glyphs: see wgf_font_create), or reports whether
-	    they are enabled.
-
-	    Bitmap fonts are linked on purpose. This call links the code that reads their files, so an
-	    application with TrueType fonts alone doesn't carry any of it. A game enables them with
-	    "bitmap_fonts" in wgf.json's features.
-
-	    Call it before the first bitmap font is created. Without it, a bitmap font FAILED (logged).
-	**/
-	public static inline function enableBitmaps():Bool
-		return Raw.wgf_font_enable_bitmaps();
-
-	/**
-	    Enables bitmap fonts (a .fnt, or an image of glyphs: see wgf_font_create), or reports whether
-	    they are enabled.
-
-	    See Font.enableBitmaps for the rest.
-	**/
-	public static inline function isBitmapsEnabled():Bool
-		return Raw.wgf_font_is_bitmaps_enabled();
 
 	/**
 	    Returns a bitmap font's own size: the height of its line, in its pixels.

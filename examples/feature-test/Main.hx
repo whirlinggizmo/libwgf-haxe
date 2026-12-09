@@ -102,6 +102,7 @@ class Main {
 	// ---- init: everything that doesn't require a frame ------------------------------------------
 
 	static function init():Void {
+		enables();
 		core();
 		collide2d();
 		tweens();
@@ -113,6 +114,21 @@ class Main {
 		ecs();
 		physics();
 		physics2d();
+	}
+
+	/** The optional parts: each refused before its enable (wgf_app.h), and each enabled. **/
+	static function enables():Void {
+		expect(!App.isEmittersEnabled() && Emitter2d.create().isNone(), "an emitter refused before its enable");
+		expect(!App.isPhysics3dEnabled() && !Physics3d.setGravity(0, -9.81, 0), "physics refused before its enable");
+		expect(!App.isArcade2dEnabled() && !App.isArcade3dEnabled() && !App.isBitmapFontsEnabled() && !App.isCharactersEnabled()
+			&& !App.isEnvironmentsEnabled() && !App.isGltfEnabled() && !App.isPhysics2dEnabled() && !App.isShadowsEnabled()
+			&& !App.isVehiclesEnabled(), "every optional part off at the start");
+		expect(App.enableArcade2d() && App.enableArcade3d() && App.enableBitmapFonts() && App.enableCharacters() && App.enableEmitters()
+			&& App.enableEnvironments() && App.enableGltf() && App.enablePhysics2d() && App.enablePhysics3d() && App.enableShadows()
+			&& App.enableVehicles(), "the optional parts enabled");
+		expect(App.isArcade2dEnabled() && App.isArcade3dEnabled() && App.isBitmapFontsEnabled() && App.isCharactersEnabled()
+			&& App.isEmittersEnabled() && App.isEnvironmentsEnabled() && App.isGltfEnabled() && App.isPhysics2dEnabled()
+			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled(), "each reported as enabled");
 	}
 
 	static function collide2d():Void {
@@ -716,7 +732,6 @@ class Main {
 		font = Font.create("fonts/JetBrainsMono/JetBrainsMono-Regular.ttf");
 		expect(Font.getDefault().isNone() && font.setDefault() && Font.getDefault() == font, "the default font");
 		expect(font.measure("feature", 16).x > 0, "text measured");
-		expect(Font.enableBitmaps() && Font.isBitmapsEnabled(), "bitmap fonts linked");
 		pixelFont = Font.create("fonts/gizmo5/gizmo5.fnt");
 		expect(pixelFont.getFilter() == TextureFilter.NEAREST && pixelFont.setFilter(TextureFilter.LINEAR)
 			&& pixelFont.getFilter() == TextureFilter.LINEAR && pixelFont.setFilter(TextureFilter.NEAREST)
@@ -960,9 +975,6 @@ class Main {
 	static function ecs():Void {
 		scenes();
 		Behavior.register("Rock", Rock.new);
-		expect(SceneFile.enableArcade2d() && SceneFile.isArcade2dEnabled() && SceneFile.enableArcade3d() && SceneFile.isArcade3dEnabled(),
-			"a scene's arcade lines enabled");
-		expect(SceneFile.enableShadows() && SceneFile.isShadowsEnabled(), "a scene file's lights' shadows enabled");
 		scene = SceneFile.create("scenes/field.scene");
 		final ship:Actor = Shape2d.create();
 		ship.setParent(world);
@@ -1093,7 +1105,6 @@ class Main {
 			wheels[i].setParent(car);
 			wheels[i].setPosition(i % 2 == 0 ? -0.8 : 0.8, -0.2, i < 2 ? 1.4 : -1.4);
 		}
-		expect(Physics3d.enableVehicles() && Physics3d.isVehiclesEnabled(), "vehicles linked");
 		expect(car.addComponent(Component.VEHICLE), "a vehicle");
 		final vehicle:Vehicle = car;
 		expect(vehicle.setWheels(wheels) && vehicle.getWheelCount() == 4 && vehicle.getWheel(0) == wheels[0], "its wheels");
@@ -1123,7 +1134,6 @@ class Main {
 		walker.setPosition(10, 3, 0);
 		walker.addComponent(Component.BODY3D);
 		final character:Body3d = walker;
-		expect(Physics3d.enableCharacters() && Physics3d.isCharactersEnabled(), "characters linked");
 		expect(character.setType(Body3dType.CHARACTER) && character.setShape(Body3dShape.CAPSULE, 0.4, 1.8, 0), "a character");
 		expect(character.setStepHeight(0.25) && near(character.getStepHeight(), 0.25) && character.setMaxSlope(0.7)
 			&& near(character.getMaxSlope(), 0.7), "its step and slope");

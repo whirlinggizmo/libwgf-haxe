@@ -56,6 +56,10 @@ class Main {
 	}
 
 	static function init() {
+		// glTF files, a light that casts, and particles: off until enabled, first in init (wgf_app.h)
+		App.enableGltf();
+		App.enableShadows();
+		App.enableEmitters();
 		Asset.setHost("assets");
 		Loop.setTickRate(60);
 		maxFrames = App.getOptionInt("frames", 0);

@@ -59,15 +59,15 @@ APK). Today the one action is `build`: `build.web.hxml`, `build.native.hxml`, an
   of `common.hxml`, and it includes `common.hxml`. It is added only when there is something to
   put in it.
 - **What belongs to one platform stays in its own file:** the target and its output, `-dce`,
-  `js-es`, and native links such as `-D wgf_emitters`.
+  and `js-es`.
 - **A libwgf isn't named in a build file.** The one `WGF_HOME` names is used, and the variant
   is selected by the target, `-debug`, and `-D wgf_headless`.
 
 ```
 common.hxml          -lib libwgf, -cp src, --main Main, --macro wgf.macro.Build.assemble()
 build.web.hxml       common.hxml, -D js-es=6, -dce full, --js bin/web/<name>.js
-build.native.hxml    common.hxml, -D HXCPP_M64, -D wgf_emitters ..., --cpp bin/native
-build.android.hxml   common.hxml, -D android, -D HXCPP_ARM64, -D wgf_emitters ..., --cpp bin/android
+build.native.hxml    common.hxml, -D HXCPP_M64, --cpp bin/native
+build.android.hxml   common.hxml, -D android, -D HXCPP_ARM64, --cpp bin/android
 ```
 
 The template, the examples, and the games all follow this, and it is written by `init`.

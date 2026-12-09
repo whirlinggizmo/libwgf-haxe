@@ -44,8 +44,10 @@ import wgf.impl.Raw;
 	/**
 	    Creates an environment from a panorama image file.
 
-	    Returns 0 only if there isn't room for another environment. A path or file that can't be
-	    loaded returns an environment that FAILED.
+	    Environments are an optional part, enabled with wgf_app_enable_environments (wgf_app.h).
+
+	    Returns 0 if environments aren't enabled (logged once), or there isn't room for another
+	    environment. A path or file that can't be loaded returns an environment that FAILED.
 	**/
 	public static inline function create(path:String):Environment
 		return Raw.wgf_environment_create(path);

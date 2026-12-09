@@ -2,7 +2,4 @@
 # bin/native/Main (Main-debug with -debug), its assets beside it (add -D wgf_headless for a headless variant).
 common.hxml
 -D HXCPP_M64
--D wgf_gltf
--D wgf_emitters
--D wgf_vehicles
 --cpp bin/native

@@ -101,26 +101,6 @@ class Defines {
 			doc: "Builds against libwgf's headless variant (lib/<platform>/debug-headless), which doesn't require a window or audio device."
 		},
 		{
-			define: "wgf_gltf",
-			doc: "Links glTF's loading into a native build that never calls it, for a scene's `model path=` lines: for a game whose scenes load models."
-		},
-		{
-			define: "wgf_emitters",
-			doc: "Links the particles into a native build that never makes one, for a scene's emitter lines: for a game whose scenes have emitters."
-		},
-		{
-			define: "wgf_characters",
-			doc: "Links characters (a body of type character: Jolt's CharacterVirtual) into a native build that never calls Physics3d.enableCharacters: for a game whose scenes have characters."
-		},
-		{
-			define: "wgf_vehicles",
-			doc: "Links vehicles (a vehicle component: Jolt's wheeled vehicle) into a native build that never calls Physics3d.enableVehicles: for a game whose scenes have vehicles."
-		},
-		{
-			define: "wgf_bitmap_fonts",
-			doc: "Links what reads a bitmap font's file (a .fnt, or an image of glyphs) into a native build that never calls Font.enableBitmaps: for a game whose fonts are bitmaps."
-		},
-		{
 			define: "wgf_reach",
 			doc: "Each of the binding's C calls counts itself (wgf.impl.Reach), for the feature test's coverage."
 		}

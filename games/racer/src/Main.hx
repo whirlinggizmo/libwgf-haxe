@@ -68,6 +68,13 @@ class Main {
 	}
 
 	static function init() {
+		// what the scene files and the sky ask for: off until enabled, first in init (wgf_app.h)
+		App.enableGltf();
+		App.enablePhysics3d();
+		App.enableVehicles();
+		App.enableEmitters();
+		App.enableEnvironments();
+		App.enableShadows();
 		Asset.setHost("assets");
 		// the browser's file store, open (and cleared of an older build's files) before the
 		// manifest and the start's files are asked for: a request waits for it (wgf_fs.h)

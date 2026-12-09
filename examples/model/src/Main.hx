@@ -44,6 +44,9 @@ class Main {
 	}
 
 	static function init() {
+		// a glTF file, under a light that casts: off until enabled, first in init (wgf_app.h)
+		App.enableGltf();
+		App.enableShadows();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(24, 26, 34, 255));
 

@@ -41,11 +41,12 @@ class Main {
 	}
 
 	static function init() {
+		// the level's player is an arcade2d line: off until enabled, first in init (wgf_app.h)
+		App.enableArcade2d();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(150, 196, 230, 255));
 		layer = Layer2d.create();
 		Behavior.register("Patrol", actor -> new Patrol(actor));
-		SceneFile.enableArcade2d(); // the level's player is an arcade2d line, applied only once enabled
 		scene = SceneFile.create("level.scene"); // PENDING now: it loads while the frames go on
 		publish();
 	}

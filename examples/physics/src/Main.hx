@@ -49,9 +49,11 @@ class Main {
 	}
 
 	static function init() {
+		// bodies in 3D: off until enabled, first in init (wgf_app.h)
+		App.enablePhysics3d();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(150, 180, 210, 255));
-		Physics3d.setGravity(0, -9.81, 0); // physics starts here, before the first body
+		Physics3d.setGravity(0, -9.81, 0); // physics starts here, once enabled, before the first body
 		Behavior.register("Sensor", Sensor.new);
 
 		layer = Layer3d.create();

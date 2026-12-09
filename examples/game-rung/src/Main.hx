@@ -49,6 +49,8 @@ class Main {
 	}
 
 	static function init() {
+		// the hero is a glTF file: off until enabled, first in init (wgf_app.h)
+		App.enableGltf();
 		Asset.setHost("assets");
 		Render.setClearColor(Color.get(ColorStock.BLACK));
 
