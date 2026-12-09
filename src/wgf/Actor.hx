@@ -16,10 +16,8 @@ import wgf.impl.Raw;
       under it.
     - On a 2D layer, an actor uses x and y, and rotates about z.
 
-    An actor is an object. Whoever created it owns it, and ends it with wgf_actor_destroy (see
-    "Resources and objects" in
-    https://github.com/whirlinggizmo/libwgf/blob/main/docs/ARCHITECTURE.md). Every call on a handle
-    that isn't an actor doesn't do anything, and returns false or 0.
+    An actor is an object. Whoever created it owns it, and ends it with wgf_actor_destroy. Every
+    call on a handle that isn't an actor doesn't do anything, and returns false or 0.
 
     Behaviors: your game's own code on an actor, named here and written in your game's
     language.

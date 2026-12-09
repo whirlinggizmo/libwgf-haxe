@@ -1,0 +1,14 @@
+wgf-autopilot 1
+# A smoke run: the car loaded and its four wheels found by name and turned, the headlights'
+# lights switched off by H, and the camera flown and landed.
+at 0 wait model.loaded == 1
+at 10 expect model.wheels == 4
+at 10 expect model.beam_on == 1
+at 20 key tap h
+at 25 expect model.lights == 0
+at 25 expect model.beam_on == 0
+at 30 key tap c
+at 35 expect model.fly == 1
+at 40 key tap escape
+at 45 expect model.fly == 0
+at 50 end

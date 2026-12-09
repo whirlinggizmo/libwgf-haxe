@@ -4,7 +4,8 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    The task a request returns: a handle of kind "core.fs_task".
+    A file task: what each request of local storage returns (a read, a write, a listing), polled
+    until it is done: a handle of kind "core.fs_task".
 
     A handle of kind wgf_fs_task_t (libwgf/core/include/wgf_fs.h): 0 is none.
 **/

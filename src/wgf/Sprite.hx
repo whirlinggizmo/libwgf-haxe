@@ -286,9 +286,8 @@ import wgf.impl.Raw;
 
 	    A bar of art with round ends preserves them at any width as a nine-slice
 	    (wgf_sprite_set_nine_slice). Facing the camera, a bar doesn't have a left in the world: a
-	    centered back's fill is placed with it, pivoted half the back's width left of its own, as
-	    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-in-world does. A bar sharp and
-	    one size at any distance, over walls, is the UI's instead (wgf_ui_set_position).
+	    centered back's fill is placed with it, pivoted half the back's width left of its own. A bar
+	    sharp and one size at any distance, over walls, is the UI's instead (wgf_ui_set_position).
 
 	    The setter returns false for a handle that isn't a sprite, or an `offset` that isn't
 	    finite.

@@ -4,8 +4,9 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    An asset task: a handle of kind "asset.task". It is an ensure, a group, a ping, or a
-    download that the application answers (a fetch request).
+    An asset task: what an ensure, a group, a ping, or a fetch request returns, polled for its
+    status and its progress: a handle of kind "asset.task". A fetch request is a download that the
+    application answers.
 
     A handle of kind wgf_asset_task_t (libwgf/asset/include/wgf_asset.h): 0 is none.
 **/

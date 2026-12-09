@@ -23,8 +23,7 @@ import wgf.impl.Raw;
     The file is text, a line per fact, so a scene file diffs and merges. wgf_world_dump writes the
     simulated actors in the same format.
 
-    The format, `wgf-scene 2`, is described in "Scene files" of
-    https://github.com/whirlinggizmo/libwgf/blob/main/docs/BUILDING.md:
+    The format, `wgf-scene 2`:
     - Flat `actor` and `prefab` blocks, each naming its parent by path (`prefab ship/flame`).
     - In each block, a kind line, component lines, and behavior lines.
     - A behavior's parameters may refer to other actors by name or path (`target=@start_gate`,
@@ -59,8 +58,7 @@ import wgf.impl.Raw;
     - a layer, or the `scene` line's block, in a prefab or inside another actor; a second `scene`
       block; an actor under the `scene` block; in a file that describes a scene, a top actor that
       isn't a layer
-    - a file at version 1 (https://github.com/whirlinggizmo/libwgf/blob/main/tools/update_scene.py
-      updates one)
+    - a file at version 1, `wgf-scene 1`, whose blocks were entities
 
     A handle of kind wgf_scene_file_t (libwgf/ecs/include/wgf_scene_file.h): 0 is none.
 **/

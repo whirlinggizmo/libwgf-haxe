@@ -31,8 +31,8 @@ import wgf.impl.Raw;
 	    Creates a texture from an image file: PNG, JPEG, BMP, TGA, or GIF (its first frame), or a
 	    compressed one.
 
-	    "name.ktx" names a texture compressed for GPUs. libwgf's compress_textures.py tool writes these
-	    beside name.png (https://github.com/whirlinggizmo/libwgf/blob/main/tools/compress_textures.py).
+	    "name.ktx" names a texture compressed for GPUs, a set of files written beside name.png as a
+	    game's assets are built.
 	    - The first of these that this GPU can sample is loaded: name.bc7.ktx (desktops),
 	      name.astc.ktx (phones), then name.etc2.ktx (older phones).
 	    - It is loaded as it is, without decoding, in a quarter of the memory.

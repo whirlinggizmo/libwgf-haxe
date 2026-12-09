@@ -499,6 +499,28 @@ class Gen {
 				File.saveContent(path, file.text);
 			}
 		}
+		// libwgf's guides to its file formats, pinned with its API: copied so the index links local files
+		if (wgf != null)
+			for (guide in Llms.GUIDES) {
+				final from = Path.join([wgf, 'docs', guide.file]), to = Path.join([root, Llms.GUIDES_DIR, guide.file]);
+				if (!FileSystem.exists(from))
+					throw new ToolError('gen: no docs/${guide.file} in $wgf: a libwgf that stages its guides is required');
+				final text = File.getContent(from);
+				if (FileSystem.exists(to) && File.getContent(to) == text)
+					continue;
+				stale.push('${Llms.GUIDES_DIR}/${guide.file}');
+				if (!check) {
+					FileSystem.createDirectory(Path.directory(to));
+					File.saveContent(to, text);
+				}
+			}
+		// the index for agents, at the haxelib's root (tools/Llms.hx)
+		final index = Llms.text(api, root), indexPath = Path.join([root, 'llms.txt']);
+		if (!FileSystem.exists(indexPath) || File.getContent(indexPath) != index) {
+			stale.push('llms.txt');
+			if (!check)
+				File.saveContent(indexPath, index);
+		}
 		final found = [];
 		generatedIn(src, found);
 		for (path in found)

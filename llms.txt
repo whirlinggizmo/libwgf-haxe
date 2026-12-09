@@ -1,0 +1,291 @@
+# libwgf for Haxe
+
+> libwgf is a C framework for games, natively and on the web. This is its Haxe binding: the haxelib `libwgf`, package `wgf` (`import wgf.*;`). Each kind of handle is a type with its calls as methods (`sprite.setTexture(texture)`), each header's other calls are a class of statics (`Window.setTitle`, `Keyboard.isDown`), and each enum is an enum abstract (`KeyboardKey.SPACE`). An application starts with `Runtime.run(init, tick, frame, shutdown)`.
+
+This is the index: what libwgf has, by what a game does with it. Look here before writing something a game usually requires; it is likely a call. Each line names a type, links its file, and states what it is for. In that file every call is declared with its doc comment above it.
+
+Every link is a file of the haxelib itself, relative to this file's folder, which `haxelib libpath libwgf` prints. A lookup is a local read, never a fetch.
+
+## Start here
+
+`haxelib run libwgf init mygame` writes this application, its build files, and an autopilot file. It is a whole game's skeleton: a window, a design size, a layer, an actor with a component, input, probes, and text.
+
+```haxe
+import wgf.*;
+
+/**
+	mygame, a libwgf game. `haxe build.web.hxml` builds it for the web (bin/web/), and
+	`haxe build.native.hxml` for the desktop (bin/native/).
+**/
+class Main {
+	static var frames = 0;
+	static var flips = 0;
+	static var world:Layer2d;
+	static var ship:Actor;
+
+	static function main() {
+		Window.setTitle("mygame");
+		Presentation.set(PresentationMode.FIT, 800, 600); // the design, fitted to the window or the page
+		Runtime.run(init, null, frame, null);
+	}
+
+	static function init() {
+		Asset.setHost("assets"); // the game's files, beside its application everywhere
+		Render.setClearColor(Color.make(12, 14, 22, 255));
+		world = Layer2d.create();
+		// an actor: a shape, which the ecs moves (its motion's spin); the application only sets its intent
+		final shape = Shape2d.create();
+		shape.setPolygon([18.0, 0, -12, -10, -6, 0, -12, 10]);
+		shape.setOutline(2);
+		shape.setColor(Color.get(ColorStock.SKYBLUE));
+		ship = shape;
+		ship.setParent(world);
+		ship.setName("ship");
+		ship.setPosition(400, 300, 0);
+		ship.addComponent(Component.MOTION);
+		(ship : Motion).setSpin(0, 0, 1.2);
+	}
+
+	static function frame() {
+		frames++;
+		if (Keyboard.isPressed(KeyboardKey.SPACE)) { // space turns the ship's spin around
+			flips++;
+			(ship : Motion).setSpin(0, 0, -(ship : Motion).getSpin().z);
+		}
+		Probe.setValue("frames", frames); // probes: what an autopilot expects on
+		Probe.setValue("flips", flips);
+		if (frames % 60 == 0)
+			Log.message(LogLevel.INFO, 'hello, frame $frames');
+		world.draw();
+		Draw.text(0, "mygame", 12, 12, 20, Color.get(ColorStock.WHITE));
+		if (App.canQuit() && Keyboard.isPressed(KeyboardKey.ESCAPE))
+			App.quit();
+	}
+}
+```
+
+```sh
+export WGF_HOME=<libwgf>/dist      # the libwgf a build is made against: an unpacked release, or a checkout's dist/
+haxe build.web.hxml -debug         # the web: bin/web/, served by any static server
+haxe build.native.hxml -debug      # the desktop: bin/native/Main-debug
+haxe build.android.hxml            # Android: bin/android/mygame.apk
+```
+
+A game is checked without being watched. It publishes what it is doing as probes (`Probe.setValue("score", score)`), and an autopilot file presses the keys and expects on the probes:
+
+```sh
+haxe build.native.hxml -debug -D wgf_autopilot -D wgf_headless
+LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug     # logs "wgf_autopilot: PASS", or FAIL and each expectation that failed
+```
+
+## What Haxe changes
+
+These are the rules that the C names don't state. Each one stops a build or a run when it is missed.
+
+- **A name is the C call's own.** `wgf_sprite_set_texture(sprite, texture)` is `sprite.setTexture(texture)`: the type is the call's prefix (`Sprite`), and the member is the rest in camel case. A call without a handle first is a static (`wgf_window_set_title` is `Window.setTitle`), and so is every `create` (`Sprite.create()`). A doc comment names other calls by their C names (`wgf_actor_find`), so a search for either spelling finds the call.
+- **A handle is a number, and 0 is none.** `x.isNone()` is true for 0, and `x.isAlive()` is false for what was destroyed or released. A create that fails returns none; it doesn't throw. `cast 0` passes none.
+- **Everything shown is an actor.** A `Sprite`, a `Shape2d`, a `Model`, a `Layer2d`, and a `Scene` each convert to `Actor` (`final ship:Actor = Shape2d.create();`), and an actor's calls are on each of them (`sprite.setPosition(x, y, 0)`).
+- **A component is a view of its actor.** After `actor.addComponent(Component.MOTION)`, the component's calls are reached by typing the actor as it: `(actor : Motion).setVelocity(90, 0, 0)`, or `final motion:Motion = actor;`. The same holds for `Bounds`, `Lifetime`, `Collider`, `Arcade2d`, `Arcade3d`, `Body2d`, `Body3d`, `Joint2d`, and `Vehicle`. In the lists below, such a type is marked "on an actor".
+- **A getter of a vector returns a `Vec2`, `Vec3`, or `Vec4`** (`actor.getPosition().x`). A list is an `Array<Float>` (`shape.setPolygon([16.0, 0, -12, -10, -12, 10])`). Where C fills an array that is passed, the Haxe call fills the array passed and returns the count.
+- **The four callbacks may each be null.** `tick` runs at a fixed rate, for the game's logic (`Loop.getTickDeltaTime()`); `frame` runs once a frame, for input that is read once and for drawing. A layer is drawn by the application: `layer.draw()` in `frame`, or `Stage.draw()` where scenes are used.
+- **Loading doesn't wait.** A create from a file returns its handle at once, and the file is loaded over the next frames: `Resource.getStatus(texture) == ResourceStatus.READY`. A handle is usable before then; a sprite is drawn once its texture is there. Files are found under the host set once (`Asset.setHost("assets")`), and `assets/` is copied beside the application by each build.
+- **A behavior is a class.** A class extending `wgf.Behavior` overrides what it requires (`onCreate`, `onTick(dt)`, `onFrame(dt)`, `onTriggerEnter(other, layer)`, `onDestroy`), reads its actor as `actor`, and is registered by name before it is used: `Behavior.register("Rock", Rock.new)`. It is added in code (`actor.addBehavior("Rock")`) or by a scene file's line (`behavior name=Rock speed=3`, read with `getParamNumber("speed")`).
+- **A scene file's content is linked only when it is asked for.** On the desktop and Android, only the calls an application makes are linked. A scene file that names a kind the code never creates requires its define in `common.hxml`, or the kind is created as a plain actor, with a warning:
+  - `-D wgf_gltf` for `model path=` lines;
+  - `-D wgf_emitters` for emitter lines;
+  - `-D wgf_characters` for a body of type `character`;
+  - `-D wgf_vehicles` for `vehicle` lines;
+  - `-D wgf_bitmap_fonts` for a bitmap font's file.
+- **A member that doesn't compile doesn't exist.** The type's file is the reference: every member is there, with its parameters and its comment.
+
+## How do I...
+
+A lowercase receiver is a method on a value of that type (`camera3d.worldToScreen`); an uppercase one is a static call (`Ui.progress`).
+
+- **A health bar or a name tag over a character**: the UI placed each frame where the actor shows: `layer2d.worldToScreen` in 2D or `camera3d.worldToScreen` in 3D, then `Ui.setPosition` and `Ui.progress`, the bar's size the style's (`Ui.setStyleValue`). [Layer2d](src/wgf/Layer2d.hx), [Camera3d](src/wgf/Camera3d.hx), [Ui](src/wgf/Ui.hx). Made in [examples/ui-pinned/src/Main.hx](examples/ui-pinned/src/Main.hx).
+- **Buttons, panels, and bars drawn from the game's own art (nine-slice)**: a skin a widget: `Ui.setSkin`, `Ui.setSkinBorders`, `Ui.setSkinPatch`. [Ui](src/wgf/Ui.hx). Made in [examples/ui-pinned/src/Main.hx](examples/ui-pinned/src/Main.hx).
+- **A part of a loaded model: a wheel, a hand, a turret**: `model.findNode` returns the glTF node's actor by its name, moved and parented to as any actor; a scene file addresses it by path (`actor car/wheel_fl`). [Model](src/wgf/Model.hx). Made in [examples/gfx-model/src/Main.hx](examples/gfx-model/src/Main.hx).
+- **Find an actor, or walk the tree**: `actor.find` by a path from a parent, `layer2d.find` and `layer3d.find` by a name anywhere on a layer, `Actor.findWithBehavior`, and `actor.getChildCount` with `actor.getChild`. [Actor](src/wgf/Actor.hx), [Layer2d](src/wgf/Layer2d.hx), [Layer3d](src/wgf/Layer3d.hx). Made in [examples/ecs-scene-file/src/Main.hx](examples/ecs-scene-file/src/Main.hx).
+- **A level, a menu, or a whole scene as a file, not code**: a scene file: `Scene.createFromFile` for a whole scene, `sceneFile.instantiate` for content, `prefab.spawn` for what is created during play. [Scene](src/wgf/Scene.hx), [SceneFile](src/wgf/SceneFile.hx), [Prefab](src/wgf/Prefab.hx). Made in [examples/ecs-scene-from-file/src/Main.hx](examples/ecs-scene-from-file/src/Main.hx).
+- **A pause menu**: the game suspended and a modal over it: `Loop.setSuspended`, then `Ui.beginModal`, its buttons, and `Ui.endModal`, closed where `Ui.isModalCancelled`; or a scene of its own pushed over play (`Stage.pushScene`), not opaque (`scene.setOpaque`). [Loop](src/wgf/Loop.hx), [Ui](src/wgf/Ui.hx), [Stage](src/wgf/Stage.hx), [Scene](src/wgf/Scene.hx). Made in [examples/orientation/src/Main.hx](examples/orientation/src/Main.hx).
+- **A title screen, game over, the next level**: scenes on the stage: `Stage.pushScene`, `Stage.popScene`, `Stage.replaceScene`, with a transition (`Stage.setTransition`) and a loading scene (`Stage.setLoadingScene`). [Stage](src/wgf/Stage.hx). Made in [examples/ecs-scenes/src/Main.hx](examples/ecs-scenes/src/Main.hx).
+- **One layout for a phone and a desktop**: `Presentation.set`: a design size fitted to any window, and the safe area for a HUD (`Presentation.getSafeVisible`). [Presentation](src/wgf/Presentation.hx). Made in [examples/orientation/src/Main.hx](examples/orientation/src/Main.hx).
+- **Check the game without watching it**: an autopilot file plays it headless, expecting on what the game publishes with `Probe.setValue` and `Probe.setText`. In Haxe, a build with `-D wgf_autopilot` flies the file `LIBWGF_AUTOPILOT` names ("Start here"). [Probe](src/wgf/Probe.hx). Made in [games/racer/src/Main.hx](games/racer/src/Main.hx).
+
+## Start, run, and fit the screen
+
+- [App](src/wgf/App.hx): The runtime: app opens the window, starts and drives the layers below it, and runs the frame loop.
+- [Log](src/wgf/Log.hx): Logging to stderr, or to the browser console on the web.
+- [Loop](src/wgf/Loop.hx): The frame loop's timing, and the game suspended, which is how a game pauses (wgf_loop_set_suspended).
+- [Presentation](src/wgf/Presentation.hx): The presentation: a design size fitted to any window or screen, a phone's too.
+- [Render](src/wgf/Render.hx): The frame gfx draws into: the window.
+- [Runtime](src/wgf/Runtime.hx): Running an application: `Runtime.run(init, tick, frame, shutdown)`, the one call that accepts callbacks.
+- [Time](src/wgf/Time.hx): Time: the seconds since the runtime started, on a clock that never goes back.
+- [Version](src/wgf/Version.hx): The version: libwgf's own, as text and as numbers.
+- [Window](src/wgf/Window.hx): The application's window: its size, fullscreen, and the insets a phone's notch covers.
+- Enums: [LogLevel](src/wgf/LogLevel.hx), [PresentationMode](src/wgf/PresentationMode.hx), [WindowFlag](src/wgf/WindowFlag.hx), [WindowOrientation](src/wgf/WindowOrientation.hx), [WindowOs](src/wgf/WindowOs.hx).
+
+## Actors: the tree everything a game shows is in
+
+- [Actor](src/wgf/Actor.hx): Actors: everything placed in a scene tree.
+- [Handle](src/wgf/Handle.hx): An opaque number that refers to an object or a resource that libwgf owns, such as a texture, a model, a voice, or a file task.
+- [Identity](src/wgf/Identity.hx): The application's identity: its company and product names, which name where its saved files and its downloaded assets are stored natively.
+- [Layer2d](src/wgf/Layer2d.hx) (on an actor): A 2D layer: the root of a 2D tree, in logical pixels from the top-left, with y down.
+- [Layer3d](src/wgf/Layer3d.hx) (on an actor): A 3D layer: the root of a 3D tree, seen through a 3D camera (wgf_camera3d.h).
+- [World](src/wgf/World.hx): The simulation as a whole: libwgf's systems over the actors' components (wgf_component.h), the events they raise, and the simulated actors written out as text.
+- Enums: [ActorDestroy](src/wgf/ActorDestroy.hx), [ActorKind](src/wgf/ActorKind.hx), [Layer3dTonemap](src/wgf/Layer3dTonemap.hx), [PlayState](src/wgf/PlayState.hx), [WorldEvent](src/wgf/WorldEvent.hx).
+
+## Draw in 2D: sprites, shapes, text, tile maps, particles
+
+- [Camera2d](src/wgf/Camera2d.hx) (on an actor): A 2D camera: an actor whose position is the point a 2D layer shows at the frame's center.
+- [Color](src/wgf/Color.hx): A color: 8-bit RGBA packed as 0xRRGGBBAA.
+- [Draw](src/wgf/Draw.hx): Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain anything.
+- [Emitter2d](src/wgf/Emitter2d.hx) (on an actor): A 2D particle emitter: an actor that owns many particles, on a 2D layer.
+- [Font](src/wgf/Font.hx): A font: a TrueType or OpenType typeface, or a bitmap font, loaded from a file.
+- [Image](src/wgf/Image.hx): An image on the CPU: RGBA pixels in memory, never on the GPU.
+- [Shape2d](src/wgf/Shape2d.hx) (on an actor): A 2D shape: an actor that draws a rectangle, a circle, a line, or a polygon on a 2D layer.
+- [Sheet](src/wgf/Sheet.hx): Sprite sheets and 2D animation: a texture cut into frames, and clips a sprite plays by name.
+- [Sprite](src/wgf/Sprite.hx) (on an actor): A sprite: an actor that shows a texture, or a region of one, on a 2D layer, or on a 3D layer as a billboard facing the camera.
+- [SpriteBatch](src/wgf/SpriteBatch.hx) (on an actor): A sprite batch: one actor that draws many quads of one texture on a 2D layer, in one draw.
+- [Text](src/wgf/Text.hx) (on an actor): A text actor: a string drawn in a font.
+- [Tilemap](src/wgf/Tilemap.hx): A Tiled map (mapeditor.org), loaded as a resource (wgf_resource.h).
+- [TilemapLayer](src/wgf/TilemapLayer.hx) (on an actor): A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_instantiate.
+- Enums: [ColorStock](src/wgf/ColorStock.hx), [DrawFill](src/wgf/DrawFill.hx), [Shape2dKind](src/wgf/Shape2dKind.hx), [SheetDirection](src/wgf/SheetDirection.hx), [SpriteFacing](src/wgf/SpriteFacing.hx), [TextHalign](src/wgf/TextHalign.hx), [TextValign](src/wgf/TextValign.hx), [TilemapFlip](src/wgf/TilemapFlip.hx), [TilemapLayerKind](src/wgf/TilemapLayerKind.hx), [TilemapOrientation](src/wgf/TilemapOrientation.hx), [TilemapPropertyType](src/wgf/TilemapPropertyType.hx), [TilemapShape](src/wgf/TilemapShape.hx), [TilemapTerrainKind](src/wgf/TilemapTerrainKind.hx).
+
+## Draw in 3D: models, materials, lights, shadows
+
+- [Camera3d](src/wgf/Camera3d.hx) (on an actor): A 3D camera: an actor the world is seen from (see wgf_draw_begin_3d).
+- [Cubemap](src/wgf/Cubemap.hx): A cubemap: six square images on the GPU, one for each direction (+X, -X, +Y, -Y, +Z, -Z).
+- [Emitter3d](src/wgf/Emitter3d.hx) (on an actor): A 3D particle emitter: an actor that owns many particles, on a 3D layer.
+- [Environment](src/wgf/Environment.hx): An environment: the light all around a 3D layer, from a panorama image.
+- [Light](src/wgf/Light.hx) (on an actor): A light: an actor that lights the layer it is on (wgf_layer3d.h).
+- [Material](src/wgf/Material.hx): A material: how a surface is shaded.
+- [Mesh](src/wgf/Mesh.hx): A mesh: a shape's triangles on the GPU, drawn by the models created from it (wgf_model.h).
+- [Model](src/wgf/Model.hx) (on an actor): A model: an actor that shows a mesh on a layer (wgf_layer3d.h), lit by the layer's lights.
+- [Shader](src/wgf/Shader.hx): A custom shader: a shader of your own that draws a material.
+- [Shape3d](src/wgf/Shape3d.hx) (on an actor): A 3D shape: an actor that draws a simple shape on a 3D layer (wgf_layer3d.h), in one color, unlit.
+- Enums: [AlphaMode](src/wgf/AlphaMode.hx), [CubemapLayout](src/wgf/CubemapLayout.hx), [LightShadowFilter](src/wgf/LightShadowFilter.hx), [LightType](src/wgf/LightType.hx), [MaterialShading](src/wgf/MaterialShading.hx), [ShadowShape](src/wgf/ShadowShape.hx), [Shape3dKind](src/wgf/Shape3dKind.hx).
+
+## Move things over time: cameras that follow, tweens, curves
+
+- [Ease](src/wgf/Ease.hx): An easing: how a tween (wgf_tween.h) runs from its start to its end.
+- [Fly](src/wgf/Fly.hx) (on an actor): Cameras flown by input: free-fly and first-person.
+- [Follow](src/wgf/Follow.hx) (on an actor): Cameras that follow a target actor: 2D follow, 3D follow, and 3D orbit.
+- [Spline](src/wgf/Spline.hx): A spline: a path through or near a list of points.
+- [Tween](src/wgf/Tween.hx): Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an ease (wgf_ease.h).
+- Enums: [Easing](src/wgf/Easing.hx), [FlyMode](src/wgf/FlyMode.hx), [FollowMode](src/wgf/FollowMode.hx), [SplineKind](src/wgf/SplineKind.hx).
+
+## Input: keys, mouse, touch, gamepads, actions
+
+- [Action](src/wgf/Action.hx): Input actions: what the player means, such as "steer", "fire", or "pause".
+- [Gamepad](src/wgf/Gamepad.hx): Gamepads, read inside a tick or a frame.
+- [Input](src/wgf/Input.hx): Input that isn't one device's: the characters typed, the pointer and the keyboard captured, and the clipboard.
+- [Keyboard](src/wgf/Keyboard.hx): The keyboard, read inside a tick or a frame.
+- [Mouse](src/wgf/Mouse.hx): The mouse, read inside a tick or a frame.
+- [Pointer](src/wgf/Pointer.hx) (on an actor): The pointer over actors: hover, press, and click on the actors of interactive 2D and 3D layers.
+- [Tilt](src/wgf/Tilt.hx): The device's tilt, for a game steered by tilting a phone or a tablet.
+- [Touch](src/wgf/Touch.hx): Fingers on a touch screen, read inside a tick or a frame.
+- Enums: [GamepadAxis](src/wgf/GamepadAxis.hx), [GamepadButton](src/wgf/GamepadButton.hx), [GamepadStick](src/wgf/GamepadStick.hx), [GamepadTrigger](src/wgf/GamepadTrigger.hx), [InputState](src/wgf/InputState.hx), [KeyboardKey](src/wgf/KeyboardKey.hx), [MouseButton](src/wgf/MouseButton.hx), [MouseCursor](src/wgf/MouseCursor.hx), [TiltStatus](src/wgf/TiltStatus.hx).
+
+## Sound and music
+
+- [Audio](src/wgf/Audio.hx): Audio as a whole: what every voice (wgf_voice.h) is played through.
+- [Bus](src/wgf/Bus.hx): Buses: what voices (wgf_voice.h) and plays (wgf_sound_play) are heard through.
+- [Sound](src/wgf/Sound.hx): Sounds: audio data, loaded when created.
+- [Voice](src/wgf/Voice.hx): Voices: a voice is one playing of a sound (wgf_sound.h).
+
+## Game logic on actors: behaviors and components
+
+- [Behavior](src/wgf/Behavior.hx): A behavior: the game's code on an actor, a class extending this, registered by its name.
+- [BehaviorComponent](src/wgf/BehaviorComponent.hx) (on an actor): Behaviors: your game's own code on an actor, named here and written in your game's language.
+- [Bounds](src/wgf/Bounds.hx) (on an actor): Bounds (WGF_COMPONENT_BOUNDS): a rectangle that an actor's position is maintained within.
+- [Lifetime](src/wgf/Lifetime.hx) (on an actor): A lifetime (WGF_COMPONENT_LIFETIME): seconds left, counted down each tick.
+- [Motion](src/wgf/Motion.hx) (on an actor): Motion (WGF_COMPONENT_MOTION): moves the actor by its velocity and turns it by its spin, each tick.
+- Enums: [BoundsMode](src/wgf/BoundsMode.hx), [Component](src/wgf/Component.hx).
+
+## Collisions and physics
+
+- [Arcade2d](src/wgf/Arcade2d.hx) (on an actor): The arcade body (WGF_COMPONENT_ARCADE2D): an arcade box that moves its actor each tick by its velocity and gravity.
+- [Arcade3d](src/wgf/Arcade3d.hx) (on an actor): The 3D arcade body (WGF_COMPONENT_ARCADE3D): an arcade box that moves its actor each tick by its velocity and gravity, the 2D arcade body's (wgf_arcade2d.h) in 3D.
+- [Body2d](src/wgf/Body2d.hx) (on an actor): A body (WGF_COMPONENT_BODY2D, wgf_component.h): an actor in the 2D physics world (wgf_physics2d.h), as a rigid shape, or a character (see wgf_body2d_is_grounded).
+- [Body3d](src/wgf/Body3d.hx) (on an actor): A body (WGF_COMPONENT_BODY3D, wgf_component.h): an actor in the physics world (wgf_physics3d.h), as a rigid shape.
+- [Collide2d](src/wgf/Collide2d.hx): 2D collision as plain math, without an actor or collider.
+- [Collide3d](src/wgf/Collide3d.hx): 3D collision as plain math, without an actor or body.
+- [Collider](src/wgf/Collider.hx) (on an actor): A collider (WGF_COMPONENT_COLLIDER): a shape that overlaps other colliders as a trigger.
+- [Joint2d](src/wgf/Joint2d.hx) (on an actor): A joint (WGF_COMPONENT_JOINT2D, wgf_component.h): an actor's body (wgf_body2d.h) held to its target's body, or to the world, on Box2D.
+- [Physics2d](src/wgf/Physics2d.hx): Physics in 2D: rigid bodies on actors (wgf_body2d.h), on Box2D.
+- [Physics3d](src/wgf/Physics3d.hx): Physics in 3D: rigid bodies on actors (wgf_body3d.h), and wheeled vehicles (wgf_vehicle.h).
+- [Vehicle](src/wgf/Vehicle.hx) (on an actor): A wheeled vehicle (WGF_COMPONENT_VEHICLE, wgf_component.h), on an actor with a dynamic body (wgf_body3d.h).
+- Enums: [Body2dShape](src/wgf/Body2dShape.hx), [Body2dType](src/wgf/Body2dType.hx), [Body3dShape](src/wgf/Body3dShape.hx), [Body3dType](src/wgf/Body3dType.hx), [ColliderShape](src/wgf/ColliderShape.hx), [Joint2dType](src/wgf/Joint2dType.hx), [VehicleDrive](src/wgf/VehicleDrive.hx).
+
+## UI: menus, HUD, health bars, skinned widgets
+
+- [Document](src/wgf/Document.hx): Documents: menus written as files, in RML (HTML-like markup) styled with RCSS (CSS-like style sheets), as RmlUi reads them.
+- [Element](src/wgf/Element.hx): One of a document's elements, an object owned by the document.
+- [Ui](src/wgf/Ui.hx): Game UI in immediate mode, each frame described as it is now: menus, buttons, sliders, bars, modals (a pause menu, a question), and tiles (a level or an item to choose).
+- Enums: [DocumentEvent](src/wgf/DocumentEvent.hx), [UiAlign](src/wgf/UiAlign.hx), [UiColor](src/wgf/UiColor.hx), [UiDirection](src/wgf/UiDirection.hx), [UiFill](src/wgf/UiFill.hx), [UiFrom](src/wgf/UiFrom.hx), [UiPart](src/wgf/UiPart.hx), [UiPatch](src/wgf/UiPatch.hx), [UiSizing](src/wgf/UiSizing.hx), [UiState](src/wgf/UiState.hx), [UiValue](src/wgf/UiValue.hx), [UiWidget](src/wgf/UiWidget.hx).
+
+## Scenes, levels, and prefabs: a game's structure, in files
+
+- [Prefab](src/wgf/Prefab.hx): One of a scene file's prefabs, found once by its name (wgf_scene_file_find_prefab) and stored.
+- [Scene](src/wgf/Scene.hx) (on an actor): A scene: one part of a game that is shown and run as a whole, such as a title, play, a pause menu, or game over.
+- [SceneFile](src/wgf/SceneFile.hx): A scene file: a text file of actor trees and prefabs, loaded as a resource.
+- [Stage](src/wgf/Stage.hx): The stage: the one stack of scenes (wgf_scene.h) a game is shown as, and the change from one to the next.
+- Enums: [Transition](src/wgf/Transition.hx).
+
+## Loading, files, saves, and downloads
+
+- [Asset](src/wgf/Asset.hx): Assets: where a resource's file comes from.
+- [AssetTask](src/wgf/AssetTask.hx): An asset task: what an ensure, a group, a ping, or a fetch request returns, polled for its status and its progress.
+- [Fs](src/wgf/Fs.hx): Local file storage that works the same on every platform.
+- [FsTask](src/wgf/FsTask.hx): A file task: what each request of local storage returns (a read, a write, a listing), polled until it is done.
+- [Resource](src/wgf/Resource.hx): Resources: the shared, reference-counted data that objects use, such as a texture, mesh, material, font, environment, or shader.
+- [TextBuffer](src/wgf/TextBuffer.hx): A text buffer: text in memory, UTF-8, which libwgf stores so it isn't passed in each time.
+- [Texture](src/wgf/Texture.hx): A texture: an image on the GPU, loaded from a file.
+- [TextureRead](src/wgf/TextureRead.hx): A texture read back: its pixels in memory.
+- Enums: [AssetCacheMode](src/wgf/AssetCacheMode.hx), [AssetTaskStatus](src/wgf/AssetTaskStatus.hx), [FsTaskStatus](src/wgf/FsTaskStatus.hx), [ResourceStatus](src/wgf/ResourceStatus.hx), [TextureFilter](src/wgf/TextureFilter.hx), [TextureReadStatus](src/wgf/TextureReadStatus.hx), [TextureWrap](src/wgf/TextureWrap.hx).
+
+## Testing and debugging without watching
+
+- [Debug](src/wgf/Debug.hx): For an application under development: a frame-rate overlay, and each frame's stats, read as they are or recorded over a run.
+- [Probe](src/wgf/Probe.hx): Probes: named numbers or text that an application publishes about itself, such as "score", "lives", or the screen it is on.
+- [Replay](src/wgf/Replay.hx): Input that the application records and plays back itself, as it runs: a demo, an attract mode, a ghost, or a bug report's steps.
+- Enums: [FrameStat](src/wgf/FrameStat.hx).
+
+## Math and random numbers
+
+- [Random](src/wgf/Random.hx): Random numbers from one seeded generator for the whole application, so a run can be repeated.
+- [Trig](src/wgf/Trig.hx): Trigonometry with the same bits on every target, so a simulation started from the same numbers runs the same natively and in a browser.
+- [Vec2](src/wgf/Vec2.hx): 2 floats: what a getter of a 2D vector returns.
+- [Vec3](src/wgf/Vec3.hx): 3 floats: what a getter of a 3D vector returns.
+- [Vec4](src/wgf/Vec4.hx): 4 floats: what a getter of a rectangle, a color's parts, or a quaternion returns.
+
+## Examples
+
+- [feature-test](examples/feature-test/Main.hx): every call of the binding, made at least once and its result expected on. Search it for a call to see it made.
+- [app-hello](examples/app-hello/src/Main.hx): Hello, in Haxe: a window with 2D shapes, text, and input.
+- [audio](examples/audio/src/Main.hx): A setting the arrow keys change: its name, its range, and how to read and write it.
+- [behaviors](examples/behaviors/src/Main.hx): Behaviors, in Haxe: a 2D scene whose actors are driven by components and behaviors.
+- [ecs-scene-file](examples/ecs-scene-file/src/Main.hx): A level described as data: a scene file, loaded, instantiated, and added to at run time.
+- [ecs-scene-from-file](examples/ecs-scene-from-file/src/Main.hx): Scenes from their files, in Haxe: a title and a pause menu, each made by one call.
+- [ecs-scenes](examples/ecs-scenes/src/Main.hx): Scenes and tweens, in Haxe: a title, a play scene, and a pause scene over play.
+- [gfx-model](examples/gfx-model/src/Main.hx): A glTF file on a lit layer, in Haxe: a toy car whose parts are found by name and moved.
+- [model](examples/model/src/Main.hx): A skinned, animated 3D model, in Haxe: Quaternius's robot, its clips crossfaded one into the next.
+- [orientation](examples/orientation/src/Main.hx): A game made for landscape that pauses the right way, in Haxe.
+- [physics](examples/physics/src/Main.hx): 3D physics, in Haxe: a pile of boxes and spheres falls onto a floor and settles.
+- [sprites](examples/sprites/src/Main.hx): Sprites and input actions, in Haxe: textured sprites on a 2D layer, and one the player moves.
+- [ui](examples/ui/src/Main.hx): A game's settings menu, in libwgf's immediate-mode UI.
+- [ui-pinned](examples/ui-pinned/src/Main.hx): The UI pinned over a 3D world, in Haxe: a name tag and a health bar over each of five walkers.
+
+## Games: whole ones, each with its scene files, assets, and autopilot files
+
+- [asteroids](games/asteroids/src/Main.hx): Asteroids, on libwgf: the first milestone's game.
+- [racer](games/racer/src/Main.hx): The racer's slice: a box car on a track of Kenney's Racing Kit pieces, streamed in (Stream), driven on physics (Drive...
+- [wardens](games/wardens/src/Main.hx): Wardens, helix's engine trial (its spec.md, unchanged), on libwgf in Haxe: a warden in a walled arena holding out against waves of enemies, wearing the gear she finds.
+
+## Guides
+
+- [README.md](README.md): the builds and what each ships, the defines, Android (its requirements, signing, a device), and moving to a new libwgf.
+- [template/README.md](template/README.md): a game's folder as `init` writes it: its page for the web, an autopilot run, and shipping.
+- [scene-files.md](docs/libwgf/scene-files.md): Scene files: the format, every kind and component with its keys, prefabs, and a whole scene as a file. The format is the same in every language.
+- [autopilot-files.md](docs/libwgf/autopilot-files.md): Autopilot files: the format, every input and expectation, and how a run is judged. The format is the same in every language.

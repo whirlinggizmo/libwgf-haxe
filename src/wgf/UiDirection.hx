@@ -2,8 +2,8 @@
 package wgf;
 
 /**
-    Game UI in immediate mode, each frame described as it is now: menus, buttons, sliders,
-    and tiles (a level, an item, or a card to choose: wgf_ui_tile).
+    Game UI in immediate mode, each frame described as it is now: menus, buttons, sliders, bars,
+    modals (a pause menu, a question), and tiles (a level or an item to choose).
 
     You describe boxes, panels, labels, buttons, and progress bars between wgf_ui_begin and
     wgf_ui_end, inside the frame callback. libwgf lays them out, answers what the
@@ -17,12 +17,11 @@ package wgf;
     comes from where the widgets were in the frame before, as in every immediate-mode UI. A UI
     that moves under the pointer is answered where it was.
 
-    In a 3D world: a name tag or a health bar over a head is a box placed where the head shows
-    (wgf_ui_set_position), sharp and one size at any distance, as
-    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-pinned does. A panel in the
+    Over a world, 2D or 3D: a name tag or a health bar over a head is a box placed where the head
+    shows (wgf_ui_set_position, at what wgf_layer2d_world_to_screen or
+    wgf_camera3d_world_to_screen returns), sharp and one size at any distance. A panel in the
     world, hidden by its walls, is a render target's own UI (wgf_ui_begin_target) on a sprite or a
-    model, answering the pointer the game finds on it, as
-    https://github.com/whirlinggizmo/libwgf/tree/main/examples/c/ui-in-world does.
+    model, answering the pointer the game finds on it.
 
     Focus: one widget at a time has it, by its id. A widget that can accept it is a button, a
     toggle, a checkbox, a slider, a number, tabs, a choice, a combo, a tile, a list, a dropdown,

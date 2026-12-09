@@ -12,7 +12,7 @@ using StringTools;
 
 	    haxelib run libwgf init <dir> [--name NAME]
 
-	It writes common.hxml (what every build shares), build.web.hxml (the web: bin/web/, a folder
+	It writes AGENTS.md (which points an agent at the binding's index, llms.txt), common.hxml (what every build shares), build.web.hxml (the web: bin/web/, a folder
 	any static server serves), build.native.hxml (the desktop: bin/native/), build.android.hxml
 	(Android: an APK in bin/android/), src/Main.hx,
 	assets/, and an autopilot file. Each build file includes common.hxml, which adds the

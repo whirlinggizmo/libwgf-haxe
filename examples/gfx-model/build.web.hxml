@@ -1,0 +1,6 @@
+# libwgf gfx-model (Haxe), for the web: `haxe build.web.hxml` writes bin/web/,
+# a folder any static server serves.
+common.hxml
+-D js-es=6
+-dce full
+--js bin/web/gfx-model.js

@@ -1,0 +1,10 @@
+wgf-autopilot 1
+# A smoke run: the five walkers' tags placed over their heads, and the first hit taken by the
+# first walker, whose bar falls.
+at 0 wait core.loading == 0
+at 30 expect ui.tags == 5
+at 30 expect ui.hits == 1
+at 30 expect ui.health0 < 0.35
+at 120 expect ui.hits == 2
+at 120 expect ui.tags == 5
+at 125 end

@@ -9,8 +9,7 @@ import wgf.impl.Raw;
     Use it for a screenshot of a render target, a tool, a pixel check, or an image
     (wgf_image_create_from_read).
 
-    A read is a task, a handle of kind "gfx.texture_read" (see the asynchronous work in
-    https://github.com/whirlinggizmo/libwgf/blob/main/docs/CONVENTIONS.md).
+    A read is a task, a handle of kind "gfx.texture_read", polled for its status as every task is.
     - It is PENDING as it is created.
     - In the runtime's update at the start of the next frame, it becomes DONE. It then contains
       what the texture contained once the frame the read was requested in was drawn.

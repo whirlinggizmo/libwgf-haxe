@@ -1,5 +1,0 @@
-# libwgf scene-file (Haxe), on Android: `haxe build.android.hxml` writes bin/android/scene-file.apk (wgf.macro.Android).
-common.hxml
--D android
--D HXCPP_ARM64
---cpp bin/android

@@ -57,6 +57,13 @@ class Api {
 	public var typedefNamed:Map<String, Typedef> = [];
 	public var typeDocs:Map<String, String> = [];
 
+	/** For an index for agents (tools/Llms.hx): each header's group and its purpose, the groups in order, and the worked lines. **/
+	public var groups:Map<String, String> = [];
+
+	public var purposes:Map<String, String> = [];
+	public var indexGroups:Array<String> = [];
+	public var how:Array<{task:String, how:String, calls:Array<String>, example:String}> = [];
+
 	function new() {}
 
 	/** The API in `path`; stops, saying why, when it isn't a libwgf-api.json this reads. **/
@@ -75,9 +82,17 @@ class Api {
 			api.headers.push(h.path);
 			if (h.overview != null && h.overview != '')
 				api.overviews[h.path] = h.overview;
+			if (h.group != null)
+				api.groups[h.path] = h.group;
+			if (h.purpose != null)
+				api.purposes[h.path] = h.purpose;
 			final order:Array<String> = h.order;
 			for (i in 0...order.length)
 				place[order[i]] = i;
+		}
+		if (j.index != null) {
+			api.indexGroups = j.index.groups;
+			api.how = [for (x in (j.index.how : Array<Dynamic>)) {task: x.task, how: x.how, calls: x.calls, example: x.example}];
 		}
 		for (x in (j.functions : Array<Dynamic>)) {
 			final f = new Fn();

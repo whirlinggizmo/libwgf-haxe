@@ -1,5 +1,0 @@
-# libwgf scenes (Haxe): what every build of it shares.
--lib libwgf
--cp src
---main Main
---macro wgf.macro.Build.assemble()
