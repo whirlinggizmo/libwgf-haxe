@@ -12,8 +12,8 @@ import wgf.impl.Raw;
     same numbers in the same order on every platform. Each generator is PCG32, O'Neill's
     permuted congruential generator.
 
-    The global generator (WGF_RNG_GLOBAL) is the application's sequence. It is made when
-    the library starts and seeded from the clock, unless an autopilot run sets the seed with
+    The global generator (WGF_RNG_GLOBAL) is the application's sequence. It is made on first
+    use, before the library starts or after, and seeded from the clock, unless an autopilot run sets the seed with
     its `seed` line. So an autopilot run is the same run everywhere. Simulation that must
     replay draws from it. Effects that only look random, such as a particle's spin, may
     draw from it too.
@@ -50,8 +50,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_rng_destroy(this);
 
 	/**
-	    Returns the global generator, the application's sequence. Returns 0 before the library
-	    starts.
+	    Returns the global generator, the application's sequence.
 	**/
 	public static inline function getGlobal():Rng
 		return Raw.wgf_rng_get_global();
