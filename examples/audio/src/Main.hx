@@ -184,7 +184,7 @@ class Main {
 			default: "stopped";
 		}
 		final length = voice.getSound().getDuration();
-		final at = voice.getPosition();
+		final at = voice.getPlaybackPosition();
 		Draw.text(0, '$name: $state', 40, y, 18, color);
 		Draw.rectangle(240, y + 4, 300, 10, Color.make(50, 54, 66, 255));
 		if (length > 0)

@@ -86,15 +86,15 @@ import wgf.impl.Raw;
 		return Raw.wgf_layer3d_get_camera(this);
 
 	/**
-	    Returns the actor on this layer named `name`, as wgf_layer2d_find does.
+	    Returns the actor on this layer named `name`, as wgf_layer2d_find_actor does.
 
 	    It looks the name up in an index, never by walking the tree.
 
 	    Returns 0 if there isn't an actor with that name, if `layer` isn't a 3D layer, or if the name
 	    is shared (warned).
 	**/
-	public inline function find(name:String):Actor
-		return Raw.wgf_layer3d_find(this, name);
+	public inline function findActor(name:String):Actor
+		return Raw.wgf_layer3d_find_actor(this, name);
 
 	/**
 	    Returns the nearest actor on this layer that a ray meets.

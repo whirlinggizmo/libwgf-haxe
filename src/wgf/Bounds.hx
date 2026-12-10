@@ -44,19 +44,19 @@ import wgf.impl.Raw;
 
 	    The visible area (wgf_presentation.h) is read each tick. An actor that wraps at the screen's
 	    edge then wraps at the window's edge, whatever its size. A scene file sets this with
-	    `bounds visible=true`. get_rect returns the rectangle as it is now. Setting a rectangle
+	    `bounds visible_area=true`. get_rect returns the rectangle as it is now. Setting a rectangle
 	    turns this off.
 	**/
-	public inline function setVisible(visible:Bool):Bool
-		return Raw.wgf_bounds_set_visible(this, visible);
+	public inline function setVisibleArea(visible:Bool):Bool
+		return Raw.wgf_bounds_set_visible_area(this, visible);
 
 	/**
 	    Sets or gets whether the rectangle is the presentation's visible area (default: off).
 
-	    See Bounds.setVisible for the rest.
+	    See Bounds.setVisibleArea for the rest.
 	**/
-	public inline function isVisible():Bool
-		return Raw.wgf_bounds_is_visible(this);
+	public inline function isVisibleArea():Bool
+		return Raw.wgf_bounds_is_visible_area(this);
 
 	/**
 	    Sets or gets the margin: how far past the rectangle's edge the actor may go first

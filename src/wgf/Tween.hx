@@ -19,7 +19,7 @@ import wgf.impl.Raw;
 
 	/**
 	    Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an
-	    ease (wgf_ease.h).
+	    ease (wgf_easing.h).
 
 	    Tweens step on the tick clock (wgf_loop.h), so an autopilot's run is the same each time.
 
@@ -43,7 +43,7 @@ import wgf.impl.Raw;
 
 	/**
 	    Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an
-	    ease (wgf_ease.h).
+	    ease (wgf_easing.h).
 
 	    See Tween.create for the rest.
 	**/
@@ -52,16 +52,16 @@ import wgf.impl.Raw;
 
 	/**
 	    Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an
-	    ease (wgf_ease.h).
+	    ease (wgf_easing.h).
 
 	    See Tween.create for the rest.
 	**/
-	public static inline function turn(actor:Actor, x:Float, y:Float, z:Float, seconds:Float, easing:Easing):Tween
-		return Raw.wgf_tween_turn(actor, x, y, z, seconds, easing);
+	public static inline function rotate(actor:Actor, x:Float, y:Float, z:Float, seconds:Float, easing:Easing):Tween
+		return Raw.wgf_tween_rotate(actor, x, y, z, seconds, easing);
 
 	/**
 	    Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an
-	    ease (wgf_ease.h).
+	    ease (wgf_easing.h).
 
 	    See Tween.create for the rest.
 	**/

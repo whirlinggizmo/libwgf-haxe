@@ -110,4 +110,7 @@ import wgf.impl.Raw;
 	**/
 	public static inline function messageSource(level:LogLevel, file:String, line:Int, text:String):Void
 		Raw.wgf_log_message_source(level, file, line, text);
+
+	/** WGF_LOG_FORMAT_MAX. **/
+	public static inline final FORMAT_MAX:Int = 2048;
 }

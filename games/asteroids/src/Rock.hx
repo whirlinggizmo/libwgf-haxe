@@ -16,10 +16,10 @@ class Rock extends Behavior {
 
 	public static function spawn(size:RockSize, x:Float, y:Float, ?direction:Float):Actor {
 		final rock = Main.rockPrefabs[size].spawnAt(Main.world, x, y, 0, 0);
-		final angle = direction != null ? direction : Random.getRange(0, Math.PI * 2);
-		final speed = SPEEDS[size] * Random.getRange(0.7, 1.3);
+		final angle = direction != null ? direction : Rng.GLOBAL.nextRange(0, Math.PI * 2);
+		final speed = SPEEDS[size] * Rng.GLOBAL.nextRange(0.7, 1.3);
 		(rock : Motion).setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed, 0);
-		(rock : Motion).setSpin(0, 0, Random.getRange(-1.5, 1.5));
+		(rock : Motion).setSpin(0, 0, Rng.GLOBAL.nextRange(-1.5, 1.5));
 		(rock : BehaviorComponent).setParam(rock.findBehavior("Rock"), "size", Std.string(size));
 		return rock;
 	}
@@ -27,10 +27,10 @@ class Rock extends Behavior {
 	override function onCreate() {
 		size = Std.int(getParamNumber("size"));
 		final radius = RADII[size], points = [];
-		final corners = 9 + Random.getInt(0, 3);
+		final corners = 9 + Rng.GLOBAL.nextInt(0, 3);
 		for (i in 0...corners) {
 			final a = i / corners * Math.PI * 2;
-			final r = radius * Random.getRange(0.72, 1.08);
+			final r = radius * Rng.GLOBAL.nextRange(0.72, 1.08);
 			points.push(Math.cos(a) * r);
 			points.push(Math.sin(a) * r);
 		}
@@ -54,9 +54,9 @@ class Rock extends Behavior {
 		Main.sounds.play([Main.sounds.bangLarge, Main.sounds.bangMedium, Main.sounds.bangSmall][size]);
 		actor.destroy(ActorDestroy.DESTROY_CHILDREN);
 		if (size != RockSize.SMALL) {
-			final heading = Random.getRange(0, Math.PI * 2);
+			final heading = Rng.GLOBAL.nextRange(0, Math.PI * 2);
 			spawn(size + 1, at.x, at.y, heading);
-			spawn(size + 1, at.x, at.y, heading + Math.PI * Random.getRange(0.6, 1.4));
+			spawn(size + 1, at.x, at.y, heading + Math.PI * Rng.GLOBAL.nextRange(0.6, 1.4));
 		}
 	}
 

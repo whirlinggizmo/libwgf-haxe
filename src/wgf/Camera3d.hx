@@ -51,7 +51,8 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets how near and how far in front of the camera it sees, in units.
 
-	    set_clip returns false unless 0 < `near_z` < `far_z`.
+	    get_clip returns the near distance as x and the far distance as y. set_clip returns false
+	    unless 0 < `near_z` < `far_z`.
 	**/
 	public inline function setClip(near_z:Float, far_z:Float):Bool
 		return Raw.wgf_camera3d_set_clip(this, near_z, far_z);
@@ -61,16 +62,8 @@ import wgf.impl.Raw;
 
 	    See Camera3d.setClip for the rest.
 	**/
-	public inline function getNear():Float
-		return Raw.wgf_camera3d_get_near(this);
-
-	/**
-	    Sets or gets how near and how far in front of the camera it sees, in units.
-
-	    See Camera3d.setClip for the rest.
-	**/
-	public inline function getFar():Float
-		return Raw.wgf_camera3d_get_far(this);
+	public inline function getClip(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_camera3d_get_clip(this, into);
 
 	/**
 	    Sets or gets whether the camera is orthographic (true) or perspective (false) (default:

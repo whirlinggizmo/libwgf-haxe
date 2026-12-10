@@ -82,7 +82,7 @@ LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug     # logs "wgf
 
 These are the rules that the C names don't state. Each one stops a build or a run when it is missed.
 
-- **A name is the C call's own.** `wgf_sprite_set_texture(sprite, texture)` is `sprite.setTexture(texture)`: the type is the call's prefix (`Sprite`), and the member is the rest in camel case. A call without a handle first is a static (`wgf_window_set_title` is `Window.setTitle`), and so is every `create` (`Sprite.create()`). A doc comment names other calls by their C names (`wgf_actor_find`), so a search for either spelling finds the call.
+- **A name is the C call's own.** `wgf_sprite_set_texture(sprite, texture)` is `sprite.setTexture(texture)`: the type is the call's prefix (`Sprite`), and the member is the rest in camel case. A call without a handle first is a static (`wgf_window_set_title` is `Window.setTitle`), and so is every `create` (`Sprite.create()`). A constant is on its type too: `WGF_COLOR_RED` is `Color.RED`, and `WGF_RNG_GLOBAL`, the application's own random sequence, is `Rng.GLOBAL` (`Rng.GLOBAL.nextRange(0, 1)`). A doc comment names other calls by their C names (`wgf_actor_find`), so a search for either spelling finds the call.
 - **A handle is a number, and 0 is none.** `x.isNone()` is true for 0, and `x.isAlive()` is false for what was destroyed or released. A create that fails returns none; it doesn't throw. `cast 0` passes none.
 - **Everything shown is an actor.** A `Sprite`, a `Shape2d`, a `Model`, a `Layer2d`, and a `Scene` each convert to `Actor` (`final ship:Actor = Shape2d.create();`), and an actor's calls are on each of them (`sprite.setPosition(x, y, 0)`).
 - **A component is a view of its actor.** After `actor.addComponent(Component.MOTION)`, the component's calls are reached by typing the actor as it: `(actor : Motion).setVelocity(90, 0, 0)`, or `final motion:Motion = actor;`. The same holds for `Bounds`, `Lifetime`, `Collider`, `Arcade2d`, `Arcade3d`, `Body2d`, `Body3d`, `Joint2d`, and `Vehicle`. In the lists below, such a type is marked "on an actor".
@@ -100,8 +100,8 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - **A health bar or a name tag over a character**: the UI placed each frame where the actor shows: `layer2d.worldToScreen` in 2D or `camera3d.worldToScreen` in 3D, then `Ui.setPosition` and `Ui.progress`, the bar's size the style's (`Ui.setStyleValue`). [Layer2d](src/wgf/Layer2d.hx), [Camera3d](src/wgf/Camera3d.hx), [Ui](src/wgf/Ui.hx). Made in [examples/ui-pinned/src/Main.hx](examples/ui-pinned/src/Main.hx).
 - **Buttons, panels, and bars drawn from the game's own art (nine-slice)**: a skin a widget: `Ui.setSkin`, `Ui.setSkinBorders`, `Ui.setSkinPatch`. [Ui](src/wgf/Ui.hx). Made in [examples/ui-pinned/src/Main.hx](examples/ui-pinned/src/Main.hx).
 - **A part of a loaded model: a wheel, a hand, a turret**: `model.findNode` returns the glTF node's actor by its name, moved and parented to as any actor; a scene file addresses it by path (`actor car/wheel_fl`). [Model](src/wgf/Model.hx). Made in [examples/gfx-model/src/Main.hx](examples/gfx-model/src/Main.hx).
-- **Find an actor, or walk the tree**: `actor.find` by a path from a parent, `layer2d.find` and `layer3d.find` by a name anywhere on a layer, `Actor.findWithBehavior`, and `actor.getChildCount` with `actor.getChild`. [Actor](src/wgf/Actor.hx), [Layer2d](src/wgf/Layer2d.hx), [Layer3d](src/wgf/Layer3d.hx). Made in [examples/ecs-scene-file/src/Main.hx](examples/ecs-scene-file/src/Main.hx).
-- **A level, a menu, or a whole scene as a file, not code**: a scene file: `Scene.createFromFile` for a whole scene, `sceneFile.instantiate` for content, `prefab.spawn` for what is created during play. [Scene](src/wgf/Scene.hx), [SceneFile](src/wgf/SceneFile.hx), [Prefab](src/wgf/Prefab.hx). Made in [examples/ecs-scene-from-file/src/Main.hx](examples/ecs-scene-from-file/src/Main.hx).
+- **Find an actor, or walk the tree**: `actor.find` by a path from a parent, `layer2d.findActor` and `layer3d.findActor` by a name anywhere on a layer, `Actor.findWithBehavior`, and `actor.getChildCount` with `actor.getChild`. [Actor](src/wgf/Actor.hx), [Layer2d](src/wgf/Layer2d.hx), [Layer3d](src/wgf/Layer3d.hx). Made in [examples/ecs-scene-file/src/Main.hx](examples/ecs-scene-file/src/Main.hx).
+- **A level, a menu, or a whole scene as a file, not code**: a scene file: `Scene.createFromFile` for a whole scene, `sceneFile.spawn` for content, `prefab.spawn` for what is created during play. [Scene](src/wgf/Scene.hx), [SceneFile](src/wgf/SceneFile.hx), [Prefab](src/wgf/Prefab.hx). Made in [examples/ecs-scene-from-file/src/Main.hx](examples/ecs-scene-from-file/src/Main.hx).
 - **A pause menu**: the game suspended and a modal over it: `Loop.setSuspended`, then `Ui.beginModal`, its buttons, and `Ui.endModal`, closed where `Ui.isModalCancelled`; or a scene of its own pushed over play (`Stage.pushScene`), not opaque (`scene.setOpaque`). [Loop](src/wgf/Loop.hx), [Ui](src/wgf/Ui.hx), [Stage](src/wgf/Stage.hx), [Scene](src/wgf/Scene.hx). Made in [examples/ui-widgets/src/Main.hx](examples/ui-widgets/src/Main.hx).
 - **A title screen, game over, the next level**: scenes on the stage: `Stage.pushScene`, `Stage.popScene`, `Stage.replaceScene`, with a transition (`Stage.setTransition`) and a loading scene (`Stage.setLoadingScene`). [Stage](src/wgf/Stage.hx). Made in [examples/ecs-scenes/src/Main.hx](examples/ecs-scenes/src/Main.hx).
 - **One layout for a phone and a desktop**: `Presentation.set`: a design size fitted to any window, and the safe area for a HUD (`Presentation.getSafeVisible`). [Presentation](src/wgf/Presentation.hx). Made in [examples/orientation/src/Main.hx](examples/orientation/src/Main.hx).
@@ -144,7 +144,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [SpriteBatch](src/wgf/SpriteBatch.hx) (on an actor): A sprite batch: one actor that draws many quads of one texture on a 2D layer, in one draw.
 - [Text](src/wgf/Text.hx) (on an actor): A text actor: a string drawn in a font.
 - [Tilemap](src/wgf/Tilemap.hx): A Tiled map (mapeditor.org), loaded as a resource (wgf_resource.h).
-- [TilemapLayer](src/wgf/TilemapLayer.hx) (on an actor): A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_instantiate.
+- [TilemapLayer](src/wgf/TilemapLayer.hx) (on an actor): A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_spawn.
 - Enums: [ColorStock](src/wgf/ColorStock.hx), [DrawFill](src/wgf/DrawFill.hx), [Shape2dKind](src/wgf/Shape2dKind.hx), [SheetDirection](src/wgf/SheetDirection.hx), [SpriteFacing](src/wgf/SpriteFacing.hx), [TextHalign](src/wgf/TextHalign.hx), [TextValign](src/wgf/TextValign.hx), [TilemapFlip](src/wgf/TilemapFlip.hx), [TilemapLayerKind](src/wgf/TilemapLayerKind.hx), [TilemapOrientation](src/wgf/TilemapOrientation.hx), [TilemapPropertyType](src/wgf/TilemapPropertyType.hx), [TilemapShape](src/wgf/TilemapShape.hx), [TilemapTerrainKind](src/wgf/TilemapTerrainKind.hx).
 
 ## Draw in 3D: models, materials, lights, shadows
@@ -154,7 +154,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Emitter3d](src/wgf/Emitter3d.hx) (on an actor): A 3D particle emitter: an actor that owns many particles, on a 3D layer.
 - [Environment](src/wgf/Environment.hx): An environment: the light all around a 3D layer, from a panorama image.
 - [Light](src/wgf/Light.hx) (on an actor): A light: an actor that lights the layer it is on (wgf_layer3d.h).
-- [Material](src/wgf/Material.hx): A material: how a surface is shaded.
+- [Material](src/wgf/Material.hx): A material: how a surface is shaded, its base color, metallic, roughness, and textures read and set by name.
 - [Mesh](src/wgf/Mesh.hx): A mesh: a shape's triangles on the GPU, drawn by the models created from it (wgf_model.h).
 - [Model](src/wgf/Model.hx) (on an actor): A model: an actor that shows a mesh on a layer (wgf_layer3d.h), lit by the layer's lights.
 - [Shader](src/wgf/Shader.hx): A custom shader: a shader of your own that draws a material.
@@ -163,11 +163,11 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 ## Move things over time: cameras that follow, tweens, curves
 
-- [Ease](src/wgf/Ease.hx): An easing: how a tween (wgf_tween.h) runs from its start to its end.
+- [Easing](src/wgf/Easing.hx): An easing: how a tween (wgf_tween.h) runs from its start to its end.
 - [Fly](src/wgf/Fly.hx) (on an actor): Cameras flown by input: free-fly and first-person.
 - [Follow](src/wgf/Follow.hx) (on an actor): Cameras that follow a target actor: 2D follow, 3D follow, and 3D orbit.
 - [Spline](src/wgf/Spline.hx): A spline: a path through or near a list of points.
-- [Tween](src/wgf/Tween.hx): Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an ease (wgf_ease.h).
+- [Tween](src/wgf/Tween.hx): Tweens: move a number, or an actor's position, turn, or scale, to a value over seconds on an ease (wgf_easing.h).
 - Enums: [Easing](src/wgf/Easing.hx), [FlyMode](src/wgf/FlyMode.hx), [FollowMode](src/wgf/FollowMode.hx), [SplineKind](src/wgf/SplineKind.hx).
 
 ## Input: keys, mouse, touch, gamepads, actions
@@ -249,7 +249,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 ## Math and random numbers
 
-- [Random](src/wgf/Random.hx): Random numbers from one seeded generator for the whole application, so a run can be repeated.
+- [Rng](src/wgf/Rng.hx): Random numbers from seeded generators, so a run can be repeated.
 - [Trig](src/wgf/Trig.hx): Trigonometry with the same bits on every target, so a simulation started from the same numbers runs the same natively and in a browser.
 - [Vec2](src/wgf/Vec2.hx): 2 floats: what a getter of a 2D vector returns.
 - [Vec3](src/wgf/Vec3.hx): 3 floats: what a getter of a 3D vector returns.
@@ -261,7 +261,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [app-hello](examples/app-hello/src/Main.hx): Hello, in Haxe: a window with 2D shapes, text, and input.
 - [audio](examples/audio/src/Main.hx): A setting the arrow keys change: its name, its range, and how to read and write it.
 - [behaviors](examples/behaviors/src/Main.hx): Behaviors, in Haxe: a 2D scene whose actors are driven by components and behaviors.
-- [ecs-scene-file](examples/ecs-scene-file/src/Main.hx): A level described as data: a scene file, loaded, instantiated, and added to at run time.
+- [ecs-scene-file](examples/ecs-scene-file/src/Main.hx): A level described as data: a scene file, loaded, spawned, and added to at run time.
 - [ecs-scene-from-file](examples/ecs-scene-from-file/src/Main.hx): Scenes from their files, in Haxe: a title and a pause menu, each made by one call.
 - [ecs-scenes](examples/ecs-scenes/src/Main.hx): Scenes and tweens, in Haxe: a title, a play scene, and a pause scene over play.
 - [gfx-model](examples/gfx-model/src/Main.hx): A glTF file on a lit layer, in Haxe: a toy car whose parts are found by name and moved.

@@ -44,7 +44,7 @@ import wgf.impl.Raw;
 
     A map can be loaded again in place (wgf_asset_reload), from its file, or from a tileset file
     or image it names. It retains its handle, and stays READY all the while. Once the new file is
-    in, each placed copy of the map is built again (wgf_tilemap_instantiate).
+    in, each placed copy of the map is built again (wgf_tilemap_spawn).
 
     The map's data can be read once the map is READY. Before that, and for a handle that isn't a map,
     the calls return 0, "", or none.
@@ -634,6 +634,6 @@ import wgf.impl.Raw;
 	    - A new layer receives a new layer actor.
 	    - Tile objects' sprites are created anew.
 	**/
-	public inline function instantiate(parent:Actor):Actor
-		return Raw.wgf_tilemap_instantiate(this, parent);
+	public inline function spawn(parent:Actor):Actor
+		return Raw.wgf_tilemap_spawn(this, parent);
 }

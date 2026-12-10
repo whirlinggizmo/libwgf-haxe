@@ -37,9 +37,7 @@ class Mapping {
 	public static final TYPE_NAMES:Map<String, String> = ['behavior' => 'BehaviorComponent'];
 
 	/** A call whose member has another name than its C name produces. **/
-	public static final MEMBER_NAMES:Map<String, String> = [
-		'wgf_scene_file_find_prefab' => 'prefab', // file.prefab("bullet"), then bullet.spawnAt(...)
-	];
+	public static final MEMBER_NAMES:Map<String, String> = [];
 
 	public final api:Api;
 
@@ -170,9 +168,9 @@ class Mapping {
 		if (r == 'const char *')
 			return {kind: 'string'};
 		if (r == 'const unsigned char *') {
-			final size = f.name.substr(0, f.name.length - 'data'.length) + 'size';
+			final size = f.name + '_size';
 			if (!f.name.endsWith('_get_data') || !api.fnNamed.exists(size))
-				throw new MapError('${f.name}: a byte span out requires a _get_data beside a _get_size');
+				throw new MapError('${f.name}: a byte span out requires a _get_data beside a _get_data_size');
 			return {kind: 'bytes', sizeCall: size};
 		}
 		if (VECTORS.exists(r))

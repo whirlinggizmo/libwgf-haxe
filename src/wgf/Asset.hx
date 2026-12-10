@@ -79,8 +79,8 @@ import wgf.impl.Raw;
 
         wgf_asset_task_t request;
         while ((request = wgf_asset_fetch_next()) != 0) {
-            start_download(wgf_asset_fetch_get_url(request),
-                           wgf_asset_fetch_get_dest(request), request);
+            start_download(wgf_asset_task_get_url(request),
+                           wgf_asset_task_get_dest(request), request);
         }
 
     Then answer each one with wgf_asset_fetch_done, from any thread. Start the download and
@@ -96,9 +96,9 @@ import wgf.impl.Raw;
     - The destination is where the download is written until it is whole. libwgf moves it
       into place when notified it succeeded, and deletes it when not. So a failed or broken-off
       download never leaves half a file to be read, and never costs the copy that was there.
-    - Success with nothing written is a failure, except for a ping (wgf_asset_fetch_is_ping).
+    - Success with nothing written is a failure, except for a ping (wgf_asset_task_is_ping).
       A ping queries only whether the host answered, and doesn't have a destination (see
-      wgf_asset_ping_host).
+      wgf_asset_ping).
 **/
 @:dce class Asset {
 	/**
@@ -206,34 +206,6 @@ import wgf.impl.Raw;
 	**/
 	public static inline function fetchNext():AssetTask
 		return Raw.wgf_asset_fetch_next();
-
-	/**
-	    Returns the URL a request downloads, and the destination to write it to.
-
-	    Each string is borrowed, valid until the next call. Returns "" for a handle that isn't a
-	    request waiting on its answer, and for a ping's destination.
-	**/
-	public static inline function fetchGetUrl(request:AssetTask):String
-		return Raw.wgf_asset_fetch_get_url(request);
-
-	/**
-	    Returns the URL a request downloads, and the destination to write it to.
-
-	    See Asset.fetchGetUrl for the rest.
-	**/
-	public static inline function fetchGetDest(request:AssetTask):String
-		return Raw.wgf_asset_fetch_get_dest(request);
-
-	/**
-	    Returns whether a request is a ping.
-
-	    For a ping, query the URL, as a HEAD request does, and don't write anything. Answer
-	    wgf_asset_fetch_done with whether the host replied at all, with any status counting.
-
-	    Returns false for a handle that isn't a request waiting on its answer.
-	**/
-	public static inline function fetchIsPing(request:AssetTask):Bool
-		return Raw.wgf_asset_fetch_is_ping(request);
 
 	/**
 	    Answers a request with whether its download succeeded, or for a ping, whether the host
@@ -448,16 +420,16 @@ import wgf.impl.Raw;
 	    - An empty group is DONE at the next update.
 	    - Members retain their own statuses and paths.
 	**/
-	public static inline function groupCreate():AssetTask
-		return Raw.wgf_asset_group_create();
+	public static inline function createGroup():AssetTask
+		return Raw.wgf_asset_create_group();
 
 	/**
 	    Adds a file task (from wgf_asset_ensure) to a group, whether or not it has finished.
 	    Returns false for a handle that isn't a file task, for a task already in a group, or for
 	    a group that has finished.
 	**/
-	public static inline function groupAdd(group:AssetTask, task:AssetTask):Bool
-		return Raw.wgf_asset_group_add(group, task);
+	public static inline function addToGroup(group:AssetTask, task:AssetTask):Bool
+		return Raw.wgf_asset_add_to_group(group, task);
 
 	/**
 	    Adds a redirect, or clears them all. A redirect loads files from somewhere else, for
@@ -510,17 +482,10 @@ import wgf.impl.Raw;
 	      doesn't require CORS headers.
 	    - Natively, a local host is DONE if its directory exists. A URL host is queried with
 	      a HEAD request, or through your application's downloader as a ping request
-	      (wgf_asset_fetch_is_ping). Without fetching, the task is FAILED.
+	      (wgf_asset_task_is_ping). Without fetching, the task is FAILED.
 
 	    Returns 0 if there isn't room for another task.
 	**/
-	public static inline function pingHost(host:String, timeout_ms:Int):AssetTask
-		return Raw.wgf_asset_ping_host(host, timeout_ms);
-
-	/**
-	    Returns a DONE ping's round trip, in milliseconds. Returns 0 for a ping that isn't DONE,
-	    and for a handle that isn't a ping.
-	**/
-	public static inline function pingGetMilliseconds(ping:AssetTask):Float
-		return Raw.wgf_asset_ping_get_milliseconds(ping);
+	public static inline function ping(host:String, timeout_ms:Int):AssetTask
+		return Raw.wgf_asset_ping(host, timeout_ms);
 }

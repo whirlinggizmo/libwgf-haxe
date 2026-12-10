@@ -25,8 +25,8 @@ class Ball extends Behavior {
 		(ball : Lifetime).setSeconds(LIFE);
 		ball.addComponent(Component.COLLIDER);
 		(ball : Collider).setRadius(RADIUS);
-		(ball : Collider).setLayer(Main.BALL_LAYER);
-		(ball : Collider).setMask(Main.BUMPER_LAYER);
+		(ball : Collider).setCollisionLayer(Main.BALL_LAYER);
+		(ball : Collider).setCollisionMask(Main.BUMPER_LAYER);
 		ball.addBehavior("Ball");
 		return ball;
 	}

@@ -30,8 +30,8 @@ import wgf.impl.Raw;
     A hidden emitter still spawns, but doesn't draw anything. Its particles are drawn in tree order,
     unsorted.
 
-    An emitter's random numbers are its own, seeded from wgf_random as it is created. So an autopilot
-    run's particles are the same every time.
+    An emitter's random numbers are its own, seeded from the global generator (WGF_RNG_GLOBAL) as it
+    is created. So an autopilot run's particles are the same every time.
 
     An emitter retains a reference to its texture. Emitters are actors (wgf_actor.h): place, parent,
     and destroy them with the actor calls.
@@ -73,16 +73,16 @@ import wgf.impl.Raw;
 	    pixels (default: the whole texture). A width or height of 0 or less goes back to the whole
 	    texture.
 	**/
-	public inline function setSource(x:Float, y:Float, width:Float, height:Float):Bool
-		return Raw.wgf_emitter2d_set_source(this, x, y, width, height);
+	public inline function setSourceRect(x:Float, y:Float, width:Float, height:Float):Bool
+		return Raw.wgf_emitter2d_set_source_rect(this, x, y, width, height);
 
 	/**
 	    Sets or gets the region of the texture each particle shows, such as an atlas cell, in texture
 	    pixels (default: the whole texture). A width or height of 0 or less goes back to the whole
 	    texture.
 	**/
-	public inline function getSource(?into:wgf.Vec4):wgf.Vec4
-		return Raw.wgf_emitter2d_get_source(this, into);
+	public inline function getSourceRect(?into:wgf.Vec4):wgf.Vec4
+		return Raw.wgf_emitter2d_get_source_rect(this, into);
 
 	/**
 	    Sets or gets a flipbook: the source split into `columns` by `rows` frames, left to right, then
@@ -162,7 +162,8 @@ import wgf.impl.Raw;
 	    - set_max returns false for a `count` below 1 or above 65536. It refuses rather than clamps,
 	      since fewer particles than requested is a different effect.
 	    - set_life sets each particle's life, in seconds, between `min_seconds` and `max_seconds`
-	      (default: 1). It returns false for a min of 0 or less, or a max below the min.
+	      (default: 1). It returns false for a min of 0 or less, or a max below the min. get_life
+	      returns the min as x and the max as y.
 	**/
 	public inline function setRate(per_second:Float):Bool
 		return Raw.wgf_emitter2d_set_rate(this, per_second);
@@ -236,16 +237,8 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setRate for the rest.
 	**/
-	public inline function getLifeMin():Float
-		return Raw.wgf_emitter2d_get_life_min(this);
-
-	/**
-	    Sets or gets how the emitter emits particles, how many can be alive, and how long they live.
-
-	    See Emitter2d.setRate for the rest.
-	**/
-	public inline function getLifeMax():Float
-		return Raw.wgf_emitter2d_get_life_max(this);
+	public inline function getLife(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_life(this, into);
 
 	/**
 	    Starts over as if the steady rate had been running for `seconds`: smoke already rising when it
@@ -449,7 +442,8 @@ import wgf.impl.Raw;
 	    - `per_second` is about how many times a second its course turns (default: 1).
 
 	    The course starts on the particle's path. Its motion, for alignment and stretch, includes the
-	    stray. Returns false if either is below 0.
+	    stray. The getter returns `distance` as x and `per_second` as y. Returns false if either is
+	    below 0.
 	**/
 	public inline function setWander(distance:Float, per_second:Float):Bool
 		return Raw.wgf_emitter2d_set_wander(this, distance, per_second);
@@ -460,23 +454,15 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setWander for the rest.
 	**/
-	public inline function getWanderDistance():Float
-		return Raw.wgf_emitter2d_get_wander_distance(this);
-
-	/**
-	    Sets or gets wander: each particle strays off its path on a smooth course of its own, like
-	    fireflies or dust motes.
-
-	    See Emitter2d.setWander for the rest.
-	**/
-	public inline function getWanderRate():Float
-		return Raw.wgf_emitter2d_get_wander_rate(this);
+	public inline function getWander(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_wander(this, into);
 
 	/**
 	    Sets or gets orbit: each particle circles where the emitter was at its birth (default: none).
 
 	    Its speed is picked between `min` and `max`, in radians a second, positive clockwise on screen.
-	    Its whole path turns, its own motion included, so a particle thrown outward spirals.
+	    Its whole path turns, its own motion included, so a particle thrown outward spirals. The getter
+	    returns the min as x and the max as y.
 	**/
 	public inline function setOrbit(min:Float, max:Float):Bool
 		return Raw.wgf_emitter2d_set_orbit(this, min, max);
@@ -486,23 +472,16 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setOrbit for the rest.
 	**/
-	public inline function getOrbitMin():Float
-		return Raw.wgf_emitter2d_get_orbit_min(this);
-
-	/**
-	    Sets or gets orbit: each particle circles where the emitter was at its birth (default: none).
-
-	    See Emitter2d.setOrbit for the rest.
-	**/
-	public inline function getOrbitMax():Float
-		return Raw.wgf_emitter2d_get_orbit_max(this);
+	public inline function getOrbit(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_orbit(this, into);
 
 	/**
 	    Sets or gets pulse: each particle's alpha beats `per_second` times a second, on a phase of its
 	    own, for twinkling.
 
 	    At each beat's low, the alpha falls by `depth` of itself (0..1, clamped). Defaults: a rate of 0
-	    (none), and a depth of 1 (to clear). Returns false for a rate below 0.
+	    (none), and a depth of 1 (to clear). The getter returns the rate as x and the depth as y.
+	    Returns false for a rate below 0.
 	**/
 	public inline function setPulse(per_second:Float, depth:Float):Bool
 		return Raw.wgf_emitter2d_set_pulse(this, per_second, depth);
@@ -513,17 +492,8 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setPulse for the rest.
 	**/
-	public inline function getPulseRate():Float
-		return Raw.wgf_emitter2d_get_pulse_rate(this);
-
-	/**
-	    Sets or gets pulse: each particle's alpha beats `per_second` times a second, on a phase of its
-	    own, for twinkling.
-
-	    See Emitter2d.setPulse for the rest.
-	**/
-	public inline function getPulseDepth():Float
-		return Raw.wgf_emitter2d_get_pulse_depth(this);
+	public inline function getPulse(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_pulse(this, into);
 
 	/**
 	    Sets or gets whether particles move with the emitter, like an aura around a moving character
@@ -737,24 +707,17 @@ import wgf.impl.Raw;
 
 	/**
 	    Sets or gets spin, in radians a second, between `min` and `max`, from a random angle (default:
-	    none). Positive is clockwise on screen.
+	    none). Positive is clockwise on screen. The getter returns the min as x and the max as y.
 	**/
 	public inline function setSpin(min:Float, max:Float):Bool
 		return Raw.wgf_emitter2d_set_spin(this, min, max);
 
 	/**
 	    Sets or gets spin, in radians a second, between `min` and `max`, from a random angle (default:
-	    none). Positive is clockwise on screen.
+	    none). Positive is clockwise on screen. The getter returns the min as x and the max as y.
 	**/
-	public inline function getSpinMin():Float
-		return Raw.wgf_emitter2d_get_spin_min(this);
-
-	/**
-	    Sets or gets spin, in radians a second, between `min` and `max`, from a random angle (default:
-	    none). Positive is clockwise on screen.
-	**/
-	public inline function getSpinMax():Float
-		return Raw.wgf_emitter2d_get_spin_max(this);
+	public inline function getSpin(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_spin(this, into);
 
 	/**
 	    Sets or gets how particles use alpha, one of wgf_material.h's modes (default: ADD, for glows,
@@ -784,16 +747,16 @@ import wgf.impl.Raw;
 		return Raw.wgf_emitter2d_get_alpha_cutoff(this);
 
 	/**
-	    Sets or gets where the emitter's random numbers start (default: drawn from wgf_random as it is
-	    created). The same seed and settings yield the same particles. The getter returns the seed as
+	    Sets or gets where the emitter's random numbers start (default: drawn from the global generator as
+	    it is created). The same seed and settings yield the same particles. The getter returns the seed as
 	    last set.
 	**/
 	public inline function setSeed(seed:Int):Bool
 		return Raw.wgf_emitter2d_set_seed(this, seed);
 
 	/**
-	    Sets or gets where the emitter's random numbers start (default: drawn from wgf_random as it is
-	    created). The same seed and settings yield the same particles. The getter returns the seed as
+	    Sets or gets where the emitter's random numbers start (default: drawn from the global generator as
+	    it is created). The same seed and settings yield the same particles. The getter returns the seed as
 	    last set.
 	**/
 	public inline function getSeed():Int

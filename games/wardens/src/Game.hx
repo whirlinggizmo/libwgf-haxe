@@ -81,8 +81,8 @@ class Game {
 	public var maxAlive = 5;
 	public final fixedAlive:Int; // --enemies=N: N from the start, held there
 	public final seed:Int;
-	var spawner:Generator = 0;
-	public var cards:Generator = 0;
+	var spawner:Rng = 0;
+	public var cards:Rng = 0;
 
 	public final enemies:Array<Enemy> = [];
 	final shots:Array<Shot> = [];
@@ -196,11 +196,11 @@ class Game {
 		levelUps = 0;
 		maxAlive = fixedAlive > 0 ? fixedAlive : 5;
 		if (spawner != 0)
-			Random.destroy(spawner);
+			spawner.destroy();
 		if (cards != 0)
-			Random.destroy(cards);
-		spawner = Random.create(seed);
-		cards = Random.create(seed * 7 + 3);
+			cards.destroy();
+		spawner = Rng.create(seed);
+		cards = Rng.create(seed * 7 + 3);
 		if (armed) {
 			holdWeapon();
 			warden.stopLayer(0, 0);
@@ -423,8 +423,8 @@ class Game {
 			// at the arena's edge, out of view where it can be
 			var px = 0.0, pz = 0.0, seen = true;
 			for (_ in 0...8) {
-				final side = Random.nextInt(spawner, 0, 3);
-				final along = Random.nextRange(spawner, -HALF + 1, HALF - 1);
+				final side = spawner.nextInt(0, 3);
+				final along = spawner.nextRange(-HALF + 1, HALF - 1);
 				final edge = HALF - 1;
 				px = side == 0 ? -edge : side == 1 ? edge : along;
 				pz = side == 2 ? -edge : side == 3 ? edge : along;
@@ -442,7 +442,7 @@ class Game {
 	function makeEnemy(px:Float, pz:Float) {
 		// the other outfits' parts: one outfit but the warden's Adventurer, all four of its parts (an outfit's legs and feet are
 		// made for each other; mixed across outfits, they leave gaps at the shin)
-		final outfit = Random.nextInt(spawner, 1, Assets.OUTFITS.length - 1);
+		final outfit = spawner.nextInt(1, Assets.OUTFITS.length - 1);
 		final outfits = [for (_ in 0...4) outfit];
 		final c = new Character(world, outfits, ENEMY_RED);
 		final e = new Enemy(c, px, pz, 20 + 5 * Std.int(time / 60));
@@ -596,19 +596,19 @@ class Game {
 		pool.push(gearCard());
 		final out = [];
 		while (out.length < 3 && pool.length > 0)
-			out.push(pool.splice(Random.nextInt(cards, 0, pool.length - 1), 1)[0]);
+			out.push(pool.splice(cards.nextInt(0, pool.length - 1), 1)[0]);
 		return out;
 	}
 
 	/** A random part from an outfit she isn't wearing. **/
 	function gearCard():Card {
-		final slot = Random.nextInt(cards, 0, 3);
+		final slot = cards.nextInt(0, 3);
 		final choices = [for (o in 0...Assets.OUTFITS.length) if (warden.outfits.indexOf(o) < 0) o];
 		if (choices.length == 0)
 			for (o in 0...Assets.OUTFITS.length)
 				if (o != warden.outfits[slot])
 					choices.push(o);
-		return Card.gear(slot, choices[Random.nextInt(cards, 0, choices.length - 1)]);
+		return Card.gear(slot, choices[cards.nextInt(0, choices.length - 1)]);
 	}
 
 	public function apply(card:Card) {

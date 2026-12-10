@@ -656,7 +656,7 @@ class GenTrack {
 	}
 
 	static function spriteLine(cell:Array<Int>, w:Float, h:Float, facingKey:String, ?tint:String):String
-		return '  sprite texture="signs/signs.png" source=${cell.join(",")} size=${num(w)},${num(h)} alpha=mask cutoff=0.5 facing=$facingKey'
+		return '  sprite texture="signs/signs.png" source_rect=${cell.join(",")} size=${num(w)},${num(h)} alpha=mask cutoff=0.5 facing=$facingKey'
 			+ (tint != null ? ' tint=$tint' : '');
 
 	static function textLine(string:String, size:Float, color:String, facingKey:String):String
@@ -1064,7 +1064,7 @@ class GenTrack {
 			'# A checkpoint: a sensor box across the track, barrier to barrier, its middle 2 m up,',
 			"# meeting the car's layer.",
 			'prefab checkpoint',
-			'  body3d type=sensor shape=box size=${num(2 * BARRIER_OFFSET - 1)},4,1 offset=0,2,0 layer=2 mask=1',
+			'  body3d type=sensor shape=box size=${num(2 * BARRIER_OFFSET - 1)},4,1 offset=0,2,0 collision_layer=2 collision_mask=1',
 			'  behavior name=Checkpoint', 'end'
 		];
 		for (i in 0...gates.length) {

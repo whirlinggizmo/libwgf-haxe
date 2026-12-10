@@ -40,7 +40,7 @@ package wgf;
     - no offset
     - layer 1
     - a mask of every layer (-1)
-    - enabled
+    - collidable
 
     Every call returns false (or 0) for an actor without a collider.
 **/

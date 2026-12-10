@@ -29,8 +29,8 @@ import wgf.impl.Raw;
 	    Returns the shape's kind, set by the calls below, or NONE for a handle that isn't a 2D
 	    shape.
 	**/
-	public inline function getKind():Shape2dKind
-		return Raw.wgf_shape2d_get_kind(this);
+	public inline function getShape():Shape2dKind
+		return Raw.wgf_shape2d_get_shape(this);
 
 	/**
 	    Makes the shape a rectangle `width` by `height`, centered on its actor's position unless

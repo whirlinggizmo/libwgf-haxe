@@ -146,8 +146,8 @@ import wgf.impl.Raw;
 	    Sets or gets the spacing added between the text's letters and between its lines, in
 	    logical pixels.
 
-	    Both start at 0. Spacing below 0 tightens the text. The setter returns false for numbers
-	    that aren't finite.
+	    Both start at 0. Spacing below 0 tightens the text. The getter returns the letters' spacing as
+	    x and the lines' as y. The setter returns false for numbers that aren't finite.
 	**/
 	public inline function setSpacing(letter:Float, line:Float):Bool
 		return Raw.wgf_text_set_spacing(this, letter, line);
@@ -158,17 +158,8 @@ import wgf.impl.Raw;
 
 	    See Text.setSpacing for the rest.
 	**/
-	public inline function getLetterSpacing():Float
-		return Raw.wgf_text_get_letter_spacing(this);
-
-	/**
-	    Sets or gets the spacing added between the text's letters and between its lines, in
-	    logical pixels.
-
-	    See Text.setSpacing for the rest.
-	**/
-	public inline function getLineSpacing():Float
-		return Raw.wgf_text_get_line_spacing(this);
+	public inline function getSpacing(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_text_get_spacing(this, into);
 
 	/**
 	    Sets or gets which way the text's block faces on a 3D layer, as a sprite's does

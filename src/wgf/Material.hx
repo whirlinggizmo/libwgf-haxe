@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A material: how a surface is shaded.
+    A material: how a surface is shaded, its base color, metallic, roughness, and textures read and set by name.
 
     A material is a resource (wgf_resource.h). It is shared and reference counted, and it
     is always created in code, never loaded from a file.
@@ -13,6 +13,11 @@ import wgf.impl.Raw;
       model of that mesh shares them, so changing one changes all of those models. To
       change a single model, create a material and assign it to that model
       (wgf_model_set_material).
+    - A glTF file's materials are read as any material's, by the names below: a part's
+      material (wgf_model_get_material, or wgf_mesh_get_material on its mesh) has its base
+      color in wgf_material_get_vec4(material, "base_color"), its metallic and roughness in
+      wgf_material_get_float(material, "metallic") and ("roughness"), and its textures in
+      wgf_material_get_texture.
     - wgf_material_create returns a material with glTF's defaults: white, fully metallic,
       fully rough, opaque, and single sided. You hold one reference to it. Models acquire their
       own, so release yours when you are done with it (see wgf_resource_release).
@@ -165,7 +170,9 @@ import wgf.impl.Raw;
 
 	    - set_int refuses a texture coordinate set other than 0 or 1.
 	    - set_color accepts an sRGB color for a vec3 or vec4 parameter and stores it as linear.
-	      Its alpha is stored unchanged. Read it back with get_vec3 or get_vec4.
+	      Its alpha is stored unchanged. get_vec3 and get_vec4 read the linear values.
+	    - get_color returns a vec3 or vec4 parameter as an sRGB color, as set_color accepts it. A
+	      vec3's alpha is 255. It returns 0 for a parameter that isn't a vec3 or vec4.
 	**/
 	public inline function setInt(name:String, value:Int):Bool
 		return Raw.wgf_material_set_int(this, name, value);
@@ -249,6 +256,14 @@ import wgf.impl.Raw;
 	**/
 	public inline function setColor(name:String, color:Int):Bool
 		return Raw.wgf_material_set_color(this, name, color);
+
+	/**
+	    Sets or gets a parameter by name, from the table above.
+
+	    See Material.setInt for the rest.
+	**/
+	public inline function getColor(name:String):Int
+		return Raw.wgf_material_get_color(this, name);
 
 	/**
 	    Sets or gets a texture parameter by name. The material holds its own reference to the

@@ -44,8 +44,8 @@ import wgf.impl.Raw;
 
 	    See FsTask.getData for the rest.
 	**/
-	public inline function getSize():Int
-		return Raw.wgf_fs_task_get_size(this);
+	public inline function getDataSize():Int
+		return Raw.wgf_fs_task_get_data_size(this);
 
 	/**
 	    Returns a DONE read's bytes, or a list's text, and their size.

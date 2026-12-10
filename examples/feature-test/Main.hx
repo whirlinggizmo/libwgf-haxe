@@ -173,7 +173,7 @@ class Main {
 	}
 
 	static function tweens():Void {
-		expect(near(Ease.value(Easing.QUAD_IN, 0.5), 0.25) && near(Ease.value(Easing.BOUNCE_OUT, 1), 1), "easing");
+		expect(near(Easing.apply(Easing.QUAD_IN, 0.5), 0.25) && near(Easing.apply(Easing.BOUNCE_OUT, 1), 1), "easing");
 		final number = Tween.create(0, 10, 1, Easing.LINEAR);
 		expect(number.setDelay(0.1) && near(number.getDelay(), 0.1) && number.setRepeat(1) && number.getRepeat() == 1
 			&& number.setYoyo(true) && number.isYoyo() && number.setPaused(true) && number.isPaused() && number.setPaused(false),
@@ -184,7 +184,7 @@ class Main {
 		number.destroy();
 		final mover = Actor.create();
 		final moving = Tween.move(mover, 1, 2, 3, 0.5, Easing.SINE_OUT);
-		final turning = Tween.turn(mover, 0, 1, 0, 0.5, Easing.BACK_OUT);
+		final turning = Tween.rotate(mover, 0, 1, 0, 0.5, Easing.BACK_OUT);
 		final growing = Tween.scale(mover, 2, 2, 2, 0.5, Easing.ELASTIC_OUT);
 		expect(moving.isAlive() && turning.isAlive() && growing.isAlive(), "an actor moved, turned, and scaled");
 		final drawn = Texture.createBlank(2, 2);
@@ -213,17 +213,17 @@ class Main {
 		Log.messageSource(LogLevel.DEBUG, "Main.hx", 1, "a line at its source, below the level shown");
 		expect(Identity.setCompany("Whirling Gizmo") && Identity.getCompany() == "Whirling Gizmo", "the company");
 		expect(Identity.setProduct("feature-test") && Identity.getProduct() == "feature-test", "the product");
-		Random.setSeed(7);
-		expect(Random.getSeed() == 7, "the seed");
-		final f = Random.getFloat(), r = Random.getRange(2, 3), i = Random.getInt(1, 6);
+		Rng.GLOBAL.setSeed(7);
+		expect(Rng.GLOBAL.getSeed() == 7, "the seed");
+		final f = Rng.GLOBAL.nextFloat(), r = Rng.GLOBAL.nextRange(2, 3), i = Rng.GLOBAL.nextInt(1, 6);
 		expect(f >= 0 && f < 1 && r >= 2 && r <= 3 && i >= 1 && i <= 6, "random numbers in range");
 		final deck = [1, 2, 3, 4];
-		expect(Random.shuffle(deck) == 4, "a shuffle");
-		final own = Random.create(5);
-		expect(Random.getGeneratorSeed(own) == 5 && Random.setGeneratorSeed(own, 6) && Random.nextFloat(own) < 1
-			&& Random.nextRange(own, 2, 3) >= 2 && Random.nextInt(own, 1, 6) >= 1 && Random.nextShuffle(own, deck) == 4,
+		expect(Rng.GLOBAL.shuffle(deck) == 4, "a shuffle");
+		final own = Rng.create(5);
+		expect(own.getSeed() == 5 && own.setSeed(6) && own.nextFloat() < 1
+			&& own.nextRange(2, 3) >= 2 && own.nextInt(1, 6) >= 1 && own.shuffle(deck) == 4,
 			"a game's own generator");
-		Random.destroy(own);
+		own.destroy();
 		final hued = Color.makeHsv(120, 1, 1, 255);
 		expect(near(Color.getHue(hued), 120) && near(Color.getSaturation(hued), 1) && near(Color.getValue(hued), 1)
 			&& Color.brighten(hued, 0.5) != hued && Color.multiply(hued, Color.get(ColorStock.WHITE)) == hued, "color math");
@@ -246,14 +246,12 @@ class Main {
 
 	static function platform():Void {
 		expect(Window.getTitle() == "feature-test", "the title");
-		Window.getWidth();
-		Window.getHeight();
+		expect(Window.getSize().x > 0, "the window's size");
 		Window.requestFullscreen(false);
 		Window.isFullscreen();
 		Window.canFullscreen();
 		Window.setPosition(10, 10);
-		Window.getX();
-		Window.getY();
+		Window.getPosition();
 		final monitors = Window.getMonitorCount();
 		Window.setMonitor(0);
 		Window.getMonitor();
@@ -313,16 +311,16 @@ class Main {
 		Touch.setFromMouse(true);
 		expect(Touch.isFromMouse(), "the mouse's left button a finger");
 		Touch.setFromMouse(false);
-		final tilted = Tilt.request();
+		final tilted = Tilt.request(true);
 		expect(tilted ? Tilt.getStatus() != TiltStatus.OFF : Tilt.getStatus() == TiltStatus.UNAVAILABLE
 			|| Tilt.getStatus() == TiltStatus.NEEDS_HTTPS, "the tilt asked for");
 		Tilt.setRange(45);
 		expect(Tilt.getRange() == 45 && Tilt.getX() == 0 && Tilt.getY() == 0 && !Tilt.isReady() && !Tilt.isCalibrating(),
 			"no reading yet, a range");
 		Tilt.calibrate();
-		Tilt.release();
+		Tilt.request(false);
 		expect(Tilt.getStatus() == TiltStatus.OFF, "the tilt released");
-		Mouse.setLocked(false);
+		Mouse.requestLock(false);
 		expect(!Mouse.isLocked(), "the mouse free");
 		Mouse.setCursorVisible(true);
 		Mouse.isCursorVisible();
@@ -359,12 +357,12 @@ class Main {
 		expect(Asset.addRedirect("old/", "textures/"), "a redirect");
 		Asset.clearRedirects();
 		ensure = Asset.ensure("textures/tiles.png", null, AssetEnsureFlag.NONE);
-		group = Asset.groupCreate();
-		expect(Asset.groupAdd(group, Asset.ensure("sounds/click_004.ogg", null, AssetEnsureFlag.NONE)), "a group");
-		ping = Asset.pingHost("../assets", 1000);
-		Asset.fetchGetUrl(request);
-		Asset.fetchGetDest(request);
-		Asset.fetchIsPing(request);
+		group = Asset.createGroup();
+		expect(Asset.addToGroup(group, Asset.ensure("sounds/click_004.ogg", null, AssetEnsureFlag.NONE)), "a group");
+		ping = Asset.ping("../assets", 1000);
+		request.getUrl();
+		request.getDest();
+		request.isPing();
 		Asset.fetchDone(request, false);
 		Asset.evict("nothing/here.png");
 		Asset.clearCache();
@@ -395,8 +393,8 @@ class Main {
 		expect(voice.setPitch(1.25) && near(voice.getPitch(), 1.25), "its pitch");
 		expect(voice.setPan(-0.5) && near(voice.getPan(), -0.5), "its pan");
 		expect(voice.setSegment("start") && voice.getSegment() == "start", "its segment");
-		voice.setPosition(0);
-		voice.getPosition();
+		voice.setPlaybackPosition(0);
+		voice.getPlaybackPosition();
 		expect(voice.play(), "played");
 		voice.getState();
 		voice.pause();
@@ -455,14 +453,14 @@ class Main {
 		final smoke = Emitter3d.create();
 		smoke.setParent(layer3d);
 		expect(smoke.setTexture(tiles) && smoke.getTexture() == tiles && smoke.setTexture(cast 0), "an emitter3d's texture, and none");
-		expect(smoke.setSource(0, 0, 16, 16) && near(smoke.getSource().z, 16), "its source");
+		expect(smoke.setSourceRect(0, 0, 16, 16) && near(smoke.getSourceRect().z, 16), "its source");
 		expect(smoke.setFrames(2, 2, 3, 12) && smoke.getFrameColumns() == 2 && smoke.getFrameRows() == 2 && smoke.getFrameCount() == 3
 			&& near(smoke.getFrameRate(), 12), "its flipbook");
 		expect(smoke.skipTrail(), "its trail skipped");
 		expect(smoke.setRate(30) && near(smoke.getRate(), 30), "its rate");
 		expect(smoke.setEmitting(true) && smoke.isEmitting(), "emitting");
 		expect(smoke.setMax(64) && smoke.getMax() == 64, "its max");
-		expect(smoke.setLife(0.2, 0.5) && near(smoke.getLifeMin(), 0.2) && near(smoke.getLifeMax(), 0.5), "its life");
+		expect(smoke.setLife(0.2, 0.5) && near(smoke.getLife().x, 0.2) && near(smoke.getLife().y, 0.5), "its life");
 		expect(smoke.setSpawnBox(1, 2, 3) && near(smoke.getSpawnBox().z, 3), "its spawn box");
 		expect(smoke.setSpawnSphere(4) && near(smoke.getSpawnSphere(), 4), "its spawn sphere");
 		expect(smoke.setVelocity(0, 5, 0, 0.5, 0.25) && near(smoke.getVelocity().y, 5) && near(smoke.getSpread(), 0.5)
@@ -473,10 +471,10 @@ class Main {
 		expect(smoke.setStretch(0.1) && near(smoke.getStretch(), 0.1), "its stretch");
 		expect(smoke.setSpawnShell(true) && smoke.isSpawnShell() && smoke.setSpawnShell(false), "its spawn shell");
 		expect(smoke.setAlignedToMotion(true) && smoke.isAlignedToMotion(), "aligned to its motion");
-		expect(smoke.setWander(0.5, 2) && near(smoke.getWanderDistance(), 0.5) && near(smoke.getWanderRate(), 2)
+		expect(smoke.setWander(0.5, 2) && near(smoke.getWander().x, 0.5) && near(smoke.getWander().y, 2)
 			&& !smoke.setWander(-1, 1), "its wander");
-		expect(smoke.setOrbit(1, 3) && near(smoke.getOrbitMin(), 1) && near(smoke.getOrbitMax(), 3), "its orbit");
-		expect(smoke.setPulse(2, 1.5) && near(smoke.getPulseRate(), 2) && near(smoke.getPulseDepth(), 1), "its pulse, its depth held to 1");
+		expect(smoke.setOrbit(1, 3) && near(smoke.getOrbit().x, 1) && near(smoke.getOrbit().y, 3), "its orbit");
+		expect(smoke.setPulse(2, 1.5) && near(smoke.getPulse().x, 2) && near(smoke.getPulse().y, 1), "its pulse, its depth held to 1");
 		expect(smoke.setLocalSpace(true) && smoke.isLocalSpace() && smoke.setLocalSpace(false), "local space");
 		expect(smoke.setSize(4, 1, 0.5) && near(smoke.getSizeKeyValue(0), 4) && near(smoke.getSizeVariance(), 0.5), "its sizes");
 		expect(smoke.clearSizeKeys() && smoke.addSizeKey(0.5, 2) && smoke.getSizeKeyCount() == 1
@@ -489,7 +487,7 @@ class Main {
 		expect(smoke.setPaletteBlend(true) && smoke.isPaletteBlend() && smoke.setPaletteBlend(false), "its palette blended");
 		expect(smoke.setBirthColor(Color.make(255, 0, 0, 255)) && smoke.getBirthColor() == Color.make(255, 0, 0, 255)
 			&& smoke.setBirthColor(Color.get(ColorStock.WHITE)), "its birth color");
-		expect(smoke.setSpin(1, 2) && near(smoke.getSpinMin(), 1) && near(smoke.getSpinMax(), 2), "its spin");
+		expect(smoke.setSpin(1, 2) && near(smoke.getSpin().x, 1) && near(smoke.getSpin().y, 2), "its spin");
 		expect(smoke.setAlphaMode(AlphaMode.BLEND, 0.25) && smoke.getAlphaMode() == AlphaMode.BLEND
 			&& near(smoke.getAlphaCutoff(), 0.25), "its alpha");
 		expect(smoke.setSeed(42) && smoke.getSeed() == 42, "its seed");
@@ -515,9 +513,9 @@ class Main {
 		expect(sun.getType() == LightType.SPOT && sun.setColor(Color.get(ColorStock.GOLD))
 			&& sun.getColor() == Color.get(ColorStock.GOLD), "a light's color");
 		expect(sun.setIntensity(3) && sun.getIntensity() == 3 && sun.setRange(20) && sun.getRange() == 20, "its strength");
-		expect(sun.setSpotCone(0.25, 0.5) && sun.getSpotInnerAngle() == 0.25 && sun.getSpotOuterAngle() == 0.5, "its cone");
+		expect(sun.setSpotCone(0.25, 0.5) && sun.getSpotCone().x == 0.25 && sun.getSpotCone().y == 0.5, "its cone");
 		sun.setParent(layer3d);
-		expect(sun.setName("sun") && layer3d.find("sun") == (sun : Actor), "found on its layer");
+		expect(sun.setName("sun") && layer3d.findActor("sun") == (sun : Actor), "found on its layer");
 		sun.setPosition(0, 5, 0);
 		final cube = Mesh.createCube(1, 1, 1);
 		final model:Model = Model.create(cube);
@@ -534,7 +532,7 @@ class Main {
 			&& sun.getShadowColor() == Color.get(ColorStock.DARKBLUE), "how dark, and a tint");
 		expect(sun.getShadowFilter() == LightShadowFilter.SOFT && sun.setShadowFilter(LightShadowFilter.SOFTER)
 			&& sun.getShadowFilter() == LightShadowFilter.SOFTER, "its shadows' filter, soft by default");
-		expect(sun.setShadowBias(2, 3) && sun.getShadowBiasConstant() == 2 && sun.getShadowBiasSlope() == 3
+		expect(sun.setShadowBias(2, 3) && sun.getShadowBias().x == 2 && sun.getShadowBias().y == 3
 			&& !sun.setShadowBias(-1, 0), "its bias, a negative refused");
 		expect(model.isShadowCasting() && model.setShadowCasting(false) && !model.isShadowCasting()
 			&& model.isShadowReceiving() && model.setShadowReceiving(false) && !model.isShadowReceiving()
@@ -547,7 +545,7 @@ class Main {
 		car.setParent(layer3d);
 		expect(car.addComponent(Component.MOTION) && (car : Motion).setVelocity(0, 0, 1), "a model with motion");
 		final shape:Shape3d = Shape3d.create();
-		expect(shape.getKind() == Shape3dKind.NONE && shape.setCube(1, 2, 3) && shape.getKind() == Shape3dKind.CUBE
+		expect(shape.getShape() == Shape3dKind.NONE && shape.setCube(1, 2, 3) && shape.getShape() == Shape3dKind.CUBE
 			&& shape.getSize().z == 3, "a 3D shape: a cube");
 		expect(shape.setSphere(2) && shape.getRadius() == 2 && shape.setRectangle(1, 2) && shape.getSize().y == 2
 			&& shape.setCircle(1), "a sphere, a rectangle, a circle");
@@ -619,7 +617,8 @@ class Main {
 		expect(own.setVec2("normal_texture_scale", 2, 3) && own.getVec2("normal_texture_scale").y == 3, "a vec2");
 		expect(own.setVec3("emissive", 1, 2, 3) && own.getVec3("emissive").z == 3, "a vec3");
 		expect(own.setVec4("base_color", 1, 0, 0, 1) && own.getVec4("base_color").x == 1, "a vec4");
-		expect(own.setColor("base_color", Color.get(ColorStock.WHITE)) && own.getVec4("base_color").w == 1, "a color");
+		expect(own.setColor("base_color", Color.get(ColorStock.WHITE)) && own.getVec4("base_color").w == 1
+			&& own.getColor("base_color") == Color.WHITE, "a color");
 		expect(own.setTexture("base_color_texture", tiles) && own.getTexture("base_color_texture") == tiles, "a texture");
 		expect(own.setTextureSampling("base_color_texture", TextureWrap.CLAMP, TextureWrap.MIRROR, TextureFilter.NEAREST)
 			&& own.getTextureWrapU("base_color_texture") == TextureWrap.CLAMP
@@ -662,8 +661,8 @@ class Main {
 			camera3dMade = true;
 			camera3d = Camera3d.create();
 			expect(camera3d.setFov(0.8) && Math.abs(camera3d.getFov() - 0.8) < 1e-4, "a 3D camera's field of view");
-			expect(!camera3d.setClip(2, 1) && camera3d.setClip(0.5, 200) && camera3d.getNear() == 0.5
-				&& camera3d.getFar() == 200, "its clip planes");
+			expect(!camera3d.setClip(2, 1) && camera3d.setClip(0.5, 200) && camera3d.getClip().x == 0.5
+				&& camera3d.getClip().y == 200, "its clip planes");
 			expect(camera3d.setOrthoHeight(6) && camera3d.getOrthoHeight() == 6 && camera3d.setOrthographic(true)
 				&& camera3d.isOrthographic() && camera3d.setOrthographic(false), "orthographic");
 			camera3d.setPosition(6, 4, 6);
@@ -764,7 +763,7 @@ class Main {
 			"shaken, snapped, and let go");
 		final flier:Fly = (Camera3d.create() : Actor);
 		expect(flier.getMode() == FlyMode.NONE && flier.setSpeed(3) && near(flier.getSpeed(), 3) && flier.setSensitivity(0.002)
-			&& near(flier.getSensitivity(), 0.002) && flier.setTurnSpeed(1.5) && near(flier.getTurnSpeed(), 1.5),
+			&& near(flier.getSensitivity(), 0.002) && flier.setRotationSpeed(1.5) && near(flier.getRotationSpeed(), 1.5),
 			"a flown camera's speed, sensitivity, and turn speed");
 		expect(flier.setLook(0.5, 2) && near(flier.getLook().x, 0.5) && near(flier.getLook().y, 1.5533430)
 			&& flier.setLookHeld(true) && flier.isLookHeld() && !flier.setSpeed(-1),
@@ -777,7 +776,7 @@ class Main {
 		final group = Actor.create();
 		expect(group.setParent(world) && group.getParent() == world && world.getChildCount() == 1
 			&& world.getChild(0) == group, "an actor on a 2D layer");
-		expect(group.setName("group") && group.getName() == "group" && world.find("group") == group
+		expect(group.setName("group") && group.getName() == "group" && world.findActor("group") == group
 			&& (world : Actor).find("group") == group, "named: found on its layer, and by its path");
 		expect(group.setTransform(5, 6, 0, 0, 0, 0.5, 2, 2, 1), "a transform at once");
 		expect(group.setPosition(10, 20, 0) && near(group.getPosition().x, 10), "a position");
@@ -796,7 +795,7 @@ class Main {
 
 		final shape = Shape2d.create();
 		shape.setParent(group);
-		expect(shape.setRectangle(20, 10) && shape.getKind() == Shape2dKind.RECTANGLE && near(shape.getSize().x, 20), "a rectangle");
+		expect(shape.setRectangle(20, 10) && shape.getShape() == Shape2dKind.RECTANGLE && near(shape.getSize().x, 20), "a rectangle");
 		expect(shape.setCircle(4) && near(shape.getRadius(), 4), "a circle");
 		expect(shape.setLine(0, 0, 3, 4) && near(shape.getLineStart().x, 0) && near(shape.getLineEnd().y, 4), "a line");
 		expect(shape.setPolygon([0.0, 0, 10, 0, 5, 8]) && shape.getPointCount() == 3, "a polygon");
@@ -811,7 +810,7 @@ class Main {
 		final sprite = Sprite.create(tiles);
 		sprite.setParent(group);
 		expect(sprite.setTexture(tiles) && sprite.getTexture() == tiles, "a sprite's texture");
-		expect(sprite.setSource(0, 0, 16, 16) && near(sprite.getSource().z, 16), "its source");
+		expect(sprite.setSourceRect(0, 0, 16, 16) && near(sprite.getSourceRect().z, 16), "its source");
 		expect(sprite.setSize(32, 32) && near(sprite.getSize().y, 32), "its size");
 		expect(sprite.setPivot(0.5, 0.5) && near(sprite.getPivot().x, 0.5), "its pivot");
 		expect(sprite.setTint(white) && sprite.getTint() == white, "its tint");
@@ -838,7 +837,7 @@ class Main {
 		expect(flipbook.setClipSpeed(2) && near(flipbook.getClipSpeed(), 2) && flipbook.pauseClip() && flipbook.resumeClip()
 			&& flipbook.stopClip(), "its speed, paused, resumed, stopped");
 		flipbook.destroy(ActorDestroy.DESTROY_CHILDREN);
-		sheet.destroy();
+		Resource.release(sheet);
 		gems = Sheet.create("sheets/gem.json");
 		expect(Resource.getStatus(gems) == ResourceStatus.PENDING, "an atlas loading");
 		island = Tilemap.create("maps/island.tmj");
@@ -864,7 +863,7 @@ class Main {
 			&& near(quads.getAlphaCutoff(), 0.5), "its alpha mode");
 
 		final label = Text.create(font);
-		expect(label.setSpacing(1, 4) && label.getLetterSpacing() == 1 && label.getLineSpacing() == 4 && label.setSpacing(0, 0),
+		expect(label.setSpacing(1, 4) && label.getSpacing().x == 1 && label.getSpacing().y == 4 && label.setSpacing(0, 0),
 			"a text's letter and line spacing");
 		Draw.setTextSpacing(0, 0);
 		expect(Draw.getTextSpacing().x == 0, "immediate mode's");
@@ -880,14 +879,14 @@ class Main {
 		final emitter = Emitter2d.create();
 		emitter.setParent(world);
 		expect(emitter.setTexture(tiles) && emitter.getTexture() == tiles && emitter.setTexture(cast 0), "an emitter2d's texture, and none");
-		expect(emitter.setSource(0, 0, 16, 16) && near(emitter.getSource().z, 16), "its source");
+		expect(emitter.setSourceRect(0, 0, 16, 16) && near(emitter.getSourceRect().z, 16), "its source");
 		expect(emitter.setFrames(2, 2, 3, 12) && emitter.getFrameColumns() == 2 && emitter.getFrameRows() == 2 && emitter.getFrameCount() == 3
 			&& near(emitter.getFrameRate(), 12), "its flipbook");
 		expect(emitter.skipTrail(), "its trail skipped");
 		expect(emitter.setRate(30) && near(emitter.getRate(), 30), "its rate");
 		expect(emitter.setEmitting(true) && emitter.isEmitting(), "emitting");
 		expect(emitter.setMax(64) && emitter.getMax() == 64, "its max");
-		expect(emitter.setLife(0.2, 0.5) && near(emitter.getLifeMin(), 0.2) && near(emitter.getLifeMax(), 0.5), "its life");
+		expect(emitter.setLife(0.2, 0.5) && near(emitter.getLife().x, 0.2) && near(emitter.getLife().y, 0.5), "its life");
 		expect(emitter.setSpawnBox(2, 3) && near(emitter.getSpawnBox().y, 3), "its spawn box");
 		expect(emitter.setSpawnCircle(4) && near(emitter.getSpawnCircle(), 4), "its spawn circle");
 		expect(emitter.setVelocity(10, 0, 0.5, 0.25) && near(emitter.getVelocity().x, 10) && near(emitter.getSpread(), 0.5)
@@ -898,10 +897,10 @@ class Main {
 		expect(emitter.setStretch(0.1) && near(emitter.getStretch(), 0.1), "its stretch");
 		expect(emitter.setSpawnShell(true) && emitter.isSpawnShell() && emitter.setSpawnShell(false), "its spawn shell");
 		expect(emitter.setAlignedToMotion(true) && emitter.isAlignedToMotion(), "aligned to its motion");
-		expect(emitter.setWander(0.5, 2) && near(emitter.getWanderDistance(), 0.5) && near(emitter.getWanderRate(), 2)
+		expect(emitter.setWander(0.5, 2) && near(emitter.getWander().x, 0.5) && near(emitter.getWander().y, 2)
 			&& !emitter.setWander(-1, 1), "its wander");
-		expect(emitter.setOrbit(1, 3) && near(emitter.getOrbitMin(), 1) && near(emitter.getOrbitMax(), 3), "its orbit");
-		expect(emitter.setPulse(2, 1.5) && near(emitter.getPulseRate(), 2) && near(emitter.getPulseDepth(), 1), "its pulse, its depth held to 1");
+		expect(emitter.setOrbit(1, 3) && near(emitter.getOrbit().x, 1) && near(emitter.getOrbit().y, 3), "its orbit");
+		expect(emitter.setPulse(2, 1.5) && near(emitter.getPulse().x, 2) && near(emitter.getPulse().y, 1), "its pulse, its depth held to 1");
 		expect(emitter.setLocalSpace(true) && emitter.isLocalSpace() && emitter.setLocalSpace(false), "local space");
 		expect(emitter.setSize(4, 1, 0.5) && near(emitter.getSizeKeyValue(0), 4) && near(emitter.getSizeVariance(), 0.5), "its sizes");
 		expect(emitter.clearSizeKeys() && emitter.addSizeKey(0.5, 2) && emitter.getSizeKeyCount() == 1
@@ -914,7 +913,7 @@ class Main {
 		expect(emitter.setPaletteBlend(true) && emitter.isPaletteBlend() && emitter.setPaletteBlend(false), "its palette blended");
 		expect(emitter.setBirthColor(Color.make(255, 0, 0, 255)) && emitter.getBirthColor() == Color.make(255, 0, 0, 255)
 			&& emitter.setBirthColor(white), "its birth color");
-		expect(emitter.setSpin(1, 2) && near(emitter.getSpinMin(), 1) && near(emitter.getSpinMax(), 2), "its spin");
+		expect(emitter.setSpin(1, 2) && near(emitter.getSpin().x, 1) && near(emitter.getSpin().y, 2), "its spin");
 		expect(emitter.setAlphaMode(AlphaMode.BLEND, 0.25) && emitter.getAlphaMode() == AlphaMode.BLEND
 			&& near(emitter.getAlphaCutoff(), 0.25), "its alpha");
 		expect(emitter.setSeed(42) && emitter.getSeed() == 42, "its seed");
@@ -978,7 +977,7 @@ class Main {
 		scene = SceneFile.create("scenes/field.scene");
 		final ship:Actor = Shape2d.create();
 		ship.setParent(world);
-		expect(ship.setName("probe ship") && world.find("probe ship") == ship, "named");
+		expect(ship.setName("probe ship") && world.findActor("probe ship") == ship, "named");
 		expect(ship.setTransform(100, 100, 0, 0, 0, 0, 1, 1, 1) && ship.snap(), "a transform, snapped");
 		for (c in [Component.MOTION, Component.BOUNDS, Component.LIFETIME, Component.COLLIDER, Component.VOICE])
 			expect(ship.addComponent(c) && ship.hasComponent(c), 'a component: $c');
@@ -993,13 +992,13 @@ class Main {
 		expect(bounds.setMode(BoundsMode.BOUNCE) && bounds.getMode() == BoundsMode.BOUNCE, "bouncing");
 		expect(bounds.setMode(BoundsMode.WRAP) && bounds.getMode() == BoundsMode.WRAP, "wrapping");
 		expect(bounds.setMargin(10) && near(bounds.getMargin(), 10), "a margin");
-		expect(bounds.setVisible(true) && bounds.isVisible(), "bounds the visible area");
-		expect(bounds.setRect(0, 0, 640, 360) && !bounds.isVisible(), "until a rectangle is set");
+		expect(bounds.setVisibleArea(true) && bounds.isVisibleArea(), "bounds the visible area");
+		expect(bounds.setRect(0, 0, 640, 360) && !bounds.isVisibleArea(), "until a rectangle is set");
 		final life:Lifetime = ship;
 		expect(life.setSeconds(100) && near(life.getSeconds(), 100), "a lifetime");
 		final collider:Collider = ship;
 		expect(collider.setRadius(8) && near(collider.getRadius(), 8), "a collider");
-		expect(collider.setLayer(2) && collider.getLayer() == 2 && collider.setMask(1) && collider.getMask() == 1, "its layers");
+		expect(collider.setCollisionLayer(2) && collider.getCollisionLayer() == 2 && collider.setCollisionMask(1) && collider.getCollisionMask() == 1, "its layers");
 		collider.getOverlaps([ship]);
 		expect(collider.setRectangle(16, 8) && collider.getShape() == ColliderShape.RECTANGLE && near(collider.getSize().x, 16),
 			"a rectangle collider");
@@ -1052,14 +1051,14 @@ class Main {
 				"a 3D grid, and one from heights");
 			room.destroy(ActorDestroy.DESTROY_CHILDREN);
 		}
-		expect(collider.isEnabled() && collider.setEnabled(false) && !collider.isEnabled() && collider.setEnabled(true),
+		expect(ship.isCollidable() && ship.setCollidable(false) && !ship.isCollidable() && ship.setCollidable(true),
 			"a collider switched off and on");
 		final id = ship.addBehavior("Probe");
 		final second = ship.addBehavior("Probe");
 		expect(id == 1 && second == 2 && ship.getBehaviorCount() == 2 && ship.getBehavior(1) == second
 			&& ship.findBehavior("Probe") == id, "two behaviors of a name");
 		final behavior:BehaviorComponent = ship;
-		expect(behavior.getName(id) == "Probe", "a behavior's name");
+		expect(ship.getBehaviorName(id) == "Probe", "a behavior's name");
 		expect(behavior.setParam(id, "speed", "3.5") && behavior.hasParam(id, "speed") && behavior.getParam(id, "speed") == "3.5"
 			&& near(behavior.getParamNumber(id, "speed"), 3.5) && !behavior.hasParam(second, "speed"), "a parameter, its own");
 		expect(behavior.getParamCount(id) == 1 && behavior.getParamKey(id, 0) == "speed", "the parameters listed");
@@ -1090,7 +1089,7 @@ class Main {
 		expect(body.setMass(0) && body.getMass() == 0 && body.setFriction(0.8) && near(body.getFriction(), 0.8), "mass, friction");
 		expect(body.setBounce(0.1) && near(body.getBounce(), 0.1) && body.setDamping(0.1, 0.2) && near(body.getDamping().y, 0.2),
 			"bounce, damping");
-		expect(body.setLayer(4) && body.getLayer() == 4 && body.setMask(3) && body.getMask() == 3, "its layer and mask");
+		expect(body.setCollisionLayer(4) && body.getCollisionLayer() == 4 && body.setCollisionMask(3) && body.getCollisionMask() == 3, "its layer and mask");
 		expect(body.setOffset(0, 0.5, 0) && near(body.getOffset().y, 0.5) && body.setMassOffset(0, -0.2, 0)
 			&& near(body.getMassOffset().y, -0.2), "its offsets");
 		final car = Actor.create();
@@ -1156,7 +1155,7 @@ class Main {
 		expect(floor.setFriction(0.8) && near(floor.getFriction(), 0.8) && floor.setBounce(0.1) && near(floor.getBounce(), 0.1),
 			"friction, bounce");
 		expect(floor.setRollingResistance(0.05) && near(floor.getRollingResistance(), 0.05), "rolling resistance");
-		expect(floor.setLayer(4) && floor.getLayer() == 4 && floor.setMask(3) && floor.getMask() == 3, "its layer and mask");
+		expect(floor.setCollisionLayer(4) && floor.getCollisionLayer() == 4 && floor.setCollisionMask(3) && floor.getCollisionMask() == 3, "its layer and mask");
 		expect(floor.setOffset(0, 2) && near(floor.getOffset().y, 2), "its offset");
 		final rail = Actor.create();
 		rail.setParent(world);
@@ -1246,7 +1245,7 @@ class Main {
 		checks = Image.createChecked(8, 4, 2, 2, red, blue);
 		expect(!checks.isNone() && Resource.getStatus(checks) == ResourceStatus.READY && (checks : Handle).getKindName() == "gfx.image",
 			"an image made in code: READY at once");
-		expect(checks.getWidth() == 8 && checks.getHeight() == 4 && checks.getSize() == 128 && checks.getData().length == 128,
+		expect(checks.getWidth() == 8 && checks.getHeight() == 4 && checks.getDataSize() == 128 && checks.getData().length == 128,
 			"its size, and its bytes");
 		expect(checks.getPixel(0, 0) == red && checks.getPixel(2, 0) == blue && checks.getPixel(2, 2) == red, "checks");
 		expect(checks.setPixel(1, 1, green) && checks.getPixel(1, 1) == green && !checks.setPixel(8, 0, green)
@@ -1282,7 +1281,7 @@ class Main {
 		final status = targetRead.getStatus();
 		final done = status == TextureReadStatus.DONE;
 		final data = targetRead.getData();
-		final width = targetRead.getWidth(), height = targetRead.getHeight(), size = targetRead.getSize();
+		final width = targetRead.getWidth(), height = targetRead.getHeight(), size = targetRead.getDataSize();
 		expect(done || status == TextureReadStatus.FAILED, "read in the next frame");
 		expect(done ? width == 64 && height == 48 && size == 64 * 48 * 4 && data.length == size
 			: width == 0 && height == 0 && size == 0, "DONE: its pixels, 4 bytes each; FAILED: none");
@@ -1291,7 +1290,7 @@ class Main {
 			final tilesDone = tilesRead.getStatus() == TextureReadStatus.DONE;
 			expect(tilesDone || tilesRead.getStatus() == TextureReadStatus.FAILED, "a file's texture read");
 			final copy = Image.createFromRead(tilesRead);
-			expect(tilesDone ? copy.getWidth() == tilesRead.getWidth() && copy.getSize() == tilesRead.getSize() : copy.isNone(),
+			expect(tilesDone ? copy.getWidth() == tilesRead.getWidth() && copy.getDataSize() == tilesRead.getDataSize() : copy.isNone(),
 				"an image of the read: its pixels; none of a FAILED read");
 			if (tilesDone)
 				Resource.release(copy);
@@ -1400,9 +1399,11 @@ class Main {
 			expect(App.isRunning(), "running");
 			expect(!App.enableAutopilot(), "the autopilot enabled only before the run");
 			App.isAutopilotEnabled();
-			expect(!Debug.isFpsShown(), "the frame-rate overlay off by default");
-			Debug.showFps(0, 8, 8, 14, Color.get(ColorStock.LIME));
-			expect(Debug.isFpsShown(), "and shown");
+			expect(!Debug.isFpsVisible(), "the frame-rate overlay off by default");
+			expect(Debug.setFpsStyle(0, 8, 8, 14, Color.LIME) && Debug.getFpsFont().isNone() && Debug.getFpsPosition().x == 8
+				&& Debug.getFpsSize() == 14 && Debug.getFpsColor() == Color.LIME, "the overlay's style");
+		Debug.setFpsVisible(true);
+			expect(Debug.isFpsVisible(), "and shown");
 			expect(Debug.getFrameStat(FrameStat.FRAMES) == 0, "frames counted from the first ask");
 			Debug.startFrameRecording();
 			expect(Debug.isFrameRecording(), "the frames recorded");
@@ -1411,8 +1412,8 @@ class Main {
 			picking();
 			targetReadBack();
 			expect(Loop.getFrameCost() > 0, "a frame's cost, measured");
-			Debug.hideFps();
-			expect(!Debug.isFpsShown(), "the overlay hidden");
+			Debug.setFpsVisible(false);
+			expect(!Debug.isFpsVisible(), "the overlay hidden");
 			expect(Debug.getFrameStat(FrameStat.FRAMES) >= 1 && Debug.getFrameStat(FrameStat.TIME_P95) > 0, "the last frames' stats");
 			expect(Debug.stopFrameRecording() && Debug.getRecordedFrameStat(FrameStat.FRAMES) == 0
 				&& Debug.getRecordedFrameTimes([0.0, 0.0], false) == 0, "a recording stopped before its first frame ended");
@@ -1422,8 +1423,8 @@ class Main {
 			instantiated = true;
 			expect(scene.getActorCount() == 4 && scene.getPrefabCount() == 2 && scene.getPrefabName(0) == "rock"
 				&& scene.hasPrefab("spark"), "the scene file");
-			expect(scene.instantiate(world) == 4, "the scene's actors made");
-			final spark = scene.prefab("spark");
+			expect(scene.spawn(world) == 4, "the scene's actors made");
+			final spark = scene.findPrefab("spark");
 			expect(!spark.isNone() && spark.isAlive() && !spark.spawn(world).isNone(), "a prefab found once, spawned");
 			final placed = spark.spawnAt(world, 10, 20, 0, 0.5);
 			expect(!placed.isNone() && near(placed.getPosition().x, 10) && near(placed.getRotation().z, 0.5),
@@ -1440,7 +1441,7 @@ class Main {
 			final backdrop:Layer2d = cast whole.getLayer(0);
 			expect(whole.getLayerCount() == 2 && !whole.isOpaque() && whole.isPausing() && (whole : Actor).getName() == "pause",
 				"the file's scene built: its two layers, its settings, its name");
-			expect(!backdrop.getCamera().isNone() && backdrop.getCamera() == backdrop.find("view") && !backdrop.find("box").isNone(),
+			expect(!backdrop.getCamera().isNone() && backdrop.getCamera() == backdrop.findActor("view") && !backdrop.findActor("box").isNone(),
 				"its first layer's camera and actors");
 		}
 		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && !reported
@@ -1448,7 +1449,7 @@ class Main {
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
 			expect(Resource.getStatus(picture) == ResourceStatus.READY && picture.getWidth() == tiles.getWidth()
-				&& picture.getSize() == picture.getWidth() * picture.getHeight() * 4, "an image from a file READY, at its size");
+				&& picture.getDataSize() == picture.getWidth() * picture.getHeight() * 4, "an image from a file READY, at its size");
 			expect(pixelFont.getSize() == 10 && pixelFont.measure("AV", 10).x == 11,
 				"a bitmap font READY: its own size, A and V kerned a pixel closer");
 			finish();
@@ -1469,7 +1470,7 @@ class Main {
 			&& !Ui.setStyleTexture(UiColor.TEXT, tiles, 0, 0, 0, 0), "a part drawn from art");
 		expect(Ui.setSkin(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL, tiles, 0, 0, 16, 16)
 			&& Ui.getSkin(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL) == tiles
-			&& near(Ui.getSkinSource(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL).z, 16), "a skin, from a texture's region");
+			&& near(Ui.getSkinSourceRect(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL).z, 16), "a skin, from a texture's region");
 		expect(Ui.setSkinBorders(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL, 4, 0, 4, 0)
 			&& near(Ui.getSkinBorders(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL).z, 4), "its borders: a bar with caps");
 		expect(Ui.setSkinTint(UiWidget.SLIDER, UiPart.HANDLE, UiState.NORMAL, Color.get(ColorStock.GOLD))
@@ -1501,7 +1502,7 @@ class Main {
 			expect(Ui.progress(0.5), "a progress bar");
 			expect(Ui.toggle("toggle", "Toggle", true) && !Ui.checkbox("check", "Check", false), "a toggle and a checkbox, untouched");
 			expect(near(Ui.slider("slider", 3, 0, 10), 3), "a slider, untouched");
-			expect(Ui.setDisabled(true) && Ui.isDisabled(), "disabled from here");
+			expect(Ui.setEnabled(false) && !Ui.isEnabled(), "disabled from here");
 			expect(!Ui.iconButton("icon", tiles, "Icon"), "a disabled icon button");
 			if (uiIcon == 0)
 				uiIcon = tiles.createView(16, 0, 16, 16);
@@ -1509,7 +1510,7 @@ class Main {
 			expect(uiIcon.getSource() == tiles && uiIcon.getWidth() == 16 && region.x == 16 && region.z == 16
 				&& !Ui.iconButton("view icon", uiIcon, "Icon"), "a disabled icon button, its icon a view of a texture");
 			expect(!Ui.imageButton("picture", tiles, 0, picture), "a disabled image button, its mask an image");
-			Ui.setDisabled(false);
+			Ui.setEnabled(true);
 			expect(Ui.beginGroup("group", "Group") && Ui.separator() && Ui.image(tiles, 16, 16) && Ui.custom("room", 20, 10)
 				&& Ui.endGroup(), "a group of a separator, an image, and a room of the application's");
 			expect(Ui.tabs("tabs", "One\nTwo", 1) == 1 && Ui.choice("choice", "A\nB\nC", 2) == 2 && Ui.combo("combo", "X\nY", 0) == 0,
@@ -1566,7 +1567,7 @@ class Main {
 		expect(name.setValue("Feature") && name.getValue() == "Feature", "a text field's value");
 		expect(volume.setNumber(3) && volume.getNumber() == 3, "a slider's number");
 		expect(sound.setChecked(false) && !sound.isChecked(), "a check box");
-		expect(name.setDisabled(true) && name.isDisabled() && name.setDisabled(false), "a form control disabled");
+		expect(name.setEnabled(false) && !name.isEnabled() && name.setEnabled(true), "a form control disabled");
 		expect(menu.setFocus(play) && menu.getFocus() == play, "the focus");
 		final events:Array<Int> = [for (_ in 0...16) 0];
 		menu.getEventCount();
@@ -1585,13 +1586,13 @@ class Main {
 				expect(Replay.getRecording() == "" && Replay.getRecordingFrameCount() == 0, "the recording let go of");
 				expect(!Replay.play("not an autopilot"), "a replay that isn't an autopilot refused");
 				expect(Replay.play("wgf-autopilot 1\nat 0 key down space\nat 2 end\n") && Replay.getState() == PlayState.PLAYING
-					&& Replay.getFrameCount() == 3 && Replay.getFrame() == 0, "a replay played");
+					&& Replay.getFrameCount() == 3 && Replay.getFramesPlayed() == 0, "a replay played");
 			case 7:
-				expect(Keyboard.isDown(KeyboardKey.SPACE) && Replay.getFrame() == 1 && !Replay.hasRealPress(),
+				expect(Keyboard.isDown(KeyboardKey.SPACE) && Replay.getFramesPlayed() == 1 && !Replay.hasRealPress(),
 					"the replay's key down, the real input held back");
 				expect(Replay.pause() && Replay.getState() == PlayState.PAUSED && Replay.resume(), "a replay paused and resumed");
 			case 10:
-				expect(Replay.getState() == PlayState.COMPLETE && Replay.getFrame() == 3 && !Keyboard.isDown(KeyboardKey.SPACE),
+				expect(Replay.getState() == PlayState.COMPLETE && Replay.getFramesPlayed() == 3 && !Keyboard.isDown(KeyboardKey.SPACE),
 					"the replay complete, its key let go of");
 				expect(Replay.stop() && Replay.getState() == PlayState.STOPPED, "the replay stopped");
 			default:
@@ -1654,7 +1655,7 @@ class Main {
 		Gamepad.isMapped(0);
 		expect(Window.getSafeInsetTop() >= 0 && Window.getSafeInsetRight() >= 0 && Window.getSafeInsetBottom() >= 0
 			&& Window.getSafeInsetLeft() >= 0, "the safe area's insets");
-		expect(Window.getOrientation() == (Window.getHeight() > Window.getWidth() ? WindowOrientation.PORTRAIT : WindowOrientation.LANDSCAPE),
+		expect(Window.getOrientation() == (Window.getSize().y > Window.getSize().x ? WindowOrientation.PORTRAIT : WindowOrientation.LANDSCAPE),
 			"the orientation is the window's shape");
 		Window.canLockOrientation();
 		Window.requestOrientation(WindowOrientation.ANY); // natively refused; a page lets go of what it never held
@@ -1677,7 +1678,7 @@ class Main {
 					expect(status == FsTaskStatus.DONE, 'made and written: ${task.getPath()}');
 				case 1: // read, exists
 					expect(status == FsTaskStatus.DONE, 'read and found: ${task.getPath()}');
-					if (task.getSize() > 0)
+					if (task.getDataSize() > 0)
 						expect(task.getText() == "feature" && task.getData().length == 7, "read back");
 				default: // remove, then rmdir
 					expect(status == FsTaskStatus.DONE, 'removed: ${task.getPath()}');
@@ -1754,7 +1755,7 @@ class Main {
 		ensure.destroy();
 		group.destroy();
 		ping.getStatus();
-		Asset.pingGetMilliseconds(ping);
+		ping.getMilliseconds();
 		ping.destroy();
 		voice.stop();
 		voice.destroy();
@@ -1813,12 +1814,12 @@ class Main {
 		expect(island.getTileClass(8) == "rock" && island.getTilePropertyCount(8) == 1 && island.getTilePropertyName(8, 0) == "solid"
 			&& island.getTilePropertyType(8, "solid") == TilemapPropertyType.BOOL && island.getTileProperty(8, "solid") == "true"
 			&& island.getTilePropertyNumber(8, "solid") == 1, "a tile's class and properties");
-		final root = island.instantiate(world);
+		final root = island.spawn(world);
 		final ground:TilemapLayer = root.find("ground");
 		final props:TilemapLayer = root.find("props");
 		final things:TilemapLayer = root.find("things");
 		final trail:TilemapLayer = root.find("trail");
-		expect(!root.isNone() && root.getChildCount() == 5 && ground.getMap() == island && props.getIndex() == 2
+		expect(!root.isNone() && root.getChildCount() == 5 && ground.getMap() == island && props.getLayerIndex() == 2
 			&& (ground : Actor).getKind() == ActorKind.TILEMAP_LAYER, "placed: a layer actor each");
 		expect(!things.getObjectActor(20).isNone() && things.getObjectActor(0).isNone(), "a tile object drawn as its tile");
 		expect(trail.paintTerrain(5, 5, 0, 1) && trail.getCell(5, 5) == 13 + 15 && trail.getCell(4, 4) == 13 + 4

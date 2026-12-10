@@ -217,16 +217,19 @@ import wgf.impl.Raw;
 		return Raw.wgf_actor_set_transform(this, position_x, position_y, position_z, rotation_x, rotation_y, rotation_z, scale_x, scale_y, scale_z);
 
 	/**
-	    Ends the smoothing of a simulated actor, so it is drawn where it is now.
+	    Puts the actor where it should be now, without smoothing, as for a respawn or a new level.
 
-	    An actor with a simulated component (motion, bounds, lifetime, or a collider: see
-	    wgf_component.h) moves at the tick rate. Its transform is the simulation's. Each frame it is
-	    drawn between its last two ticks' transforms, at the frame's tick fraction, so it moves
-	    smoothly at any frame rate. A change made in a tick is smoothed into the frames after it.
-	    Snap ends that smoothing: an actor placed somewhere new isn't seen sweeping there.
+	    - A simulated actor is drawn where it is now. An actor with a simulated component (motion,
+	      bounds, lifetime, or a collider: see wgf_component.h) moves at the tick rate. Its transform
+	      is the simulation's. Each frame it is drawn between its last two ticks' transforms, at the
+	      frame's tick fraction, so it moves smoothly at any frame rate. A change made in a tick is
+	      smoothed into the frames after it. Snap ends that smoothing: an actor placed somewhere new
+	      isn't seen sweeping there.
+	    - A camera that follows a target (wgf_follow.h) is put on its target at once, its follow's
+	      point with it.
 
 	    Returns false if `actor` isn't an actor. Returns true, and doesn't do anything, for an actor that
-	    isn't simulated.
+	    is neither simulated nor a following camera.
 	**/
 	public inline function snap():Bool
 		return Raw.wgf_actor_snap(this);
@@ -293,7 +296,7 @@ import wgf.impl.Raw;
 	    - NULL or "" means no name (default: no name).
 	    - get_name returns "" for no name. The string is borrowed, and valid until the name changes
 	      or the actor is gone.
-	    - Its layer finds the actor by name (wgf_layer2d_find, wgf_layer3d_find) when it is the only
+	    - Its layer finds the actor by name (wgf_layer2d_find_actor, wgf_layer3d_find_actor) when it is the only
 	      actor so named there.
 	    - A path from any actor finds it (wgf_actor_find) when its name is unique among its
 	      siblings.
@@ -349,6 +352,9 @@ import wgf.impl.Raw;
 	                model, or a 3D shape. For any other kind this flag doesn't change anything.
 
 	    Defaults: enabled, visible, not paused, pickable.
+
+	    An actor with a collider has a fifth flag beside pickable, collidable: whether its collider
+	    meets others (see wgf_actor_set_collidable, wgf_collider.h).
 	**/
 	public inline function setEnabled(enabled:Bool):Bool
 		return Raw.wgf_actor_set_enabled(this, enabled);
@@ -564,6 +570,12 @@ import wgf.impl.Raw;
 		return Raw.wgf_actor_find_behavior(this, name);
 
 	/**
+	    Returns the behavior's name. The actor owns the string, valid while the behavior is.
+	**/
+	public inline function getBehaviorName(behavior:Int):String
+		return Raw.wgf_actor_get_behavior_name(this, behavior);
+
+	/**
 	    Finds the actors with a behavior named `name`, oldest first.
 
 	    An actor's age is when its first component or behavior was added. find_with_behavior fills
@@ -583,6 +595,27 @@ import wgf.impl.Raw;
 	**/
 	public static inline function countWithBehavior(name:String):Int
 		return Raw.wgf_actor_count_with_behavior(name);
+
+	/**
+	    Sets or gets whether the actor's collider takes part in meetings (default: true).
+
+	    A collider that isn't collidable doesn't meet anything, from either side. A pair it was in
+	    ends, raising TRIGGER_EXIT at the next tick. Its radius, layer, and mask are retained, so when
+	    it is collidable again it meets as they specify. Use it for a ship that can't be hit while it
+	    blinks.
+
+	    Returns false if the actor doesn't have a collider.
+	**/
+	public inline function setCollidable(collidable:Bool):Bool
+		return Raw.wgf_actor_set_collidable(this, collidable);
+
+	/**
+	    Sets or gets whether the actor's collider takes part in meetings (default: true).
+
+	    See Actor.setCollidable for the rest.
+	**/
+	public inline function isCollidable():Bool
+		return Raw.wgf_actor_is_collidable(this);
 
 	/**
 	    Returns how many actors have a component or a behavior: the simulated ones. An actor without

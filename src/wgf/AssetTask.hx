@@ -20,6 +20,34 @@ import wgf.impl.Raw;
 		return (this : Handle).isAlive();
 
 	/**
+	    Returns the URL a request downloads, and the destination to write it to.
+
+	    Each string is borrowed, valid until the next call. Returns "" for a handle that isn't a
+	    request waiting on its answer, and for a ping's destination.
+	**/
+	public inline function getUrl():String
+		return Raw.wgf_asset_task_get_url(this);
+
+	/**
+	    Returns the URL a request downloads, and the destination to write it to.
+
+	    See AssetTask.getUrl for the rest.
+	**/
+	public inline function getDest():String
+		return Raw.wgf_asset_task_get_dest(this);
+
+	/**
+	    Returns whether a request is a ping.
+
+	    For a ping, query the URL, as a HEAD request does, and don't write anything. Answer
+	    wgf_asset_fetch_done with whether the host replied at all, with any status counting.
+
+	    Returns false for a handle that isn't a request waiting on its answer.
+	**/
+	public inline function isPing():Bool
+		return Raw.wgf_asset_task_is_ping(this);
+
+	/**
 	    Returns a task's status, for a file, a group, or a ping. Returns NONE for a handle that
 	    isn't a task. The status changes only in an update, so a frame reading it observes each
 	    change once.
@@ -57,4 +85,11 @@ import wgf.impl.Raw;
 	**/
 	public inline function destroy():Bool
 		return Raw.wgf_asset_task_destroy(this);
+
+	/**
+	    Returns a DONE ping's round trip, in milliseconds. Returns 0 for a ping that isn't DONE,
+	    and for a handle that isn't a ping.
+	**/
+	public inline function getMilliseconds():Float
+		return Raw.wgf_asset_task_get_milliseconds(this);
 }

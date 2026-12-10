@@ -241,7 +241,7 @@ class Behavior {
 	static function make(actor:Actor, id:Int):Void {
 		if (!actor.isAlive())
 			return; // gone again before this poll: its DESTROYED follows
-		final name = (actor : BehaviorComponent).getName(id);
+		final name = actor.getBehaviorName(id);
 		if (name == "")
 			return; // gone again before this poll: its DESTROYED follows
 		final factory = factories.get(name);

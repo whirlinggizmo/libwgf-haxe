@@ -101,7 +101,7 @@ class Mirror {
 		if (status == TextureReadStatus.DONE) {
 			// its size asked for by name: the web export's host keeps only the calls a game makes,
 			// and getData's own use of get_size isn't counted (FRICTION part 8)
-			final n = Std.int(read.getSize() / 4);
+			final n = Std.int(read.getDataSize() / 4);
 			final data = read.getData();
 			var unlike = 0;
 			for (i in 0...n) {

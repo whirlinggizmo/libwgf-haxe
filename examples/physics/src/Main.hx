@@ -73,8 +73,8 @@ class Main {
 		Resource.release(slab); // the model holds its own reference
 		floor.setType(Body3dType.STATIC);
 		floor.setShape(Body3dShape.BOX, 20, 1, 20);
-		floor.setLayer(FLOOR);
-		floor.setMask(PILE);
+		floor.setCollisionLayer(FLOOR);
+		floor.setCollisionMask(PILE);
 
 		// The pile: two layers of three by three, boxes and spheres in turn.
 		final cube = Mesh.createCube(0.9, 0.9, 0.9), ball = Mesh.createSphere(0.45, 16, 24);
@@ -85,7 +85,7 @@ class Main {
 			final piece = new Piece(body(isBox ? cube : ball, tint, x, 4 + layer * 1.3, z), tint, i * 0.4);
 			final b:Body3d = piece.actor;
 			b.setType(Body3dType.DYNAMIC);
-			b.setLayer(PILE);
+			b.setCollisionLayer(PILE);
 			if (isBox) { // heavy, and grippy
 				b.setShape(Body3dShape.BOX, 0.9, 0.9, 0.9);
 				b.setMass(20);
@@ -110,8 +110,8 @@ class Main {
 		final sense:Body3d = sensor;
 		sense.setType(Body3dType.SENSOR);
 		sense.setShape(Body3dShape.BOX, 5, 0.8, 5);
-		sense.setLayer(SENSE);
-		sense.setMask(PILE);
+		sense.setCollisionLayer(SENSE);
+		sense.setCollisionMask(PILE);
 		sensor.addBehavior("Sensor");
 		reset();
 	}

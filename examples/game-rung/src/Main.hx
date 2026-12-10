@@ -44,7 +44,8 @@ class Main {
 		Window.setTitle("libwgf game rung");
 		Window.setSize(800, 450);
 		Presentation.set(PresentationMode.FIT, 800, 450); // helix's window: in a page, fitted with bars
-		Debug.showFps(0, 700, 20, 16, Color.get(ColorStock.LIME));
+		Debug.setFpsStyle(0, 700, 20, 16, Color.get(ColorStock.LIME));
+		Debug.setFpsVisible(true);
 		Runtime.run(init, null, frame, null);
 	}
 
@@ -87,7 +88,7 @@ class Main {
 		camera2d.setParent(overlay);
 		overlay.setCamera(camera2d);
 		tile = Sprite.create(Texture.create("textures/hex_tiles.png"));
-		tile.setSource(0, 0, 32, 32);
+		tile.setSourceRect(0, 0, 32, 32);
 		tile.setPivot(0, 0);
 		tile.setPosition(-400, 193, 0);
 		tile.setParent(overlay);
@@ -155,8 +156,8 @@ class Main {
 		hero.setPosition(px, 0, pz);
 		if (Collide3d.sphereSphere(px, 0.5, pz, 0.5, coinX, 0.5, coinZ, 0.5, hit)) {
 			score++;
-			coinX = Random.getInt(-5, 5);
-			coinZ = Random.getInt(-5, 5);
+			coinX = Rng.GLOBAL.nextInt(-5, 5);
+			coinZ = Rng.GLOBAL.nextInt(-5, 5);
 			coin.play(1, 1, 0);
 			if (score > best) {
 				best = score;

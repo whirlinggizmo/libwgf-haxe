@@ -39,8 +39,8 @@ package wgf;
     - The pointer activates the widget it is pressed and released over, and assigns it the focus.
     - A focus moved by keys or pads is drawn. One assigned by the pointer isn't.
     - A focused widget that isn't given in a frame loses the focus.
-    - A disabled widget (wgf_ui_set_disabled) is drawn disabled, doesn't answer anything, and is
-      never focused.
+    - A widget that isn't enabled (wgf_ui_set_enabled) is drawn disabled, doesn't answer anything,
+      and is never focused.
 
     The UI reports when it has the pointer and the keyboard:
     - The pointer (wgf_input_set_pointer_captured), while it is over a panel, a button, or a box

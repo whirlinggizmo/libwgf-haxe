@@ -1,14 +1,14 @@
 import wgf.*;
 
 /**
-	A level described as data: a scene file, loaded, instantiated, and added to at run time.
+	A level described as data: a scene file, loaded, spawned, and added to at run time.
 
 	The level is `assets/level.scene`: a floor, two ledges, two clouds, and a dropper, each an
 	actor with its components set in the file. The file also holds two prefabs, a cloud and a
 	crate. Change the level by editing the file: this code only does these things.
 
 	- It loads the scene, a resource, and waits for it to be READY.
-	- It instantiates the scene under a 2D layer.
+	- It spawns the scene under a 2D layer.
 	- It finds the dropper by name on the layer, and the dropper's label by its path.
 	- It spawns the crate prefab under the dropper, on a key press and every second.
 	- It registers `Patrol`, the behavior the file names on the dropper.
@@ -69,10 +69,10 @@ class Main {
 	/** The scene is READY: its actors made, and what the application needs from it found once. **/
 	static function start() {
 		loaded = true;
-		scene.instantiate(layer);
-		dropper = layer.find("dropper"); // by name, anywhere on the layer
+		scene.spawn(layer);
+		dropper = layer.findActor("dropper"); // by name, anywhere on the layer
 		label = dropper.find("label"); // by path, from the dropper
-		crate = scene.prefab("crate");
+		crate = scene.findPrefab("crate");
 	}
 
 	static function drop() {

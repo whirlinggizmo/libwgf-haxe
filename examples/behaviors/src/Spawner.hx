@@ -12,7 +12,7 @@ class Spawner extends Behavior {
 		while (clock >= EVERY) {
 			clock -= EVERY;
 			final p = actor.getPosition(at); // fills `at`, so no vector is made each tick
-			Ball.spawn(p.x, p.y, Random.getRange(0, Math.PI * 2), Random.getRange(140, 220));
+			Ball.spawn(p.x, p.y, Rng.GLOBAL.nextRange(0, Math.PI * 2), Rng.GLOBAL.nextRange(140, 220));
 		}
 	}
 }

@@ -8,8 +8,7 @@ import wgf.impl.Raw;
 
     The tilt is measured from level, and turns with the screen. On the web it comes from the
     page's device orientation, and on Android from the device's gravity sensor. On a desktop it
-    is UNAVAILABLE. Ask for it with wgf_tilt_request,
-    then read it each frame:
+    is UNAVAILABLE. Ask for it with wgf_tilt_request(true), then read it each frame:
 
       x += speed * wgf_tilt_get_x() * dt;
 
@@ -23,25 +22,28 @@ import wgf.impl.Raw;
 **/
 @:dce class Tilt {
 	/**
-	    Asks for the tilt.
+	    Asks for the tilt's readings, or stops them.
 
-	    Returns false if it can't be obtained at once (UNAVAILABLE, NEEDS_HTTPS). Returns true once
-	    requested, and the status then reports how it goes. Requesting again while requested doesn't
-	    do anything.
+	    A page's browser may ask the player first, and a desktop doesn't have a sensor. The status
+	    reports what became of the request (wgf_tilt_get_status).
+
+	    - `on` true asks for the readings. Asking again while asked doesn't do anything.
+	    - `on` false stops them: the status is OFF, and the tilt reads 0 from then. A permission
+	      granted stays granted.
+
+	    Returns false if the readings were asked for and can't be obtained at once (UNAVAILABLE,
+	    NEEDS_HTTPS). Returns true otherwise: the request was made, and the status then reports how
+	    it goes.
+
+	    The call is named request_ because the platform may refuse it, as every such call is.
 	**/
-	public static inline function request():Bool
-		return Raw.wgf_tilt_request();
+	public static inline function request(on:Bool):Bool
+		return Raw.wgf_tilt_request(on);
 
 	/**
-	    Stops the readings: the status is OFF, and the tilt reads 0 from then. A permission granted
-	    stays granted.
-	**/
-	public static inline function release():Void
-		Raw.wgf_tilt_release();
+	    Asks for the tilt's readings, or stops them.
 
-	/**
-	    Stops the readings: the status is OFF, and the tilt reads 0 from then. A permission granted
-	    stays granted.
+	    See Tilt.request for the rest.
 	**/
 	public static inline function getStatus():TiltStatus
 		return Raw.wgf_tilt_get_status();

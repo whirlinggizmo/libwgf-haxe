@@ -22,8 +22,8 @@ import wgf.impl.Raw;
 	    Returns the shape's kind, set by the calls below, or NONE for an actor that isn't a 3D
 	    shape.
 	**/
-	public inline function getKind():Shape3dKind
-		return Raw.wgf_shape3d_get_kind(this);
+	public inline function getShape():Shape3dKind
+		return Raw.wgf_shape3d_get_shape(this);
 
 	/**
 	    Makes the shape a cube, a sphere, a rectangle, or a circle, about its actor's origin.

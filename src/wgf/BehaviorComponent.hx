@@ -12,12 +12,6 @@ import wgf.impl.Raw;
 		return cast view;
 
 	/**
-	    Returns the behavior's name. The actor owns the string, valid while the behavior is.
-	**/
-	public inline function getName(behavior:Int):String
-		return Raw.wgf_behavior_get_name(this, behavior);
-
-	/**
 	    Sets or gets a parameter, as text.
 
 	    - set_param sets `key` to `value`, adding the parameter the first time. A NULL `value`
@@ -31,7 +25,7 @@ import wgf.impl.Raw;
 	    A value starting with '@' refers to another actor. The actor is found once, when the value
 	    is set, and again when all of a scene file's actors are created. It is then stored, so
 	    get_param_actor returns it without a search.
-	    - "@start_gate" is the one actor with that name on this actor's layer (wgf_layer2d_find).
+	    - "@start_gate" is the one actor with that name on this actor's layer (wgf_layer2d_find_actor).
 	    - "@car/wheel_rl" is a path from that actor (wgf_actor_find).
 	    - "@./flame" is a path from this actor, and "@../gun" a path from its parent.
 

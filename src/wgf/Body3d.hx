@@ -240,32 +240,32 @@ import wgf.impl.Raw;
 	      mask. That goes for a moving body and a static one too.
 	    - Two static bodies never meet.
 	**/
-	public inline function setLayer(layer:Int):Bool
-		return Raw.wgf_body3d_set_layer(this, layer);
+	public inline function setCollisionLayer(layer:Int):Bool
+		return Raw.wgf_body3d_set_collision_layer(this, layer);
 
 	/**
 	    Sets or gets the body's layer and mask: what it meets (defaults: layer 1, mask every layer).
 
-	    See Body3d.setLayer for the rest.
+	    See Body3d.setCollisionLayer for the rest.
 	**/
-	public inline function getLayer():Int
-		return Raw.wgf_body3d_get_layer(this);
+	public inline function getCollisionLayer():Int
+		return Raw.wgf_body3d_get_collision_layer(this);
 
 	/**
 	    Sets or gets the body's layer and mask: what it meets (defaults: layer 1, mask every layer).
 
-	    See Body3d.setLayer for the rest.
+	    See Body3d.setCollisionLayer for the rest.
 	**/
-	public inline function setMask(mask:Int):Bool
-		return Raw.wgf_body3d_set_mask(this, mask);
+	public inline function setCollisionMask(mask:Int):Bool
+		return Raw.wgf_body3d_set_collision_mask(this, mask);
 
 	/**
 	    Sets or gets the body's layer and mask: what it meets (defaults: layer 1, mask every layer).
 
-	    See Body3d.setLayer for the rest.
+	    See Body3d.setCollisionLayer for the rest.
 	**/
-	public inline function getMask():Int
-		return Raw.wgf_body3d_get_mask(this);
+	public inline function getCollisionMask():Int
+		return Raw.wgf_body3d_get_collision_mask(this);
 
 	/**
 	    Sets or gets the body's velocity and spin, in its layer's space, or gives it a push.

@@ -323,7 +323,9 @@ import wgf.impl.Raw;
 		return Raw.wgf_mesh_create_merged(cast meshes, skeleton);
 
 	/**
-	    Returns how many materials the mesh has, and the material at a slot (wgf_material.h).
+	    Returns how many materials the mesh has, and the material at a slot (wgf_material.h). A
+	    file's material's values are read by name (wgf_material_get_vec4(material, "base_color"),
+	    wgf_material_get_float(material, "roughness")).
 
 	    The mesh has one material a slot, and a generated mesh has one. The handle is borrowed: it
 	    is valid while the mesh is. Changing it changes every model that draws the mesh with it.
@@ -334,7 +336,9 @@ import wgf.impl.Raw;
 		return Raw.wgf_mesh_get_material_count(this);
 
 	/**
-	    Returns how many materials the mesh has, and the material at a slot (wgf_material.h).
+	    Returns how many materials the mesh has, and the material at a slot (wgf_material.h). A
+	    file's material's values are read by name (wgf_material_get_vec4(material, "base_color"),
+	    wgf_material_get_float(material, "roughness")).
 
 	    See Mesh.getMaterialCount for the rest.
 	**/

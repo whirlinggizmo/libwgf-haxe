@@ -36,13 +36,13 @@ class Enm {
 typedef Typedef = {name:String, target:String, header:String};
 
 /**
-	libwgf's API, read from a libwgf-api.json (format 2): what the binding is generated from.
+	libwgf's API, read from a libwgf-api.json (format 3): what the binding is generated from.
 	The pinned copy is this repository's libwgf-api.json; a staged libwgf (WGF_HOME) carries its
 	own at its top.
 **/
 class Api {
 	/** The libwgf-api.json format this reads. **/
-	public static inline final FORMAT = 2;
+	public static inline final FORMAT = 3;
 
 	public var version:String;
 	public var apiDigest:String;
@@ -62,6 +62,8 @@ class Api {
 
 	public var purposes:Map<String, String> = [];
 	public var indexGroups:Array<String> = [];
+	/** The constants (format 3): a number (`value`), or a call and its arguments (`call`, `args`). **/
+	public var constants:Array<{name:String, type:String, ?value:Int, ?call:String, ?args:Array<Dynamic>}> = [];
 	public var how:Array<{task:String, how:String, calls:Array<String>, example:String}> = [];
 
 	function new() {}
@@ -90,6 +92,8 @@ class Api {
 			for (i in 0...order.length)
 				place[order[i]] = i;
 		}
+		for (c in (j.constants : Array<Dynamic>))
+			api.constants.push({name: c.name, type: c.type, value: c.value, call: c.call, args: c.args});
 		if (j.index != null) {
 			api.indexGroups = j.index.groups;
 			api.how = [for (x in (j.index.how : Array<Dynamic>)) {task: x.task, how: x.how, calls: x.calls, example: x.example}];

@@ -231,10 +231,10 @@ class Main {
 			loading = true;
 		}
 		Ui.tooltip("Fills the bar in four seconds");
-		Ui.setDisabled(true);
+		Ui.setEnabled(false);
 		Ui.iconButton("save", tex[ICON_SAVE], "Save");
 		Ui.tooltip("Nothing to save yet");
-		Ui.setDisabled(false);
+		Ui.setEnabled(true);
 		Ui.endBox();
 		Ui.setStyleValue(UiValue.BUTTON_WIDTH, theme == SKINNED ? 340 : 200);
 		if (Ui.iconButton("reset", tex[ICON_RESET], "Reset"))

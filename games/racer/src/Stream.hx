@@ -36,12 +36,12 @@ class Stream {
 	/** Ask for the start's files: the loading screen's bar is their progress. **/
 	public static function begin(on:Layer3d) {
 		layer = on;
-		loading = Asset.groupCreate();
+		loading = Asset.createGroup();
 		for (path in START_FILES)
-			Asset.groupAdd(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
+			Asset.addToGroup(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 		for (n in 0...FIRST) {
 			for (path in TrackData.sectionFiles[n])
-				Asset.groupAdd(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
+				Asset.addToGroup(loading, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 			status[n] = Status.FETCHING;
 		}
 		publish();
@@ -110,7 +110,7 @@ class Stream {
 					busy = true;
 					final s = Resource.getStatus(scenes[n]);
 					if (s == ResourceStatus.READY) {
-						scenes[n].instantiate(layer);
+						scenes[n].spawn(layer);
 						status[n] = Status.PLACED;
 					} else if (s == ResourceStatus.FAILED) {
 						status[n] = Status.READY; // nothing to wait for: the collision is whole without it
@@ -127,9 +127,9 @@ class Stream {
 		if (started && !busy) {
 			final next = nearestWanted(sample);
 			if (next >= 0) {
-				final group = Asset.groupCreate();
+				final group = Asset.createGroup();
 				for (path in TrackData.sectionFiles[next])
-					Asset.groupAdd(group, Asset.ensure(path, null, AssetEnsureFlag.NONE));
+					Asset.addToGroup(group, Asset.ensure(path, null, AssetEnsureFlag.NONE));
 				files[next] = group;
 				status[next] = Status.FETCHING;
 			}

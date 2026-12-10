@@ -105,9 +105,9 @@ class Main {
 		final count = 3 + wave;
 		for (_ in 0...count) {
 			// at an edge, away from the ship in the middle
-			final side = Random.getInt(0, 3);
-			final x = side == 0 ? 0 : side == 1 ? WIDTH : Random.getRange(0, WIDTH);
-			final y = side == 2 ? 0 : side == 3 ? HEIGHT : Random.getRange(0, HEIGHT);
+			final side = Rng.GLOBAL.nextInt(0, 3);
+			final x = side == 0 ? 0 : side == 1 ? WIDTH : Rng.GLOBAL.nextRange(0, WIDTH);
+			final y = side == 2 ? 0 : side == 3 ? HEIGHT : Rng.GLOBAL.nextRange(0, HEIGHT);
 			Rock.spawn(RockSize.LARGE, x, y);
 		}
 	}
@@ -116,7 +116,7 @@ class Main {
 	static function titleField() {
 		World.clear();
 		for (_ in 0...6)
-			Rock.spawn(RockSize.LARGE, Random.getRange(0, WIDTH), Random.getRange(0, HEIGHT));
+			Rock.spawn(RockSize.LARGE, Rng.GLOBAL.nextRange(0, WIDTH), Rng.GLOBAL.nextRange(0, HEIGHT));
 	}
 
 	public static function addScore(points:Int) {
@@ -160,10 +160,10 @@ class Main {
 	static function frame() {
 		if (!ready && Resource.getStatus(scene) == ResourceStatus.READY) {
 			ready = true;
-			rockPrefabs = [for (name in ["rock_large", "rock_medium", "rock_small"]) scene.prefab(name)];
-			bulletPrefab = scene.prefab("bullet");
-			explosionPrefab = scene.prefab("explosion");
-			shipPrefab = scene.prefab("ship");
+			rockPrefabs = [for (name in ["rock_large", "rock_medium", "rock_small"]) scene.findPrefab(name)];
+			bulletPrefab = scene.findPrefab("bullet");
+			explosionPrefab = scene.findPrefab("explosion");
+			shipPrefab = scene.findPrefab("ship");
 			titleField();
 			Ui.setFocus("play");
 		}

@@ -118,4 +118,160 @@ import wgf.impl.Raw;
 	**/
 	public static inline function multiply(color:Int, by:Int):Int
 		return Raw.wgf_color_multiply(color, by);
+
+	/** WGF_COLOR_BEIGE: wgf_color_get(WGF_COLOR_STOCK_BEIGE). **/
+	public static var BEIGE(get, never):Int;
+
+	static inline function get_BEIGE():Int
+		return Raw.wgf_color_get(21);
+
+	/** WGF_COLOR_BLACK: wgf_color_get(WGF_COLOR_STOCK_BLACK). **/
+	public static var BLACK(get, never):Int;
+
+	static inline function get_BLACK():Int
+		return Raw.wgf_color_get(2);
+
+	/** WGF_COLOR_BLANK: wgf_color_get(WGF_COLOR_STOCK_BLANK). **/
+	public static var BLANK(get, never):Int;
+
+	static inline function get_BLANK():Int
+		return Raw.wgf_color_get(0);
+
+	/** WGF_COLOR_BLUE: wgf_color_get(WGF_COLOR_STOCK_BLUE). **/
+	public static var BLUE(get, never):Int;
+
+	static inline function get_BLUE():Int
+		return Raw.wgf_color_get(16);
+
+	/** WGF_COLOR_BROWN: wgf_color_get(WGF_COLOR_STOCK_BROWN). **/
+	public static var BROWN(get, never):Int;
+
+	static inline function get_BROWN():Int
+		return Raw.wgf_color_get(22);
+
+	/** WGF_COLOR_DARKBLUE: wgf_color_get(WGF_COLOR_STOCK_DARKBLUE). **/
+	public static var DARKBLUE(get, never):Int;
+
+	static inline function get_DARKBLUE():Int
+		return Raw.wgf_color_get(17);
+
+	/** WGF_COLOR_DARKBROWN: wgf_color_get(WGF_COLOR_STOCK_DARKBROWN). **/
+	public static var DARKBROWN(get, never):Int;
+
+	static inline function get_DARKBROWN():Int
+		return Raw.wgf_color_get(23);
+
+	/** WGF_COLOR_DARKGRAY: wgf_color_get(WGF_COLOR_STOCK_DARKGRAY). **/
+	public static var DARKGRAY(get, never):Int;
+
+	static inline function get_DARKGRAY():Int
+		return Raw.wgf_color_get(5);
+
+	/** WGF_COLOR_DARKGREEN: wgf_color_get(WGF_COLOR_STOCK_DARKGREEN). **/
+	public static var DARKGREEN(get, never):Int;
+
+	static inline function get_DARKGREEN():Int
+		return Raw.wgf_color_get(14);
+
+	/** WGF_COLOR_DARKPURPLE: wgf_color_get(WGF_COLOR_STOCK_DARKPURPLE). **/
+	public static var DARKPURPLE(get, never):Int;
+
+	static inline function get_DARKPURPLE():Int
+		return Raw.wgf_color_get(20);
+
+	/** WGF_COLOR_GOLD: wgf_color_get(WGF_COLOR_STOCK_GOLD). **/
+	public static var GOLD(get, never):Int;
+
+	static inline function get_GOLD():Int
+		return Raw.wgf_color_get(7);
+
+	/** WGF_COLOR_GRAY: wgf_color_get(WGF_COLOR_STOCK_GRAY). **/
+	public static var GRAY(get, never):Int;
+
+	static inline function get_GRAY():Int
+		return Raw.wgf_color_get(4);
+
+	/** WGF_COLOR_GREEN: wgf_color_get(WGF_COLOR_STOCK_GREEN). **/
+	public static var GREEN(get, never):Int;
+
+	static inline function get_GREEN():Int
+		return Raw.wgf_color_get(12);
+
+	/** WGF_COLOR_LIGHTGRAY: wgf_color_get(WGF_COLOR_STOCK_LIGHTGRAY). **/
+	public static var LIGHTGRAY(get, never):Int;
+
+	static inline function get_LIGHTGRAY():Int
+		return Raw.wgf_color_get(3);
+
+	/** WGF_COLOR_LIME: wgf_color_get(WGF_COLOR_STOCK_LIME). **/
+	public static var LIME(get, never):Int;
+
+	static inline function get_LIME():Int
+		return Raw.wgf_color_get(13);
+
+	/** WGF_COLOR_MAGENTA: wgf_color_get(WGF_COLOR_STOCK_MAGENTA). **/
+	public static var MAGENTA(get, never):Int;
+
+	static inline function get_MAGENTA():Int
+		return Raw.wgf_color_get(24);
+
+	/** WGF_COLOR_MAROON: wgf_color_get(WGF_COLOR_STOCK_MAROON). **/
+	public static var MAROON(get, never):Int;
+
+	static inline function get_MAROON():Int
+		return Raw.wgf_color_get(11);
+
+	/** WGF_COLOR_ORANGE: wgf_color_get(WGF_COLOR_STOCK_ORANGE). **/
+	public static var ORANGE(get, never):Int;
+
+	static inline function get_ORANGE():Int
+		return Raw.wgf_color_get(8);
+
+	/** WGF_COLOR_PINK: wgf_color_get(WGF_COLOR_STOCK_PINK). **/
+	public static var PINK(get, never):Int;
+
+	static inline function get_PINK():Int
+		return Raw.wgf_color_get(9);
+
+	/** WGF_COLOR_PURPLE: wgf_color_get(WGF_COLOR_STOCK_PURPLE). **/
+	public static var PURPLE(get, never):Int;
+
+	static inline function get_PURPLE():Int
+		return Raw.wgf_color_get(18);
+
+	/** WGF_COLOR_RAYWHITE: wgf_color_get(WGF_COLOR_STOCK_RAYWHITE). **/
+	public static var RAYWHITE(get, never):Int;
+
+	static inline function get_RAYWHITE():Int
+		return Raw.wgf_color_get(25);
+
+	/** WGF_COLOR_RED: wgf_color_get(WGF_COLOR_STOCK_RED). **/
+	public static var RED(get, never):Int;
+
+	static inline function get_RED():Int
+		return Raw.wgf_color_get(10);
+
+	/** WGF_COLOR_SKYBLUE: wgf_color_get(WGF_COLOR_STOCK_SKYBLUE). **/
+	public static var SKYBLUE(get, never):Int;
+
+	static inline function get_SKYBLUE():Int
+		return Raw.wgf_color_get(15);
+
+	/** WGF_COLOR_VIOLET: wgf_color_get(WGF_COLOR_STOCK_VIOLET). **/
+	public static var VIOLET(get, never):Int;
+
+	static inline function get_VIOLET():Int
+		return Raw.wgf_color_get(19);
+
+	/** WGF_COLOR_WHITE: wgf_color_get(WGF_COLOR_STOCK_WHITE). **/
+	public static var WHITE(get, never):Int;
+
+	static inline function get_WHITE():Int
+		return Raw.wgf_color_get(1);
+
+	/** WGF_COLOR_YELLOW: wgf_color_get(WGF_COLOR_STOCK_YELLOW). **/
+	public static var YELLOW(get, never):Int;
+
+	static inline function get_YELLOW():Int
+		return Raw.wgf_color_get(6);
 }

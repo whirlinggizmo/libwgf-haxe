@@ -67,8 +67,8 @@ import wgf.impl.Raw;
 
 	    See TextureRead.getData for the rest.
 	**/
-	public inline function getSize():Int
-		return Raw.wgf_texture_read_get_size(this);
+	public inline function getDataSize():Int
+		return Raw.wgf_texture_read_get_data_size(this);
 
 	/**
 	    Saves a DONE read's pixels as a PNG file at `path`.

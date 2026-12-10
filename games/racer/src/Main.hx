@@ -106,7 +106,8 @@ class Main {
 		Behavior.register("Car", e -> new Car(e));
 		Behavior.register("Checkpoint", e -> new Laps.Checkpoint(e));
 		#if debug
-		Debug.showFps(0, 8, 8, 14, Color.get(ColorStock.LIME)); // development builds only
+		Debug.setFpsStyle(0, 8, 8, 14, Color.get(ColorStock.LIME));
+		Debug.setFpsVisible(true); // development builds only
 		#end
 		Laps.tick(0);
 	}
@@ -243,7 +244,7 @@ class Main {
 		}
 		failed = Resource.getStatus(scene) == ResourceStatus.FAILED || Resource.getStatus(track) == ResourceStatus.FAILED;
 		if (!placed && Resource.getStatus(scene) == ResourceStatus.READY && Resource.getStatus(track) == ResourceStatus.READY) {
-			track.instantiate(layer);
+			track.spawn(layer);
 			placed = true;
 		}
 		Stream.update(GRID);

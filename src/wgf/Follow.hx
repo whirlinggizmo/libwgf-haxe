@@ -166,11 +166,4 @@ import wgf.impl.Raw;
 	**/
 	public inline function getTrauma():Float
 		return Raw.wgf_follow_get_trauma(this);
-
-	/**
-	    Puts the point on the target at once, and the camera with it, as for a respawn or a new
-	    level.
-	**/
-	public inline function snap():Bool
-		return Raw.wgf_follow_snap(this);
 }

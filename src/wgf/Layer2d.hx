@@ -125,6 +125,6 @@ import wgf.impl.Raw;
 	    - Two of its actors share the name (warned). Find it by its path from an actor above it
 	      instead (see wgf_actor_find).
 	**/
-	public inline function find(name:String):Actor
-		return Raw.wgf_layer2d_find(this, name);
+	public inline function findActor(name:String):Actor
+		return Raw.wgf_layer2d_find_actor(this, name);
 }

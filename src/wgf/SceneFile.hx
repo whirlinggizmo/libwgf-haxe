@@ -10,14 +10,14 @@ import wgf.impl.Raw;
     resource (wgf_resource.h): on create it is PENDING, then READY, or FAILED with each bad line
     logged.
 
-    - Instantiating a scene file creates its trees.
+    - Spawning a scene file creates its trees.
     - A prefab is a tree stored in the file to create at run time, as often as you want, such as a
       rock or a bullet.
 
     A scene file can also describe a whole scene (wgf_scene.h): its layers (a top actor with a
     `layer2d` or `layer3d` line), their cameras and lights, and the scene's own settings (a top
     actor with a `scene` line). wgf_scene_create_from_file makes that scene. Such a file isn't
-    instantiated, because a layer is never placed under a parent; its prefabs are spawned as any
+    spawned, because a layer is never placed under a parent; its prefabs are spawned as any
     file's are (wgf_scene_get_file).
 
     The file is text, a line per fact, so a scene file diffs and merges. wgf_world_dump writes the
@@ -45,7 +45,7 @@ import wgf.impl.Raw;
     - An actor whose block's kind changed (a shape changed to a sprite) is created again, a new
       handle.
     - A block new to the file is created under each actor of its parent's block, and a new top
-      block under each parent the scene file was instantiated under.
+      block under each parent the scene file was spawned under.
     - A prefab's handle follows its prefab by its name. One the file no longer has is released,
       and spawning it returns 0. The prefab's spawned copies change as the scene file's actors do.
     - A file that doesn't load preserves the scene file as it was, with its bad lines logged.
@@ -110,8 +110,8 @@ import wgf.impl.Raw;
 	    an actor (0 is allowed), or a file that describes a whole scene (logged: wgf_scene_create_from_file
 	    makes it).
 	**/
-	public inline function instantiate(parent:Actor):Int
-		return Raw.wgf_scene_file_instantiate(this, parent);
+	public inline function spawn(parent:Actor):Int
+		return Raw.wgf_scene_file_spawn(this, parent);
 
 	/**
 	    Returns the prefab `name` of a READY scene file, to spawn. It returns the same handle on each call.
@@ -119,7 +119,7 @@ import wgf.impl.Raw;
 	    Returns 0 for a scene file that isn't READY, or a prefab it doesn't have. A released scene file's
 	    prefabs are released with it, and their handles go stale.
 	**/
-	public inline function prefab(name:String):Prefab
+	public inline function findPrefab(name:String):Prefab
 		return Raw.wgf_scene_file_find_prefab(this, name);
 
 	/**
@@ -185,10 +185,10 @@ import wgf.impl.Raw;
 		return Raw.wgf_scene_file_spawn_objects(this, layer);
 
 	/**
-		The prefab `name` found (file.prefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and snapped when a place is given (Prefab.spawnAt), else at the prefab's own transform (Prefab.spawn). It looks the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls return it.
+		The prefab `name` found (file.findPrefab) and spawned under `parent`: placed at (x, y, z), turned `angle`, and snapped when a place is given (Prefab.spawnAt), else at the prefab's own transform (Prefab.spawn). It looks the prefab up on every call: a hot path finds it once and keeps the handle. 0 as those calls return it.
 	**/
 	public inline function spawnPrefab(name:String, parent:Actor, ?x:Float, ?y:Float, ?z:Float, ?angle:Float):Actor {
-		final found:Prefab = prefab(name);
+		final found:Prefab = findPrefab(name);
 		return x == null ? found.spawn(parent) : found.spawnAt(parent, x, y ?? 0, z ?? 0, angle ?? 0);
 	}
 }

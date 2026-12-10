@@ -42,7 +42,7 @@ import wgf.impl.Raw;
     - no offset
     - layer 1
     - a mask of every layer (-1)
-    - enabled
+    - collidable
 
     Every call returns false (or 0) for an actor without a collider.
 
@@ -156,55 +156,37 @@ import wgf.impl.Raw;
 
 	    A pair meets when either side's mask has the other's layer. Clearing one collider's mask
 	    doesn't stop another collider, whose mask has its layer, from meeting it. To make a collider
-	    not meet anything, switch it off (see wgf_collider_set_enabled).
+	    not meet anything, make it not collidable (see wgf_actor_set_collidable).
 	**/
-	public inline function setLayer(layer:Int):Bool
-		return Raw.wgf_collider_set_layer(this, layer);
+	public inline function setCollisionLayer(layer:Int):Bool
+		return Raw.wgf_collider_set_collision_layer(this, layer);
 
 	/**
 	    Sets or gets the layer and mask, as bits. The layer is what the collider is, and the mask is
 	    what it meets (defaults: layer 1, mask -1).
 
-	    See Collider.setLayer for the rest.
+	    See Collider.setCollisionLayer for the rest.
 	**/
-	public inline function getLayer():Int
-		return Raw.wgf_collider_get_layer(this);
+	public inline function getCollisionLayer():Int
+		return Raw.wgf_collider_get_collision_layer(this);
 
 	/**
 	    Sets or gets the layer and mask, as bits. The layer is what the collider is, and the mask is
 	    what it meets (defaults: layer 1, mask -1).
 
-	    See Collider.setLayer for the rest.
+	    See Collider.setCollisionLayer for the rest.
 	**/
-	public inline function setMask(mask:Int):Bool
-		return Raw.wgf_collider_set_mask(this, mask);
+	public inline function setCollisionMask(mask:Int):Bool
+		return Raw.wgf_collider_set_collision_mask(this, mask);
 
 	/**
 	    Sets or gets the layer and mask, as bits. The layer is what the collider is, and the mask is
 	    what it meets (defaults: layer 1, mask -1).
 
-	    See Collider.setLayer for the rest.
+	    See Collider.setCollisionLayer for the rest.
 	**/
-	public inline function getMask():Int
-		return Raw.wgf_collider_get_mask(this);
-
-	/**
-	    Switches the collider on or off, or gets whether it is on (default: on).
-
-	    A collider switched off doesn't meet anything, from either side. A pair it was in ends, raising
-	    TRIGGER_EXIT at the next tick. Its radius, layer, and mask are retained, so when it is switched
-	    on again it meets as they specify. Use it for a ship that can't be hit while it blinks.
-	**/
-	public inline function setEnabled(enabled:Bool):Bool
-		return Raw.wgf_collider_set_enabled(this, enabled);
-
-	/**
-	    Switches the collider on or off, or gets whether it is on (default: on).
-
-	    See Collider.setEnabled for the rest.
-	**/
-	public inline function isEnabled():Bool
-		return Raw.wgf_collider_is_enabled(this);
+	public inline function getCollisionMask():Int
+		return Raw.wgf_collider_get_collision_mask(this);
 
 	/**
 	    Fills `out` with the actors whose colliders this one overlaps as of the last tick, as many
@@ -276,4 +258,7 @@ import wgf.impl.Raw;
 	**/
 	public inline function castRay(x:Float, y:Float, z:Float, dx:Float, dy:Float, dz:Float, distance:Float, mask:Int, actors:Array<Actor>, hits:Array<Float>):Int
 		return Raw.wgf_collider_cast_ray(this, x, y, z, dx, dy, dz, distance, mask, cast actors, hits);
+
+	/** WGF_COLLIDER_POLYGON_MAX. **/
+	public static inline final POLYGON_MAX:Int = 16;
 }

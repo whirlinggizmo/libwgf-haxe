@@ -332,16 +332,16 @@ import wgf.impl.Raw;
 	    Setting returns false for a non-finite position, for any position while the sound isn't
 	    READY, and for any on a pushed voice. Getting returns 0 for a handle that isn't a voice.
 	**/
-	public inline function setPosition(seconds:Float):Bool
-		return Raw.wgf_voice_set_position(this, seconds);
+	public inline function setPlaybackPosition(seconds:Float):Bool
+		return Raw.wgf_voice_set_playback_position(this, seconds);
 
 	/**
 	    Sets or gets where the voice is, in seconds from the sound's start, in any state.
 
-	    See Voice.setPosition for the rest.
+	    See Voice.setPlaybackPosition for the rest.
 	**/
-	public inline function getPosition():Float
-		return Raw.wgf_voice_get_position(this);
+	public inline function getPlaybackPosition():Float
+		return Raw.wgf_voice_get_playback_position(this);
 
 	/**
 	    Sets the named segment of the voice's sound (wgf_sound_add_segment) to play as the whole

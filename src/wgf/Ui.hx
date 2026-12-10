@@ -41,8 +41,8 @@ import wgf.impl.Raw;
     - The pointer activates the widget it is pressed and released over, and assigns it the focus.
     - A focus moved by keys or pads is drawn. One assigned by the pointer isn't.
     - A focused widget that isn't given in a frame loses the focus.
-    - A disabled widget (wgf_ui_set_disabled) is drawn disabled, doesn't answer anything, and is
-      never focused.
+    - A widget that isn't enabled (wgf_ui_set_enabled) is drawn disabled, doesn't answer anything,
+      and is never focused.
 
     The UI reports when it has the pointer and the keyboard:
     - The pointer (wgf_input_set_pointer_captured), while it is over a panel, a button, or a box
@@ -581,21 +581,23 @@ import wgf.impl.Raw;
 		return Raw.wgf_ui_tile(id, picture, text);
 
 	/**
-	    Sets or gets whether the widgets given after it, until it is changed, are disabled.
+	    Sets or gets whether the widgets given after it, until it is changed, are enabled (default:
+	    true).
 
-	    A disabled widget is drawn in its disabled state, doesn't answer anything, and is never
-	    focused. Each UI begins without a disabled widget. Returns false without a UI begun.
+	    A widget that isn't enabled is drawn in its disabled state, doesn't answer anything, and is
+	    never focused. Each UI begins enabled. Returns false without a UI begun.
 	**/
-	public static inline function setDisabled(disabled:Bool):Bool
-		return Raw.wgf_ui_set_disabled(disabled);
+	public static inline function setEnabled(enabled:Bool):Bool
+		return Raw.wgf_ui_set_enabled(enabled);
 
 	/**
-	    Sets or gets whether the widgets given after it, until it is changed, are disabled.
+	    Sets or gets whether the widgets given after it, until it is changed, are enabled (default:
+	    true).
 
-	    See Ui.setDisabled for the rest.
+	    See Ui.setEnabled for the rest.
 	**/
-	public static inline function isDisabled():Bool
-		return Raw.wgf_ui_is_disabled();
+	public static inline function isEnabled():Bool
+		return Raw.wgf_ui_is_enabled();
 
 	/**
 	    Returns whether the widget given just before it was activated this frame.
@@ -931,8 +933,8 @@ import wgf.impl.Raw;
 
 	    See Ui.setSkin for the rest.
 	**/
-	public static inline function getSkinSource(widget:UiWidget, part:UiPart, state:UiState, ?into:wgf.Vec4):wgf.Vec4
-		return Raw.wgf_ui_get_skin_source(widget, part, state, into);
+	public static inline function getSkinSourceRect(widget:UiWidget, part:UiPart, state:UiState, ?into:wgf.Vec4):wgf.Vec4
+		return Raw.wgf_ui_get_skin_source_rect(widget, part, state, into);
 
 	/**
 	    Sets or gets a skin: its texture, region, borders, and tint.

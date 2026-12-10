@@ -9,37 +9,72 @@ import wgf.impl.Raw;
 **/
 @:dce class Debug {
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for an application under development.
+	    Sets or gets whether the frame-rate overlay is shown, for an application under development
+	    (default: false).
 
 	    The overlay reads "<fps> FPS <cost> ms": the frames a second, and a frame's own cost
-	    (see wgf_loop.h). The runtime draws it every frame, over everything the application drew.
-
-	    - (x, y) is its position, in logical pixels.
-	    - `font` is the font to draw it in. 0 is the built-in font.
-	    - `size` is its size. A size of 0 or less doesn't draw anything, so it isn't shown.
-	    - `color` is its color.
-
-	    It is off by default. Showing it again moves or restyles it. An application that never shows
-	    it doesn't link any of it.
+	    (see wgf_loop.h). The runtime draws it every frame, over everything the application drew,
+	    as wgf_debug_set_fps_style specifies. An application that never shows it doesn't link its
+	    drawing.
 	**/
-	public static inline function showFps(font:Font, x:Float, y:Float, size:Float, color:Int):Void
-		Raw.wgf_debug_show_fps(font, x, y, size, color);
+	public static inline function setFpsVisible(visible:Bool):Void
+		Raw.wgf_debug_set_fps_visible(visible);
 
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for an application under development.
+	    Sets or gets whether the frame-rate overlay is shown, for an application under development
+	    (default: false).
 
-	    See Debug.showFps for the rest.
+	    See Debug.setFpsVisible for the rest.
 	**/
-	public static inline function hideFps():Void
-		Raw.wgf_debug_hide_fps();
+	public static inline function isFpsVisible():Bool
+		return Raw.wgf_debug_is_fps_visible();
 
 	/**
-	    Shows, hides, or reports the frame-rate overlay, for an application under development.
+	    Sets how the frame-rate overlay is drawn, shown or not.
 
-	    See Debug.showFps for the rest.
+	    - `font` is the font to draw it in (default: 0, the built-in font).
+	    - (x, y) is its position, in logical pixels (default: 12, 10).
+	    - `size` is its size (default: 16).
+	    - `color` is its color (default: lime, #00FF00).
+
+	    Returns false, and doesn't change anything, if `size` isn't above 0 or a number isn't finite.
+
+	    The getters return each value as it is now.
 	**/
-	public static inline function isFpsShown():Bool
-		return Raw.wgf_debug_is_fps_shown();
+	public static inline function setFpsStyle(font:Font, x:Float, y:Float, size:Float, color:Int):Bool
+		return Raw.wgf_debug_set_fps_style(font, x, y, size, color);
+
+	/**
+	    Sets how the frame-rate overlay is drawn, shown or not.
+
+	    See Debug.setFpsStyle for the rest.
+	**/
+	public static inline function getFpsFont():Font
+		return Raw.wgf_debug_get_fps_font();
+
+	/**
+	    Sets how the frame-rate overlay is drawn, shown or not.
+
+	    See Debug.setFpsStyle for the rest.
+	**/
+	public static inline function getFpsPosition(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_debug_get_fps_position(into);
+
+	/**
+	    Sets how the frame-rate overlay is drawn, shown or not.
+
+	    See Debug.setFpsStyle for the rest.
+	**/
+	public static inline function getFpsSize():Float
+		return Raw.wgf_debug_get_fps_size();
+
+	/**
+	    Sets how the frame-rate overlay is drawn, shown or not.
+
+	    See Debug.setFpsStyle for the rest.
+	**/
+	public static inline function getFpsColor():Int
+		return Raw.wgf_debug_get_fps_color();
 
 	/**
 	    Returns a stat of the frames in the last half second.

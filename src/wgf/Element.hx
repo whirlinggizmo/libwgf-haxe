@@ -201,18 +201,18 @@ import wgf.impl.Raw;
 		return Raw.wgf_element_is_checked(this);
 
 	/**
-	    Sets or gets whether a form control is disabled. A disabled control is drawn as RCSS's
-	    `:disabled` specifies, and doesn't accept input or focus. Returns false for a handle that isn't a
-	    form control.
+	    Sets or gets whether a form control is enabled (default: true). A control that isn't enabled is
+	    drawn as RCSS's `:disabled` specifies, and doesn't accept input or focus. Returns false for a
+	    handle that isn't a form control.
 	**/
-	public inline function setDisabled(disabled:Bool):Bool
-		return Raw.wgf_element_set_disabled(this, disabled);
+	public inline function setEnabled(enabled:Bool):Bool
+		return Raw.wgf_element_set_enabled(this, enabled);
 
 	/**
-	    Sets or gets whether a form control is disabled. A disabled control is drawn as RCSS's
-	    `:disabled` specifies, and doesn't accept input or focus. Returns false for a handle that isn't a
-	    form control.
+	    Sets or gets whether a form control is enabled (default: true). A control that isn't enabled is
+	    drawn as RCSS's `:disabled` specifies, and doesn't accept input or focus. Returns false for a
+	    handle that isn't a form control.
 	**/
-	public inline function isDisabled():Bool
-		return Raw.wgf_element_is_disabled(this);
+	public inline function isEnabled():Bool
+		return Raw.wgf_element_is_enabled(this);
 }

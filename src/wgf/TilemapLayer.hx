@@ -4,7 +4,7 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_instantiate.
+    A placed map's layer (WGF_ACTOR_KIND_TILEMAP_LAYER), created by wgf_tilemap_spawn.
 
     A layer is an actor named for its layer, in the map's pixels from the map's top-left, y
     down. Place, show, and parent it with the actor calls. Once placed, a tile layer's cells
@@ -38,8 +38,8 @@ import wgf.impl.Raw;
 	/**
 	    Returns the map the layer belongs to, and the layer's index in that map.
 	**/
-	public inline function getIndex():Int
-		return Raw.wgf_tilemap_layer_get_index(this);
+	public inline function getLayerIndex():Int
+		return Raw.wgf_tilemap_layer_get_layer_index(this);
 
 	/**
 	    Returns the tile at `column`, `row` (counted from the top-left), and its flips. Returns 0
@@ -139,7 +139,7 @@ import wgf.impl.Raw;
 
 	/**
 	    Returns the sprite (wgf_sprite.h) that draws tile object `object` of an object layer, under
-	    the layer (see wgf_tilemap_instantiate).
+	    the layer (see wgf_tilemap_spawn).
 
 	    Returns 0 for an object that isn't a tile, an `object` past the layer's objects, or a sprite
 	    that was destroyed. wgf_scene_file_spawn_objects destroys a sprite when it spawns a prefab in its

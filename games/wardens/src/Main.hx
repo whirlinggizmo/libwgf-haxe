@@ -65,7 +65,7 @@ class Main {
 		maxFrames = App.getOptionInt("frames", 0);
 		autoplay = App.hasOption("play");
 		final enemies = Std.int(Math.max(0, Math.min(200, App.getOptionInt("enemies", 0))));
-		final seed = App.hasOption("seed") ? App.getOptionInt("seed", 1) : Random.getInt(1, 1000000);
+		final seed = App.hasOption("seed") ? App.getOptionInt("seed", 1) : Rng.GLOBAL.nextInt(1, 1000000);
 		Save.load();
 		Assets.load();
 		Render.setClearColor(Color.make(22, 20, 26, 255));

@@ -186,8 +186,8 @@ import wgf.impl.Raw;
 
 	    See Image.getData for the rest.
 	**/
-	public inline function getSize():Int
-		return Raw.wgf_image_get_size(this);
+	public inline function getDataSize():Int
+		return Raw.wgf_image_get_data_size(this);
 
 	/**
 	    Saves the image as a PNG file at `path`, with libwgf's own writer.

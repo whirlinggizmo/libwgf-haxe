@@ -31,12 +31,14 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets the size inside the window's frame, in logical pixels (default: 1024 by 768).
 
+	    The getter returns the width as x and the height as y.
+
 	    Returns false for a width or height under 1.
 
 	    On the web the window is the page's canvas, and the page sizes it:
 
 	    - Setting the size doesn't change anything there, and returns true.
-	    - The getters return the canvas's size on the page, before the run and during it.
+	    - The getter returns the canvas's size on the page, before the run and during it.
 	    - A page that wants a fixed size specifies one for the canvas in its CSS.
 
 	    A game written for one size sets a presentation (wgf_presentation.h). That fits the game to
@@ -51,16 +53,8 @@ import wgf.impl.Raw;
 
 	    See Window.setSize for the rest.
 	**/
-	public static inline function getWidth():Int
-		return Raw.wgf_window_get_width();
-
-	/**
-	    Sets or gets the size inside the window's frame, in logical pixels (default: 1024 by 768).
-
-	    See Window.setSize for the rest.
-	**/
-	public static inline function getHeight():Int
-		return Raw.wgf_window_get_height();
+	public static inline function getSize(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_window_get_size(into);
 
 	/**
 	    Asks for the window to fill the screen, or to stop (default: off; on Android, on).
@@ -111,8 +105,8 @@ import wgf.impl.Raw;
 	    Sets or gets where the window is: its top-left in the desktop's coordinates.
 
 	    0, 0 is the top-left of the main monitor. These work only once the window is open. Setting
-	    returns false, and getting returns 0, where applications don't place their windows: the web, and
-	    a Wayland desktop, whose compositor places them.
+	    returns false, and getting returns 0, 0, where applications don't place their windows: the web,
+	    and a Wayland desktop, whose compositor places them.
 	**/
 	public static inline function setPosition(x:Int, y:Int):Bool
 		return Raw.wgf_window_set_position(x, y);
@@ -122,16 +116,8 @@ import wgf.impl.Raw;
 
 	    See Window.setPosition for the rest.
 	**/
-	public static inline function getX():Int
-		return Raw.wgf_window_get_x();
-
-	/**
-	    Sets or gets where the window is: its top-left in the desktop's coordinates.
-
-	    See Window.setPosition for the rest.
-	**/
-	public static inline function getY():Int
-		return Raw.wgf_window_get_y();
+	public static inline function getPosition(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_window_get_position(into);
 
 	/**
 	    Lists the monitors, numbered 0 up to the count, and sets or gets the one the window is on.
@@ -264,7 +250,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_window_is_focused();
 
 	/**
-	    Returns whether the window's size (wgf_window_get_width, _height) differs from its size as
+	    Returns whether the window's size (wgf_window_get_size) differs from its size as
 	    the last frame ended. It is true for that one frame.
 	**/
 	public static inline function isResized():Bool
@@ -450,7 +436,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_window_can_lock_orientation();
 
 	/**
-	    Returns which way the window is now, by its shape (wgf_window_get_width against _height).
+	    Returns which way the window is now, by its shape (wgf_window_get_size).
 
 	    Returns PORTRAIT when it is taller than wide, and LANDSCAPE otherwise. It never returns ANY.
 	**/

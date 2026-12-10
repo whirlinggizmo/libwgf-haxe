@@ -62,8 +62,8 @@ import wgf.impl.Raw;
 	    returns x, y, width, and height. The setter returns false for a handle that isn't a
 	    sprite.
 	**/
-	public inline function setSource(x:Float, y:Float, width:Float, height:Float):Bool
-		return Raw.wgf_sprite_set_source(this, x, y, width, height);
+	public inline function setSourceRect(x:Float, y:Float, width:Float, height:Float):Bool
+		return Raw.wgf_sprite_set_source_rect(this, x, y, width, height);
 
 	/**
 	    Sets or gets the region of the texture the sprite shows, in texture pixels from the
@@ -71,8 +71,8 @@ import wgf.impl.Raw;
 	    returns x, y, width, and height. The setter returns false for a handle that isn't a
 	    sprite.
 	**/
-	public inline function getSource(?into:wgf.Vec4):wgf.Vec4
-		return Raw.wgf_sprite_get_source(this, into);
+	public inline function getSourceRect(?into:wgf.Vec4):wgf.Vec4
+		return Raw.wgf_sprite_get_source_rect(this, into);
 
 	/**
 	    Sets or gets the sprite's size, in its own units.

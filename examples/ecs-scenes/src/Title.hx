@@ -24,7 +24,7 @@ class Title extends SceneBehavior {
 		final square = rect(cx, 290, 50, 50, Color.get(ColorStock.GOLD));
 		square.setPivot(0.5, 0.5);
 		// A quarter turn, again and again: the square looks the same at each end.
-		Tween.turn(square, 0, 0, Math.PI / 2, 0.9, Easing.CUBIC_IN_OUT).setRepeat(-1);
+		Tween.rotate(square, 0, 0, Math.PI / 2, 0.9, Easing.CUBIC_IN_OUT).setRepeat(-1);
 
 		label("Enter or click: play" + (App.canQuit() ? "    Esc: quit" : ""), cx, 410, 18,
 			Color.get(ColorStock.LIGHTGRAY));

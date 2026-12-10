@@ -42,7 +42,7 @@ class Main {
 	static function init() {
 		Asset.setHost("assets");
 		Render.setClearColor(Color.make(14, 16, 26, 255));
-		Random.setSeed(7);
+		Rng.GLOBAL.setSeed(7);
 		world = Layer2d.create();
 
 		// Each name an actor's behavior has is made as this class, at the next tick or frame.
@@ -85,8 +85,8 @@ class Main {
 		(bar : Motion).setSpin(0, 0, spin);
 		bar.addComponent(Component.COLLIDER);
 		(bar : Collider).setRectangle(150, 22); // it turns with its actor
-		(bar : Collider).setLayer(BUMPER_LAYER);
-		(bar : Collider).setMask(BALL_LAYER);
+		(bar : Collider).setCollisionLayer(BUMPER_LAYER);
+		(bar : Collider).setCollisionMask(BALL_LAYER);
 		bar.addBehavior("Bumper");
 	}
 

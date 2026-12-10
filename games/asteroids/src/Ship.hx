@@ -23,7 +23,7 @@ class Ship extends Behavior {
 	var flame:Emitter2d;
 
 	override function onCreate() {
-		(actor : Collider).setEnabled(false); // safe while it blinks
+		actor.setCollidable(false); // safe while it blinks
 		flame = actor.find("emitter2d"); // its part, found once
 	}
 
@@ -38,7 +38,7 @@ class Ship extends Behavior {
 			safe -= dt;
 			actor.setVisible(safe <= 0 || Std.int(safe * 8) % 2 == 0); // the ship is its shape
 			if (safe <= 0)
-				(actor : Collider).setEnabled(true); // rocks again
+				actor.setCollidable(true); // rocks again
 		}
 		final stick = Gamepad.getStick(0, GamepadStick.LEFT).x;
 		var turn = 0.0;

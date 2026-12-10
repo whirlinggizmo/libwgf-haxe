@@ -10,7 +10,7 @@ package wgf;
 
       the mouse            looks: yaw and pitch, with the pitch clamped just short of straight
                            up or down. The pointer is locked while it looks
-                           (wgf_mouse_set_locked). A click locks it again once the platform
+                           (wgf_mouse_request_lock). A click locks it again once the platform
                            has released it (Escape in a browser)
       the right stick      looks, at the turn speed
       W A S D, the arrows  move forward, left, back, and right. So does the left stick

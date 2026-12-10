@@ -79,7 +79,7 @@ import wgf.impl.Raw;
 	    - Between them, it fades smoothly.
 
 	    These are glTF's innerConeAngle and outerConeAngle. `outer` is clamped to 0..pi/2, and
-	    `inner` to 0..outer.
+	    `inner` to 0..outer. The getter returns `inner` as x and `outer` as y.
 	**/
 	public inline function setSpotCone(inner:Float, outer:Float):Bool
 		return Raw.wgf_light_set_spot_cone(this, inner, outer);
@@ -89,16 +89,8 @@ import wgf.impl.Raw;
 
 	    See Light.setSpotCone for the rest.
 	**/
-	public inline function getSpotInnerAngle():Float
-		return Raw.wgf_light_get_spot_inner_angle(this);
-
-	/**
-	    Sets or gets a spot light's cone, in radians from its direction.
-
-	    See Light.setSpotCone for the rest.
-	**/
-	public inline function getSpotOuterAngle():Float
-		return Raw.wgf_light_get_spot_outer_angle(this);
+	public inline function getSpotCone(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_light_get_spot_cone(this, into);
 
 	/**
 	    Sets or gets whether the light casts shadows (default: off).
@@ -236,7 +228,8 @@ import wgf.impl.Raw;
 	    Too little bias and lit surfaces stripe ("shadow acne"). Too much, and a shadow creeps away
 	    from its caster.
 
-	    set_shadow_bias returns false, and doesn't change anything, if either is negative.
+	    get_shadow_bias returns `constant` as x and `slope` as y. set_shadow_bias returns false, and
+	    doesn't change anything, if either is negative.
 	**/
 	public inline function setShadowBias(constant:Float, slope:Float):Bool
 		return Raw.wgf_light_set_shadow_bias(this, constant, slope);
@@ -247,15 +240,6 @@ import wgf.impl.Raw;
 
 	    See Light.setShadowBias for the rest.
 	**/
-	public inline function getShadowBiasConstant():Float
-		return Raw.wgf_light_get_shadow_bias_constant(this);
-
-	/**
-	    Sets or gets the depth offsets that keep a surface from shadowing itself, in shadow-map
-	    texels (default: 1 and 4).
-
-	    See Light.setShadowBias for the rest.
-	**/
-	public inline function getShadowBiasSlope():Float
-		return Raw.wgf_light_get_shadow_bias_slope(this);
+	public inline function getShadowBias(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_light_get_shadow_bias(this, into);
 }

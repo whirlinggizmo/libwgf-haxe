@@ -524,4 +524,7 @@ import wgf.impl.Raw;
 	**/
 	public inline function pickRay(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Bool
 		return Raw.wgf_model_pick_ray(this, ox, oy, oz, dx, dy, dz, hit);
+
+	/** WGF_MODEL_LAYERS. **/
+	public static inline final LAYERS:Int = 4;
 }
