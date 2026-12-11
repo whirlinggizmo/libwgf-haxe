@@ -25,7 +25,7 @@ changes under a run, and read-only to it:
   own Wardens, and its line of llms.txt), any notes/ folder, and CLAUDE.md. Its llms.txt is
   the entrant's index.
 - wgf-home/: libwgf's staged tree (--wgf-home, default WGF_HOME, else ../libwgf/dist): its
-  include/, shaders/, docs/, bin/linux-x64/, lib/linux-x64/, and libwgf-api.json.
+  include/, shaders/, docs/, bin/linux-x64/, lib/linux-x64/, and the files at its top.
 - haxelib/: a haxelib repository naming the two: libwgf the copy, hxcpp the one --hxcpp
   names (default: what `haxelib libpath hxcpp` prints).
 
@@ -54,7 +54,7 @@ TRIAL = Path(__file__).resolve().parent
 NAME = 'wardens'
 FREE_GB = 10  # the disk a run requires free: libwgf's copy, and hxcpp's builds
 HIDDEN = ('games/wardens/', 'CLAUDE.md')  # what the haxelib's copy leaves out, with any notes/ folder
-WGF_HOME_PARTS = ('include', 'shaders', 'docs', 'bin/linux-x64', 'lib/linux-x64', 'libwgf-api.json')
+WGF_HOME_PARTS = ('include', 'shaders', 'docs', 'bin/linux-x64', 'lib/linux-x64')  # with every file at its top
 # Claude Code's own session variables, so the entrant starts as a session of its own, not a child of this one (helix's list).
 CLAUDE_VARS = ('CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_CHILD_SESSION', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_PID',
                'CLAUDE_CODE_MESSAGING_SOCKET', 'CLAUDE_CODE_MESSAGING_TOKEN', 'CLAUDE_CODE_BRIDGE_SESSION_ID',
@@ -90,12 +90,11 @@ def copy_haxelib(out):
 def copy_wgf_home(wgf_home, out):
     """libwgf's staged tree for the entrant: what a native build and a shader's packing read."""
     for part in WGF_HOME_PARTS:
-        source = wgf_home / part
-        if source.is_dir():
-            shutil.copytree(source, out / part)
-        elif source.exists():
-            (out / part).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, out / part)
+        if (wgf_home / part).is_dir():
+            shutil.copytree(wgf_home / part, out / part)
+    for source in wgf_home.iterdir():  # the API file, the license, the notices a build ships
+        if source.is_file():
+            shutil.copy2(source, out / source.name)
 
 
 def make(entrant, wgf_home, helix, hxcpp):
