@@ -1263,6 +1263,10 @@ class Reach {
 		"wgf_text_get_font",
 		"wgf_text_get_font_size",
 		"wgf_text_get_halign",
+		"wgf_text_get_outline_color",
+		"wgf_text_get_outline_width",
+		"wgf_text_get_shadow_color",
+		"wgf_text_get_shadow_offset",
 		"wgf_text_get_spacing",
 		"wgf_text_get_string",
 		"wgf_text_get_valign",
@@ -1273,6 +1277,10 @@ class Reach {
 		"wgf_text_set_facing",
 		"wgf_text_set_font",
 		"wgf_text_set_font_size",
+		"wgf_text_set_outline_color",
+		"wgf_text_set_outline_width",
+		"wgf_text_set_shadow_color",
+		"wgf_text_set_shadow_offset",
 		"wgf_text_set_spacing",
 		"wgf_text_set_string",
 		"wgf_text_set_wrap_width",
@@ -1636,7 +1644,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1627) 0];
+	static final counts:Array<Int> = [for (_ in 0...1635) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

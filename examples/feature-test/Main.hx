@@ -865,6 +865,10 @@ class Main {
 		final label = Text.create(font);
 		expect(label.setSpacing(1, 4) && label.getSpacing().x == 1 && label.getSpacing().y == 4 && label.setSpacing(0, 0),
 			"a text's letter and line spacing");
+		expect(label.setOutlineWidth(2) && label.getOutlineWidth() == 2 && label.setOutlineColor(Color.BLACK) && label.getOutlineColor() == Color.BLACK,
+			"its outline");
+		expect(label.setShadowOffset(1, 2) && label.getShadowOffset().y == 2 && label.setShadowColor(Color.BLACK) && label.getShadowColor() == Color.BLACK
+			&& label.setOutlineWidth(0) && label.setShadowOffset(0, 0), "its shadow");
 		Draw.setTextSpacing(0, 0);
 		expect(Draw.getTextSpacing().x == 0, "immediate mode's");
 		label.setParent(hud);

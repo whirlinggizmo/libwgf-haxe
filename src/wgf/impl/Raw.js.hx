@@ -218,49 +218,49 @@ class Raw {
 	}
 	public static function wgf_trig_sin(radians:Float):Float {
 		#if wgf_reach
-		Reach.hit(1398);
+		Reach.hit(1406);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_sin") #else Raw.binding["wgf_trig_sin"] #end(radians);
 		return value;
 	}
 	public static function wgf_trig_cos(radians:Float):Float {
 		#if wgf_reach
-		Reach.hit(1396);
+		Reach.hit(1404);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_cos") #else Raw.binding["wgf_trig_cos"] #end(radians);
 		return value;
 	}
 	public static function wgf_trig_tan(radians:Float):Float {
 		#if wgf_reach
-		Reach.hit(1399);
+		Reach.hit(1407);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_tan") #else Raw.binding["wgf_trig_tan"] #end(radians);
 		return value;
 	}
 	public static function wgf_trig_cos_sin(radians:Float, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1397);
+		Reach.hit(1405);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_cos_sin") #else Raw.binding["wgf_trig_cos_sin"] #end(radians, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_trig_atan2(y:Float, x:Float):Float {
 		#if wgf_reach
-		Reach.hit(1395);
+		Reach.hit(1403);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_atan2") #else Raw.binding["wgf_trig_atan2"] #end(y, x);
 		return value;
 	}
 	public static function wgf_trig_asin(x:Float):Float {
 		#if wgf_reach
-		Reach.hit(1394);
+		Reach.hit(1402);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_asin") #else Raw.binding["wgf_trig_asin"] #end(x);
 		return value;
 	}
 	public static function wgf_trig_acos(x:Float):Float {
 		#if wgf_reach
-		Reach.hit(1393);
+		Reach.hit(1401);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_trig_acos") #else Raw.binding["wgf_trig_acos"] #end(x);
 		return value;
@@ -281,28 +281,28 @@ class Raw {
 	}
 	public static function wgf_version_get():String {
 		#if wgf_reach
-		Reach.hit(1533);
+		Reach.hit(1541);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_version_get") #else Raw.binding["wgf_version_get"] #end();
 		return value;
 	}
 	public static function wgf_version_get_major():Int {
 		#if wgf_reach
-		Reach.hit(1534);
+		Reach.hit(1542);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_version_get_major") #else Raw.binding["wgf_version_get_major"] #end();
 		return value;
 	}
 	public static function wgf_version_get_minor():Int {
 		#if wgf_reach
-		Reach.hit(1535);
+		Reach.hit(1543);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_version_get_minor") #else Raw.binding["wgf_version_get_minor"] #end();
 		return value;
 	}
 	public static function wgf_version_get_patch():Int {
 		#if wgf_reach
-		Reach.hit(1536);
+		Reach.hit(1544);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_version_get_patch") #else Raw.binding["wgf_version_get_patch"] #end();
 		return value;
@@ -683,7 +683,7 @@ class Raw {
 	}
 	public static function wgf_time_get_seconds():Float {
 		#if wgf_reach
-		Reach.hit(1373);
+		Reach.hit(1381);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_time_get_seconds") #else Raw.binding["wgf_time_get_seconds"] #end();
 		return value;
@@ -1154,517 +1154,517 @@ class Raw {
 	}
 	public static function wgf_tilt_request(on:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1371);
+		Reach.hit(1379);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_request") #else Raw.binding["wgf_tilt_request"] #end(on);
 		return value;
 	}
 	public static function wgf_tilt_get_status():Int {
 		#if wgf_reach
-		Reach.hit(1366);
+		Reach.hit(1374);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_get_status") #else Raw.binding["wgf_tilt_get_status"] #end();
 		return value;
 	}
 	public static function wgf_tilt_is_calibrating():Bool {
 		#if wgf_reach
-		Reach.hit(1369);
+		Reach.hit(1377);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_is_calibrating") #else Raw.binding["wgf_tilt_is_calibrating"] #end();
 		return value;
 	}
 	public static function wgf_tilt_is_ready():Bool {
 		#if wgf_reach
-		Reach.hit(1370);
+		Reach.hit(1378);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_is_ready") #else Raw.binding["wgf_tilt_is_ready"] #end();
 		return value;
 	}
 	public static function wgf_tilt_calibrate():Void {
 		#if wgf_reach
-		Reach.hit(1364);
+		Reach.hit(1372);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_calibrate") #else Raw.binding["wgf_tilt_calibrate"] #end();
 	}
 	public static function wgf_tilt_get_x():Float {
 		#if wgf_reach
-		Reach.hit(1367);
+		Reach.hit(1375);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_get_x") #else Raw.binding["wgf_tilt_get_x"] #end();
 		return value;
 	}
 	public static function wgf_tilt_get_y():Float {
 		#if wgf_reach
-		Reach.hit(1368);
+		Reach.hit(1376);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_get_y") #else Raw.binding["wgf_tilt_get_y"] #end();
 		return value;
 	}
 	public static function wgf_tilt_set_range(degrees:Float):Void {
 		#if wgf_reach
-		Reach.hit(1372);
+		Reach.hit(1380);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_set_range") #else Raw.binding["wgf_tilt_set_range"] #end(degrees);
 	}
 	public static function wgf_tilt_get_range():Float {
 		#if wgf_reach
-		Reach.hit(1365);
+		Reach.hit(1373);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilt_get_range") #else Raw.binding["wgf_tilt_get_range"] #end();
 		return value;
 	}
 	public static function wgf_touch_get_count():Int {
 		#if wgf_reach
-		Reach.hit(1374);
+		Reach.hit(1382);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_count") #else Raw.binding["wgf_touch_get_count"] #end();
 		return value;
 	}
 	public static function wgf_touch_get_id(index:Int):Int {
 		#if wgf_reach
-		Reach.hit(1380);
+		Reach.hit(1388);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_id") #else Raw.binding["wgf_touch_get_id"] #end(index);
 		return value;
 	}
 	public static function wgf_touch_get_state(id:Int):Int {
 		#if wgf_reach
-		Reach.hit(1382);
+		Reach.hit(1390);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_state") #else Raw.binding["wgf_touch_get_state"] #end(id);
 		return value;
 	}
 	public static function wgf_touch_get_position(id:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1381);
+		Reach.hit(1389);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_position") #else Raw.binding["wgf_touch_get_position"] #end(id, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_get_delta(id:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1375);
+		Reach.hit(1383);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_delta") #else Raw.binding["wgf_touch_get_delta"] #end(id, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_set_mouse_emulated(emulated:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1392);
+		Reach.hit(1400);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_set_mouse_emulated") #else Raw.binding["wgf_touch_set_mouse_emulated"] #end(emulated);
 	}
 	public static function wgf_touch_is_mouse_emulated():Bool {
 		#if wgf_reach
-		Reach.hit(1389);
+		Reach.hit(1397);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_mouse_emulated") #else Raw.binding["wgf_touch_is_mouse_emulated"] #end();
 		return value;
 	}
 	public static function wgf_touch_set_from_mouse(from_mouse:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1391);
+		Reach.hit(1399);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_set_from_mouse") #else Raw.binding["wgf_touch_set_from_mouse"] #end(from_mouse);
 	}
 	public static function wgf_touch_is_from_mouse():Bool {
 		#if wgf_reach
-		Reach.hit(1386);
+		Reach.hit(1394);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_from_mouse") #else Raw.binding["wgf_touch_is_from_mouse"] #end();
 		return value;
 	}
 	public static function wgf_touch_is_gesture():Bool {
 		#if wgf_reach
-		Reach.hit(1387);
+		Reach.hit(1395);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_gesture") #else Raw.binding["wgf_touch_is_gesture"] #end();
 		return value;
 	}
 	public static function wgf_touch_get_gesture_center(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1376);
+		Reach.hit(1384);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_gesture_center") #else Raw.binding["wgf_touch_get_gesture_center"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_get_gesture_pan(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1377);
+		Reach.hit(1385);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_gesture_pan") #else Raw.binding["wgf_touch_get_gesture_pan"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_get_gesture_scale():Float {
 		#if wgf_reach
-		Reach.hit(1379);
+		Reach.hit(1387);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_gesture_scale") #else Raw.binding["wgf_touch_get_gesture_scale"] #end();
 		return value;
 	}
 	public static function wgf_touch_get_gesture_rotation():Float {
 		#if wgf_reach
-		Reach.hit(1378);
+		Reach.hit(1386);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_gesture_rotation") #else Raw.binding["wgf_touch_get_gesture_rotation"] #end();
 		return value;
 	}
 	public static function wgf_touch_is_tapped():Bool {
 		#if wgf_reach
-		Reach.hit(1390);
+		Reach.hit(1398);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_tapped") #else Raw.binding["wgf_touch_is_tapped"] #end();
 		return value;
 	}
 	public static function wgf_touch_is_double_tapped():Bool {
 		#if wgf_reach
-		Reach.hit(1385);
+		Reach.hit(1393);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_double_tapped") #else Raw.binding["wgf_touch_is_double_tapped"] #end();
 		return value;
 	}
 	public static function wgf_touch_get_tap_position(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1384);
+		Reach.hit(1392);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_tap_position") #else Raw.binding["wgf_touch_get_tap_position"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_get_swipe(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1383);
+		Reach.hit(1391);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_get_swipe") #else Raw.binding["wgf_touch_get_swipe"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_touch_is_holding():Bool {
 		#if wgf_reach
-		Reach.hit(1388);
+		Reach.hit(1396);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_touch_is_holding") #else Raw.binding["wgf_touch_is_holding"] #end();
 		return value;
 	}
 	public static function wgf_window_set_title(title:String):Void {
 		#if wgf_reach
-		Reach.hit(1619);
+		Reach.hit(1627);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_title") #else Raw.binding["wgf_window_set_title"] #end(title);
 	}
 	public static function wgf_window_get_title():String {
 		#if wgf_reach
-		Reach.hit(1594);
+		Reach.hit(1602);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_title") #else Raw.binding["wgf_window_get_title"] #end();
 		return value;
 	}
 	public static function wgf_window_set_size(width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1618);
+		Reach.hit(1626);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_size") #else Raw.binding["wgf_window_set_size"] #end(width, height);
 		return value;
 	}
 	public static function wgf_window_get_size(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1593);
+		Reach.hit(1601);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_size") #else Raw.binding["wgf_window_get_size"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_window_request_fullscreen(fullscreen:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1610);
+		Reach.hit(1618);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_request_fullscreen") #else Raw.binding["wgf_window_request_fullscreen"] #end(fullscreen);
 		return value;
 	}
 	public static function wgf_window_is_fullscreen():Bool {
 		#if wgf_reach
-		Reach.hit(1599);
+		Reach.hit(1607);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_fullscreen") #else Raw.binding["wgf_window_is_fullscreen"] #end();
 		return value;
 	}
 	public static function wgf_window_can_fullscreen():Bool {
 		#if wgf_reach
-		Reach.hit(1574);
+		Reach.hit(1582);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_can_fullscreen") #else Raw.binding["wgf_window_can_fullscreen"] #end();
 		return value;
 	}
 	public static function wgf_window_set_position(x:Int, y:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1616);
+		Reach.hit(1624);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_position") #else Raw.binding["wgf_window_set_position"] #end(x, y);
 		return value;
 	}
 	public static function wgf_window_get_position(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1588);
+		Reach.hit(1596);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_position") #else Raw.binding["wgf_window_get_position"] #end(Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_window_get_monitor_count():Int {
 		#if wgf_reach
-		Reach.hit(1578);
+		Reach.hit(1586);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_count") #else Raw.binding["wgf_window_get_monitor_count"] #end();
 		return value;
 	}
 	public static function wgf_window_set_monitor(monitor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1615);
+		Reach.hit(1623);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_monitor") #else Raw.binding["wgf_window_set_monitor"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor():Int {
 		#if wgf_reach
-		Reach.hit(1577);
+		Reach.hit(1585);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor") #else Raw.binding["wgf_window_get_monitor"] #end();
 		return value;
 	}
 	public static function wgf_window_get_monitor_width(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1581);
+		Reach.hit(1589);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_width") #else Raw.binding["wgf_window_get_monitor_width"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_height(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1579);
+		Reach.hit(1587);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_height") #else Raw.binding["wgf_window_get_monitor_height"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_x(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1582);
+		Reach.hit(1590);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_x") #else Raw.binding["wgf_window_get_monitor_x"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_y(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1583);
+		Reach.hit(1591);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_y") #else Raw.binding["wgf_window_get_monitor_y"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_name(monitor:Int):String {
 		#if wgf_reach
-		Reach.hit(1580);
+		Reach.hit(1588);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_monitor_name") #else Raw.binding["wgf_window_get_monitor_name"] #end(monitor);
 		return value;
 	}
 	public static function wgf_window_set_visible(visible:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1620);
+		Reach.hit(1628);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_visible") #else Raw.binding["wgf_window_set_visible"] #end(visible);
 	}
 	public static function wgf_window_is_visible():Bool {
 		#if wgf_reach
-		Reach.hit(1606);
+		Reach.hit(1614);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_visible") #else Raw.binding["wgf_window_is_visible"] #end();
 		return value;
 	}
 	public static function wgf_window_set_resizable(resizable:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1617);
+		Reach.hit(1625);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_resizable") #else Raw.binding["wgf_window_set_resizable"] #end(resizable);
 	}
 	public static function wgf_window_is_resizable():Bool {
 		#if wgf_reach
-		Reach.hit(1603);
+		Reach.hit(1611);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_resizable") #else Raw.binding["wgf_window_is_resizable"] #end();
 		return value;
 	}
 	public static function wgf_window_set_decorated(decorated:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1612);
+		Reach.hit(1620);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_decorated") #else Raw.binding["wgf_window_set_decorated"] #end(decorated);
 	}
 	public static function wgf_window_is_decorated():Bool {
 		#if wgf_reach
-		Reach.hit(1597);
+		Reach.hit(1605);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_decorated") #else Raw.binding["wgf_window_is_decorated"] #end();
 		return value;
 	}
 	public static function wgf_window_is_focused():Bool {
 		#if wgf_reach
-		Reach.hit(1598);
+		Reach.hit(1606);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_focused") #else Raw.binding["wgf_window_is_focused"] #end();
 		return value;
 	}
 	public static function wgf_window_is_resized():Bool {
 		#if wgf_reach
-		Reach.hit(1604);
+		Reach.hit(1612);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_resized") #else Raw.binding["wgf_window_is_resized"] #end();
 		return value;
 	}
 	public static function wgf_window_set_icon(rgba:haxe.io.Bytes, width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1614);
+		Reach.hit(1622);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_icon") #else Raw.binding["wgf_window_set_icon"] #end(Host.bytesIn(rgba), width, height);
 		return value;
 	}
 	public static function wgf_window_set_flags(flags:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1613);
+		Reach.hit(1621);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_set_flags") #else Raw.binding["wgf_window_set_flags"] #end(flags);
 		return value;
 	}
 	public static function wgf_window_get_flags():Int {
 		#if wgf_reach
-		Reach.hit(1576);
+		Reach.hit(1584);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_flags") #else Raw.binding["wgf_window_get_flags"] #end();
 		return (value : Int) | 0;
 	}
 	public static function wgf_window_is_transparent():Bool {
 		#if wgf_reach
-		Reach.hit(1605);
+		Reach.hit(1613);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_transparent") #else Raw.binding["wgf_window_is_transparent"] #end();
 		return value;
 	}
 	public static function wgf_window_is_high_dpi():Bool {
 		#if wgf_reach
-		Reach.hit(1600);
+		Reach.hit(1608);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_high_dpi") #else Raw.binding["wgf_window_is_high_dpi"] #end();
 		return value;
 	}
 	public static function wgf_window_is_vsync():Bool {
 		#if wgf_reach
-		Reach.hit(1607);
+		Reach.hit(1615);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_vsync") #else Raw.binding["wgf_window_is_vsync"] #end();
 		return value;
 	}
 	public static function wgf_window_is_msaa():Bool {
 		#if wgf_reach
-		Reach.hit(1601);
+		Reach.hit(1609);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_msaa") #else Raw.binding["wgf_window_is_msaa"] #end();
 		return value;
 	}
 	public static function wgf_window_get_msaa_samples():Int {
 		#if wgf_reach
-		Reach.hit(1584);
+		Reach.hit(1592);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_msaa_samples") #else Raw.binding["wgf_window_get_msaa_samples"] #end();
 		return value;
 	}
 	public static function wgf_window_open_url(url:String):Bool {
 		#if wgf_reach
-		Reach.hit(1609);
+		Reach.hit(1617);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_open_url") #else Raw.binding["wgf_window_open_url"] #end(url);
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_top():Int {
 		#if wgf_reach
-		Reach.hit(1592);
+		Reach.hit(1600);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_safe_inset_top") #else Raw.binding["wgf_window_get_safe_inset_top"] #end();
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_right():Int {
 		#if wgf_reach
-		Reach.hit(1591);
+		Reach.hit(1599);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_safe_inset_right") #else Raw.binding["wgf_window_get_safe_inset_right"] #end();
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_bottom():Int {
 		#if wgf_reach
-		Reach.hit(1589);
+		Reach.hit(1597);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_safe_inset_bottom") #else Raw.binding["wgf_window_get_safe_inset_bottom"] #end();
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_left():Int {
 		#if wgf_reach
-		Reach.hit(1590);
+		Reach.hit(1598);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_safe_inset_left") #else Raw.binding["wgf_window_get_safe_inset_left"] #end();
 		return value;
 	}
 	public static function wgf_window_request_orientation(orientation:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1611);
+		Reach.hit(1619);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_request_orientation") #else Raw.binding["wgf_window_request_orientation"] #end(orientation);
 		return value;
 	}
 	public static function wgf_window_get_orientation_lock():Int {
 		#if wgf_reach
-		Reach.hit(1586);
+		Reach.hit(1594);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_orientation_lock") #else Raw.binding["wgf_window_get_orientation_lock"] #end();
 		return value;
 	}
 	public static function wgf_window_can_lock_orientation():Bool {
 		#if wgf_reach
-		Reach.hit(1575);
+		Reach.hit(1583);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_can_lock_orientation") #else Raw.binding["wgf_window_can_lock_orientation"] #end();
 		return value;
 	}
 	public static function wgf_window_get_orientation():Int {
 		#if wgf_reach
-		Reach.hit(1585);
+		Reach.hit(1593);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_orientation") #else Raw.binding["wgf_window_get_orientation"] #end();
 		return value;
 	}
 	public static function wgf_window_is_orientation_changed():Bool {
 		#if wgf_reach
-		Reach.hit(1602);
+		Reach.hit(1610);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_orientation_changed") #else Raw.binding["wgf_window_is_orientation_changed"] #end();
 		return value;
 	}
 	public static function wgf_window_has_touch():Bool {
 		#if wgf_reach
-		Reach.hit(1596);
+		Reach.hit(1604);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_has_touch") #else Raw.binding["wgf_window_has_touch"] #end();
 		return value;
 	}
 	public static function wgf_window_has_fine_pointer():Bool {
 		#if wgf_reach
-		Reach.hit(1595);
+		Reach.hit(1603);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_has_fine_pointer") #else Raw.binding["wgf_window_has_fine_pointer"] #end();
 		return value;
 	}
 	public static function wgf_window_get_os():Int {
 		#if wgf_reach
-		Reach.hit(1587);
+		Reach.hit(1595);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_get_os") #else Raw.binding["wgf_window_get_os"] #end();
 		return value;
 	}
 	public static function wgf_window_is_web():Bool {
 		#if wgf_reach
-		Reach.hit(1608);
+		Reach.hit(1616);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_window_is_web") #else Raw.binding["wgf_window_is_web"] #end();
 		return value;
@@ -2480,147 +2480,147 @@ class Raw {
 	}
 	public static function wgf_texture_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1269);
+		Reach.hit(1277);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_create") #else Raw.binding["wgf_texture_create"] #end(path);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_create_target(width:Int, height:Int):Int {
 		#if wgf_reach
-		Reach.hit(1272);
+		Reach.hit(1280);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_create_target") #else Raw.binding["wgf_texture_create_target"] #end(width, height);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_create_blank(width:Int, height:Int):Int {
 		#if wgf_reach
-		Reach.hit(1270);
+		Reach.hit(1278);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_create_blank") #else Raw.binding["wgf_texture_create_blank"] #end(width, height);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_write(texture:Int, data:haxe.io.Bytes):Bool {
 		#if wgf_reach
-		Reach.hit(1290);
+		Reach.hit(1298);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_write") #else Raw.binding["wgf_texture_write"] #end(texture, Host.bytesIn(data));
 		return value;
 	}
 	public static function wgf_texture_create_view(texture:Int, x:Int, y:Int, width:Int, height:Int):Int {
 		#if wgf_reach
-		Reach.hit(1273);
+		Reach.hit(1281);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_create_view") #else Raw.binding["wgf_texture_create_view"] #end(texture, x, y, width, height);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_get_source(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1277);
+		Reach.hit(1285);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_source") #else Raw.binding["wgf_texture_get_source"] #end(texture);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_get_region(texture:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1276);
+		Reach.hit(1284);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_region") #else Raw.binding["wgf_texture_get_region"] #end(texture, Host.vector);
 		return Host.vec4(into);
 	}
 	public static function wgf_texture_get_width(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1278);
+		Reach.hit(1286);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_width") #else Raw.binding["wgf_texture_get_width"] #end(texture);
 		return value;
 	}
 	public static function wgf_texture_get_height(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1275);
+		Reach.hit(1283);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_height") #else Raw.binding["wgf_texture_get_height"] #end(texture);
 		return value;
 	}
 	public static function wgf_texture_set_sampling(texture:Int, wrap_u:Int, wrap_v:Int, filter:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1289);
+		Reach.hit(1297);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_set_sampling") #else Raw.binding["wgf_texture_set_sampling"] #end(texture, wrap_u, wrap_v, filter);
 		return value;
 	}
 	public static function wgf_texture_get_wrap_u(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1279);
+		Reach.hit(1287);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_wrap_u") #else Raw.binding["wgf_texture_get_wrap_u"] #end(texture);
 		return value;
 	}
 	public static function wgf_texture_get_wrap_v(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1280);
+		Reach.hit(1288);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_wrap_v") #else Raw.binding["wgf_texture_get_wrap_v"] #end(texture);
 		return value;
 	}
 	public static function wgf_texture_get_filter(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1274);
+		Reach.hit(1282);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_get_filter") #else Raw.binding["wgf_texture_get_filter"] #end(texture);
 		return value;
 	}
 	public static function wgf_texture_read(texture:Int):Int {
 		#if wgf_reach
-		Reach.hit(1281);
+		Reach.hit(1289);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read") #else Raw.binding["wgf_texture_read"] #end(texture);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_read_get_status(read:Int):Int {
 		#if wgf_reach
-		Reach.hit(1286);
+		Reach.hit(1294);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_get_status") #else Raw.binding["wgf_texture_read_get_status"] #end(read);
 		return value;
 	}
 	public static function wgf_texture_read_get_width(read:Int):Int {
 		#if wgf_reach
-		Reach.hit(1287);
+		Reach.hit(1295);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_get_width") #else Raw.binding["wgf_texture_read_get_width"] #end(read);
 		return value;
 	}
 	public static function wgf_texture_read_get_height(read:Int):Int {
 		#if wgf_reach
-		Reach.hit(1285);
+		Reach.hit(1293);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_get_height") #else Raw.binding["wgf_texture_read_get_height"] #end(read);
 		return value;
 	}
 	public static function wgf_texture_read_get_data(read:Int):haxe.io.Bytes {
 		#if wgf_reach
-		Reach.hit(1283);
+		Reach.hit(1291);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_get_data") #else Raw.binding["wgf_texture_read_get_data"] #end(read);
 		return Host.bytesOut(value);
 	}
 	public static function wgf_texture_read_get_data_size(read:Int):Int {
 		#if wgf_reach
-		Reach.hit(1284);
+		Reach.hit(1292);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_get_data_size") #else Raw.binding["wgf_texture_read_get_data_size"] #end(read);
 		return value;
 	}
 	public static function wgf_texture_read_save(read:Int, path:String):Int {
 		#if wgf_reach
-		Reach.hit(1288);
+		Reach.hit(1296);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_save") #else Raw.binding["wgf_texture_read_save"] #end(read, path);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_read_destroy(read:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1282);
+		Reach.hit(1290);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_read_destroy") #else Raw.binding["wgf_texture_read_destroy"] #end(read);
 		return value;
@@ -3257,7 +3257,7 @@ class Raw {
 	}
 	public static function wgf_text_set_font(text:Int, font:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1264);
+		Reach.hit(1268);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_font") #else Raw.binding["wgf_text_set_font"] #end(text, font);
 		return value;
@@ -3271,21 +3271,21 @@ class Raw {
 	}
 	public static function wgf_text_set_string(text:Int, string:String):Bool {
 		#if wgf_reach
-		Reach.hit(1267);
+		Reach.hit(1275);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_string") #else Raw.binding["wgf_text_set_string"] #end(text, string);
 		return value;
 	}
 	public static function wgf_text_get_string(text:Int):String {
 		#if wgf_reach
-		Reach.hit(1257);
+		Reach.hit(1261);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_string") #else Raw.binding["wgf_text_get_string"] #end(text);
 		return value;
 	}
 	public static function wgf_text_set_font_size(text:Int, size:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1265);
+		Reach.hit(1269);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_font_size") #else Raw.binding["wgf_text_set_font_size"] #end(text, size);
 		return value;
@@ -3299,7 +3299,7 @@ class Raw {
 	}
 	public static function wgf_text_set_color(text:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1261);
+		Reach.hit(1265);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_color") #else Raw.binding["wgf_text_set_color"] #end(text, color);
 		return value;
@@ -3313,21 +3313,21 @@ class Raw {
 	}
 	public static function wgf_text_set_wrap_width(text:Int, width:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1268);
+		Reach.hit(1276);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_wrap_width") #else Raw.binding["wgf_text_set_wrap_width"] #end(text, width);
 		return value;
 	}
 	public static function wgf_text_get_wrap_width(text:Int):Float {
 		#if wgf_reach
-		Reach.hit(1259);
+		Reach.hit(1263);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_wrap_width") #else Raw.binding["wgf_text_get_wrap_width"] #end(text);
 		return value;
 	}
 	public static function wgf_text_set_align(text:Int, horizontal:Int, vertical:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1260);
+		Reach.hit(1264);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_align") #else Raw.binding["wgf_text_set_align"] #end(text, horizontal, vertical);
 		return value;
@@ -3341,28 +3341,84 @@ class Raw {
 	}
 	public static function wgf_text_get_valign(text:Int):Int {
 		#if wgf_reach
-		Reach.hit(1258);
+		Reach.hit(1262);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_valign") #else Raw.binding["wgf_text_get_valign"] #end(text);
 		return value;
 	}
 	public static function wgf_text_set_spacing(text:Int, letter:Float, line:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1266);
+		Reach.hit(1274);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_spacing") #else Raw.binding["wgf_text_set_spacing"] #end(text, letter, line);
 		return value;
 	}
 	public static function wgf_text_get_spacing(text:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1256);
+		Reach.hit(1260);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_spacing") #else Raw.binding["wgf_text_get_spacing"] #end(text, Host.vector);
 		return Host.vec2(into);
 	}
+	public static function wgf_text_set_outline_width(text:Int, width:Float):Bool {
+		#if wgf_reach
+		Reach.hit(1271);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_outline_width") #else Raw.binding["wgf_text_set_outline_width"] #end(text, width);
+		return value;
+	}
+	public static function wgf_text_get_outline_width(text:Int):Float {
+		#if wgf_reach
+		Reach.hit(1257);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_outline_width") #else Raw.binding["wgf_text_get_outline_width"] #end(text);
+		return value;
+	}
+	public static function wgf_text_set_outline_color(text:Int, color:Int):Bool {
+		#if wgf_reach
+		Reach.hit(1270);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_outline_color") #else Raw.binding["wgf_text_set_outline_color"] #end(text, color);
+		return value;
+	}
+	public static function wgf_text_get_outline_color(text:Int):Int {
+		#if wgf_reach
+		Reach.hit(1256);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_outline_color") #else Raw.binding["wgf_text_get_outline_color"] #end(text);
+		return (value : Int) | 0;
+	}
+	public static function wgf_text_set_shadow_offset(text:Int, x:Float, y:Float):Bool {
+		#if wgf_reach
+		Reach.hit(1273);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_shadow_offset") #else Raw.binding["wgf_text_set_shadow_offset"] #end(text, x, y);
+		return value;
+	}
+	public static function wgf_text_get_shadow_offset(text:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
+		#if wgf_reach
+		Reach.hit(1259);
+		#end
+		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_shadow_offset") #else Raw.binding["wgf_text_get_shadow_offset"] #end(text, Host.vector);
+		return Host.vec2(into);
+	}
+	public static function wgf_text_set_shadow_color(text:Int, color:Int):Bool {
+		#if wgf_reach
+		Reach.hit(1272);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_shadow_color") #else Raw.binding["wgf_text_set_shadow_color"] #end(text, color);
+		return value;
+	}
+	public static function wgf_text_get_shadow_color(text:Int):Int {
+		#if wgf_reach
+		Reach.hit(1258);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_get_shadow_color") #else Raw.binding["wgf_text_get_shadow_color"] #end(text);
+		return (value : Int) | 0;
+	}
 	public static function wgf_text_set_facing(text:Int, facing:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1263);
+		Reach.hit(1267);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_facing") #else Raw.binding["wgf_text_set_facing"] #end(text, facing);
 		return value;
@@ -3376,7 +3432,7 @@ class Raw {
 	}
 	public static function wgf_text_set_depth_offset(text:Int, offset:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1262);
+		Reach.hit(1266);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_text_set_depth_offset") #else Raw.binding["wgf_text_set_depth_offset"] #end(text, offset);
 		return value;
@@ -5187,14 +5243,14 @@ class Raw {
 	}
 	public static function wgf_texture_create_from_image(image:Int):Int {
 		#if wgf_reach
-		Reach.hit(1271);
+		Reach.hit(1279);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_create_from_image") #else Raw.binding["wgf_texture_create_from_image"] #end(image);
 		return (value : Int) | 0;
 	}
 	public static function wgf_texture_write_image(texture:Int, image:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1291);
+		Reach.hit(1299);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_texture_write_image") #else Raw.binding["wgf_texture_write_image"] #end(texture, image);
 		return value;
@@ -6747,504 +6803,504 @@ class Raw {
 	}
 	public static function wgf_tilemap_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1292);
+		Reach.hit(1300);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_create") #else Raw.binding["wgf_tilemap_create"] #end(path);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_get_columns(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1299);
+		Reach.hit(1307);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_columns") #else Raw.binding["wgf_tilemap_get_columns"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_rows(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1328);
+		Reach.hit(1336);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_rows") #else Raw.binding["wgf_tilemap_get_rows"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_width(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1343);
+		Reach.hit(1351);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_width") #else Raw.binding["wgf_tilemap_get_tile_width"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_height(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1336);
+		Reach.hit(1344);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_height") #else Raw.binding["wgf_tilemap_get_tile_height"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_background_color(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1296);
+		Reach.hit(1304);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_background_color") #else Raw.binding["wgf_tilemap_get_background_color"] #end(map);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_get_orientation(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1317);
+		Reach.hit(1325);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_orientation") #else Raw.binding["wgf_tilemap_get_orientation"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_is_infinite(map:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1349);
+		Reach.hit(1357);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_is_infinite") #else Raw.binding["wgf_tilemap_is_infinite"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_origin_column(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1318);
+		Reach.hit(1326);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_origin_column") #else Raw.binding["wgf_tilemap_get_origin_column"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_origin_row(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1319);
+		Reach.hit(1327);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_origin_row") #else Raw.binding["wgf_tilemap_get_origin_row"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_pixel_width(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1321);
+		Reach.hit(1329);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_pixel_width") #else Raw.binding["wgf_tilemap_get_pixel_width"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_pixel_height(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1320);
+		Reach.hit(1328);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_pixel_height") #else Raw.binding["wgf_tilemap_get_pixel_height"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_cell_middle(map:Int, column:Int, row:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1297);
+		Reach.hit(1305);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_cell_middle") #else Raw.binding["wgf_tilemap_get_cell_middle"] #end(map, column, row, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_tilemap_get_column_at(map:Int, x:Float, y:Float):Int {
 		#if wgf_reach
-		Reach.hit(1298);
+		Reach.hit(1306);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_column_at") #else Raw.binding["wgf_tilemap_get_column_at"] #end(map, x, y);
 		return value;
 	}
 	public static function wgf_tilemap_get_row_at(map:Int, x:Float, y:Float):Int {
 		#if wgf_reach
-		Reach.hit(1327);
+		Reach.hit(1335);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_row_at") #else Raw.binding["wgf_tilemap_get_row_at"] #end(map, x, y);
 		return value;
 	}
 	public static function wgf_tilemap_get_layer_count(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1300);
+		Reach.hit(1308);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_layer_count") #else Raw.binding["wgf_tilemap_get_layer_count"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_layer_name(map:Int, layer:Int):String {
 		#if wgf_reach
-		Reach.hit(1302);
+		Reach.hit(1310);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_layer_name") #else Raw.binding["wgf_tilemap_get_layer_name"] #end(map, layer);
 		return value;
 	}
 	public static function wgf_tilemap_get_layer_kind(map:Int, layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1301);
+		Reach.hit(1309);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_layer_kind") #else Raw.binding["wgf_tilemap_get_layer_kind"] #end(map, layer);
 		return value;
 	}
 	public static function wgf_tilemap_find_layer(map:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1293);
+		Reach.hit(1301);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_find_layer") #else Raw.binding["wgf_tilemap_find_layer"] #end(map, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_layer_texture(map:Int, layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1303);
+		Reach.hit(1311);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_layer_texture") #else Raw.binding["wgf_tilemap_get_layer_texture"] #end(map, layer);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_get_tileset_count(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1344);
+		Reach.hit(1352);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tileset_count") #else Raw.binding["wgf_tilemap_get_tileset_count"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_tileset_name(map:Int, tileset:Int):String {
 		#if wgf_reach
-		Reach.hit(1346);
+		Reach.hit(1354);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tileset_name") #else Raw.binding["wgf_tilemap_get_tileset_name"] #end(map, tileset);
 		return value;
 	}
 	public static function wgf_tilemap_get_tileset_first_gid(map:Int, tileset:Int):Int {
 		#if wgf_reach
-		Reach.hit(1345);
+		Reach.hit(1353);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tileset_first_gid") #else Raw.binding["wgf_tilemap_get_tileset_first_gid"] #end(map, tileset);
 		return value;
 	}
 	public static function wgf_tilemap_get_tileset_tile_count(map:Int, tileset:Int):Int {
 		#if wgf_reach
-		Reach.hit(1348);
+		Reach.hit(1356);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tileset_tile_count") #else Raw.binding["wgf_tilemap_get_tileset_tile_count"] #end(map, tileset);
 		return value;
 	}
 	public static function wgf_tilemap_get_tileset_texture(map:Int, tileset:Int):Int {
 		#if wgf_reach
-		Reach.hit(1347);
+		Reach.hit(1355);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tileset_texture") #else Raw.binding["wgf_tilemap_get_tileset_texture"] #end(map, tileset);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_get_object_count(map:Int, layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1305);
+		Reach.hit(1313);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_count") #else Raw.binding["wgf_tilemap_get_object_count"] #end(map, layer);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_id(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1306);
+		Reach.hit(1314);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_id") #else Raw.binding["wgf_tilemap_get_object_id"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_name(map:Int, layer:Int, object:Int):String {
 		#if wgf_reach
-		Reach.hit(1308);
+		Reach.hit(1316);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_name") #else Raw.binding["wgf_tilemap_get_object_name"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_class(map:Int, layer:Int, object:Int):String {
 		#if wgf_reach
-		Reach.hit(1304);
+		Reach.hit(1312);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_class") #else Raw.binding["wgf_tilemap_get_object_class"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_shape(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1313);
+		Reach.hit(1321);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_shape") #else Raw.binding["wgf_tilemap_get_object_shape"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_position(map:Int, layer:Int, object:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1311);
+		Reach.hit(1319);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_position") #else Raw.binding["wgf_tilemap_get_object_position"] #end(map, layer, object, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_tilemap_get_object_size(map:Int, layer:Int, object:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1314);
+		Reach.hit(1322);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_size") #else Raw.binding["wgf_tilemap_get_object_size"] #end(map, layer, object, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_tilemap_get_object_rotation(map:Int, layer:Int, object:Int):Float {
 		#if wgf_reach
-		Reach.hit(1312);
+		Reach.hit(1320);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_rotation") #else Raw.binding["wgf_tilemap_get_object_rotation"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_is_object_visible(map:Int, layer:Int, object:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1350);
+		Reach.hit(1358);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_is_object_visible") #else Raw.binding["wgf_tilemap_is_object_visible"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_tile(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1315);
+		Reach.hit(1323);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_tile") #else Raw.binding["wgf_tilemap_get_object_tile"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_tile_flips(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1316);
+		Reach.hit(1324);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_tile_flips") #else Raw.binding["wgf_tilemap_get_object_tile_flips"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_middle(map:Int, layer:Int, object:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1307);
+		Reach.hit(1315);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_middle") #else Raw.binding["wgf_tilemap_get_object_middle"] #end(map, layer, object, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_tilemap_get_object_points(map:Int, layer:Int, object:Int, out:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1310);
+		Reach.hit(1318);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_points") #else Raw.binding["wgf_tilemap_get_object_points"] #end(map, layer, object, out);
 		return value;
 	}
 	public static function wgf_tilemap_get_object_point_count(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1309);
+		Reach.hit(1317);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_object_point_count") #else Raw.binding["wgf_tilemap_get_object_point_count"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_property_count(map:Int, layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1323);
+		Reach.hit(1331);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_property_count") #else Raw.binding["wgf_tilemap_get_property_count"] #end(map, layer, object);
 		return value;
 	}
 	public static function wgf_tilemap_get_property_name(map:Int, layer:Int, object:Int, index:Int):String {
 		#if wgf_reach
-		Reach.hit(1324);
+		Reach.hit(1332);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_property_name") #else Raw.binding["wgf_tilemap_get_property_name"] #end(map, layer, object, index);
 		return value;
 	}
 	public static function wgf_tilemap_get_property_type(map:Int, layer:Int, object:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1326);
+		Reach.hit(1334);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_property_type") #else Raw.binding["wgf_tilemap_get_property_type"] #end(map, layer, object, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_property(map:Int, layer:Int, object:Int, name:String):String {
 		#if wgf_reach
-		Reach.hit(1322);
+		Reach.hit(1330);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_property") #else Raw.binding["wgf_tilemap_get_property"] #end(map, layer, object, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_property_number(map:Int, layer:Int, object:Int, name:String):Float {
 		#if wgf_reach
-		Reach.hit(1325);
+		Reach.hit(1333);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_property_number") #else Raw.binding["wgf_tilemap_get_property_number"] #end(map, layer, object, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_class(map:Int, gid:Int):String {
 		#if wgf_reach
-		Reach.hit(1335);
+		Reach.hit(1343);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_class") #else Raw.binding["wgf_tilemap_get_tile_class"] #end(map, gid);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_property_count(map:Int, gid:Int):Int {
 		#if wgf_reach
-		Reach.hit(1338);
+		Reach.hit(1346);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_property_count") #else Raw.binding["wgf_tilemap_get_tile_property_count"] #end(map, gid);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_property_name(map:Int, gid:Int, index:Int):String {
 		#if wgf_reach
-		Reach.hit(1339);
+		Reach.hit(1347);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_property_name") #else Raw.binding["wgf_tilemap_get_tile_property_name"] #end(map, gid, index);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_property_type(map:Int, gid:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1341);
+		Reach.hit(1349);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_property_type") #else Raw.binding["wgf_tilemap_get_tile_property_type"] #end(map, gid, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_property(map:Int, gid:Int, name:String):String {
 		#if wgf_reach
-		Reach.hit(1337);
+		Reach.hit(1345);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_property") #else Raw.binding["wgf_tilemap_get_tile_property"] #end(map, gid, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_property_number(map:Int, gid:Int, name:String):Float {
 		#if wgf_reach
-		Reach.hit(1340);
+		Reach.hit(1348);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_property_number") #else Raw.binding["wgf_tilemap_get_tile_property_number"] #end(map, gid, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrainset_count(map:Int):Int {
 		#if wgf_reach
-		Reach.hit(1331);
+		Reach.hit(1339);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrainset_count") #else Raw.binding["wgf_tilemap_get_terrainset_count"] #end(map);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrainset_name(map:Int, set:Int):String {
 		#if wgf_reach
-		Reach.hit(1333);
+		Reach.hit(1341);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrainset_name") #else Raw.binding["wgf_tilemap_get_terrainset_name"] #end(map, set);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrainset_kind(map:Int, set:Int):Int {
 		#if wgf_reach
-		Reach.hit(1332);
+		Reach.hit(1340);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrainset_kind") #else Raw.binding["wgf_tilemap_get_terrainset_kind"] #end(map, set);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrainset_tileset(map:Int, set:Int):Int {
 		#if wgf_reach
-		Reach.hit(1334);
+		Reach.hit(1342);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrainset_tileset") #else Raw.binding["wgf_tilemap_get_terrainset_tileset"] #end(map, set);
 		return value;
 	}
 	public static function wgf_tilemap_find_terrainset(map:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1295);
+		Reach.hit(1303);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_find_terrainset") #else Raw.binding["wgf_tilemap_find_terrainset"] #end(map, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrain_count(map:Int, set:Int):Int {
 		#if wgf_reach
-		Reach.hit(1329);
+		Reach.hit(1337);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrain_count") #else Raw.binding["wgf_tilemap_get_terrain_count"] #end(map, set);
 		return value;
 	}
 	public static function wgf_tilemap_get_terrain_name(map:Int, set:Int, terrain:Int):String {
 		#if wgf_reach
-		Reach.hit(1330);
+		Reach.hit(1338);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_terrain_name") #else Raw.binding["wgf_tilemap_get_terrain_name"] #end(map, set, terrain);
 		return value;
 	}
 	public static function wgf_tilemap_find_terrain(map:Int, set:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1294);
+		Reach.hit(1302);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_find_terrain") #else Raw.binding["wgf_tilemap_find_terrain"] #end(map, set, name);
 		return value;
 	}
 	public static function wgf_tilemap_get_tile_terrain(map:Int, set:Int, gid:Int, place:Int):Int {
 		#if wgf_reach
-		Reach.hit(1342);
+		Reach.hit(1350);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_get_tile_terrain") #else Raw.binding["wgf_tilemap_get_tile_terrain"] #end(map, set, gid, place);
 		return value;
 	}
 	public static function wgf_tilemap_spawn(map:Int, parent:Int):Int {
 		#if wgf_reach
-		Reach.hit(1363);
+		Reach.hit(1371);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_spawn") #else Raw.binding["wgf_tilemap_spawn"] #end(map, parent);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_layer_get_map(layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1357);
+		Reach.hit(1365);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_map") #else Raw.binding["wgf_tilemap_layer_get_map"] #end(layer);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tilemap_layer_get_layer_index(layer:Int):Int {
 		#if wgf_reach
-		Reach.hit(1356);
+		Reach.hit(1364);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_layer_index") #else Raw.binding["wgf_tilemap_layer_get_layer_index"] #end(layer);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_cell(layer:Int, column:Int, row:Int):Int {
 		#if wgf_reach
-		Reach.hit(1351);
+		Reach.hit(1359);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_cell") #else Raw.binding["wgf_tilemap_layer_get_cell"] #end(layer, column, row);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_cell_flips(layer:Int, column:Int, row:Int):Int {
 		#if wgf_reach
-		Reach.hit(1352);
+		Reach.hit(1360);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_cell_flips") #else Raw.binding["wgf_tilemap_layer_get_cell_flips"] #end(layer, column, row);
 		return value;
 	}
 	public static function wgf_tilemap_layer_set_cell(layer:Int, column:Int, row:Int, gid:Int, flips:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1361);
+		Reach.hit(1369);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_set_cell") #else Raw.binding["wgf_tilemap_layer_set_cell"] #end(layer, column, row, gid, flips);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_cells(layer:Int, out:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1354);
+		Reach.hit(1362);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_cells") #else Raw.binding["wgf_tilemap_layer_get_cells"] #end(layer, out);
 		return value;
 	}
 	public static function wgf_tilemap_layer_set_cells(layer:Int, cells:Array<Int>):Bool {
 		#if wgf_reach
-		Reach.hit(1362);
+		Reach.hit(1370);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_set_cells") #else Raw.binding["wgf_tilemap_layer_set_cells"] #end(layer, cells);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_column_at(layer:Int, x:Float, y:Float):Int {
 		#if wgf_reach
-		Reach.hit(1355);
+		Reach.hit(1363);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_column_at") #else Raw.binding["wgf_tilemap_layer_get_column_at"] #end(layer, x, y);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_row_at(layer:Int, x:Float, y:Float):Int {
 		#if wgf_reach
-		Reach.hit(1359);
+		Reach.hit(1367);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_row_at") #else Raw.binding["wgf_tilemap_layer_get_row_at"] #end(layer, x, y);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_cell_middle(layer:Int, column:Int, row:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1353);
+		Reach.hit(1361);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_cell_middle") #else Raw.binding["wgf_tilemap_layer_get_cell_middle"] #end(layer, column, row, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_tilemap_layer_paint_terrain(layer:Int, column:Int, row:Int, set:Int, terrain:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1360);
+		Reach.hit(1368);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_paint_terrain") #else Raw.binding["wgf_tilemap_layer_paint_terrain"] #end(layer, column, row, set, terrain);
 		return value;
 	}
 	public static function wgf_tilemap_layer_get_object_actor(layer:Int, object:Int):Int {
 		#if wgf_reach
-		Reach.hit(1358);
+		Reach.hit(1366);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tilemap_layer_get_object_actor") #else Raw.binding["wgf_tilemap_layer_get_object_actor"] #end(layer, object);
 		return (value : Int) | 0;
@@ -7487,258 +7543,258 @@ class Raw {
 	}
 	public static function wgf_voice_create(sound:Int):Int {
 		#if wgf_reach
-		Reach.hit(1537);
+		Reach.hit(1545);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_create") #else Raw.binding["wgf_voice_create"] #end(sound);
 		return (value : Int) | 0;
 	}
 	public static function wgf_voice_destroy(voice:Int):Void {
 		#if wgf_reach
-		Reach.hit(1539);
+		Reach.hit(1547);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_destroy") #else Raw.binding["wgf_voice_destroy"] #end(voice);
 	}
 	public static function wgf_voice_set_sound(voice:Int, sound:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1569);
+		Reach.hit(1577);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_sound") #else Raw.binding["wgf_voice_set_sound"] #end(voice, sound);
 		return value;
 	}
 	public static function wgf_voice_get_sound(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1549);
+		Reach.hit(1557);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_sound") #else Raw.binding["wgf_voice_get_sound"] #end(voice);
 		return (value : Int) | 0;
 	}
 	public static function wgf_voice_play(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1557);
+		Reach.hit(1565);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_play") #else Raw.binding["wgf_voice_play"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_pause(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1556);
+		Reach.hit(1564);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_pause") #else Raw.binding["wgf_voice_pause"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_resume(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1560);
+		Reach.hit(1568);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_resume") #else Raw.binding["wgf_voice_resume"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_stop(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1573);
+		Reach.hit(1581);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_stop") #else Raw.binding["wgf_voice_stop"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_get_state(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1550);
+		Reach.hit(1558);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_state") #else Raw.binding["wgf_voice_get_state"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_loop(voice:Int, loop:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1562);
+		Reach.hit(1570);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_loop") #else Raw.binding["wgf_voice_set_loop"] #end(voice, loop);
 		return value;
 	}
 	public static function wgf_voice_is_loop(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1553);
+		Reach.hit(1561);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_is_loop") #else Raw.binding["wgf_voice_is_loop"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_volume(voice:Int, volume:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1572);
+		Reach.hit(1580);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_volume") #else Raw.binding["wgf_voice_set_volume"] #end(voice, volume);
 		return value;
 	}
 	public static function wgf_voice_get_volume(voice:Int):Float {
 		#if wgf_reach
-		Reach.hit(1552);
+		Reach.hit(1560);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_volume") #else Raw.binding["wgf_voice_get_volume"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_pitch(voice:Int, pitch:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1564);
+		Reach.hit(1572);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_pitch") #else Raw.binding["wgf_voice_set_pitch"] #end(voice, pitch);
 		return value;
 	}
 	public static function wgf_voice_get_pitch(voice:Int):Float {
 		#if wgf_reach
-		Reach.hit(1542);
+		Reach.hit(1550);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_pitch") #else Raw.binding["wgf_voice_get_pitch"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_pan(voice:Int, pan:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1563);
+		Reach.hit(1571);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_pan") #else Raw.binding["wgf_voice_set_pan"] #end(voice, pan);
 		return value;
 	}
 	public static function wgf_voice_get_pan(voice:Int):Float {
 		#if wgf_reach
-		Reach.hit(1541);
+		Reach.hit(1549);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_pan") #else Raw.binding["wgf_voice_get_pan"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_suspendable(voice:Int, suspendable:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1571);
+		Reach.hit(1579);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_suspendable") #else Raw.binding["wgf_voice_set_suspendable"] #end(voice, suspendable);
 		return value;
 	}
 	public static function wgf_voice_is_suspendable(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1555);
+		Reach.hit(1563);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_is_suspendable") #else Raw.binding["wgf_voice_is_suspendable"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_bus(voice:Int, bus:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1561);
+		Reach.hit(1569);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_bus") #else Raw.binding["wgf_voice_set_bus"] #end(voice, bus);
 		return value;
 	}
 	public static function wgf_voice_get_bus(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1540);
+		Reach.hit(1548);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_bus") #else Raw.binding["wgf_voice_get_bus"] #end(voice);
 		return (value : Int) | 0;
 	}
 	public static function wgf_voice_set_spatial(voice:Int, spatial:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1570);
+		Reach.hit(1578);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_spatial") #else Raw.binding["wgf_voice_set_spatial"] #end(voice, spatial);
 		return value;
 	}
 	public static function wgf_voice_is_spatial(voice:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1554);
+		Reach.hit(1562);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_is_spatial") #else Raw.binding["wgf_voice_is_spatial"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_place(voice:Int, x:Float, y:Float, z:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1565);
+		Reach.hit(1573);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_place") #else Raw.binding["wgf_voice_set_place"] #end(voice, x, y, z);
 		return value;
 	}
 	public static function wgf_voice_get_place(voice:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(1543);
+		Reach.hit(1551);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_place") #else Raw.binding["wgf_voice_get_place"] #end(voice, Host.vector);
 		return Host.vec3(into);
 	}
 	public static function wgf_voice_set_range(voice:Int, near_distance:Float, far_distance:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1567);
+		Reach.hit(1575);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_range") #else Raw.binding["wgf_voice_set_range"] #end(voice, near_distance, far_distance);
 		return value;
 	}
 	public static function wgf_voice_get_range(voice:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1546);
+		Reach.hit(1554);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_range") #else Raw.binding["wgf_voice_get_range"] #end(voice, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_voice_set_playback_position(voice:Int, seconds:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1566);
+		Reach.hit(1574);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_playback_position") #else Raw.binding["wgf_voice_set_playback_position"] #end(voice, seconds);
 		return value;
 	}
 	public static function wgf_voice_get_playback_position(voice:Int):Float {
 		#if wgf_reach
-		Reach.hit(1544);
+		Reach.hit(1552);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_playback_position") #else Raw.binding["wgf_voice_get_playback_position"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_set_segment(voice:Int, name:String):Bool {
 		#if wgf_reach
-		Reach.hit(1568);
+		Reach.hit(1576);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_set_segment") #else Raw.binding["wgf_voice_set_segment"] #end(voice, name);
 		return value;
 	}
 	public static function wgf_voice_get_segment(voice:Int):String {
 		#if wgf_reach
-		Reach.hit(1548);
+		Reach.hit(1556);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_segment") #else Raw.binding["wgf_voice_get_segment"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_create_pushed(sample_rate:Int, channels:Int, capacity:Int):Int {
 		#if wgf_reach
-		Reach.hit(1538);
+		Reach.hit(1546);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_create_pushed") #else Raw.binding["wgf_voice_create_pushed"] #end(sample_rate, channels, capacity);
 		return (value : Int) | 0;
 	}
 	public static function wgf_voice_push(voice:Int, samples:Array<Float>):Int {
 		#if wgf_reach
-		Reach.hit(1558);
+		Reach.hit(1566);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_push") #else Raw.binding["wgf_voice_push"] #end(voice, samples);
 		return value;
 	}
 	public static function wgf_voice_push_int16(voice:Int, samples:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1559);
+		Reach.hit(1567);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_push_int16") #else Raw.binding["wgf_voice_push_int16"] #end(voice, samples);
 		return value;
 	}
 	public static function wgf_voice_get_room(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1547);
+		Reach.hit(1555);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_room") #else Raw.binding["wgf_voice_get_room"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_get_queued(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1545);
+		Reach.hit(1553);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_queued") #else Raw.binding["wgf_voice_get_queued"] #end(voice);
 		return value;
 	}
 	public static function wgf_voice_get_underruns(voice:Int):Int {
 		#if wgf_reach
-		Reach.hit(1551);
+		Reach.hit(1559);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_voice_get_underruns") #else Raw.binding["wgf_voice_get_underruns"] #end(voice);
 		return value;
@@ -8770,125 +8826,125 @@ class Raw {
 	}
 	public static function wgf_tween_create(from:Float, to:Float, seconds:Float, easing:Int):Int {
 		#if wgf_reach
-		Reach.hit(1400);
+		Reach.hit(1408);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_create") #else Raw.binding["wgf_tween_create"] #end(from, to, seconds, easing);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tween_move(actor:Int, x:Float, y:Float, z:Float, seconds:Float, easing:Int):Int {
 		#if wgf_reach
-		Reach.hit(1408);
+		Reach.hit(1416);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_move") #else Raw.binding["wgf_tween_move"] #end(actor, x, y, z, seconds, easing);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tween_rotate(actor:Int, x:Float, y:Float, z:Float, seconds:Float, easing:Int):Int {
 		#if wgf_reach
-		Reach.hit(1409);
+		Reach.hit(1417);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_rotate") #else Raw.binding["wgf_tween_rotate"] #end(actor, x, y, z, seconds, easing);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tween_scale(actor:Int, x:Float, y:Float, z:Float, seconds:Float, easing:Int):Int {
 		#if wgf_reach
-		Reach.hit(1410);
+		Reach.hit(1418);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_scale") #else Raw.binding["wgf_tween_scale"] #end(actor, x, y, z, seconds, easing);
 		return (value : Int) | 0;
 	}
 	public static function wgf_tween_destroy(tween:Int):Void {
 		#if wgf_reach
-		Reach.hit(1401);
+		Reach.hit(1409);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_destroy") #else Raw.binding["wgf_tween_destroy"] #end(tween);
 	}
 	public static function wgf_tween_get_value(tween:Int):Float {
 		#if wgf_reach
-		Reach.hit(1404);
+		Reach.hit(1412);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_get_value") #else Raw.binding["wgf_tween_get_value"] #end(tween);
 		return value;
 	}
 	public static function wgf_tween_set_delay(tween:Int, seconds:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1411);
+		Reach.hit(1419);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_set_delay") #else Raw.binding["wgf_tween_set_delay"] #end(tween, seconds);
 		return value;
 	}
 	public static function wgf_tween_get_delay(tween:Int):Float {
 		#if wgf_reach
-		Reach.hit(1402);
+		Reach.hit(1410);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_get_delay") #else Raw.binding["wgf_tween_get_delay"] #end(tween);
 		return value;
 	}
 	public static function wgf_tween_set_repeat(tween:Int, count:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1413);
+		Reach.hit(1421);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_set_repeat") #else Raw.binding["wgf_tween_set_repeat"] #end(tween, count);
 		return value;
 	}
 	public static function wgf_tween_get_repeat(tween:Int):Int {
 		#if wgf_reach
-		Reach.hit(1403);
+		Reach.hit(1411);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_get_repeat") #else Raw.binding["wgf_tween_get_repeat"] #end(tween);
 		return value;
 	}
 	public static function wgf_tween_set_yoyo(tween:Int, yoyo:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1415);
+		Reach.hit(1423);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_set_yoyo") #else Raw.binding["wgf_tween_set_yoyo"] #end(tween, yoyo);
 		return value;
 	}
 	public static function wgf_tween_is_yoyo(tween:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1407);
+		Reach.hit(1415);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_is_yoyo") #else Raw.binding["wgf_tween_is_yoyo"] #end(tween);
 		return value;
 	}
 	public static function wgf_tween_set_paused(tween:Int, paused:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1412);
+		Reach.hit(1420);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_set_paused") #else Raw.binding["wgf_tween_set_paused"] #end(tween, paused);
 		return value;
 	}
 	public static function wgf_tween_is_paused(tween:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1405);
+		Reach.hit(1413);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_is_paused") #else Raw.binding["wgf_tween_is_paused"] #end(tween);
 		return value;
 	}
 	public static function wgf_tween_set_suspendable(tween:Int, suspendable:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1414);
+		Reach.hit(1422);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_set_suspendable") #else Raw.binding["wgf_tween_set_suspendable"] #end(tween, suspendable);
 		return value;
 	}
 	public static function wgf_tween_is_suspendable(tween:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1406);
+		Reach.hit(1414);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_tween_is_suspendable") #else Raw.binding["wgf_tween_is_suspendable"] #end(tween);
 		return value;
 	}
 	public static function wgf_world_get_event_count():Int {
 		#if wgf_reach
-		Reach.hit(1623);
+		Reach.hit(1631);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_get_event_count") #else Raw.binding["wgf_world_get_event_count"] #end();
 		return value;
 	}
 	public static function wgf_world_pop_events(out:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1625);
+		Reach.hit(1633);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_pop_events") #else Raw.binding["wgf_world_pop_events"] #end(out);
 		return value;
@@ -8902,27 +8958,27 @@ class Raw {
 	}
 	public static function wgf_world_clear():Void {
 		#if wgf_reach
-		Reach.hit(1621);
+		Reach.hit(1629);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_clear") #else Raw.binding["wgf_world_clear"] #end();
 	}
 	public static function wgf_world_set_listener(actor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1626);
+		Reach.hit(1634);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_set_listener") #else Raw.binding["wgf_world_set_listener"] #end(actor);
 		return value;
 	}
 	public static function wgf_world_get_listener():Int {
 		#if wgf_reach
-		Reach.hit(1624);
+		Reach.hit(1632);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_get_listener") #else Raw.binding["wgf_world_get_listener"] #end();
 		return (value : Int) | 0;
 	}
 	public static function wgf_world_dump():String {
 		#if wgf_reach
-		Reach.hit(1622);
+		Reach.hit(1630);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_world_dump") #else Raw.binding["wgf_world_dump"] #end();
 		return value;
@@ -9754,818 +9810,818 @@ class Raw {
 	}
 	public static function wgf_vehicle_set_wheels(actor:Int, wheels:Array<Int>):Bool {
 		#if wgf_reach
-		Reach.hit(1532);
+		Reach.hit(1540);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_wheels") #else Raw.binding["wgf_vehicle_set_wheels"] #end(actor, wheels);
 		return value;
 	}
 	public static function wgf_vehicle_get_wheel_count(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1519);
+		Reach.hit(1527);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_wheel_count") #else Raw.binding["wgf_vehicle_get_wheel_count"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_wheel(actor:Int, index:Int):Int {
 		#if wgf_reach
-		Reach.hit(1518);
+		Reach.hit(1526);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_wheel") #else Raw.binding["wgf_vehicle_get_wheel"] #end(actor, index);
 		return (value : Int) | 0;
 	}
 	public static function wgf_vehicle_set_wheel_size(actor:Int, radius:Float, width:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1531);
+		Reach.hit(1539);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_wheel_size") #else Raw.binding["wgf_vehicle_set_wheel_size"] #end(actor, radius, width);
 		return value;
 	}
 	public static function wgf_vehicle_set_suspension(actor:Int, travel:Float, stiffness:Float, damping:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1530);
+		Reach.hit(1538);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_suspension") #else Raw.binding["wgf_vehicle_set_suspension"] #end(actor, travel, stiffness, damping);
 		return value;
 	}
 	public static function wgf_vehicle_set_steering(actor:Int, radians:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1529);
+		Reach.hit(1537);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_steering") #else Raw.binding["wgf_vehicle_set_steering"] #end(actor, radians);
 		return value;
 	}
 	public static function wgf_vehicle_set_grip(actor:Int, grip:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1527);
+		Reach.hit(1535);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_grip") #else Raw.binding["wgf_vehicle_set_grip"] #end(actor, grip);
 		return value;
 	}
 	public static function wgf_vehicle_set_anti_roll(actor:Int, stiffness:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1523);
+		Reach.hit(1531);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_anti_roll") #else Raw.binding["wgf_vehicle_set_anti_roll"] #end(actor, stiffness);
 		return value;
 	}
 	public static function wgf_vehicle_get_anti_roll(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(1507);
+		Reach.hit(1515);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_anti_roll") #else Raw.binding["wgf_vehicle_get_anti_roll"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_wheel_size(actor:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1520);
+		Reach.hit(1528);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_wheel_size") #else Raw.binding["wgf_vehicle_get_wheel_size"] #end(actor, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_vehicle_get_suspension(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {
 		#if wgf_reach
-		Reach.hit(1517);
+		Reach.hit(1525);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_suspension") #else Raw.binding["wgf_vehicle_get_suspension"] #end(actor, Host.vector);
 		return Host.vec3(into);
 	}
 	public static function wgf_vehicle_get_steering(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(1516);
+		Reach.hit(1524);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_steering") #else Raw.binding["wgf_vehicle_get_steering"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_grip(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(1513);
+		Reach.hit(1521);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_grip") #else Raw.binding["wgf_vehicle_get_grip"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_set_engine(actor:Int, torque:Float, max_rpm:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1525);
+		Reach.hit(1533);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_engine") #else Raw.binding["wgf_vehicle_set_engine"] #end(actor, torque, max_rpm);
 		return value;
 	}
 	public static function wgf_vehicle_set_gears(actor:Int, ratios:Array<Float>):Bool {
 		#if wgf_reach
-		Reach.hit(1526);
+		Reach.hit(1534);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_gears") #else Raw.binding["wgf_vehicle_set_gears"] #end(actor, ratios);
 		return value;
 	}
 	public static function wgf_vehicle_set_drive(actor:Int, drive:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1524);
+		Reach.hit(1532);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_drive") #else Raw.binding["wgf_vehicle_set_drive"] #end(actor, drive);
 		return value;
 	}
 	public static function wgf_vehicle_get_engine(actor:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1509);
+		Reach.hit(1517);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_engine") #else Raw.binding["wgf_vehicle_get_engine"] #end(actor, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_vehicle_get_gear_count(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1511);
+		Reach.hit(1519);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_gear_count") #else Raw.binding["wgf_vehicle_get_gear_count"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_gear_ratio(actor:Int, index:Int):Float {
 		#if wgf_reach
-		Reach.hit(1512);
+		Reach.hit(1520);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_gear_ratio") #else Raw.binding["wgf_vehicle_get_gear_ratio"] #end(actor, index);
 		return value;
 	}
 	public static function wgf_vehicle_get_drive(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1508);
+		Reach.hit(1516);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_drive") #else Raw.binding["wgf_vehicle_get_drive"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_set_input(actor:Int, throttle:Float, brake:Float, steer:Float, hand_brake:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1528);
+		Reach.hit(1536);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_set_input") #else Raw.binding["wgf_vehicle_set_input"] #end(actor, throttle, brake, steer, hand_brake);
 		return value;
 	}
 	public static function wgf_vehicle_get_speed(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(1515);
+		Reach.hit(1523);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_speed") #else Raw.binding["wgf_vehicle_get_speed"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_rpm(actor:Int):Float {
 		#if wgf_reach
-		Reach.hit(1514);
+		Reach.hit(1522);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_rpm") #else Raw.binding["wgf_vehicle_get_rpm"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_gear(actor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1510);
+		Reach.hit(1518);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_gear") #else Raw.binding["wgf_vehicle_get_gear"] #end(actor);
 		return value;
 	}
 	public static function wgf_vehicle_get_wheel_slip(actor:Int, index:Int):Float {
 		#if wgf_reach
-		Reach.hit(1521);
+		Reach.hit(1529);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_get_wheel_slip") #else Raw.binding["wgf_vehicle_get_wheel_slip"] #end(actor, index);
 		return value;
 	}
 	public static function wgf_vehicle_reset(actor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1522);
+		Reach.hit(1530);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_vehicle_reset") #else Raw.binding["wgf_vehicle_reset"] #end(actor);
 		return value;
 	}
 	public static function wgf_ui_begin():Bool {
 		#if wgf_reach
-		Reach.hit(1416);
+		Reach.hit(1424);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin") #else Raw.binding["wgf_ui_begin"] #end();
 		return value;
 	}
 	public static function wgf_ui_end():Bool {
 		#if wgf_reach
-		Reach.hit(1431);
+		Reach.hit(1439);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end") #else Raw.binding["wgf_ui_end"] #end();
 		return value;
 	}
 	public static function wgf_ui_begin_target(target:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1423);
+		Reach.hit(1431);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_target") #else Raw.binding["wgf_ui_begin_target"] #end(target);
 		return value;
 	}
 	public static function wgf_ui_set_pointer(x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1484);
+		Reach.hit(1492);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_pointer") #else Raw.binding["wgf_ui_set_pointer"] #end(x, y);
 		return value;
 	}
 	public static function wgf_ui_begin_grid(id:String, columns:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1418);
+		Reach.hit(1426);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_grid") #else Raw.binding["wgf_ui_begin_grid"] #end(id, columns);
 		return value;
 	}
 	public static function wgf_ui_end_grid():Bool {
 		#if wgf_reach
-		Reach.hit(1433);
+		Reach.hit(1441);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_grid") #else Raw.binding["wgf_ui_end_grid"] #end();
 		return value;
 	}
 	public static function wgf_ui_begin_box(id:String, direction:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1417);
+		Reach.hit(1425);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_box") #else Raw.binding["wgf_ui_begin_box"] #end(id, direction);
 		return value;
 	}
 	public static function wgf_ui_end_box():Bool {
 		#if wgf_reach
-		Reach.hit(1432);
+		Reach.hit(1440);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_box") #else Raw.binding["wgf_ui_end_box"] #end();
 		return value;
 	}
 	public static function wgf_ui_begin_panel(id:String):Bool {
 		#if wgf_reach
-		Reach.hit(1421);
+		Reach.hit(1429);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_panel") #else Raw.binding["wgf_ui_begin_panel"] #end(id);
 		return value;
 	}
 	public static function wgf_ui_end_panel():Bool {
 		#if wgf_reach
-		Reach.hit(1436);
+		Reach.hit(1444);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_panel") #else Raw.binding["wgf_ui_end_panel"] #end();
 		return value;
 	}
 	public static function wgf_ui_begin_group(id:String, title:String):Bool {
 		#if wgf_reach
-		Reach.hit(1419);
+		Reach.hit(1427);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_group") #else Raw.binding["wgf_ui_begin_group"] #end(id, title);
 		return value;
 	}
 	public static function wgf_ui_end_group():Bool {
 		#if wgf_reach
-		Reach.hit(1434);
+		Reach.hit(1442);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_group") #else Raw.binding["wgf_ui_end_group"] #end();
 		return value;
 	}
 	public static function wgf_ui_begin_scroll(id:String, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1422);
+		Reach.hit(1430);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_scroll") #else Raw.binding["wgf_ui_begin_scroll"] #end(id, width, height);
 		return value;
 	}
 	public static function wgf_ui_end_scroll():Bool {
 		#if wgf_reach
-		Reach.hit(1437);
+		Reach.hit(1445);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_scroll") #else Raw.binding["wgf_ui_end_scroll"] #end();
 		return value;
 	}
 	public static function wgf_ui_set_scroll(id:String, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1486);
+		Reach.hit(1494);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_scroll") #else Raw.binding["wgf_ui_set_scroll"] #end(id, x, y);
 		return value;
 	}
 	public static function wgf_ui_get_scroll(id:String, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1445);
+		Reach.hit(1453);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_scroll") #else Raw.binding["wgf_ui_get_scroll"] #end(id, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_ui_text_view(id:String, text:Int, width:Float, height:Float, follow:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1503);
+		Reach.hit(1511);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_text_view") #else Raw.binding["wgf_ui_text_view"] #end(id, text, width, height, follow);
 		return value;
 	}
 	public static function wgf_ui_set_width(sizing:Int, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1498);
+		Reach.hit(1506);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_width") #else Raw.binding["wgf_ui_set_width"] #end(sizing, value);
 		return value;
 	}
 	public static function wgf_ui_set_height(sizing:Int, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1481);
+		Reach.hit(1489);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_height") #else Raw.binding["wgf_ui_set_height"] #end(sizing, value);
 		return value;
 	}
 	public static function wgf_ui_set_padding(x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1483);
+		Reach.hit(1491);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_padding") #else Raw.binding["wgf_ui_set_padding"] #end(x, y);
 		return value;
 	}
 	public static function wgf_ui_set_gap(gap:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1480);
+		Reach.hit(1488);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_gap") #else Raw.binding["wgf_ui_set_gap"] #end(gap);
 		return value;
 	}
 	public static function wgf_ui_set_align(x:Int, y:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1472);
+		Reach.hit(1480);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_align") #else Raw.binding["wgf_ui_set_align"] #end(x, y);
 		return value;
 	}
 	public static function wgf_ui_set_stretch(stretch:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1491);
+		Reach.hit(1499);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_stretch") #else Raw.binding["wgf_ui_set_stretch"] #end(stretch);
 		return value;
 	}
 	public static function wgf_ui_set_position(x:Float, y:Float, x_align:Int, y_align:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1485);
+		Reach.hit(1493);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_position") #else Raw.binding["wgf_ui_set_position"] #end(x, y, x_align, y_align);
 		return value;
 	}
 	public static function wgf_ui_set_color(color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1474);
+		Reach.hit(1482);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_color") #else Raw.binding["wgf_ui_set_color"] #end(color);
 		return value;
 	}
 	public static function wgf_ui_label(text:String, size:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1465);
+		Reach.hit(1473);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_label") #else Raw.binding["wgf_ui_label"] #end(text, size);
 		return value;
 	}
 	public static function wgf_ui_spacer(size:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1500);
+		Reach.hit(1508);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_spacer") #else Raw.binding["wgf_ui_spacer"] #end(size);
 		return value;
 	}
 	public static function wgf_ui_separator():Bool {
 		#if wgf_reach
-		Reach.hit(1471);
+		Reach.hit(1479);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_separator") #else Raw.binding["wgf_ui_separator"] #end();
 		return value;
 	}
 	public static function wgf_ui_image(texture:Int, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1459);
+		Reach.hit(1467);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_image") #else Raw.binding["wgf_ui_image"] #end(texture, width, height);
 		return value;
 	}
 	public static function wgf_ui_custom(id:String, width:Float, height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1428);
+		Reach.hit(1436);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_custom") #else Raw.binding["wgf_ui_custom"] #end(id, width, height);
 		return value;
 	}
 	public static function wgf_ui_get_bounds(id:String, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1439);
+		Reach.hit(1447);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_bounds") #else Raw.binding["wgf_ui_get_bounds"] #end(id, Host.vector);
 		return Host.vec4(into);
 	}
 	public static function wgf_ui_button(id:String, text:String):Bool {
 		#if wgf_reach
-		Reach.hit(1424);
+		Reach.hit(1432);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_button") #else Raw.binding["wgf_ui_button"] #end(id, text);
 		return value;
 	}
 	public static function wgf_ui_icon_button(id:String, icon:Int, text:String):Bool {
 		#if wgf_reach
-		Reach.hit(1458);
+		Reach.hit(1466);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_icon_button") #else Raw.binding["wgf_ui_icon_button"] #end(id, icon, text);
 		return value;
 	}
 	public static function wgf_ui_image_button(id:String, normal:Int, pressed:Int, mask:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1460);
+		Reach.hit(1468);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_image_button") #else Raw.binding["wgf_ui_image_button"] #end(id, normal, pressed, mask);
 		return value;
 	}
 	public static function wgf_ui_toggle(id:String, text:String, on:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1505);
+		Reach.hit(1513);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_toggle") #else Raw.binding["wgf_ui_toggle"] #end(id, text, on);
 		return value;
 	}
 	public static function wgf_ui_checkbox(id:String, text:String, on:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1425);
+		Reach.hit(1433);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_checkbox") #else Raw.binding["wgf_ui_checkbox"] #end(id, text, on);
 		return value;
 	}
 	public static function wgf_ui_slider(id:String, value:Float, min:Float, max:Float):Float {
 		#if wgf_reach
-		Reach.hit(1499);
+		Reach.hit(1507);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_slider") #else Raw.binding["wgf_ui_slider"] #end(id, value, min, max);
 		return value;
 	}
 	public static function wgf_ui_number(id:String, value:Float, min:Float, max:Float, step:Float):Float {
 		#if wgf_reach
-		Reach.hit(1467);
+		Reach.hit(1475);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_number") #else Raw.binding["wgf_ui_number"] #end(id, value, min, max, step);
 		return value;
 	}
 	public static function wgf_ui_tabs(id:String, labels:String, selected:Int):Int {
 		#if wgf_reach
-		Reach.hit(1501);
+		Reach.hit(1509);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_tabs") #else Raw.binding["wgf_ui_tabs"] #end(id, labels, selected);
 		return value;
 	}
 	public static function wgf_ui_choice(id:String, labels:String, selected:Int):Int {
 		#if wgf_reach
-		Reach.hit(1426);
+		Reach.hit(1434);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_choice") #else Raw.binding["wgf_ui_choice"] #end(id, labels, selected);
 		return value;
 	}
 	public static function wgf_ui_combo(id:String, labels:String, selected:Int):Int {
 		#if wgf_reach
-		Reach.hit(1427);
+		Reach.hit(1435);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_combo") #else Raw.binding["wgf_ui_combo"] #end(id, labels, selected);
 		return value;
 	}
 	public static function wgf_ui_tile(id:String, picture:Int, text:String):Bool {
 		#if wgf_reach
-		Reach.hit(1504);
+		Reach.hit(1512);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_tile") #else Raw.binding["wgf_ui_tile"] #end(id, picture, text);
 		return value;
 	}
 	public static function wgf_ui_set_enabled(enabled:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1477);
+		Reach.hit(1485);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_enabled") #else Raw.binding["wgf_ui_set_enabled"] #end(enabled);
 		return value;
 	}
 	public static function wgf_ui_is_enabled():Bool {
 		#if wgf_reach
-		Reach.hit(1462);
+		Reach.hit(1470);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_is_enabled") #else Raw.binding["wgf_ui_is_enabled"] #end();
 		return value;
 	}
 	public static function wgf_ui_is_activated():Bool {
 		#if wgf_reach
-		Reach.hit(1461);
+		Reach.hit(1469);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_is_activated") #else Raw.binding["wgf_ui_is_activated"] #end();
 		return value;
 	}
 	public static function wgf_ui_list(id:String, items:String, selected:Int, rows:Int):Int {
 		#if wgf_reach
-		Reach.hit(1466);
+		Reach.hit(1474);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_list") #else Raw.binding["wgf_ui_list"] #end(id, items, selected, rows);
 		return value;
 	}
 	public static function wgf_ui_text_field(id:String, text:Int, placeholder:String, max_length:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1502);
+		Reach.hit(1510);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_text_field") #else Raw.binding["wgf_ui_text_field"] #end(id, text, placeholder, max_length);
 		return value;
 	}
 	public static function wgf_ui_password_field(id:String, text:Int, placeholder:String, max_length:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1468);
+		Reach.hit(1476);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_password_field") #else Raw.binding["wgf_ui_password_field"] #end(id, text, placeholder, max_length);
 		return value;
 	}
 	public static function wgf_ui_set_invalid(invalid:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1482);
+		Reach.hit(1490);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_invalid") #else Raw.binding["wgf_ui_set_invalid"] #end(invalid);
 		return value;
 	}
 	public static function wgf_ui_is_invalid():Bool {
 		#if wgf_reach
-		Reach.hit(1463);
+		Reach.hit(1471);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_is_invalid") #else Raw.binding["wgf_ui_is_invalid"] #end();
 		return value;
 	}
 	public static function wgf_ui_dropdown(id:String, labels:String, selected:Int):Int {
 		#if wgf_reach
-		Reach.hit(1430);
+		Reach.hit(1438);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_dropdown") #else Raw.binding["wgf_ui_dropdown"] #end(id, labels, selected);
 		return value;
 	}
 	public static function wgf_ui_begin_modal(id:String):Bool {
 		#if wgf_reach
-		Reach.hit(1420);
+		Reach.hit(1428);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_begin_modal") #else Raw.binding["wgf_ui_begin_modal"] #end(id);
 		return value;
 	}
 	public static function wgf_ui_end_modal():Bool {
 		#if wgf_reach
-		Reach.hit(1435);
+		Reach.hit(1443);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_end_modal") #else Raw.binding["wgf_ui_end_modal"] #end();
 		return value;
 	}
 	public static function wgf_ui_is_modal_cancelled():Bool {
 		#if wgf_reach
-		Reach.hit(1464);
+		Reach.hit(1472);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_is_modal_cancelled") #else Raw.binding["wgf_ui_is_modal_cancelled"] #end();
 		return value;
 	}
 	public static function wgf_ui_tooltip(text:String):Bool {
 		#if wgf_reach
-		Reach.hit(1506);
+		Reach.hit(1514);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_tooltip") #else Raw.binding["wgf_ui_tooltip"] #end(text);
 		return value;
 	}
 	public static function wgf_ui_set_alpha(alpha:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1473);
+		Reach.hit(1481);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_alpha") #else Raw.binding["wgf_ui_set_alpha"] #end(alpha);
 		return value;
 	}
 	public static function wgf_ui_get_alpha():Float {
 		#if wgf_reach
-		Reach.hit(1438);
+		Reach.hit(1446);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_alpha") #else Raw.binding["wgf_ui_get_alpha"] #end();
 		return value;
 	}
 	public static function wgf_ui_progress(value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1469);
+		Reach.hit(1477);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_progress") #else Raw.binding["wgf_ui_progress"] #end(value);
 		return value;
 	}
 	public static function wgf_ui_set_focus(id:String):Bool {
 		#if wgf_reach
-		Reach.hit(1479);
+		Reach.hit(1487);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_focus") #else Raw.binding["wgf_ui_set_focus"] #end(id);
 		return value;
 	}
 	public static function wgf_ui_get_focus():String {
 		#if wgf_reach
-		Reach.hit(1444);
+		Reach.hit(1452);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_focus") #else Raw.binding["wgf_ui_get_focus"] #end();
 		return value;
 	}
 	public static function wgf_ui_set_style_color(which:Int, color:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1492);
+		Reach.hit(1500);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_style_color") #else Raw.binding["wgf_ui_set_style_color"] #end(which, color);
 		return value;
 	}
 	public static function wgf_ui_get_style_color(which:Int):Int {
 		#if wgf_reach
-		Reach.hit(1451);
+		Reach.hit(1459);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_style_color") #else Raw.binding["wgf_ui_get_style_color"] #end(which);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_set_style_value(which:Int, value:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1495);
+		Reach.hit(1503);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_style_value") #else Raw.binding["wgf_ui_set_style_value"] #end(which, value);
 		return value;
 	}
 	public static function wgf_ui_get_style_value(which:Int):Float {
 		#if wgf_reach
-		Reach.hit(1454);
+		Reach.hit(1462);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_style_value") #else Raw.binding["wgf_ui_get_style_value"] #end(which);
 		return value;
 	}
 	public static function wgf_ui_set_style_font(font:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1493);
+		Reach.hit(1501);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_style_font") #else Raw.binding["wgf_ui_set_style_font"] #end(font);
 		return value;
 	}
 	public static function wgf_ui_get_style_font():Int {
 		#if wgf_reach
-		Reach.hit(1452);
+		Reach.hit(1460);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_style_font") #else Raw.binding["wgf_ui_get_style_font"] #end();
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_reset_style():Void {
 		#if wgf_reach
-		Reach.hit(1470);
+		Reach.hit(1478);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_reset_style") #else Raw.binding["wgf_ui_reset_style"] #end();
 	}
 	public static function wgf_ui_set_skin(widget:Int, part:Int, state:Int, texture:Int, source_x:Float, source_y:Float, source_width:Float, source_height:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1487);
+		Reach.hit(1495);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_skin") #else Raw.binding["wgf_ui_set_skin"] #end(widget, part, state, texture, source_x, source_y, source_width, source_height);
 		return value;
 	}
 	public static function wgf_ui_get_skin(widget:Int, part:Int, state:Int):Int {
 		#if wgf_reach
-		Reach.hit(1446);
+		Reach.hit(1454);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_skin") #else Raw.binding["wgf_ui_get_skin"] #end(widget, part, state);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_get_skin_source_rect(widget:Int, part:Int, state:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1449);
+		Reach.hit(1457);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_skin_source_rect") #else Raw.binding["wgf_ui_get_skin_source_rect"] #end(widget, part, state, Host.vector);
 		return Host.vec4(into);
 	}
 	public static function wgf_ui_set_skin_borders(widget:Int, part:Int, state:Int, left:Float, top:Float, right:Float, bottom:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1488);
+		Reach.hit(1496);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_skin_borders") #else Raw.binding["wgf_ui_set_skin_borders"] #end(widget, part, state, left, top, right, bottom);
 		return value;
 	}
 	public static function wgf_ui_get_skin_borders(widget:Int, part:Int, state:Int, into:Null<wgf.Vec4>):wgf.Vec4 {
 		#if wgf_reach
-		Reach.hit(1447);
+		Reach.hit(1455);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_skin_borders") #else Raw.binding["wgf_ui_get_skin_borders"] #end(widget, part, state, Host.vector);
 		return Host.vec4(into);
 	}
 	public static function wgf_ui_set_skin_tint(widget:Int, part:Int, state:Int, tint:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1490);
+		Reach.hit(1498);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_skin_tint") #else Raw.binding["wgf_ui_set_skin_tint"] #end(widget, part, state, tint);
 		return value;
 	}
 	public static function wgf_ui_get_skin_tint(widget:Int, part:Int, state:Int):Int {
 		#if wgf_reach
-		Reach.hit(1450);
+		Reach.hit(1458);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_skin_tint") #else Raw.binding["wgf_ui_get_skin_tint"] #end(widget, part, state);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_set_skin_patch(widget:Int, part:Int, state:Int, patch:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1489);
+		Reach.hit(1497);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_skin_patch") #else Raw.binding["wgf_ui_set_skin_patch"] #end(widget, part, state, patch);
 		return value;
 	}
 	public static function wgf_ui_get_skin_patch(widget:Int, part:Int, state:Int):Int {
 		#if wgf_reach
-		Reach.hit(1448);
+		Reach.hit(1456);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_skin_patch") #else Raw.binding["wgf_ui_get_skin_patch"] #end(widget, part, state);
 		return value;
 	}
 	public static function wgf_ui_set_text_offset(widget:Int, state:Int, x:Float, y:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1497);
+		Reach.hit(1505);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_text_offset") #else Raw.binding["wgf_ui_set_text_offset"] #end(widget, state, x, y);
 		return value;
 	}
 	public static function wgf_ui_get_text_offset(widget:Int, state:Int, into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1457);
+		Reach.hit(1465);
 		#end
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_text_offset") #else Raw.binding["wgf_ui_get_text_offset"] #end(widget, state, Host.vector);
 		return Host.vec2(into);
 	}
 	public static function wgf_ui_set_text_align(widget:Int, x:Int, y:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1496);
+		Reach.hit(1504);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_text_align") #else Raw.binding["wgf_ui_set_text_align"] #end(widget, x, y);
 		return value;
 	}
 	public static function wgf_ui_get_text_align_x(widget:Int):Int {
 		#if wgf_reach
-		Reach.hit(1455);
+		Reach.hit(1463);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_text_align_x") #else Raw.binding["wgf_ui_get_text_align_x"] #end(widget);
 		return value;
 	}
 	public static function wgf_ui_get_text_align_y(widget:Int):Int {
 		#if wgf_reach
-		Reach.hit(1456);
+		Reach.hit(1464);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_text_align_y") #else Raw.binding["wgf_ui_get_text_align_y"] #end(widget);
 		return value;
 	}
 	public static function wgf_ui_set_fill(widget:Int, fill:Int, from:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1478);
+		Reach.hit(1486);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_fill") #else Raw.binding["wgf_ui_set_fill"] #end(widget, fill, from);
 		return value;
 	}
 	public static function wgf_ui_get_fill(widget:Int):Int {
 		#if wgf_reach
-		Reach.hit(1442);
+		Reach.hit(1450);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_fill") #else Raw.binding["wgf_ui_get_fill"] #end(widget);
 		return value;
 	}
 	public static function wgf_ui_get_fill_from(widget:Int):Int {
 		#if wgf_reach
-		Reach.hit(1443);
+		Reach.hit(1451);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_fill_from") #else Raw.binding["wgf_ui_get_fill_from"] #end(widget);
 		return value;
 	}
 	public static function wgf_ui_set_style_texture(which:Int, texture:Int, left:Float, top:Float, right:Float, bottom:Float):Bool {
 		#if wgf_reach
-		Reach.hit(1494);
+		Reach.hit(1502);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_style_texture") #else Raw.binding["wgf_ui_set_style_texture"] #end(which, texture, left, top, right, bottom);
 		return value;
 	}
 	public static function wgf_ui_get_style_texture(which:Int):Int {
 		#if wgf_reach
-		Reach.hit(1453);
+		Reach.hit(1461);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_style_texture") #else Raw.binding["wgf_ui_get_style_texture"] #end(which);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_set_document_font(family:String, font:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1475);
+		Reach.hit(1483);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_document_font") #else Raw.binding["wgf_ui_set_document_font"] #end(family, font);
 		return value;
 	}
 	public static function wgf_ui_get_document_font(family:String):Int {
 		#if wgf_reach
-		Reach.hit(1440);
+		Reach.hit(1448);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_document_font") #else Raw.binding["wgf_ui_get_document_font"] #end(family);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_set_document_font_face(family:String, weight:Int, italic:Bool, font:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1476);
+		Reach.hit(1484);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_set_document_font_face") #else Raw.binding["wgf_ui_set_document_font_face"] #end(family, weight, italic, font);
 		return value;
 	}
 	public static function wgf_ui_get_document_font_face(family:String, weight:Int, italic:Bool):Int {
 		#if wgf_reach
-		Reach.hit(1441);
+		Reach.hit(1449);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_get_document_font_face") #else Raw.binding["wgf_ui_get_document_font_face"] #end(family, weight, italic);
 		return (value : Int) | 0;
 	}
 	public static function wgf_ui_draw_documents():Bool {
 		#if wgf_reach
-		Reach.hit(1429);
+		Reach.hit(1437);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_ui_draw_documents") #else Raw.binding["wgf_ui_draw_documents"] #end();
 		return value;

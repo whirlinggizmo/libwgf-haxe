@@ -162,6 +162,81 @@ import wgf.impl.Raw;
 		return Raw.wgf_text_get_spacing(this, into);
 
 	/**
+	    Sets or gets the width of the outline around the text's letters, in layer units (default: 0,
+	    no outline).
+
+	    - It is drawn outside the letters' edges, under them, in the outline's color.
+	    - It is the letters drawn again at offsets around them, so a wide one looks less round, and
+	      each outlined text draws about ten times the letters (twenty for a wide outline).
+
+	    The setter returns false for a width below 0, or one that isn't finite.
+	**/
+	public inline function setOutlineWidth(width:Float):Bool
+		return Raw.wgf_text_set_outline_width(this, width);
+
+	/**
+	    Sets or gets the width of the outline around the text's letters, in layer units (default: 0,
+	    no outline).
+
+	    See Text.setOutlineWidth for the rest.
+	**/
+	public inline function getOutlineWidth():Float
+		return Raw.wgf_text_get_outline_width(this);
+
+	/**
+	    Sets or gets the outline's color (default: black).
+
+	    The text's color doesn't change it: to fade the text out, fade both. A see-through outline is
+	    darker where its letters' offsets overlap. The setter returns false for a handle that isn't
+	    text.
+	**/
+	public inline function setOutlineColor(color:Int):Bool
+		return Raw.wgf_text_set_outline_color(this, color);
+
+	/**
+	    Sets or gets the outline's color (default: black).
+
+	    See Text.setOutlineColor for the rest.
+	**/
+	public inline function getOutlineColor():Int
+		return Raw.wgf_text_get_outline_color(this);
+
+	/**
+	    Sets or gets where the text's shadow falls from the text, in layer units: `x` to the right and
+	    `y` down (default: 0, 0, no shadow).
+
+	    It is a copy of the letters, and of their outline, drawn under them in the shadow's color, with
+	    hard edges. The setter returns false for an offset that isn't finite.
+	**/
+	public inline function setShadowOffset(x:Float, y:Float):Bool
+		return Raw.wgf_text_set_shadow_offset(this, x, y);
+
+	/**
+	    Sets or gets where the text's shadow falls from the text, in layer units: `x` to the right and
+	    `y` down (default: 0, 0, no shadow).
+
+	    See Text.setShadowOffset for the rest.
+	**/
+	public inline function getShadowOffset(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_text_get_shadow_offset(this, into);
+
+	/**
+	    Sets or gets the shadow's color (default: black).
+
+	    The text's color doesn't change it. The setter returns false for a handle that isn't text.
+	**/
+	public inline function setShadowColor(color:Int):Bool
+		return Raw.wgf_text_set_shadow_color(this, color);
+
+	/**
+	    Sets or gets the shadow's color (default: black).
+
+	    See Text.setShadowColor for the rest.
+	**/
+	public inline function getShadowColor():Int
+		return Raw.wgf_text_get_shadow_color(this);
+
+	/**
 	    Sets or gets which way the text's block faces on a 3D layer, as a sprite's does
 	    (wgf_sprite.h).
 
