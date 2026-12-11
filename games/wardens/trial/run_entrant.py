@@ -4,8 +4,11 @@ building the game from helix's spec alone, in Haxe on the haxelib, under the con
 helix's and libwgf's entrants had (libwgf's tools/run_entrant.py, which this was split from),
 so its cost and its grade are read beside theirs.
 
-    games/wardens/trial/run_entrant.py <entrant directory> [--wgf-home <dist>] [--helix <checkout>]
+    games/wardens/trial/run_entrant.py <entrant> [--wgf-home <dist>] [--helix <checkout>]
         [--hxcpp <dir>] [--model sonnet] [--hours 3] [--command CMD]
+
+<entrant> is a run's name (haxe.001), made in ~/projects/local/trials/libwgf-haxe/, where the
+binding's trial runs are kept, or a path with a folder in it, used as it is.
 
 This is a contributor's tool, not one a user of the binding runs, so it is Python (the
 binding's own tools are Haxe: docs/CONVENTIONS.md). Linux only (bubblewrap, Xvfb). Standard
@@ -51,6 +54,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 TRIAL = Path(__file__).resolve().parent
+RUNS = Path.home() / 'projects' / 'local' / 'trials' / 'libwgf-haxe'  # where the binding's trial runs are kept
 NAME = 'wardens'
 FREE_GB = 10  # the disk a run requires free: libwgf's copy, and hxcpp's builds
 HIDDEN = ('games/wardens/', 'CLAUDE.md')  # what the haxelib's copy leaves out, with any notes/ folder
@@ -176,7 +180,7 @@ def sandbox(entrant, hxcpp, claude_json):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('entrant', type=Path)
+    parser.add_argument('entrant', type=Path, help=f"a run's name, made in {RUNS}, or a path")
     parser.add_argument('--wgf-home', type=Path, help="libwgf's staged tree (default: WGF_HOME, else ../libwgf/dist)")
     parser.add_argument('--helix', type=Path, default=ROOT.parent / 'helix', help="helix's checkout (its Wardens template)")
     parser.add_argument('--hxcpp', type=Path, help='the hxcpp the entrant builds with (default: what haxelib resolves)')
@@ -184,7 +188,8 @@ def main():
     parser.add_argument('--hours', type=float, default=3)
     parser.add_argument('--command')
     args = parser.parse_args()
-    entrant, helix = args.entrant.resolve(), args.helix.resolve()
+    entrant = (RUNS / args.entrant if len(args.entrant.parts) == 1 else args.entrant).resolve()
+    helix = args.helix.resolve()
     wgf_home = (args.wgf_home or Path(os.environ.get('WGF_HOME', ROOT.parent / 'libwgf' / 'dist'))).resolve()
     if not (helix / 'docs/trials/templates/wardens/spec.md').exists():
         sys.exit(f"run_entrant: {helix} doesn't have docs/trials/templates/wardens/spec.md (helix's checkout: --helix)")
