@@ -40,8 +40,12 @@ display's socket: Xvfb, drawn by Mesa on the CPU, without sound (ALSA's default 
 and not a PulseAudio server). The JSON result (usage, cost, turns, duration) is written to
 result.json, stderr to stderr.log, the start and end to run.log.
 
+A run waits for this machine's quiet turn, one queue shared with libwgf's and the other
+bindings' sessions (`quiet-turn run --who libwgf-haxe`, ~/.local/bin), and holds it to its end;
+where quiet-turn isn't installed, or the caller holds the turn already, it runs at once.
+
 --command runs a shell command in the entrant's environment in place of claude, to check
-the harness.
+the harness, without waiting for a turn.
 """
 import argparse
 import os
@@ -189,6 +193,10 @@ def main():
     parser.add_argument('--hours', type=float, default=3)
     parser.add_argument('--command')
     args = parser.parse_args()
+    queue = shutil.which('quiet-turn')
+    if queue and not args.command and 'machine' not in os.environ.get('QUIET_TURN_HELD', '').split(','):
+        os.execv(queue, [queue, 'run', '--who', 'libwgf-haxe', '--note', f'Wardens entrant {args.entrant.name}', '--',
+                         sys.executable, os.path.abspath(sys.argv[0]), *sys.argv[1:]])
     entrant = (RUNS / args.entrant if len(args.entrant.parts) == 1 else args.entrant).resolve()
     helix = args.helix.resolve()
     wgf_home = (args.wgf_home or Path(os.environ.get('WGF_HOME', ROOT.parent / 'libwgf' / 'dist'))).resolve()
