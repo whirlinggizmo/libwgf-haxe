@@ -59,10 +59,11 @@ NAME = 'wardens'
 FREE_GB = 10  # the disk a run requires free: libwgf's copy, and hxcpp's builds
 HIDDEN = ('games/wardens/', 'CLAUDE.md')  # what the haxelib's copy leaves out, with any notes/ folder
 WGF_HOME_PARTS = ('include', 'shaders', 'docs', 'bin/linux-x64', 'lib/linux-x64')  # with every file at its top
-# Claude Code's own session variables, so the entrant starts as a session of its own, not a child of this one (helix's list).
-CLAUDE_VARS = ('CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_CHILD_SESSION', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_PID',
-               'CLAUDE_CODE_MESSAGING_SOCKET', 'CLAUDE_CODE_MESSAGING_TOKEN', 'CLAUDE_CODE_BRIDGE_SESSION_ID',
-               'CLAUDE_CODE_SESSION_ATTENDED', 'CLAUDE_CODE_EXECPATH', 'CLAUDE_EFFORT')
+# What the launching session's environment has that an entrant's doesn't: its display's and D-Bus's, hxcpp's
+# configuration, and Claude Code's own variables, each by its prefix (a list of their names missed new ones), so the
+# entrant starts as a session of its own, not a child of this one.
+DROPPED = ('XAUTHORITY', 'WAYLAND_DISPLAY', 'DBUS_SESSION_BUS_ADDRESS', 'HXCPP_CONFIG', 'AI_AGENT')
+DROPPED_PREFIXES = ('CLAUDE',)
 
 
 def log(entrant, line):
@@ -150,8 +151,8 @@ def environment(entrant, display):
     lib = lib_dir(entrant)
     env = dict(os.environ, DISPLAY=display, LIBGL_ALWAYS_SOFTWARE='1', XDG_SESSION_TYPE='x11', HXCPP_COMPILE_THREADS='4',
                HAXELIB_PATH=str(lib / 'haxelib'), WGF_HOME=str(lib / 'wgf-home'))
-    for k in ('XAUTHORITY', 'WAYLAND_DISPLAY', 'DBUS_SESSION_BUS_ADDRESS', 'HXCPP_CONFIG') + CLAUDE_VARS:
-        env.pop(k, None)
+    for k in [k for k in env if k in DROPPED or k.startswith(DROPPED_PREFIXES)]:
+        env.pop(k)
     home = entrant.parent / '.home' / entrant.name
     env.update(XDG_DATA_HOME=str(home / 'data'), XDG_CACHE_HOME=str(home / 'cache'))
     (home / 'data').mkdir(parents=True, exist_ok=True)
