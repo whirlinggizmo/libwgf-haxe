@@ -1,14 +1,17 @@
 wgf-autopilot 1
 # A smoke run: the title built from its file and shown, the pause menu pushed over it by P,
-# which pauses it, and popped by P again.
+# which pauses it, and popped by P again. Each press is waited on: the pause menu is read from
+# its file at the first P, later on a busy machine.
 at 0 wait core.loading == 0
 at 20 expect scene.top == 1
 at 20 expect scene.title_layers == 2
 at 20 expect scene.title_paused == 0
 at 30 key tap p
+at 31 wait scene.top == 2
 at 40 expect scene.top == 2
 at 40 expect scene.title_paused == 1
 at 50 key tap p
+at 51 wait scene.top == 1
 at 60 expect scene.top == 1
 at 60 expect scene.title_paused == 0
 at 65 end
