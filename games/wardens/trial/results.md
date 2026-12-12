@@ -5,7 +5,8 @@ the runs made from libwgf's tree on 2026-11-20 ([results-2026-11-20.md](results-
 `claude -p` with [brief.md](brief.md), 3 hours at most, made by [run_entrant.py](run_entrant.py): a bubblewrap sandbox, a private
 display drawn on the CPU, no sound, an empty home, and copies of the haxelib and of libwgf's staged tree beside it, read-only. The
 haxelib's copy is without this game, its line of `llms.txt`, and any `notes/`. Graded as helix grades: helix's
-`take_screenshots.py` on the program's release build, in a quiet turn of the machine, then a fresh Sonnet agent with helix's
+`take_screenshots.py` on the program's release build, every graded shot in one quiet turn of the machine (the Play button
+found first from a title shot outside it), then a fresh Sonnet agent with helix's
 `review-brief.md` unchanged, from the source and the screenshots, reading no notes.
 
 ## Runs
