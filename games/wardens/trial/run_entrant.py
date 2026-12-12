@@ -46,6 +46,9 @@ during a quiet turn. Its wall-clock time is then not compared with a run made al
 is the minutes the queue is told it lasts (45; an entrant has taken about 20). Where quiet-turn
 isn't installed it runs at once.
 
+An entrant stopped at its deadline doesn't leave a result of its own: result.json is then made
+from its session's transcript (~/.claude/projects), its turns and its tokens, without a cost.
+
 --command runs a shell command in the entrant's environment in place of claude, to check
 the harness, without waiting for a turn.
 """
@@ -185,6 +188,37 @@ def sandbox(entrant, hxcpp, claude_json):
                    '--chdir', str(entrant), '--']
 
 
+def from_transcript(entrant, hours):
+    """result.json for an entrant stopped at its deadline, which wrote none: its turns and its
+    tokens, summed from its session's transcript, the newest under ~/.claude/projects for its
+    directory (Claude Code names that directory for the path, each character but a letter or a
+    digit a hyphen). Its cost isn't worked out: a price isn't kept here. (libwgf's runner's.)"""
+    import json
+    import re
+    folder = Path.home() / '.claude' / 'projects' / re.sub(r'[^A-Za-z0-9]', '-', str(entrant))
+    transcripts = sorted(folder.glob('*.jsonl'), key=lambda p: p.stat().st_mtime) if folder.is_dir() else []
+    usage = {'input_tokens': 0, 'output_tokens': 0, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0}
+    seen = set()  # a message written in several entries, a content block each, is counted once
+    if transcripts:
+        for line in transcripts[-1].read_text(encoding='utf-8', errors='replace').splitlines():
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            message = entry.get('message') if isinstance(entry, dict) else None
+            if not isinstance(entry, dict) or entry.get('type') != 'assistant' or not isinstance(message, dict) \
+                    or message.get('id') in seen:
+                continue
+            seen.add(message.get('id'))
+            for key in usage:
+                usage[key] += int((message.get('usage') or {}).get(key) or 0)
+    result = {'type': 'result', 'subtype': 'error_timeout', 'is_error': True, 'duration_ms': int(hours * 3600 * 1000),
+              'num_turns': len(seen), 'usage': usage, 'total_cost_usd': None,
+              'transcript': str(transcripts[-1]) if transcripts else None,
+              'note': 'stopped at its deadline: made by run_entrant.py from the transcript'}
+    (entrant / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('entrant', type=Path, help=f"a run's name, made in {RUNS}, or a path")
@@ -248,6 +282,8 @@ def main():
                                           timeout=args.hours * 3600).returncode
                 except subprocess.TimeoutExpired:
                     code = 'timeout'
+            if code == 'timeout':  # result.json closed, empty: made from the transcript
+                from_transcript(entrant, args.hours)
             log(entrant, f'end exit {code}')
             return 0
     finally:
