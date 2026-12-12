@@ -47,7 +47,7 @@ is the minutes the queue is told it lasts (45; an entrant has taken about 20). W
 isn't installed it runs at once.
 
 An entrant stopped at its deadline doesn't leave a result of its own: result.json is then made
-from its session's transcript (~/.claude/projects), its turns and its tokens, without a cost.
+from its session's transcript (~/.claude/projects): its tokens, without its turns or a cost.
 
 --command runs a shell command in the entrant's environment in place of claude, to check
 the harness, without waiting for a turn.
@@ -189,10 +189,10 @@ def sandbox(entrant, hxcpp, claude_json):
 
 
 def from_transcript(entrant, hours):
-    """result.json for an entrant stopped at its deadline, which wrote none: its turns and its
-    tokens, summed from its session's transcript, the newest under ~/.claude/projects for its
+    """result.json for an entrant stopped at its deadline, which wrote none: its tokens, summed from its session's transcript, the newest under ~/.claude/projects for its
     directory (Claude Code names that directory for the path, each character but a letter or a
-    digit a hyphen). Its cost isn't worked out: a price isn't kept here. (libwgf's runner's.)"""
+    digit a hyphen). Its assistant messages are counted, which aren't Claude Code's
+    turns (54 messages against 64 turns in one run), so num_turns is null. Its cost isn't worked out: a price isn't kept here. (libwgf's runner's.)"""
     import json
     import re
     folder = Path.home() / '.claude' / 'projects' / re.sub(r'[^A-Za-z0-9]', '-', str(entrant))
@@ -213,7 +213,7 @@ def from_transcript(entrant, hours):
             for key in usage:
                 usage[key] += int((message.get('usage') or {}).get(key) or 0)
     result = {'type': 'result', 'subtype': 'error_timeout', 'is_error': True, 'duration_ms': int(hours * 3600 * 1000),
-              'num_turns': len(seen), 'usage': usage, 'total_cost_usd': None,
+              'num_turns': None, 'assistant_messages': len(seen), 'usage': usage, 'total_cost_usd': None,
               'transcript': str(transcripts[-1]) if transcripts else None,
               'note': 'stopped at its deadline: made by run_entrant.py from the transcript'}
     (entrant / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
