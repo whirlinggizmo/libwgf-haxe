@@ -76,6 +76,9 @@ class Main {
 	static var fieldText:TextBuffer = 0; // the UI's text fields' buffers, made at the first frame
 	static var secretText:TextBuffer = 0;
 	static var reported = false;
+	static var http:HttpTask = 0; // a request to a port that refuses it, polled until it isn't PENDING
+	static var socket:Websocket = 0; // a WebSocket to the same port
+	static var networkFinished = false;
 
 	static function expect(ok:Bool, what:String, ?pos:haxe.PosInfos):Void {
 		if (!ok) {
@@ -244,6 +247,71 @@ class Main {
 		expect(Resource.setLoadBudget(4) && near(Resource.getLoadBudget(), 4), "the load budget");
 	}
 
+	/** Audio effects on a bus: a filter, a delay, and a reverb, each set and read back. **/
+	static function effects():Void {
+		final bus = Bus.create(Bus.getEffects());
+		final filter = Effect.createFilter(bus, FilterKind.LOW_PASS), echo = Effect.createDelay(bus), room = Effect.createReverb(bus);
+		expect(filter.getKind() == EffectKind.FILTER && echo.getKind() == EffectKind.DELAY && room.getKind() == EffectKind.REVERB
+			&& filter.getBus() == bus, "three effects on a bus");
+		expect(filter.isEnabled() && filter.setEnabled(false) && !filter.isEnabled() && filter.setEnabled(true), "an effect switched off and on");
+		expect(filter.setFilterKind(FilterKind.HIGH_PASS) && filter.getFilterKind() == FilterKind.HIGH_PASS
+			&& filter.setCutoff(800) && near(filter.getCutoff(), 800) && filter.setResonance(2) && near(filter.getResonance(), 2),
+			"a filter's kind, cutoff, and resonance");
+		expect(echo.setDelayTime(0.25) && near(echo.getDelayTime(), 0.25) && echo.setFeedback(0.5) && near(echo.getFeedback(), 0.5),
+			"a delay's time and feedback");
+		expect(room.setRoomSize(0.7) && near(room.getRoomSize(), 0.7) && room.setDamping(0.3) && near(room.getDamping(), 0.3)
+			&& room.setMix(0.4) && near(room.getMix(), 0.4), "a reverb's size, damping, and mix");
+		filter.destroy();
+		expect(!filter.isAlive() && echo.isAlive(), "an effect destroyed");
+		bus.destroy();
+	}
+
+	/** HTTP and a WebSocket, to a local port that refuses them: each fails, at a frame's start. **/
+	static function network():Void {
+		expect(Http.setTimeout(5) && near(Http.getTimeout(), 5), "a request's timeout");
+		http = Http.request("POST", "http://127.0.0.1:9/", "Content-Type: text/plain", haxe.io.Bytes.ofString("feature"));
+		expect(!http.isNone() && http.getStatus() == HttpTaskStatus.PENDING, "a request made, pending");
+		socket = Websocket.create("ws://127.0.0.1:9/");
+		expect(!socket.isNone() && socket.getStatus() == WebsocketStatus.CONNECTING && !socket.sendText("hello")
+			&& !socket.sendData(haxe.io.Bytes.ofString("hi")) && socket.getMessageCount() == 0 && !socket.popMessage(),
+			"a WebSocket connecting: nothing sent or received yet");
+	}
+
+	/** The request and the WebSocket, once each isn't waiting: their results read, then destroyed. **/
+	static function networkDone():Bool {
+		#if (js && wgf_headless)
+		// under node, libwgf's headless loop doesn't return to node's event loop, so a request and a
+		// WebSocket never settle (libwgf's gap, 2026-12-11): their calls are reached, not their results
+		http.getError();
+		http.getResponseCode();
+		http.getHeaders();
+		http.getText();
+		http.getDataSize();
+		http.getData();
+		expect(http.destroy() && !http.isAlive(), "a request destroyed");
+		socket.getCloseCode();
+		socket.getCloseReason();
+		socket.isText();
+		socket.getText();
+		socket.getDataSize();
+		socket.getData();
+		expect(socket.destroy() && !socket.isAlive(), "a WebSocket destroyed");
+		return true;
+		#end
+		if (http.getStatus() == HttpTaskStatus.PENDING || socket.getStatus() == WebsocketStatus.CONNECTING)
+			return false;
+		expect(http.getStatus() == HttpTaskStatus.FAILED && http.getError() != "" && http.getResponseCode() == 0
+			&& http.getHeaders() == "" && http.getText() == "" && http.getDataSize() == 0 && http.getData().length == 0,
+			"a refused request: FAILED, with its error");
+		expect(http.destroy() && !http.isAlive(), "a request destroyed");
+		expect(socket.getStatus() == WebsocketStatus.CLOSED && socket.getCloseCode() != 0, "a refused WebSocket: CLOSED, with its code");
+		socket.getCloseReason();
+		expect(!socket.isText() && socket.getText() == "" && socket.getDataSize() == 0 && socket.getData().length == 0,
+			"a closed WebSocket without a message");
+		expect(socket.destroy() && !socket.isAlive(), "a WebSocket destroyed");
+		return true;
+	}
+
 	static function platform():Void {
 		expect(Window.getTitle() == "feature-test", "the title");
 		expect(Window.getSize().x > 0, "the window's size");
@@ -379,6 +447,7 @@ class Main {
 	}
 
 	static function audio():Void {
+		effects();
 		expect(Audio.setVolume(0.5) && near(Audio.getVolume(), 0.5), "the master volume");
 		Audio.setPaused(false);
 		expect(!Audio.isPaused(), "audio playing");
@@ -1448,7 +1517,11 @@ class Main {
 			expect(!backdrop.getCamera().isNone() && backdrop.getCamera() == backdrop.findActor("view") && !backdrop.findActor("box").isNone(),
 				"its first layer's camera and actors");
 		}
-		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && !reported
+		if (frames == 1)
+			network();
+		if (frames > 1 && !networkFinished)
+			networkFinished = networkDone();
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1459,7 +1532,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step)');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()})');
 			finish();
 		}
 	}

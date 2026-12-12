@@ -186,8 +186,10 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 - [Audio](src/wgf/Audio.hx): Audio as a whole: what every voice (wgf_voice.h) is played through.
 - [Bus](src/wgf/Bus.hx): Buses: what voices (wgf_voice.h) and plays (wgf_sound_play) are heard through.
+- [Effect](src/wgf/Effect.hx): Effects: what a bus's sound goes through before it is heard (wgf_bus.h).
 - [Sound](src/wgf/Sound.hx): Sounds: audio data, loaded when created.
 - [Voice](src/wgf/Voice.hx): Voices: a voice is one playing of a sound (wgf_sound.h).
+- Enums: [EffectKind](src/wgf/EffectKind.hx), [FilterKind](src/wgf/FilterKind.hx).
 
 ## Game logic on actors: behaviors and components
 
@@ -239,6 +241,13 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Texture](src/wgf/Texture.hx): A texture: an image on the GPU, loaded from a file.
 - [TextureRead](src/wgf/TextureRead.hx): A texture read back: its pixels in memory.
 - Enums: [AssetCacheMode](src/wgf/AssetCacheMode.hx), [AssetEnsureFlag](src/wgf/AssetEnsureFlag.hx), [AssetTaskStatus](src/wgf/AssetTaskStatus.hx), [FsTaskStatus](src/wgf/FsTaskStatus.hx), [ResourceStatus](src/wgf/ResourceStatus.hx), [TextureFilter](src/wgf/TextureFilter.hx), [TextureReadStatus](src/wgf/TextureReadStatus.hx), [TextureWrap](src/wgf/TextureWrap.hx).
+
+## The network: web services, online play
+
+- [Http](src/wgf/Http.hx): HTTP requests: a leaderboard, a login, a web service.
+- [HttpTask](src/wgf/HttpTask.hx): An HTTP task: what a request returns, polled until it isn't PENDING.
+- [Websocket](src/wgf/Websocket.hx): WebSockets: a connection to a server that stays open, for messages each way as a game runs.
+- Enums: [HttpTaskStatus](src/wgf/HttpTaskStatus.hx), [WebsocketStatus](src/wgf/WebsocketStatus.hx).
 
 ## Testing and debugging without watching
 

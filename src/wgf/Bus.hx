@@ -58,7 +58,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_bus_create(parent);
 
 	/**
-	    Destroys `bus`. Its voices, and the buses under it, move to its parent.
+	    Destroys `bus`, with its effects (wgf_effect.h). Its voices, and the buses under it, move to its parent.
 
 	    Doesn't do anything for the three buses that always exist, or a handle that isn't a bus.
 	**/

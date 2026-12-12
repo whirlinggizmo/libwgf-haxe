@@ -93,10 +93,12 @@ class Android {
 		final work = Path.join([dir, "apk"]);
 		removeTree(work);
 		FileSystem.createDirectory(work);
-		// libwgf's download client (java.net.HttpURLConnection, through JNI) is linked only where
-		// an application downloads: the INTERNET permission is asked for only then, as by
-		// libwgf's own packing, and http is allowed unless refused (Android refuses it by default)
-		final downloads = contains(File.getBytes(library.path), haxe.io.Bytes.ofString(HTTP_CLIENT));
+		// libwgf's network clients, through JNI, are linked only where an application uses the
+		// network: java.net.HttpURLConnection for a download or an HTTP request, java.net.Socket
+		// for a WebSocket. The INTERNET permission is asked for only then, as by libwgf's own
+		// packing, and http is allowed unless refused (Android refuses it by default)
+		final bytes = File.getBytes(library.path);
+		final downloads = Lambda.exists(NETWORK_CLIENTS, c -> contains(bytes, haxe.io.Bytes.ofString(c)));
 		final manifest = Path.join([work, "AndroidManifest.xml"]);
 		File.saveContent(manifest, MANIFEST.replace("{package}", id)
 			.replace("{permissions}", downloads ? '\n    <uses-permission android:name="android.permission.INTERNET"/>' : "")
@@ -304,7 +306,7 @@ class Android {
 	}
 
 	/** The class libwgf's download client is, named in the library only where it is linked. **/
-	static final HTTP_CLIENT = "java/net/HttpURLConnection";
+	static final NETWORK_CLIENTS = ["java/net/HttpURLConnection", "java/net/Socket"];
 
 	static final MANIFEST = '<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}"
