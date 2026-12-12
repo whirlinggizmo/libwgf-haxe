@@ -46,14 +46,16 @@ during a quiet turn. Its wall-clock time is then not compared with a run made al
 is the minutes the queue is told it lasts (45; an entrant has taken about 20). Where quiet-turn
 isn't installed it runs at once.
 
-An entrant stopped at its deadline doesn't leave a result of its own: result.json is then made
-from its session's transcript (~/.claude/projects): its tokens, without its turns or a cost.
+The entrant has Bash, Read, Write, Edit, Glob and Grep only. result.json is left as claude wrote
+it, and transcript.json beside it holds the session's totals from its transcript
+(~/.claude/projects): its assistant messages, its tokens, its first and last timestamps.
 
 --command runs a shell command in the entrant's environment in place of claude, to check
 the harness, without waiting for a turn.
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -65,6 +67,9 @@ ROOT = Path(__file__).resolve().parents[3]
 TRIAL = Path(__file__).resolve().parent
 RUNS = Path.home() / 'projects' / 'local' / 'trials' / 'libwgf-haxe'  # where the binding's trial runs are kept
 NAME = 'wardens'
+# The entrant's only tools (from 2026-12-11, Rob's decision): --allowedTools alone pre-approved them, and an entrant
+# reached others (ToolSearch, TaskStop; a Monitor's wake replaced result.json's totals with its one turn).
+TOOLS = 'Bash,Read,Write,Edit,Glob,Grep'
 FREE_GB = 10  # the disk a run requires free: libwgf's copy, and hxcpp's builds
 HIDDEN = ('games/wardens/', 'CLAUDE.md')  # what the haxelib's copy leaves out, with any notes/ folder
 WGF_HOME_PARTS = ('include', 'shaders', 'docs', 'bin/linux-x64', 'lib/linux-x64')  # with every file at its top
@@ -188,35 +193,39 @@ def sandbox(entrant, hxcpp, claude_json):
                    '--chdir', str(entrant), '--']
 
 
-def from_transcript(entrant, hours):
-    """result.json for an entrant stopped at its deadline, which wrote none: its tokens, summed from its session's transcript, the newest under ~/.claude/projects for its
-    directory (Claude Code names that directory for the path, each character but a letter or a
-    digit a hyphen). Its assistant messages are counted, which aren't Claude Code's
-    turns (54 messages against 64 turns in one run), so num_turns is null. Its cost isn't worked out: a price isn't kept here. (libwgf's runner's.)"""
+def write_transcript(entrant):
+    """transcript.json, written after every run beside claude's result.json (left as claude
+    wrote it): the session's assistant messages, its summed tokens, and its first and last
+    timestamps, from its transcript, the newest under ~/.claude/projects for its directory
+    (Claude Code names that directory for the path, each character but a letter or a digit a
+    hyphen). result.json alone isn't enough: a session woken after its answer reports only that
+    turn, and one stopped at its deadline doesn't write one. Assistant messages aren't Claude
+    Code's turns (54 against 64 in one run). A cost isn't worked out: a price isn't kept here."""
     import json
-    import re
     folder = Path.home() / '.claude' / 'projects' / re.sub(r'[^A-Za-z0-9]', '-', str(entrant))
     transcripts = sorted(folder.glob('*.jsonl'), key=lambda p: p.stat().st_mtime) if folder.is_dir() else []
     usage = {'input_tokens': 0, 'output_tokens': 0, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0}
-    seen = set()  # a message written in several entries, a content block each, is counted once
-    if transcripts:
-        for line in transcripts[-1].read_text(encoding='utf-8', errors='replace').splitlines():
+    seen, stamps = set(), []
+    for transcript in transcripts:
+        for line in transcript.read_text(encoding='utf-8', errors='replace').splitlines():
             try:
                 entry = json.loads(line)
             except ValueError:
                 continue
-            message = entry.get('message') if isinstance(entry, dict) else None
-            if not isinstance(entry, dict) or entry.get('type') != 'assistant' or not isinstance(message, dict) \
-                    or message.get('id') in seen:
+            if not isinstance(entry, dict):
+                continue
+            if entry.get('timestamp'):
+                stamps.append(entry['timestamp'])
+            message = entry.get('message')
+            # a message written in several entries, a content block each, is counted once
+            if entry.get('type') != 'assistant' or not isinstance(message, dict) or message.get('id') in seen:
                 continue
             seen.add(message.get('id'))
             for key in usage:
                 usage[key] += int((message.get('usage') or {}).get(key) or 0)
-    result = {'type': 'result', 'subtype': 'error_timeout', 'is_error': True, 'duration_ms': int(hours * 3600 * 1000),
-              'num_turns': None, 'assistant_messages': len(seen), 'usage': usage, 'total_cost_usd': None,
-              'transcript': str(transcripts[-1]) if transcripts else None,
-              'note': 'stopped at its deadline: made by run_entrant.py from the transcript'}
-    (entrant / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    totals = {'assistant_messages': len(seen), 'usage': usage, 'first': min(stamps) if stamps else None,
+              'last': max(stamps) if stamps else None, 'transcripts': [str(t) for t in transcripts]}
+    (entrant / 'transcript.json').write_text(json.dumps(totals, indent=2) + '\n', encoding='utf-8')
 
 
 def main():
@@ -275,15 +284,14 @@ def main():
             log(entrant, 'start')
             brief = (entrant / 'brief.md').read_text(encoding='utf-8')
             command = ['claude', '-p', brief, '--model', args.model, '--output-format', 'json',
-                       '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep']
+                       '--tools', TOOLS, '--allowedTools', TOOLS]
             with open(entrant / 'result.json', 'w') as out, open(entrant / 'stderr.log', 'w') as err:
                 try:
                     code = subprocess.run(wrap + command, env=env, stdout=out, stderr=err, pass_fds=fds,
                                           timeout=args.hours * 3600).returncode
                 except subprocess.TimeoutExpired:
                     code = 'timeout'
-            if code == 'timeout':  # result.json closed, empty: made from the transcript
-                from_transcript(entrant, args.hours)
+            write_transcript(entrant)
             log(entrant, f'end exit {code}')
             return 0
     finally:
