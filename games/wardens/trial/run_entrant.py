@@ -5,7 +5,7 @@ helix's and libwgf's entrants had (libwgf's tools/run_entrant.py, which this was
 so its cost and its grade are read beside theirs.
 
     games/wardens/trial/run_entrant.py <entrant> [--wgf-home <dist>] [--helix <checkout>]
-        [--hxcpp <dir>] [--model sonnet] [--hours 3] [--expect 45] [--command CMD]
+        [--hxcpp <dir>] [--model sonnet] [--hours 3] [--expect 30] [--command CMD]
 
 <entrant> is a run's name (haxe.001), made in ~/projects/local/trials/libwgf-haxe/, where the
 binding's trial runs are kept, or a path with a folder in it, used as it is.
@@ -43,7 +43,8 @@ result.json, stderr to stderr.log, the start and end to run.log.
 A run is queued as a trial build of this machine's shared queue (`quiet-turn build --who
 libwgf-haxe --trial`, ~/.local/bin): beside other builds and up to two other trials, never
 during a quiet turn. Its wall-clock time is then not compared with a run made alone. --expect
-is the minutes the queue is told it lasts (45; an entrant has taken about 20). Where quiet-turn
+is the minutes the queue is told it lasts (30: an entrant has taken 17 to 23, alone or beside
+one other; the queue lets a build start beside a waiting quiet run only if it ends in time). Where quiet-turn
 isn't installed it runs at once.
 
 The entrant has Bash, Read, Write, Edit, Glob and Grep only. result.json is left as claude wrote
@@ -236,7 +237,7 @@ def main():
     parser.add_argument('--hxcpp', type=Path, help='the hxcpp the entrant builds with (default: what haxelib resolves)')
     parser.add_argument('--model', default='sonnet')
     parser.add_argument('--hours', type=float, default=3)
-    parser.add_argument('--expect', type=int, default=45, help='the minutes the queue is told the run lasts')
+    parser.add_argument('--expect', type=int, default=30, help='the minutes the queue is told the run lasts')
     parser.add_argument('--command')
     args = parser.parse_args()
     queue = shutil.which('quiet-turn')
