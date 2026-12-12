@@ -9,6 +9,26 @@ import wgf.impl.Raw;
 **/
 @:dce class App {
 	/**
+	    Runs the application a frame at a time, its frames stepped by the caller: for a loop of the
+	    application's own, such as a test's or a server's. Only in a headless build: where a window
+	    system owns the loop (the desktop, the web, Android), wgf_app_run is the call.
+
+	    See Runtime.start for the rest.
+	**/
+	public static inline function step():Bool
+		return Raw.wgf_app_step();
+
+	/**
+	    Runs the application a frame at a time, its frames stepped by the caller: for a loop of the
+	    application's own, such as a test's or a server's. Only in a headless build: where a window
+	    system owns the loop (the desktop, the web, Android), wgf_app_run is the call.
+
+	    See Runtime.start for the rest.
+	**/
+	public static inline function stop():Bool
+		return Raw.wgf_app_stop();
+
+	/**
 	    Lets an autopilot fly this run, or returns whether that is enabled. Call it before
 	    wgf_app_run, as a build that is tested or checked does.
 
@@ -261,8 +281,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_app_can_quit();
 
 	/**
-	    Returns whether the application is running: from wgf_app_run starting it until shutdown
-	    finishes.
+	    Returns whether the application is running: from wgf_app_run or wgf_app_start starting it
+	    until shutdown finishes.
 	**/
 	public static inline function isRunning():Bool
 		return Raw.wgf_app_is_running();

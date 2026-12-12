@@ -5,7 +5,8 @@ import wgf.impl.Raw;
 
 /**
 	Running an application: `Runtime.run(init, tick, frame, shutdown)` is libwgf's `wgf_app_run`
-	for Haxe, the one call that accepts callbacks (libwgf's docs/BINDINGS.md). It checks the library
+	for Haxe, and `Runtime.start` its `wgf_app_start`, the calls that accept callbacks (libwgf's
+	docs/BINDINGS.md). It checks the library
 	is the version the binding was made for, then passes C four trampolines, installed once
 	(on the web, the JS binding's run installs them): each reads the handler statics below
 	when it fires, so a handler changed later -- by the application, or by a hot reload
@@ -58,6 +59,61 @@ class Runtime {
 	**/
 	public static function run(init:Null<() -> Void>, tick:Null<() -> Void>, frame:Null<() -> Void>,
 			shutdown:Null<() -> Void>):Bool {
+		if (!prepare(init, tick, frame, shutdown))
+			return #if hotreload hotreload.Reloader.isReload() #else false #end;
+		#if wgf_reach
+		wgf.impl.Reach.hit(wgf.impl.Reach.NAMES.indexOf("wgf_app_run"));
+		#end
+		#if js
+		// the JS binding's run: its trampolines, installed once, call these, which read the
+		// handlers when they fire; it restores the wasm stack after each
+		final ran:Bool = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_app_run") #else Raw.binding["wgf_app_run"] #end
+			(() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
+		#elseif cpp
+		final ran:Bool = untyped __cpp__("::wgf_app_run(wgf_hx_init, wgf_hx_tick, wgf_hx_frame, wgf_hx_shutdown, (void *)0)");
+		#end
+		#if (js && hotreload)
+		if (ran)
+			watchAssets();
+		#end
+		return ran || refused();
+	}
+
+	/**
+		Start a run whose frames the application steps itself, for a loop of its own (a test's or a
+		server's): `init` is called, then it returns. Each `App.step()` runs one frame, and returns
+		false once the application has quit, after `shutdown`; `App.stop()` ends the run at once.
+		Only in a headless build. False when the library is another major or minor version than the
+		binding, or C refuses (a run already going, or a build with a window).
+	**/
+	public static function start(init:Null<() -> Void>, tick:Null<() -> Void>, frame:Null<() -> Void>,
+			shutdown:Null<() -> Void>):Bool {
+		#if !wgf_headless
+		// C refuses it with a window: a build with one doesn't name the call at all
+		return false;
+		#else
+		if (!prepare(init, tick, frame, shutdown))
+			return #if hotreload hotreload.Reloader.isReload() #else false #end;
+		#if wgf_reach
+		wgf.impl.Reach.hit(wgf.impl.Reach.NAMES.indexOf("wgf_app_start"));
+		#end
+		#if js
+		final started:Bool = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_app_start") #else Raw.binding["wgf_app_start"] #end
+			(() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
+		#elseif cpp
+		final started:Bool = untyped __cpp__("::wgf_app_start(wgf_hx_init, wgf_hx_tick, wgf_hx_frame, wgf_hx_shutdown, (void *)0)");
+		#end
+		return started || refused();
+		#end
+	}
+
+	/**
+		Sets the handlers, and readies the build's options, before run or start. False when the
+		call to C isn't made: on a hot reload (the run is going already), or a version mismatch.
+	**/
+	static function prepare(init:Null<() -> Void>, tick:Null<() -> Void>, frame:Null<() -> Void>,
+			shutdown:Null<() -> Void>):Bool {
+		previous = [onInit, onTick, onFrame, onShutdown];
 		onInit = init;
 		onTick = tick;
 		onFrame = frame;
@@ -66,22 +122,11 @@ class Runtime {
 		// a hot reload's bundle runs its main again as it loads: the run is going already,
 		// and the swap that follows sets the trampolines to this bundle's handlers
 		if (hotreload.Reloader.isReload())
-			return true;
+			return false;
 		#end
 		if (!versionMatches())
-			return false;
-		#if wgf_reach
-		wgf.impl.Reach.hit(wgf.impl.Reach.NAMES.indexOf("wgf_app_run"));
-		#end
-		#if js
-		#if hotreload
-		watchAssets();
-		#end
-		// the JS binding's run: its trampolines, installed once, call these, which read the
-		// handlers when they fire; it restores the wasm stack after each
-		return #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_app_run") #else Raw.binding["wgf_app_run"] #end
-			(() -> dispatch(0), () -> dispatch(1), () -> dispatch(2), () -> dispatch(3));
-		#elseif cpp
+			return refused();
+		#if cpp
 		#if wgf_record
 		// a build made to record a run by hand (-D wgf_record): never a shipped one
 		untyped __cpp__("wgf_app_priv_record_install()");
@@ -96,8 +141,23 @@ class Runtime {
 		// pass -D wgf_reload); a shipped one doesn't keep anything for a reload
 		SceneFile.enableReload(); // and the other assets', which it turns on
 		#end
-		return untyped __cpp__("::wgf_app_run(wgf_hx_init, wgf_hx_tick, wgf_hx_frame, wgf_hx_shutdown, (void *)0)");
 		#end
+		return true;
+	}
+
+	/** The handlers before run or start set them. **/
+	static var previous:Array<Null<() -> Void>> = [null, null, null, null];
+
+	/**
+		Puts back the handlers run or start replaced, when C refuses it: a run already going keeps
+		its own. Returns false.
+	**/
+	static function refused():Bool {
+		onInit = previous[0];
+		onTick = previous[1];
+		onFrame = previous[2];
+		onShutdown = previous[3];
+		return false;
 	}
 
 	#if (js && hotreload)

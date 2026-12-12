@@ -93,8 +93,23 @@ class Main {
 	static function main():Void {
 		Window.setTitle("feature-test");
 		Window.setSize(640, 360);
+		#if wgf_headless
+		// headless, the run is stepped by the test's own loop: wgf_app_start, then wgf_app_step
+		if (!Runtime.start(init, tick, frame, shutdown))
+			Log.message(LogLevel.ERROR, "feature test: the run was refused");
+		#if js
+		// under node a frame a turn of its event loop, so a request and a WebSocket settle between frames
+		function next():Void
+			if (App.step())
+				haxe.Timer.delay(next, 0);
+		next();
+		#else
+		while (App.step()) {}
+		#end
+		#else
 		if (!Runtime.run(init, tick, frame, shutdown))
 			Log.message(LogLevel.ERROR, "feature test: the run was refused");
+		#end
 		#if sys
 		// natively the run returns once libwgf has shut down: exiting in shutdown, before it,
 		// left RmlUi's documents alive at the process's exit, and its pools asserted
@@ -105,6 +120,9 @@ class Main {
 	// ---- init: everything that doesn't require a frame ------------------------------------------
 
 	static function init():Void {
+		expect(!Runtime.run(init, tick, frame, shutdown) && !Runtime.start(init, tick, frame, shutdown),
+			"a second run refused, while one goes");
+		expect(!App.step() && !App.stop(), "a step and a stop refused inside the run's callbacks");
 		enables();
 		core();
 		collide2d();
@@ -279,25 +297,6 @@ class Main {
 
 	/** The request and the WebSocket, once each isn't waiting: their results read, then destroyed. **/
 	static function networkDone():Bool {
-		#if (js && wgf_headless)
-		// under node, libwgf's headless loop doesn't return to node's event loop, so a request and a
-		// WebSocket never settle (libwgf's gap, 2026-12-11): their calls are reached, not their results
-		http.getError();
-		http.getResponseCode();
-		http.getHeaders();
-		http.getText();
-		http.getDataSize();
-		http.getData();
-		expect(http.destroy() && !http.isAlive(), "a request destroyed");
-		socket.getCloseCode();
-		socket.getCloseReason();
-		socket.isText();
-		socket.getText();
-		socket.getDataSize();
-		socket.getData();
-		expect(socket.destroy() && !socket.isAlive(), "a WebSocket destroyed");
-		return true;
-		#end
 		if (http.getStatus() == HttpTaskStatus.PENDING || socket.getStatus() == WebsocketStatus.CONNECTING)
 			return false;
 		expect(http.getStatus() == HttpTaskStatus.FAILED && http.getError() != "" && http.getResponseCode() == 0

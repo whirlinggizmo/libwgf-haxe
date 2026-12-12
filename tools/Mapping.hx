@@ -23,8 +23,12 @@ class MapError extends Api.ToolError {}
 **/
 class Mapping {
 	/** Exported calls the typed API doesn't make one member of, and why. The runtime's own (src/wgf/) still reach C exactly once. **/
+	/** The skipped calls written by hand, by their names in the binding. **/
+	public static final RUNTIME_NAMES:Map<String, String> = ['wgf_app_run' => 'Runtime.run', 'wgf_app_start' => 'Runtime.start'];
+
 	public static final SKIPPED:Map<String, String> = [
-		'wgf_app_run' => 'the runtime: wgf.App.run installs its trampolines once (callbacks are C function pointers)',
+		'wgf_app_run' => 'the runtime: wgf.Runtime.run installs its trampolines once (callbacks are C function pointers)',
+		'wgf_app_start' => 'the runtime: wgf.Runtime.start, as wgf_app_run (callbacks are C function pointers)',
 	];
 
 	public static final VECTORS:Map<String, {name:String, count:Int}> = [
@@ -343,6 +347,8 @@ class Mapping {
 
 	/** A call's name in the typed API: `Type.member`. **/
 	public function haxeName(cname:String):String {
+		if (RUNTIME_NAMES.exists(cname))
+			return RUNTIME_NAMES[cname];
 		final p = place(api.fnNamed[cname]);
 		return '${p.haxe}.${p.member}';
 	}

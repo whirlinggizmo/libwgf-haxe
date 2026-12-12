@@ -116,6 +116,9 @@ class Reach {
 		"wgf_app_is_vehicles_enabled",
 		"wgf_app_quit",
 		"wgf_app_run",
+		"wgf_app_start",
+		"wgf_app_step",
+		"wgf_app_stop",
 		"wgf_arcade2d_clear_grid",
 		"wgf_arcade2d_get_air_time",
 		"wgf_arcade2d_get_gravity",
@@ -1692,7 +1695,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1683) 0];
+	static final counts:Array<Int> = [for (_ in 0...1686) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

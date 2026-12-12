@@ -166,8 +166,14 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_is_double_sided(this);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
+	    - A built-in material's are base_color (vec4), metallic, roughness, normal_scale, and
+	      occlusion_strength (float), emissive (vec3), and its textures: base_color_texture,
+	      metallic_roughness_texture, normal_texture, occlusion_texture, and emissive_texture, each
+	      with <t>_texcoord (int), <t>_offset and <t>_scale (vec2), and <t>_rotation (float). The
+	      material's description, at the top of wgf_material.h, gives each one's default and meaning.
+	    - A custom material's are its shader's.
 	    - set_int refuses a texture coordinate set other than 0 or 1.
 	    - set_color accepts an sRGB color for a vec3 or vec4 parameter and stores it as linear.
 	      Its alpha is stored unchanged. get_vec3 and get_vec4 read the linear values.
@@ -178,7 +184,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_int(this, name, value);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -186,7 +192,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_get_int(this, name);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -194,7 +200,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_float(this, name, value);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -202,7 +208,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_get_float(this, name);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -210,7 +216,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_vec2(this, name, x, y);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -218,7 +224,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_get_vec2(this, name, into);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -226,7 +232,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_vec3(this, name, x, y, z);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -234,7 +240,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_get_vec3(this, name, into);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -242,7 +248,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_vec4(this, name, x, y, z, w);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -250,7 +256,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_get_vec4(this, name, into);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
@@ -258,7 +264,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_material_set_color(this, name, color);
 
 	/**
-	    Sets or gets a parameter by name, from the table above.
+	    Sets or gets a parameter by name.
 
 	    See Material.setInt for the rest.
 	**/
