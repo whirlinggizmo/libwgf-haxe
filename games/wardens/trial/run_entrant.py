@@ -5,7 +5,7 @@ helix's and libwgf's entrants had (libwgf's tools/run_entrant.py, which this was
 so its cost and its grade are read beside theirs.
 
     games/wardens/trial/run_entrant.py <entrant> [--wgf-home <dist>] [--helix <checkout>]
-        [--hxcpp <dir>] [--model sonnet] [--hours 3] [--command CMD]
+        [--hxcpp <dir>] [--model sonnet] [--hours 3] [--expect 45] [--command CMD]
 
 <entrant> is a run's name (haxe.001), made in ~/projects/local/trials/libwgf-haxe/, where the
 binding's trial runs are kept, or a path with a folder in it, used as it is.
@@ -40,10 +40,11 @@ display's socket: Xvfb, drawn by Mesa on the CPU, without sound (ALSA's default 
 and not a PulseAudio server). The JSON result (usage, cost, turns, duration) is written to
 result.json, stderr to stderr.log, the start and end to run.log.
 
-A run waits for this machine's quiet turn, one queue shared with libwgf's and the other
-bindings' sessions (`quiet-turn run --who libwgf-haxe`, ~/.local/bin), and holds it to its end, its
-expected time the run's hours;
-where quiet-turn isn't installed, or the caller holds the turn already, it runs at once.
+A run is queued as a trial build of this machine's shared queue (`quiet-turn build --who
+libwgf-haxe --trial`, ~/.local/bin): beside other builds and up to two other trials, never
+during a quiet turn. Its wall-clock time is then not compared with a run made alone. --expect
+is the minutes the queue is told it lasts (45; an entrant has taken about 20). Where quiet-turn
+isn't installed it runs at once.
 
 --command runs a shell command in the entrant's environment in place of claude, to check
 the harness, without waiting for a turn.
@@ -192,11 +193,13 @@ def main():
     parser.add_argument('--hxcpp', type=Path, help='the hxcpp the entrant builds with (default: what haxelib resolves)')
     parser.add_argument('--model', default='sonnet')
     parser.add_argument('--hours', type=float, default=3)
+    parser.add_argument('--expect', type=int, default=45, help='the minutes the queue is told the run lasts')
     parser.add_argument('--command')
     args = parser.parse_args()
     queue = shutil.which('quiet-turn')
-    if queue and not args.command and 'machine' not in os.environ.get('QUIET_TURN_HELD', '').split(','):
-        os.execv(queue, [queue, 'run', '--who', 'libwgf-haxe', '--expect', str(int(args.hours * 60) + 5),
+    if queue and not args.command and not os.environ.get('WGF_TRIAL_QUEUED'):
+        os.environ['WGF_TRIAL_QUEUED'] = '1'
+        os.execv(queue, [queue, 'build', '--who', 'libwgf-haxe', '--trial', '--expect', str(args.expect),
                          '--note', f'Wardens entrant {args.entrant.name}', '--',
                          sys.executable, os.path.abspath(sys.argv[0]), *sys.argv[1:]])
     entrant = (RUNS / args.entrant if len(args.entrant.parts) == 1 else args.entrant).resolve()
