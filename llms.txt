@@ -257,6 +257,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 - [Http](src/wgf/Http.hx): HTTP requests: a leaderboard, a login, a web service.
 - [HttpTask](src/wgf/HttpTask.hx): An HTTP task: what a request returns, polled until it isn't PENDING.
+- [Net](src/wgf/Net.hx): A network listener: the server's side of the transport.
 - [NetListener](src/wgf/NetListener.hx): A listener and a session are objects: handles of kind "net.listener" and "net.session".
 - [Websocket](src/wgf/Websocket.hx): WebSockets: a connection to a server that stays open, for messages each way as a game runs.
 - [Webtransport](src/wgf/Webtransport.hx): WebTransport: a session with a server over HTTP/3, for a fast game's traffic.

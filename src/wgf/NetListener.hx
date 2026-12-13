@@ -6,45 +6,6 @@ import wgf.impl.Raw;
 /**
     A listener and a session are objects: handles of kind "net.listener" and "net.session".
 
-    A network listener: the server's side of the transport. It accepts WebSocket or WebTransport
-    sessions, and carries their messages and datagrams; what is done with them is the server's. Its
-    other end is a client's wgf_websocket or wgf_webtransport. A server offering both creates one
-    listener of each kind, and polls each; their sessions and events are alike.
-
-        listener = wgf_net_listener_create_webtransport(4433, "cert.pem", "key.pem");
-        ...each tick:
-        wgf_net_listener_update(listener);
-        while (wgf_net_listener_pop_event(listener)) {
-            session = wgf_net_listener_get_event_session(listener);
-            switch (wgf_net_listener_get_event_type(listener)) {
-            case WGF_NET_EVENT_REQUEST: ...check its path's token: accept_session or reject_session
-            case WGF_NET_EVENT_MESSAGE: ...read get_data
-            ...
-            }
-        }
-        wgf_net_listener_send_message(listener, session, data, size, false);
-
-    - It is polled: what happens on its sessions is gathered by update, never delivered by a call
-      into the program. A server in another language (through its FFI: Node, Bun, Haxe) calls update
-      and pops the events on its own thread, each tick; nothing calls back into it.
-    - A session is first a REQUEST, which the server accepts or rejects (by its path, its query's
-      token, its origin), then OPEN, then CLOSED, however it ends: every session's CLOSED is popped.
-    - A WebSocket listener is on a TCP port: wss:// (TLS 1.2 and 1.3) with a certificate (PEM files),
-      ws:// without. A WebTransport listener is on a UDP port, and requires a certificate, and MsQuic,
-      loaded as wgf_webtransport loads it. The same number serves one of each.
-    - A session's messages are framed as wgf_webtransport.h states, so a client of libwgf's, or any
-      that frames them so, exchanges them; a WebSocket's are its own frames, text or bytes. Its
-      WebSockets are pinged every 2 seconds, their round trip measured, and one that doesn't answer
-      for 10 is CLOSED, lost.
-    - Native systems alone (Linux, Windows): on the web and Android, create returns 0, logged with
-      why. Every call is made from one thread.
-
-    It is in libwgf, and in a library of its own, for a server that doesn't run libwgf's frame (beside
-    libwgf.a in the staged tree): shared, libwgf-net-listener.so or wgf-net-listener.dll, which another
-    language loads through its FFI; and static, libwgf-net-listener.a (wgf-net-listener-static.lib with
-    MSVC), which a C server links. The listener needs nothing more; net's clients there
-    (wgf_websocket, wgf_webtransport) advance in libwgf's frame alone, so a server uses the listener.
-
     A handle of kind wgf_net_listener_t (libwgf/net/include/wgf_net.h): 0 is none.
 **/
 @:dce abstract NetListener(Int) from Int to Int to wgf.Handle {
@@ -257,13 +218,4 @@ import wgf.impl.Raw;
 	**/
 	public inline function closeSession(session:NetSession, code:Int, reason:String):Bool
 		return Raw.wgf_net_listener_close_session(this, session, code, reason);
-
-	/** WGF_NET_PORT_ANY. **/
-	public static inline final PORT_ANY:Int = 0;
-
-	/** WGF_NET_CLOSE_LOST. **/
-	public static inline final CLOSE_LOST:Int = -1;
-
-	/** WGF_NET_STAT_NONE. **/
-	public static inline final STAT_NONE:Float = -1.0;
 }

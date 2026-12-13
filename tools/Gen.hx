@@ -297,20 +297,13 @@ class Gen {
 		final typeNames = [for (k in b.kindList) k.haxe].concat([for (o in over) o.haxe]).concat(order);
 		for (c in b.api.constants) {
 			var haxe:String = null;
-			var prefix:String = null;
-			for (p => t in Mapping.CONSTANT_TYPES)
-				if (c.name.startsWith(p)) {
-					haxe = t;
-					prefix = p;
-				}
-			if (prefix != null) {} else if (c.call != null)
+			if (c.call != null)
 				haxe = b.place(b.api.fnNamed[c.call]).haxe;
 			else
 				for (t in typeNames)
 					if (c.name.startsWith('WGF_' + upper(t) + '_') && (haxe == null || t.length > haxe.length))
 						haxe = t;
-			if (prefix == null)
-				prefix = 'WGF_' + (haxe == null ? '' : upper(haxe)) + '_';
+			final prefix = 'WGF_' + (haxe == null ? '' : upper(haxe)) + '_';
 			if (haxe == null || !c.name.startsWith(prefix))
 				throw new MapError('constant ${c.name} isn\'t named for a type of the binding');
 			final short = c.name.substr(prefix.length);

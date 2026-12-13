@@ -710,6 +710,13 @@ enum abstract MouseButton(Int) { LEFT; RIGHT; MIDDLE; }
 enum abstract MouseCursor(Int) { DEFAULT; ARROW; IBEAM; CROSSHAIR; HAND; RESIZE_EW; RESIZE_NS; RESIZE_NWSE;
 	RESIZE_NESW; RESIZE_ALL; NOT_ALLOWED; }
 
+class Net {
+	static function update():Bool;
+	static final PORT_ANY:Int;
+	static final CLOSE_LOST:Int;
+	static final STAT_NONE:Float;
+}
+
 enum abstract NetEventType(Int) { NONE; REQUEST; OPEN; MESSAGE; DATAGRAM; CLOSED; }
 
 abstract NetListener(Int) {
@@ -738,9 +745,6 @@ abstract NetListener(Int) {
 	function sendDatagram(session:NetSession, data:haxe.io.Bytes):Bool;
 	function getMaxDatagramSize(session:NetSession):Int;
 	function closeSession(session:NetSession, code:Int, reason:String):Bool;
-	static final PORT_ANY:Int;
-	static final CLOSE_LOST:Int;
-	static final STAT_NONE:Float;
 }
 
 abstract NetSession(Int) {

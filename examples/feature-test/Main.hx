@@ -322,7 +322,7 @@ class Main {
 		expect(!session.isNone() && (status == WebtransportStatus.CONNECTING || status == WebtransportStatus.CLOSED),
 			"a WebTransport session made, connecting or closed");
 		expect(!session.sendDatagram(haxe.io.Bytes.ofString("hi")) && !session.sendMessage(haxe.io.Bytes.ofString("hello"))
-			&& session.getMaxDatagramSize() == 0 && session.getStat(NetStat.RTT) == NetListener.STAT_NONE,
+			&& session.getMaxDatagramSize() == 0 && session.getStat(NetStat.RTT) == Net.STAT_NONE,
 			"a WebTransport session that isn't open: nothing sent, without statistics");
 		expect(session.getDatagramCount() == 0 && session.getMessageCount() == 0 && !session.popDatagram() && !session.popMessage()
 			&& session.getDataSize() == 0 && session.getData().length == 0, "a WebTransport session without traffic");
@@ -343,7 +343,7 @@ class Main {
 		final none:NetSession = 0;
 		expect(!listener.acceptSession(none) && !listener.rejectSession(none, 403) && listener.getSessionKind(none) == NetSessionKind.NONE
 			&& listener.getSessionPath(none) == "" && listener.getSessionOrigin(none) == "" && listener.getSessionAddress(none) == ""
-			&& listener.getSessionStat(none, NetStat.RTT) == NetListener.STAT_NONE, "a session's calls, on none");
+			&& listener.getSessionStat(none, NetStat.RTT) == Net.STAT_NONE, "a session's calls, on none");
 		expect(!listener.sendMessage(none, haxe.io.Bytes.ofString("hi"), true) && !listener.sendDatagram(none, haxe.io.Bytes.ofString("hi"))
 			&& listener.getMaxDatagramSize(none) == 0 && !listener.closeSession(none, 4000, null), "nothing sent to none");
 	}
@@ -355,17 +355,18 @@ class Main {
 		its SHA-256). Under node a listener isn't made: the listener is native systems' alone.
 	**/
 	static function listen():Void {
+		expect(!Net.update(), "net's update refused while libwgf's frame runs: the frame advances the clients");
 		#if js
-		final none = NetListener.createWebsocket(NetListener.PORT_ANY, null, null);
-		expect(none.isNone() && NetListener.createWebtransport(NetListener.PORT_ANY, "cert.pem", "key.pem").isNone(),
+		final none = NetListener.createWebsocket(Net.PORT_ANY, null, null);
+		expect(none.isNone() && NetListener.createWebtransport(Net.PORT_ANY, "cert.pem", "key.pem").isNone(),
 			"a listener refused under node");
 		expect(!none.destroy() && none.getPort() == 0 && none.getKind() == NetSessionKind.NONE, "none: not a listener");
 		idle(none, false);
 		#else
-		expect(NetListener.createWebsocket(NetListener.PORT_ANY, "cert.pem", "key.pem").isNone(),
+		expect(NetListener.createWebsocket(Net.PORT_ANY, "cert.pem", "key.pem").isNone(),
 			"a WebSocket listener refused a certificate that can't be read");
-		expect(NetListener.createWebtransport(NetListener.PORT_ANY, null, null).isNone(), "a WebTransport listener refused without a certificate");
-		wsListener = NetListener.createWebsocket(NetListener.PORT_ANY, null, null);
+		expect(NetListener.createWebtransport(Net.PORT_ANY, null, null).isNone(), "a WebTransport listener refused without a certificate");
+		wsListener = NetListener.createWebsocket(Net.PORT_ANY, null, null);
 		expect(!wsListener.isNone() && wsListener.getPort() > 0 && wsListener.getKind() == NetSessionKind.WEBSOCKET,
 			"a WebSocket listener on a free port");
 		idle(wsListener, true);
@@ -376,11 +377,11 @@ class Main {
 		if (cert != "") {
 			// wss://: its client of the binding's isn't made, as a wss server's certificate is always
 			// verified, and the test certificate is its own signer's
-			expect(NetListener.createWebsocket(NetListener.PORT_ANY, cert, null).isNone(), "a certificate without its key refused");
-			final secure = NetListener.createWebsocket(NetListener.PORT_ANY, cert, key);
+			expect(NetListener.createWebsocket(Net.PORT_ANY, cert, null).isNone(), "a certificate without its key refused");
+			final secure = NetListener.createWebsocket(Net.PORT_ANY, cert, key);
 			expect(!secure.isNone() && secure.getPort() > 0 && secure.getKind() == NetSessionKind.WEBSOCKET && secure.destroy(),
 				"a WebSocket listener serving wss://, with a certificate");
-			wtListener = NetListener.createWebtransport(NetListener.PORT_ANY, cert, key);
+			wtListener = NetListener.createWebtransport(Net.PORT_ANY, cert, key);
 			expect(!wtListener.isNone() && wtListener.getKind() == NetSessionKind.WEBTRANSPORT, "a WebTransport listener with a certificate");
 			wtClient = Webtransport.create('https://127.0.0.1:${wtListener.getPort()}/play?token=abc',
 				env("WGF_FEATURE_CERT_HASH").split(":").join(""));
@@ -417,7 +418,7 @@ class Main {
 					expect(listener.sendMessage(session, haxe.io.Bytes.ofString("welcome"), true), "a message sent to an open session");
 					expect(listener.sendDatagram(session, haxe.io.Bytes.ofString("ping")) == !web
 						&& (listener.getMaxDatagramSize(session) > 0) == !web, "a datagram sent to WebTransport's alone");
-					expect((listener.getSessionStat(session, NetStat.PACKETS_SENT) == NetListener.STAT_NONE) == web
+					expect((listener.getSessionStat(session, NetStat.PACKETS_SENT) == Net.STAT_NONE) == web
 						&& listener.getSessionStat(session, NetStat.BYTES_SENT) >= 0, "an open session's statistics");
 				case NetEventType.MESSAGE:
 					expect(popped(listener.getData(), listener.getDataSize()) == "hello" && listener.isEventText() == web,
@@ -427,7 +428,7 @@ class Main {
 					listener.getData();
 				case NetEventType.CLOSED:
 					final how = listener.getEventCloseCode();
-					expect(how == code && listener.getEventCloseReason() == "done" || how != NetListener.CLOSE_LOST,
+					expect(how == code && listener.getEventCloseReason() == "done" || how != Net.CLOSE_LOST,
 						'a session CLOSED ($how "${listener.getEventCloseReason()}")');
 					closed++;
 				case _:

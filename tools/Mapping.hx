@@ -43,9 +43,6 @@ class Mapping {
 	/** A call whose member has another name than its C name produces. **/
 	public static final MEMBER_NAMES:Map<String, String> = [];
 
-	/** A constants' prefix that doesn't name a type, and the type they are on: wgf_net.h's types are its listener and its session, and its constants are the listener's calls' (a create's port, a close code, a statistic). **/
-	public static final CONSTANT_TYPES:Map<String, String> = ['WGF_NET_' => 'NetListener'];
-
 	public final api:Api;
 
 	/** Each handle typedef and its Haxe type, in the API's order. **/

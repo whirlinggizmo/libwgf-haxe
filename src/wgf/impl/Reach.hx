@@ -1048,6 +1048,7 @@ class Reach {
 		"wgf_net_listener_send_datagram",
 		"wgf_net_listener_send_message",
 		"wgf_net_listener_update",
+		"wgf_net_update",
 		"wgf_physics2d_cast_circle",
 		"wgf_physics2d_cast_ray",
 		"wgf_physics2d_draw_bodies",
@@ -1735,7 +1736,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1726) 0];
+	static final counts:Array<Int> = [for (_ in 0...1727) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

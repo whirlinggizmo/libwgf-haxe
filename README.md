@@ -54,7 +54,7 @@ build is removed.
 ## The libwgf it targets
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is
-libwgf 0.1.0, **api_digest `3474fa2ed2f50b6a`**, staged in the layout libwgf has had from
+libwgf 0.1.0, **api_digest `b2072806843e3d19`**, staged in the layout libwgf has had from
 f08908d on (`WGF_HOME`). `api_digest` is the fingerprint of everything a binding can bind. A
 build is stopped when `$WGF_HOME/libwgf-api.json` has another one, and the error names the
 command to run.
