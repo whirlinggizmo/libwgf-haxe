@@ -20,8 +20,9 @@ using StringTools;
 	  features-node   the feature test (examples/feature-test/), built with -D wgf_reach so
 	                  every C call counts itself, run under node, its assets in the host's storage
 	  features-hxcpp  the same, built by hxcpp, run beside its assets. Where WGF_HOME stages
-	                  libwgf's test server (bin/<os>-<cpu>/wgf-echo), it is started on port
-	                  47431, and the test's WebSocket and WebTransport session are echoed by it
+	                  libwgf's test server (bin/<os>-<cpu>/wgf-echo), each of the two starts it
+	                  on port 47431, and the test's WebSocket, and natively its WebTransport
+	                  session, are echoed by it
 	  init            `haxelib run libwgf init` writes a project, its build files build it for
 	                  both targets, and libwgf's notices are put beside each
 	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
@@ -233,10 +234,9 @@ class Check {
 		final why = needs(name, how);
 		if (why != null)
 			return skip(name, why);
-		// the feature test's network traffic, with libwgf's test server where WGF_HOME stages one; natively
-		// only: its WebSocket doesn't answer node's (wgf-echo at libwgf 519e18b1 accepts the connection, and
-		// doesn't answer the upgrade), and node doesn't have WebTransport
-		final server = name == 'features-hxcpp' ? echo(name) : null;
+		// the feature test's network traffic, with libwgf's test server where WGF_HOME stages one
+		// (under node its WebSocket alone: node doesn't have WebTransport)
+		final server = name.startsWith('features-') ? echo(name) : null;
 		final r = try how == 'node' ? runNode(name, source, mark, defines, assets) : runHxcpp(name, source, mark, defines, assets) catch (e) {
 			stopEcho(server);
 			throw e;
