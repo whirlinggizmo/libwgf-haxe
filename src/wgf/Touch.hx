@@ -15,7 +15,8 @@ import wgf.impl.Raw;
       }
 
     At most 8 fingers are read at once, and more are ignored. Positions are in logical pixels,
-    as the mouse's are.
+    as the mouse's are. A finger holding an on-screen stick (wgf_action_bind_touch_stick) isn't
+    listed, isn't the mouse, and isn't part of a gesture.
 
     Two-finger gestures: how the first two fingers down panned, pinched, and twisted since the
     previous tick, or the previous frame.
@@ -65,7 +66,8 @@ import wgf.impl.Raw;
 
 	    The finger moves the pointer and holds the left button. A second finger cancels that press:
 	    the pointer lets go off the window, at (-1, -1), so what is under it isn't clicked. The mouse
-	    then stays up until every finger has lifted.
+	    then stays up until every finger has lifted. A finger holding an on-screen stick doesn't
+	    count: the first finger besides it drives the mouse.
 	**/
 	public static inline function setMouseEmulated(emulated:Bool):Void
 		Raw.wgf_touch_set_mouse_emulated(emulated);

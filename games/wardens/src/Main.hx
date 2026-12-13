@@ -36,6 +36,7 @@ class Main {
 	static var focusZ = 0.0;
 	static var newBest = false;
 	static var stickRegion = new Vec4(-1, -1, -1, -1);
+	static var stickBound = false;
 	static final visible = new Vec4();
 	// the visible area less what a phone's cutout and rounded corners cover: the HUD, screens, and buttons are laid out in it
 	static final safe = new Vec4();
@@ -184,27 +185,29 @@ class Main {
 	/**
 		The touch controls, bound to the safe area as it is now (again when the window, or the
 		side a phone's cutout is on, changes): the pause button at the top right, the switch
-		button at the bottom right, and the stick anywhere else, in two regions around those
-		corners, so a finger on a button never moves her.
+		button at the bottom right, and the stick over the whole screen beneath them. A finger
+		that lands on a button is the button's, so it never moves her. The stick is bound only
+		in play: its finger isn't the mouse, which the menus read.
 	**/
 	static function bindTouch() {
 		Presentation.getVisible(visible);
 		Presentation.getSafeVisible(safe);
-		if (safe.x == stickRegion.x && safe.y == stickRegion.y && safe.z == stickRegion.z && safe.w == stickRegion.w)
+		final playing = state == State.PLAY;
+		if (playing == stickBound && safe.x == stickRegion.x && safe.y == stickRegion.y && safe.z == stickRegion.z
+			&& safe.w == stickRegion.w)
 			return;
+		stickBound = playing;
 		stickRegion.x = safe.x;
 		stickRegion.y = safe.y;
 		stickRegion.z = safe.z;
 		stickRegion.w = safe.w;
-		for (a in ["stick_x", "stick_y", "stick2_x", "stick2_y", "touch_pause", "touch_switch"])
+		for (a in ["stick_x", "stick_y", "touch_pause", "touch_switch"])
 			Action.clear(a);
 		final b = touchButtons();
-		final column = b.size + 2 * b.margin;
 		final right = safe.x + safe.z;
-		// the stick's region reaches the screen's edges; the buttons' column is the safe area's
-		Action.bindTouchStick("stick_x", "stick_y", visible.x, visible.y, right - column - visible.x, visible.w, 70);
-		Action.bindTouchStick("stick2_x", "stick2_y", right - column, b.pauseY + b.size + b.margin, column,
-			b.switchY - b.margin - (b.pauseY + b.size + b.margin), 70);
+		// the stick's region reaches the screen's edges; the buttons, in the safe area, are on top of it
+		if (playing)
+			Action.bindTouchStick("stick_x", "stick_y", visible.x, visible.y, visible.z, visible.w, 70);
 		Action.bindTouch("touch_pause", right - b.size - b.margin, b.pauseY, b.size, b.size);
 		Action.bindTouch("touch_switch", right - b.size - b.margin, b.switchY, b.size, b.size);
 	}
@@ -302,8 +305,8 @@ class Main {
 			case State.TITLE:
 				game.showcase(dt);
 			case State.PLAY:
-				final mx = Action.getAxis("move_x") + Action.getAxis("stick_x") + Action.getAxis("stick2_x");
-				final mz = Action.getAxis("move_z") - Action.getAxis("stick_y") - Action.getAxis("stick2_y");
+				final mx = Action.getAxis("move_x") + Action.getAxis("stick_x");
+				final mz = Action.getAxis("move_z") - Action.getAxis("stick_y");
 				final switching = Action.isPressed("switch") || (touched && Action.isPressed("touch_switch"));
 				game.tick(dt, mx, mz, switching);
 				if (game.levelUps > 0 && !game.dead) {
@@ -338,7 +341,8 @@ class Main {
 		if (maxFrames > 0 && frames >= maxFrames)
 			App.quit();
 		Save.update();
-		if (Touch.getCount() > 0)
+		// a finger on the stick isn't one the touch calls list
+		if (Touch.getCount() > 0 || Action.isStickHeld("stick_x"))
 			touched = true;
 		bindTouch();
 		placeCamera(dt);
@@ -562,11 +566,9 @@ class Main {
 			Menu.drawButton("", bx, b.switchY, b.size, b.size, Action.isDown("touch_switch") ? Menu.PRESSED : Menu.NORMAL);
 			Menu.icon(game.holding == Game.SWORD ? 20 : 19, bx + 14, b.switchY + 12, b.size - 28);
 		}
-		for (stick in ["stick_x", "stick2_x"]) {
-			if (!Action.isStickHeld(stick))
-				continue;
-			Action.getStickOrigin(stick, stickAt);
-			Action.getStickKnob(stick, knobAt);
+		if (Action.isStickHeld("stick_x")) {
+			Action.getStickOrigin("stick_x", stickAt);
+			Action.getStickKnob("stick_x", knobAt);
 			Draw.circle(stickAt.x, stickAt.y, 70, Color.make(255, 255, 255, 50));
 			Draw.circleLines(stickAt.x, stickAt.y, 70, 3, Color.make(255, 255, 255, 140));
 			Draw.circle(knobAt.x, knobAt.y, 30, Color.make(255, 240, 220, 170));
