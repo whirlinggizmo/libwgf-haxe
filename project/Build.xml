@@ -37,6 +37,10 @@
 			<lib name="crypt32.lib" if="MSVC_VER"/>
 			<lib name="bcrypt.lib" if="MSVC_VER"/>
 			<lib name="iphlpapi.lib" if="MSVC_VER"/>
+			<!-- MinGW's runtime linked in (libgcc, libstdc++, winpthread), so an application doesn't
+			     require MinGW's DLLs beside it: hxcpp copies only libstdc++-6.dll, and a player's
+			     machine doesn't have MinGW. Windows' own DLLs are still linked as DLLs. -->
+			<flag value="-static" unless="MSVC_VER"/>
 			<lib name="-lkernel32" unless="MSVC_VER"/>
 			<lib name="-luser32" unless="MSVC_VER"/>
 			<lib name="-lshell32" unless="MSVC_VER"/>
