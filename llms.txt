@@ -8,6 +8,17 @@ Every link is a file of the haxelib itself, relative to this file's folder, whic
 
 ## Start here
 
+Three things are read before code is written:
+
+1. **The calls:** [core](docs/sig/core.hx), with what the game draws with: [2d](docs/sig/2d.hx) or [3d](docs/sig/3d.hx), and [physics](docs/sig/physics.hx) or [scenes](docs/sig/scenes.hx) where it uses them. They list every call with its parameters, without the docs, so a type's whole file isn't required.
+2. **How an application fits together:** the skeleton below, and "What Haxe changes".
+3. **One example** close to the game, from "Examples" and "Games" at the end of this file.
+
+Then a first version is written, and the compiler finds the mistakes. The rest is looked up as it is required:
+
+- **One call's doc** is the comment above it in its type's file, found by a search for its name: `grep -B30 'function setSkin(' src/wgf/Ui.hx`. Where it says "See setSkin for the rest", the search is for that name instead. A whole file can be long (`Ui.hx` is about 50 KB).
+- **A feature, by what it does:** "How do I..." and the sections below it.
+
 `haxelib run libwgf init mygame` writes this application, its build files, and an autopilot file. It is a whole game's skeleton: a window, a design size, a layer, an actor with a component, input, probes, and text.
 
 ```haxe

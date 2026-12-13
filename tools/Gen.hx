@@ -568,6 +568,26 @@ class Gen {
 			if (!check)
 				File.saveContent(indexPath, index);
 		}
+		// the signature lists for agents (tools/Sigs.hx): the types written by hand, and the generated ones as written now
+		final sources = new Map<String, String>();
+		for (name in FileSystem.readDirectory(src)) {
+			final path = Path.join([src, name]);
+			if (name.endsWith('.hx') && !FileSystem.isDirectory(path) && !File.getContent(path).startsWith(GENERATED))
+				sources[name.substr(0, name.length - 3)] = File.getContent(path);
+		}
+		for (file in files)
+			if (file.path.indexOf('/') < 0)
+				sources[file.path.substr(0, file.path.length - 3)] = file.text;
+		for (list in Sigs.lists(sources, index)) {
+			final path = Path.join([root].concat(list.path.split('/')));
+			if (FileSystem.exists(path) && File.getContent(path) == list.text)
+				continue;
+			stale.push(list.path);
+			if (!check) {
+				FileSystem.createDirectory(Path.directory(path));
+				File.saveContent(path, list.text);
+			}
+		}
 		final found = [];
 		generatedIn(src, found);
 		for (path in found)

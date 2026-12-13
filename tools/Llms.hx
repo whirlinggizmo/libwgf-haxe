@@ -19,8 +19,9 @@ using StringTools;
 	and each header's `group` and `purpose`). Four things are the binding's own:
 
 	- Every link is a file of the haxelib, relative to its root: a lookup is a local read.
-	- "Start here" is the template's application (template/src/Main.hx), which the check
-	  builds and flies, so the skeleton shown is one that works.
+	- "Start here" sends an agent to the signature lists first (docs/sig, tools/Sigs.hx), then
+	  shows the template's application (template/src/Main.hx), which the check builds and
+	  flies, so the skeleton shown is one that works.
 	- "What Haxe changes" states what the C names don't: tools/llms.head.md, written by hand.
 	- A worked line names the binding's example of the name libwgf gives the line's (its
 	  `example`), or else the one of the binding's examples and games that makes the most of
