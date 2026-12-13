@@ -1499,27 +1499,27 @@ package wgf.impl;
 	}
 	public static function wgf_window_set_title(title:String):Void {
 		#if wgf_reach
-		Reach.hit(1717);
+		Reach.hit(1718);
 		#end
 		untyped __cpp__("::wgf_window_set_title(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", title);
 	}
 	public static function wgf_window_get_title():String {
 		#if wgf_reach
-		Reach.hit(1692);
+		Reach.hit(1693);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_window_get_title())");
 		return value;
 	}
 	public static function wgf_window_set_size(width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1716);
+		Reach.hit(1717);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_size((int){0}, (int){1})", width, height);
 		return value;
 	}
 	public static function wgf_window_get_size(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1691);
+		Reach.hit(1692);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_window_get_size()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -1529,35 +1529,35 @@ package wgf.impl;
 	}
 	public static function wgf_window_request_fullscreen(fullscreen:Bool):Bool {
 		#if wgf_reach
-		Reach.hit(1708);
+		Reach.hit(1709);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_request_fullscreen((bool){0})", fullscreen);
 		return value;
 	}
 	public static function wgf_window_is_fullscreen():Bool {
 		#if wgf_reach
-		Reach.hit(1697);
+		Reach.hit(1698);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_fullscreen()");
 		return value;
 	}
 	public static function wgf_window_can_fullscreen():Bool {
 		#if wgf_reach
-		Reach.hit(1672);
+		Reach.hit(1673);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_can_fullscreen()");
 		return value;
 	}
 	public static function wgf_window_set_position(x:Int, y:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1714);
+		Reach.hit(1715);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_position((int){0}, (int){1})", x, y);
 		return value;
 	}
 	public static function wgf_window_get_position(into:Null<wgf.Vec2>):wgf.Vec2 {
 		#if wgf_reach
-		Reach.hit(1686);
+		Reach.hit(1687);
 		#end
 		final value:CVec2 = untyped __cpp__("::wgf_window_get_position()");
 		final out = into != null ? into : new wgf.Vec2();
@@ -1567,116 +1567,116 @@ package wgf.impl;
 	}
 	public static function wgf_window_get_monitor_count():Int {
 		#if wgf_reach
-		Reach.hit(1676);
+		Reach.hit(1677);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor_count()");
 		return value;
 	}
 	public static function wgf_window_set_monitor(monitor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1713);
+		Reach.hit(1714);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_monitor((int){0})", monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor():Int {
 		#if wgf_reach
-		Reach.hit(1675);
+		Reach.hit(1676);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor()");
 		return value;
 	}
 	public static function wgf_window_get_monitor_width(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1679);
+		Reach.hit(1680);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor_width((int){0})", monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_height(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1677);
+		Reach.hit(1678);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor_height((int){0})", monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_x(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1680);
+		Reach.hit(1681);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor_x((int){0})", monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_y(monitor:Int):Int {
 		#if wgf_reach
-		Reach.hit(1681);
+		Reach.hit(1682);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_monitor_y((int){0})", monitor);
 		return value;
 	}
 	public static function wgf_window_get_monitor_name(monitor:Int):String {
 		#if wgf_reach
-		Reach.hit(1678);
+		Reach.hit(1679);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_window_get_monitor_name((int){0}))", monitor);
 		return value;
 	}
 	public static function wgf_window_set_visible(visible:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1718);
+		Reach.hit(1719);
 		#end
 		untyped __cpp__("::wgf_window_set_visible((bool){0})", visible);
 	}
 	public static function wgf_window_is_visible():Bool {
 		#if wgf_reach
-		Reach.hit(1704);
+		Reach.hit(1705);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_visible()");
 		return value;
 	}
 	public static function wgf_window_set_resizable(resizable:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1715);
+		Reach.hit(1716);
 		#end
 		untyped __cpp__("::wgf_window_set_resizable((bool){0})", resizable);
 	}
 	public static function wgf_window_is_resizable():Bool {
 		#if wgf_reach
-		Reach.hit(1701);
+		Reach.hit(1702);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_resizable()");
 		return value;
 	}
 	public static function wgf_window_set_decorated(decorated:Bool):Void {
 		#if wgf_reach
-		Reach.hit(1710);
+		Reach.hit(1711);
 		#end
 		untyped __cpp__("::wgf_window_set_decorated((bool){0})", decorated);
 	}
 	public static function wgf_window_is_decorated():Bool {
 		#if wgf_reach
-		Reach.hit(1695);
+		Reach.hit(1696);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_decorated()");
 		return value;
 	}
 	public static function wgf_window_is_focused():Bool {
 		#if wgf_reach
-		Reach.hit(1696);
+		Reach.hit(1697);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_focused()");
 		return value;
 	}
 	public static function wgf_window_is_resized():Bool {
 		#if wgf_reach
-		Reach.hit(1702);
+		Reach.hit(1703);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_resized()");
 		return value;
 	}
 	public static function wgf_window_set_icon(rgba:haxe.io.Bytes, width:Int, height:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1712);
+		Reach.hit(1713);
 		#end
 		final arg0 = rgba == null ? null : rgba.getData();
 		final arg1 = rgba == null ? 0 : rgba.length;
@@ -1685,147 +1685,147 @@ package wgf.impl;
 	}
 	public static function wgf_window_set_flags(flags:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1711);
+		Reach.hit(1712);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_set_flags((unsigned int){0})", flags);
 		return value;
 	}
 	public static function wgf_window_get_flags():Int {
 		#if wgf_reach
-		Reach.hit(1674);
+		Reach.hit(1675);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_flags()");
 		return value;
 	}
 	public static function wgf_window_is_transparent():Bool {
 		#if wgf_reach
-		Reach.hit(1703);
+		Reach.hit(1704);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_transparent()");
 		return value;
 	}
 	public static function wgf_window_is_high_dpi():Bool {
 		#if wgf_reach
-		Reach.hit(1698);
+		Reach.hit(1699);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_high_dpi()");
 		return value;
 	}
 	public static function wgf_window_is_vsync():Bool {
 		#if wgf_reach
-		Reach.hit(1705);
+		Reach.hit(1706);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_vsync()");
 		return value;
 	}
 	public static function wgf_window_is_msaa():Bool {
 		#if wgf_reach
-		Reach.hit(1699);
+		Reach.hit(1700);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_msaa()");
 		return value;
 	}
 	public static function wgf_window_get_msaa_samples():Int {
 		#if wgf_reach
-		Reach.hit(1682);
+		Reach.hit(1683);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_msaa_samples()");
 		return value;
 	}
 	public static function wgf_window_open_url(url:String):Bool {
 		#if wgf_reach
-		Reach.hit(1707);
+		Reach.hit(1708);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_open_url(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", url);
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_top():Int {
 		#if wgf_reach
-		Reach.hit(1690);
+		Reach.hit(1691);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_safe_inset_top()");
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_right():Int {
 		#if wgf_reach
-		Reach.hit(1689);
+		Reach.hit(1690);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_safe_inset_right()");
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_bottom():Int {
 		#if wgf_reach
-		Reach.hit(1687);
+		Reach.hit(1688);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_safe_inset_bottom()");
 		return value;
 	}
 	public static function wgf_window_get_safe_inset_left():Int {
 		#if wgf_reach
-		Reach.hit(1688);
+		Reach.hit(1689);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_safe_inset_left()");
 		return value;
 	}
 	public static function wgf_window_request_orientation(orientation:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1709);
+		Reach.hit(1710);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_request_orientation((wgf_window_orientation_t){0})", orientation);
 		return value;
 	}
 	public static function wgf_window_get_orientation_lock():Int {
 		#if wgf_reach
-		Reach.hit(1684);
+		Reach.hit(1685);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_orientation_lock()");
 		return value;
 	}
 	public static function wgf_window_can_lock_orientation():Bool {
 		#if wgf_reach
-		Reach.hit(1673);
+		Reach.hit(1674);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_can_lock_orientation()");
 		return value;
 	}
 	public static function wgf_window_get_orientation():Int {
 		#if wgf_reach
-		Reach.hit(1683);
+		Reach.hit(1684);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_orientation()");
 		return value;
 	}
 	public static function wgf_window_is_orientation_changed():Bool {
 		#if wgf_reach
-		Reach.hit(1700);
+		Reach.hit(1701);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_orientation_changed()");
 		return value;
 	}
 	public static function wgf_window_has_touch():Bool {
 		#if wgf_reach
-		Reach.hit(1694);
+		Reach.hit(1695);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_has_touch()");
 		return value;
 	}
 	public static function wgf_window_has_fine_pointer():Bool {
 		#if wgf_reach
-		Reach.hit(1693);
+		Reach.hit(1694);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_has_fine_pointer()");
 		return value;
 	}
 	public static function wgf_window_get_os():Int {
 		#if wgf_reach
-		Reach.hit(1685);
+		Reach.hit(1686);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_window_get_os()");
 		return value;
 	}
 	public static function wgf_window_is_web():Bool {
 		#if wgf_reach
-		Reach.hit(1706);
+		Reach.hit(1707);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_window_is_web()");
 		return value;
@@ -2203,7 +2203,7 @@ package wgf.impl;
 	}
 	public static function wgf_webtransport_get_status(session:Int):Int {
 		#if wgf_reach
-		Reach.hit(1667);
+		Reach.hit(1668);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_webtransport_get_status((wgf_webtransport_t){0})", session);
 		return value;
@@ -2224,7 +2224,7 @@ package wgf.impl;
 	}
 	public static function wgf_webtransport_send_datagram(session:Int, data:haxe.io.Bytes):Bool {
 		#if wgf_reach
-		Reach.hit(1670);
+		Reach.hit(1671);
 		#end
 		final arg1 = data == null ? null : data.getData();
 		final arg2 = data == null ? 0 : data.length;
@@ -2238,9 +2238,16 @@ package wgf.impl;
 		final value:Int = untyped __cpp__("(int)::wgf_webtransport_get_max_datagram_size((wgf_webtransport_t){0})", session);
 		return value;
 	}
+	public static function wgf_webtransport_get_stat(session:Int, stat:Int):Float {
+		#if wgf_reach
+		Reach.hit(1667);
+		#end
+		final value:Float = untyped __cpp__("(double)::wgf_webtransport_get_stat((wgf_webtransport_t){0}, (wgf_net_stat_t){1})", session, stat);
+		return value;
+	}
 	public static function wgf_webtransport_send_message(session:Int, data:haxe.io.Bytes):Bool {
 		#if wgf_reach
-		Reach.hit(1671);
+		Reach.hit(1672);
 		#end
 		final arg1 = data == null ? null : data.getData();
 		final arg2 = data == null ? 0 : data.length;
@@ -2263,14 +2270,14 @@ package wgf.impl;
 	}
 	public static function wgf_webtransport_pop_datagram(session:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1668);
+		Reach.hit(1669);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_webtransport_pop_datagram((wgf_webtransport_t){0})", session);
 		return value;
 	}
 	public static function wgf_webtransport_pop_message(session:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1669);
+		Reach.hit(1670);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_webtransport_pop_message((wgf_webtransport_t){0})", session);
 		return value;
@@ -10157,14 +10164,14 @@ package wgf.impl;
 	}
 	public static function wgf_world_get_event_count():Int {
 		#if wgf_reach
-		Reach.hit(1721);
+		Reach.hit(1722);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_world_get_event_count()");
 		return value;
 	}
 	public static function wgf_world_pop_events(out:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1723);
+		Reach.hit(1724);
 		#end
 		final arg1 = out == null ? 0 : out.length;
 		final value:Int = untyped __cpp__("(int)::wgf_world_pop_events(({0}.mPtr ? (int *){0}->getBase() : (int *)0), (int){1})", out, arg1);
@@ -10179,27 +10186,27 @@ package wgf.impl;
 	}
 	public static function wgf_world_clear():Void {
 		#if wgf_reach
-		Reach.hit(1719);
+		Reach.hit(1720);
 		#end
 		untyped __cpp__("::wgf_world_clear()");
 	}
 	public static function wgf_world_set_listener(actor:Int):Bool {
 		#if wgf_reach
-		Reach.hit(1724);
+		Reach.hit(1725);
 		#end
 		final value:Bool = untyped __cpp__("(bool)::wgf_world_set_listener((wgf_actor_t){0})", actor);
 		return value;
 	}
 	public static function wgf_world_get_listener():Int {
 		#if wgf_reach
-		Reach.hit(1722);
+		Reach.hit(1723);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_world_get_listener()");
 		return value;
 	}
 	public static function wgf_world_dump():String {
 		#if wgf_reach
-		Reach.hit(1720);
+		Reach.hit(1721);
 		#end
 		final value:String = untyped __cpp__("::String(::wgf_world_dump())");
 		return value;

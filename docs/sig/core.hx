@@ -1199,6 +1199,7 @@ abstract Webtransport(Int) {
 	function getCloseReason():String;
 	function sendDatagram(data:haxe.io.Bytes):Bool;
 	function getMaxDatagramSize():Int;
+	function getStat(stat:NetStat):Float;
 	function sendMessage(data:haxe.io.Bytes):Bool;
 	function getDatagramCount():Int;
 	function getMessageCount():Int;

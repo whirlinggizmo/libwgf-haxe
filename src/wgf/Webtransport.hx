@@ -74,13 +74,15 @@ import wgf.impl.Raw;
 
 	/**
 	    Returns why a CLOSED session closed: the code the other end closed it with (0 unless it gave
-	    one). -1 is a session that couldn't be made, or was lost. Returns 0 until it is CLOSED.
+	    one); WGF_NET_CLOSE_LOST (wgf_net.h) for a session that couldn't be made, or was lost. Returns 0
+	    until it is CLOSED.
 	**/
 	public inline function getCloseCode():Int
 		return Raw.wgf_webtransport_get_close_code(this);
 
 	/**
-	    Returns the reason with that code: the other end's, or the system's for -1. It may be "".
+	    Returns the reason with that code: the other end's, or the system's for a session lost. It may
+	    be "".
 	**/
 	public inline function getCloseReason():String
 		return Raw.wgf_webtransport_get_close_reason(this);
@@ -100,6 +102,16 @@ import wgf.impl.Raw;
 	**/
 	public inline function getMaxDatagramSize():Int
 		return Raw.wgf_webtransport_get_max_datagram_size(this);
+
+	/**
+	    Returns a statistic of an OPEN session's, as a network listener's sessions have them (wgf_net.h's
+	    wgf_net_stat_t): its round trip, its least and its variance (milliseconds), packets sent and lost,
+	    bytes sent and received. Natively they are MsQuic's, read as asked; on the web the browser's
+	    (WebTransport's getStats), read every half second, which a browser may not have every one of.
+	    Returns WGF_NET_STAT_NONE for one it doesn't have (yet), and for a session that isn't OPEN.
+	**/
+	public inline function getStat(stat:NetStat):Float
+		return Raw.wgf_webtransport_get_stat(this, stat);
 
 	/**
 	    Sends a message: reliable, and in order with the others. It is copied before the call returns.

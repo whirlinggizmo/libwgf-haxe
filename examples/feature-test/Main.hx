@@ -322,7 +322,8 @@ class Main {
 		expect(!session.isNone() && (status == WebtransportStatus.CONNECTING || status == WebtransportStatus.CLOSED),
 			"a WebTransport session made, connecting or closed");
 		expect(!session.sendDatagram(haxe.io.Bytes.ofString("hi")) && !session.sendMessage(haxe.io.Bytes.ofString("hello"))
-			&& session.getMaxDatagramSize() == 0, "a WebTransport session that isn't open: nothing sent");
+			&& session.getMaxDatagramSize() == 0 && session.getStat(NetStat.RTT) == NetListener.STAT_NONE,
+			"a WebTransport session that isn't open: nothing sent, without statistics");
 		expect(session.getDatagramCount() == 0 && session.getMessageCount() == 0 && !session.popDatagram() && !session.popMessage()
 			&& session.getDataSize() == 0 && session.getData().length == 0, "a WebTransport session without traffic");
 		expect(status == WebtransportStatus.CLOSED || session.getCloseCode() == 0, "a close code only once CLOSED");
@@ -539,6 +540,7 @@ class Main {
 			if (status == WebtransportStatus.OPEN && frames % 30 == 1) {
 				if (!echoed.datagram) {
 					expect(echoSession.getMaxDatagramSize() > 0, "an open session's largest datagram");
+					expect(echoSession.getStat(NetStat.BYTES_SENT) >= 0 && echoSession.getStat(NetStat.RTT) >= 0, "an open session's statistics");
 					expect(echoSession.sendDatagram(haxe.io.Bytes.ofString("ping")), "a datagram sent");
 				}
 				if (!echoed.message && echoSession.getMessageCount() == 0 && frames < 32 + 30)

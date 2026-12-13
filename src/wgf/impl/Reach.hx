@@ -1674,6 +1674,7 @@ class Reach {
 		"wgf_webtransport_get_datagram_count",
 		"wgf_webtransport_get_max_datagram_size",
 		"wgf_webtransport_get_message_count",
+		"wgf_webtransport_get_stat",
 		"wgf_webtransport_get_status",
 		"wgf_webtransport_pop_datagram",
 		"wgf_webtransport_pop_message",
@@ -1734,7 +1735,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1725) 0];
+	static final counts:Array<Int> = [for (_ in 0...1726) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;
