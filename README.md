@@ -163,9 +163,12 @@ adb logcat -s libwgf stdout      # what is logged and printed
   which a device may have from Android 15 on. It is loaded on a device with 4 KB pages too.
   A library linked before this is linked again once its `lib*-64.so` in `bin/android/` is
   deleted.
-- **Downloads:** with fetching on (`Asset.setFetching(true)`), files are downloaded by
-  libwgf's own client. The INTERNET permission is asked for when that client is linked in the
-  library, which it is only for an application that calls `Asset.setFetching`.
+- **The network:** downloads (`Asset.setFetching(true)`), HTTP requests (`Http`), and
+  WebSockets (`Websocket`) are made by libwgf's own clients, and a WebTransport session
+  (`Webtransport`) with MsQuic. The INTERNET permission is asked for only where the library
+  links one of them. With a WebTransport session, the `libmsquic.so` staged with libwgf's
+  android-arm64 variant is packed beside the library; without one staged, the APK is packed
+  without it (the build says so), and a session is CLOSED.
   Plain http is allowed beside https by default; `-D wgf_android_http=refuse` refuses it.
 - **Defines:** `-D wgf_android_package=<id>` is its application id (default
   `org.libwgf.<folder>`), `-D wgf_android_label=<text>` its name on the launcher, and

@@ -18,8 +18,11 @@ using StringTools;
 	sokol_app's entry in libwgf, so there isn't any Java. The APK holds:
 	- a manifest, linked with the SDK's aapt2 against the SDK platform's android.jar. Where
 	  libwgf's download client is linked (an application that turns fetching on), the INTERNET
-	  permission is asked for, and http beside https unless `wgf_android_http=refuse`;
-	- the library under lib/arm64-v8a/;
+	  permission is asked for, and http beside https unless `wgf_android_http=refuse`. So it is
+	  where the library makes a WebTransport session (it names libmsquic.so);
+	- the library under lib/arm64-v8a/, and MsQuic beside it where it makes a WebTransport
+	  session: the libmsquic.so staged with libwgf's android-arm64 variant, as libwgf's own
+	  packing finds it. Without one, the APK is packed without it, and a session is CLOSED;
 	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
 	  APK's own files, so `assets` is read as on the desktop;
 	- with `-D wgf_autopilot`, the application's autopilot/ too, as assets/autopilot/: an
@@ -99,9 +102,15 @@ class Android {
 		// packing, and http is allowed unless refused (Android refuses it by default)
 		final bytes = File.getBytes(library.path);
 		final downloads = Lambda.exists(NETWORK_CLIENTS, c -> contains(bytes, haxe.io.Bytes.ofString(c)));
+		// WebTransport: libwgf loads MsQuic, which isn't Java, by its name, packed beside the library
+		final webtransport = contains(bytes, haxe.io.Bytes.ofString("libmsquic.so"));
+		final msquic = webtransport ? stagedMsquic() : null;
+		if (webtransport && msquic == null)
+			Sys.println('libwgf: packed without MsQuic, so a WebTransport session is CLOSED: '
+				+ 'WGF_HOME doesn\'t stage libmsquic.so with an android-arm64 variant');
 		final manifest = Path.join([work, "AndroidManifest.xml"]);
 		File.saveContent(manifest, MANIFEST.replace("{package}", id)
-			.replace("{permissions}", downloads ? '\n    <uses-permission android:name="android.permission.INTERNET"/>' : "")
+			.replace("{permissions}", downloads || webtransport ? '\n    <uses-permission android:name="android.permission.INTERNET"/>' : "")
 			.replace("{cleartext}", downloads && http ? "true" : "false")
 			.replace("{label}", StringTools.htmlEscape(defined("wgf_android_label", folder), true))
 			.replace("{library}", library.name)
@@ -138,6 +147,8 @@ class Android {
 				["--strip-unneeded", "-o", so, library.path]);
 		}
 		entries.add(entry('lib/arm64-v8a/lib${library.name}.so', File.getBytes(so), false));
+		if (msquic != null)
+			entries.add(entry('lib/arm64-v8a/libmsquic.so', File.getBytes(msquic), false));
 		final added = Path.join([work, "added.apk"]);
 		final out = File.write(added, true);
 		new haxe.zip.Writer(out).write(entries);
@@ -158,6 +169,26 @@ class Android {
 			+ '${Std.int(FileSystem.stat(apk).size / 1024)} KB): '
 			+ 'adb install -r $apk, then adb shell am start -n $id/android.app.NativeActivity'
 			+ (Context.defined("wgf_autopilot") ? ' [--es autopilot autopilot/<file>]' : ''));
+	}
+
+	/**
+		Returns the MsQuic staged with libwgf's android-arm64 variants: the build's variant's, else
+		another's, or null where none is staged.
+	**/
+	static function stagedMsquic():Null<String> {
+		final lib = Context.definedValue("wgf_lib");
+		final own = Path.join([lib, "libmsquic.so"]);
+		if (FileSystem.exists(own))
+			return own;
+		final platform = Path.directory(lib);
+		final variants = FileSystem.exists(platform) ? FileSystem.readDirectory(platform) : [];
+		variants.sort(Reflect.compare);
+		for (v in variants) {
+			final path = Path.join([platform, v, "libmsquic.so"]);
+			if (FileSystem.exists(path))
+				return path;
+		}
+		return null;
 	}
 
 	/** Returns whether `bytes` contains `what` (a library isn't text to search as a string). **/
