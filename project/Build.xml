@@ -31,6 +31,12 @@
 			<lib name="opengl32.lib" if="MSVC_VER"/>
 			<lib name="ole32.lib" if="MSVC_VER"/>
 			<lib name="winhttp.lib" if="MSVC_VER"/>
+			<!-- the network beside WinHTTP: sockets, TLS, and the interfaces MsQuic reads -->
+			<lib name="ws2_32.lib" if="MSVC_VER"/>
+			<lib name="secur32.lib" if="MSVC_VER"/>
+			<lib name="crypt32.lib" if="MSVC_VER"/>
+			<lib name="bcrypt.lib" if="MSVC_VER"/>
+			<lib name="iphlpapi.lib" if="MSVC_VER"/>
 			<lib name="-lkernel32" unless="MSVC_VER"/>
 			<lib name="-luser32" unless="MSVC_VER"/>
 			<lib name="-lshell32" unless="MSVC_VER"/>
@@ -38,6 +44,11 @@
 			<lib name="-lopengl32" unless="MSVC_VER"/>
 			<lib name="-lole32" unless="MSVC_VER"/>
 			<lib name="-lwinhttp" unless="MSVC_VER"/>
+			<lib name="-lws2_32" unless="MSVC_VER"/>
+			<lib name="-lsecur32" unless="MSVC_VER"/>
+			<lib name="-lcrypt32" unless="MSVC_VER"/>
+			<lib name="-lbcrypt" unless="MSVC_VER"/>
+			<lib name="-liphlpapi" unless="MSVC_VER"/>
 		</section>
 		<!-- Android: a shared library an APK's NativeActivity loads. sokol_app's activity entry
 		     kept; EGL, OpenGL ES 3, AAudio, and the APK's files (libwgf's own list). hxcpp's

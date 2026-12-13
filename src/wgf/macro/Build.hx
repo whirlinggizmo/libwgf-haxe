@@ -47,6 +47,33 @@ using StringTools;
 @:noCompletion
 class Build {
 	#if macro
+	/**
+		MsQuic beside a desktop executable in `dir` that makes a WebTransport session (one that
+		names libmsquic.so or msquic.dll), as libwgf's wgf_msquic.cmake ships it: the one staged
+		in the variant's folder `lib`, where libwgf looks first. An executable that doesn't make a
+		session is left without it, and one that no longer does has the copy removed.
+	**/
+	static function msquic(dir:String, lib:String):Void {
+		final main = haxe.macro.Compiler.getConfiguration().mainClass;
+		if (main == null)
+			return;
+		final exe = Path.join([dir, main.name + (Context.defined("debug") ? "-debug" : "") + (Sys.systemName() == "Windows" ? ".exe" : "")]);
+		if (!FileSystem.exists(exe))
+			return;
+		final name = Sys.systemName() == "Windows" ? "msquic.dll" : "libmsquic.so";
+		final staged = Path.join([lib, name]), beside = Path.join([dir, name]);
+		final bytes = File.getBytes(exe);
+		if (!Lambda.exists(["libmsquic.so", "msquic.dll"], n -> Android.contains(bytes, haxe.io.Bytes.ofString(n)))) {
+			if (FileSystem.exists(beside))
+				FileSystem.deleteFile(beside);
+		} else if (FileSystem.exists(staged)) {
+			if (!FileSystem.exists(beside) || File.getBytes(beside).compare(File.getBytes(staged)) != 0)
+				File.copy(staged, beside);
+		} else
+			Sys.println('libwgf: $exe makes a WebTransport session, but the staged variant doesn\'t have MsQuic ($staged), '
+				+ 'so a session is CLOSED where the system doesn\'t have it');
+	}
+
 	/** Assembles the application's folder once Haxe has written it; `assets` and `page` name its assets' folder and its page's. **/
 	public static function assemble(assets = "assets", page = "web"):Void {
 		Context.onAfterGenerate(() -> {
@@ -63,6 +90,8 @@ class Build {
 			copy(Path.join([home, "THIRD_PARTY_NOTICES.md"]), Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]));
 			if (Context.defined("android"))
 				Android.pack(dir, assets);
+			else if (!js)
+				msquic(dir, lib);
 			if (!js)
 				return;
 			final bundled = Context.defined("wgf_bundle");

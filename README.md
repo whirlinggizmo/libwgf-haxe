@@ -45,6 +45,12 @@ where a debug build's is over 1 MB.
 `THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses
 require their notice with every copy: it is shipped with the application.
 
+A desktop application that makes a WebTransport session (`Webtransport`) is given MsQuic
+beside it, as a player's machine doesn't have it: `libmsquic.so` on Linux, `msquic.dll` on
+Windows, the one staged with libwgf's variant. It is shipped with the application. An
+application that doesn't make a session is built without it, and a copy left from an earlier
+build is removed.
+
 ## The libwgf it targets
 
 `libwgf-api.json` is a copy of the libwgf API the binding was generated from. Today that is

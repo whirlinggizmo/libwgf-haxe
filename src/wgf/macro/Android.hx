@@ -192,7 +192,7 @@ class Android {
 	}
 
 	/** Returns whether `bytes` contains `what` (a library isn't text to search as a string). **/
-	static function contains(bytes:haxe.io.Bytes, what:haxe.io.Bytes):Bool {
+	public static function contains(bytes:haxe.io.Bytes, what:haxe.io.Bytes):Bool {
 		final first = what.get(0), last = bytes.length - what.length;
 		var i = 0;
 		while (i <= last) {
