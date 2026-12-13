@@ -67,7 +67,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_webtransport_destroy(this);
 
 	/**
-	    Closes the session and destroys it. Returns false for a handle that isn't one.
+	    Returns the session's status as of this frame's start: NONE for a handle that isn't one.
 	**/
 	public inline function getStatus():WebtransportStatus
 		return Raw.wgf_webtransport_get_status(this);

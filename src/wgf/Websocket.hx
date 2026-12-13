@@ -50,8 +50,7 @@ import wgf.impl.Raw;
 		return Raw.wgf_websocket_destroy(this);
 
 	/**
-	    Closes the WebSocket and destroys it. What was sent before is still sent. Returns false for a
-	    handle that isn't one.
+	    Returns the WebSocket's status as of this frame's start: NONE for a handle that isn't one.
 	**/
 	public inline function getStatus():WebsocketStatus
 		return Raw.wgf_websocket_get_status(this);
