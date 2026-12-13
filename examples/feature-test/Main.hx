@@ -362,7 +362,7 @@ class Main {
 		idle(none, false);
 		#else
 		expect(NetListener.createWebsocket(NetListener.PORT_ANY, "cert.pem", "key.pem").isNone(),
-			"a WebSocket listener refused a certificate: wss:// isn't served yet");
+			"a WebSocket listener refused a certificate that can't be read");
 		expect(NetListener.createWebtransport(NetListener.PORT_ANY, null, null).isNone(), "a WebTransport listener refused without a certificate");
 		wsListener = NetListener.createWebsocket(NetListener.PORT_ANY, null, null);
 		expect(!wsListener.isNone() && wsListener.getPort() > 0 && wsListener.getKind() == NetSessionKind.WEBSOCKET,
@@ -373,6 +373,12 @@ class Main {
 		wsRefused = Websocket.create('$at/play?token=bad');
 		final cert = env("WGF_FEATURE_CERT"), key = env("WGF_FEATURE_KEY");
 		if (cert != "") {
+			// wss://: its client of the binding's isn't made, as a wss server's certificate is always
+			// verified, and the test certificate is its own signer's
+			expect(NetListener.createWebsocket(NetListener.PORT_ANY, cert, null).isNone(), "a certificate without its key refused");
+			final secure = NetListener.createWebsocket(NetListener.PORT_ANY, cert, key);
+			expect(!secure.isNone() && secure.getPort() > 0 && secure.getKind() == NetSessionKind.WEBSOCKET && secure.destroy(),
+				"a WebSocket listener serving wss://, with a certificate");
 			wtListener = NetListener.createWebtransport(NetListener.PORT_ANY, cert, key);
 			expect(!wtListener.isNone() && wtListener.getKind() == NetSessionKind.WEBTRANSPORT, "a WebTransport listener with a certificate");
 			wtClient = Webtransport.create('https://127.0.0.1:${wtListener.getPort()}/play?token=abc',

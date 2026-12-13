@@ -29,8 +29,8 @@ import wgf.impl.Raw;
       and pops the events on its own thread, each tick; nothing calls back into it.
     - A session is first a REQUEST, which the server accepts or rejects (by its path, its query's
       token, its origin), then OPEN, then CLOSED, however it ends: every session's CLOSED is popped.
-    - A WebSocket listener is on a TCP port, ws:// (wss://, with a certificate, isn't served yet). A
-      WebTransport listener is on a UDP port, and requires a certificate (PEM files), and MsQuic,
+    - A WebSocket listener is on a TCP port: wss:// (TLS 1.2 and 1.3) with a certificate (PEM files),
+      ws:// without. A WebTransport listener is on a UDP port, and requires a certificate, and MsQuic,
       loaded as wgf_webtransport loads it. The same number serves one of each.
     - A session's messages are framed as wgf_webtransport.h states, so a client of libwgf's, or any
       that frames them so, exchanges them; a WebSocket's are its own frames, text or bytes. Its
@@ -51,11 +51,12 @@ import wgf.impl.Raw;
 		return (this : Handle).isAlive();
 
 	/**
-	    Creates a WebSocket listener on a TCP port, on every address (WGF_NET_PORT_ANY for a free one),
-	    serving ws://. The certificate and its key, for wss://, are NULL: wss:// isn't served yet.
+	    Creates a WebSocket listener on a TCP port, on every address (WGF_NET_PORT_ANY for a free one).
+	    The certificate and its key are PEM files (the key unencrypted), for wss://; NULL for both serves
+	    ws://.
 
-	    Returns 0, logged with why, if the port can't be listened on, if a certificate is given, or on a
-	    system without a listener (the web, Android).
+	    Returns 0, logged with why, if the port can't be listened on, if a file can't be read, if one of
+	    the two is given without the other, or on a system without a listener (the web, Android).
 	**/
 	public static inline function createWebsocket(port:Int, certificate_path:String, key_path:String):NetListener
 		return Raw.wgf_net_listener_create_websocket(port, certificate_path, key_path);
@@ -181,8 +182,9 @@ import wgf.impl.Raw;
 	/**
 	    Returns what a session's client asked for: its path with its query ("/play?token=abc"), which a
 	    server routes and admits it by, as a browser can't send a header of its own; its origin, the site
-	    a browser's page is from ("https://example.com"; "" from a client that isn't a browser's); and its
-	    address ("192.168.1.20:51234"). "" for a handle that isn't a session.
+	    a browser's page is from ("https://example.com"; a client that isn't a browser's sends one of its
+	    own or none: libwgf's WebTransport client "https://libwgf.invalid", its WebSocket client none,
+	    ""); and its address ("192.168.1.20:51234"). "" for a handle that isn't a session.
 	**/
 	public inline function getSessionPath(session:NetSession):String
 		return Raw.wgf_net_listener_get_session_path(this, session);
@@ -190,8 +192,9 @@ import wgf.impl.Raw;
 	/**
 	    Returns what a session's client asked for: its path with its query ("/play?token=abc"), which a
 	    server routes and admits it by, as a browser can't send a header of its own; its origin, the site
-	    a browser's page is from ("https://example.com"; "" from a client that isn't a browser's); and its
-	    address ("192.168.1.20:51234"). "" for a handle that isn't a session.
+	    a browser's page is from ("https://example.com"; a client that isn't a browser's sends one of its
+	    own or none: libwgf's WebTransport client "https://libwgf.invalid", its WebSocket client none,
+	    ""); and its address ("192.168.1.20:51234"). "" for a handle that isn't a session.
 	**/
 	public inline function getSessionOrigin(session:NetSession):String
 		return Raw.wgf_net_listener_get_session_origin(this, session);
@@ -199,8 +202,9 @@ import wgf.impl.Raw;
 	/**
 	    Returns what a session's client asked for: its path with its query ("/play?token=abc"), which a
 	    server routes and admits it by, as a browser can't send a header of its own; its origin, the site
-	    a browser's page is from ("https://example.com"; "" from a client that isn't a browser's); and its
-	    address ("192.168.1.20:51234"). "" for a handle that isn't a session.
+	    a browser's page is from ("https://example.com"; a client that isn't a browser's sends one of its
+	    own or none: libwgf's WebTransport client "https://libwgf.invalid", its WebSocket client none,
+	    ""); and its address ("192.168.1.20:51234"). "" for a handle that isn't a session.
 	**/
 	public inline function getSessionAddress(session:NetSession):String
 		return Raw.wgf_net_listener_get_session_address(this, session);
