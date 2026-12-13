@@ -79,6 +79,11 @@ class Main {
 	static var http:HttpTask = 0; // a request to a port that refuses it, polled until it isn't PENDING
 	static var socket:Websocket = 0; // a WebSocket to the same port
 	static var networkFinished = false;
+	// with libwgf's test server (wgf-echo), which the check starts: a WebSocket and a WebTransport session to it
+	static var echoSocket:Websocket = 0;
+	static var echoSession:Webtransport = 0;
+	static var echoed = {text: false, data: false, datagram: false, message: false, socketClosed: false, sessionClosed: false};
+	static var echoFinished = true;
 
 	static function expect(ok:Bool, what:String, ?pos:haxe.PosInfos):Void {
 		if (!ok) {
@@ -314,6 +319,103 @@ class Main {
 		expect(status == WebtransportStatus.CLOSED || session.getCloseCode() == 0, "a close code only once CLOSED");
 		session.getCloseReason();
 		expect(session.destroy() && !session.isAlive(), "a WebTransport session destroyed");
+	}
+
+	/** Returns the environment's value of `name`, or "": under node, its process's. **/
+	static function env(name:String):String {
+		#if js
+		return js.Syntax.code("(typeof process !== 'undefined' && process.env[{0}]) || ''", name);
+		#else
+		final value = Sys.getEnv(name);
+		return value == null ? "" : value;
+		#end
+	}
+
+	/**
+		A WebSocket and a WebTransport session to libwgf's test server, where the check started
+		one (WGF_FEATURE_ECHO_WS, WGF_FEATURE_ECHO_WT, and WGF_FEATURE_ECHO_HASH, its certificate's
+		SHA-256). Under node a session isn't made: node doesn't have WebTransport.
+	**/
+	static function echo():Void {
+		final ws = env("WGF_FEATURE_ECHO_WS"), wt = env("WGF_FEATURE_ECHO_WT");
+		if (ws != "")
+			echoSocket = Websocket.create(ws);
+		#if !js
+		if (wt != "")
+			echoSession = Webtransport.create(wt, env("WGF_FEATURE_ECHO_HASH").split(":").join(""));
+		#end
+		echoed.socketClosed = echoSocket.isNone();
+		echoed.sessionClosed = echoSession.isNone();
+		echoFinished = echoed.socketClosed && echoed.sessionClosed;
+		if (!echoFinished)
+			Log.message(LogLevel.INFO, 'feature test: the echo server, ${ws != "" ? ws : "-"} ${#if js "-" #else wt != "" ? wt : "-" #end}');
+	}
+
+	/** The bytes popped last: the datagram's or the message's, without the NUL after them. **/
+	static function popped(data:haxe.io.Bytes, size:Int):String
+		return data.sub(0, size).toString();
+
+	/**
+		The echo server's traffic, a frame at a time: text and bytes on the WebSocket, a datagram
+		and a message on the session, each echoed; then "close" on each, which the server answers
+		by closing it (WebSocket 4000, WebTransport 7, "bye"). Returns true once both are closed.
+	**/
+	static function echoDone():Bool {
+		if (!echoed.socketClosed) {
+			final status = echoSocket.getStatus();
+			if (status == WebsocketStatus.OPEN && !echoed.text && echoSocket.getMessageCount() == 0 && frames % 30 == 2) {
+				expect(echoSocket.sendText("hello") && echoSocket.sendData(haxe.io.Bytes.ofHex("010203")), "text and bytes sent on an open WebSocket");
+			}
+			while (echoSocket.popMessage()) {
+				if (echoSocket.isText()) {
+					expect(echoSocket.getText() == "hello", 'the text echoed (${echoSocket.getText()})');
+					echoed.text = true;
+				} else {
+					expect(echoSocket.getData().toHex() == "010203" && echoSocket.getDataSize() == 3, "the bytes echoed");
+					echoed.data = true;
+				}
+			}
+			if (echoed.text && echoed.data && status == WebsocketStatus.OPEN && (echoed.sessionClosed || echoed.datagram && echoed.message))
+				if (frames % 30 == 0)
+					echoSocket.sendText("close");
+			if (status == WebsocketStatus.CLOSED) {
+				expect(echoed.text && echoed.data, "a WebSocket to the echo server: its text and bytes echoed before it closed");
+				expect(echoSocket.getCloseCode() == 4000 && echoSocket.getCloseReason() == "bye",
+					'closed by the server: 4000 "bye" (${echoSocket.getCloseCode()} "${echoSocket.getCloseReason()}")');
+				expect(echoSocket.destroy(), "the WebSocket destroyed");
+				echoed.socketClosed = true;
+			}
+		}
+		if (!echoed.sessionClosed) {
+			final status = echoSession.getStatus();
+			// a datagram may be lost: sent again until one comes back
+			if (status == WebtransportStatus.OPEN && frames % 30 == 1) {
+				if (!echoed.datagram) {
+					expect(echoSession.getMaxDatagramSize() > 0, "an open session's largest datagram");
+					expect(echoSession.sendDatagram(haxe.io.Bytes.ofString("ping")), "a datagram sent");
+				}
+				if (!echoed.message && echoSession.getMessageCount() == 0 && frames < 32 + 30)
+					expect(echoSession.sendMessage(haxe.io.Bytes.ofString("hello")), "a message sent");
+				if (echoed.datagram && echoed.message && echoed.socketClosed)
+					echoSession.sendDatagram(haxe.io.Bytes.ofString("close"));
+			}
+			while (echoSession.popDatagram()) {
+				expect(popped(echoSession.getData(), echoSession.getDataSize()) == "ping", "the datagram echoed");
+				echoed.datagram = true;
+			}
+			while (echoSession.popMessage()) {
+				expect(popped(echoSession.getData(), echoSession.getDataSize()) == "hello", "the message echoed");
+				echoed.message = true;
+			}
+			if (status == WebtransportStatus.CLOSED) {
+				expect(echoed.datagram && echoed.message, 'a session with the echo server: its datagram and message echoed before it closed (${echoSession.getCloseCode()} "${echoSession.getCloseReason()}")');
+				expect(echoSession.getCloseCode() == 7 && echoSession.getCloseReason() == "bye",
+					'closed by the server: 7 "bye" (${echoSession.getCloseCode()} "${echoSession.getCloseReason()}")');
+				expect(echoSession.destroy(), "the session destroyed");
+				echoed.sessionClosed = true;
+			}
+		}
+		return echoed.socketClosed && echoed.sessionClosed;
 	}
 
 	/** The request and the WebSocket, once each isn't waiting: their results read, then destroyed. **/
@@ -1537,11 +1639,15 @@ class Main {
 			expect(!backdrop.getCamera().isNone() && backdrop.getCamera() == backdrop.findActor("view") && !backdrop.findActor("box").isNone(),
 				"its first layer's camera and actors");
 		}
-		if (frames == 1)
+		if (frames == 1) {
 			network();
+			echo();
+		}
 		if (frames > 1 && !networkFinished)
 			networkFinished = networkDone();
-		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && !reported
+		if (frames > 1 && !echoFinished)
+			echoFinished = echoDone();
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1552,7 +1658,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()})');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed)');
 			finish();
 		}
 	}

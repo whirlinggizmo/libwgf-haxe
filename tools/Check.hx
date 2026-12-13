@@ -19,7 +19,9 @@ using StringTools;
 	  binding-hxcpp   the same test built by hxcpp against the native variant, and run
 	  features-node   the feature test (examples/feature-test/), built with -D wgf_reach so
 	                  every C call counts itself, run under node, its assets in the host's storage
-	  features-hxcpp  the same, built by hxcpp, run beside its assets
+	  features-hxcpp  the same, built by hxcpp, run beside its assets. Where WGF_HOME stages
+	                  libwgf's test server (bin/<os>-<cpu>/wgf-echo), it is started on port
+	                  47431, and the test's WebSocket and WebTransport session are echoed by it
 	  init            `haxelib run libwgf init` writes a project, its build files build it for
 	                  both targets, and libwgf's notices are put beside each
 	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
@@ -51,6 +53,8 @@ class Check {
 
 	/** The longest an Android flight is waited for, in seconds: the playthroughs run in real time there. **/
 	static inline final ANDROID_FLIGHT = 300;
+	/** The test server's port, TCP and UDP: one the feature test's steps use in turn, never at once. **/
+	static inline final ECHO_PORT = 47431;
 	static inline final TAIL = 40; // lines of a failure's output shown
 	static inline final NOTICES = 'libwgf-THIRD_PARTY_NOTICES.md';
 	/** The executable a -debug build writes: hxcpp names it Main-debug. **/
@@ -195,6 +199,10 @@ class Check {
 			Tool.copyTree(assets, Path.join([dir, 'assets']));
 		}
 		final exe = Path.join([dir, 'cpp', PROGRAM]);
+		// MsQuic beside it, as an application's build puts it (wgf.macro.Build): the test makes a WebTransport session
+		final msquic = Sys.systemName() == 'Windows' ? 'msquic.dll' : 'libmsquic.so';
+		if (FileSystem.exists(Path.join([native, msquic])))
+			File.copy(Path.join([native, msquic]), Path.join([dir, 'cpp', msquic]));
 		final done = Tool.run(exe, [], bin);
 		return {ok: done.code == 0 && verdict(done.output, mark) == 'PASS', output: done.output};
 	}
@@ -225,8 +233,64 @@ class Check {
 		final why = needs(name, how);
 		if (why != null)
 			return skip(name, why);
-		final r = how == 'node' ? runNode(name, source, mark, defines, assets) : runHxcpp(name, source, mark, defines, assets);
-		return show(name, r.ok, r.output);
+		// the feature test's network traffic, with libwgf's test server where WGF_HOME stages one; natively
+		// only: its WebSocket doesn't answer node's (wgf-echo at libwgf 519e18b1 accepts the connection, and
+		// doesn't answer the upgrade), and node doesn't have WebTransport
+		final server = name == 'features-hxcpp' ? echo(name) : null;
+		final r = try how == 'node' ? runNode(name, source, mark, defines, assets) : runHxcpp(name, source, mark, defines, assets) catch (e) {
+			stopEcho(server);
+			throw e;
+		}
+		stopEcho(server);
+		return show(name + (server != null ? ' (with libwgf\'s test server)' : ''), r.ok, r.output);
+	}
+
+	/**
+		Starts libwgf's test server (bin/<os>-<cpu>/wgf-echo, its WebSocket and its WebTransport on
+		one port, with its test certificate), and puts its addresses in the environment the feature
+		test reads: WGF_FEATURE_ECHO_WS, WGF_FEATURE_ECHO_WT, and WGF_FEATURE_ECHO_HASH. Returns null,
+		with them empty, where WGF_HOME doesn't stage one or it doesn't start.
+	**/
+	function echo(name:String):Null<sys.io.Process> {
+		for (v in ['WS', 'WT', 'HASH'])
+			Sys.putEnv('WGF_FEATURE_ECHO_$v', '');
+		final os = switch Sys.systemName() {
+			case 'Windows': 'windows-x64';
+			case 'Mac': 'macos-arm64';
+			case _: 'linux-x64';
+		}
+		final exe = Path.join([home, 'bin', os, Sys.systemName() == 'Windows' ? 'wgf-echo.exe' : 'wgf-echo']);
+		if (!FileSystem.exists(exe))
+			return null;
+		final p = new sys.io.Process(exe, ['--stdin', '--port', Std.string(ECHO_PORT)]);
+		// its pipes aren't drained by a thread: an eval thread blocked on one starves the main thread's
+		// reads. It writes its two lines, and a line a connection after them, far from a pipe's size.
+		try {
+			final address = p.stdout.readLine().split(' '), certificate = p.stdout.readLine().split(' ');
+			if (address[0] != 'wgf-echo:' || certificate[0] != 'wgf-echo:')
+				throw 'unexpected';
+			Sys.putEnv('WGF_FEATURE_ECHO_WS', address[1]);
+			if (address.length > 2 && address[2].startsWith('https://')) {
+				Sys.putEnv('WGF_FEATURE_ECHO_WT', address[2]);
+				Sys.putEnv('WGF_FEATURE_ECHO_HASH', certificate[certificate.length - 1]);
+			}
+			return p;
+		} catch (_) {
+			stopEcho(p);
+			Sys.println('check: $name: libwgf\'s test server ($exe) didn\'t start, so the test runs without it');
+			return null;
+		}
+	}
+
+	/** Stops the test server `server` started: its stdin ended, which ends it. **/
+	static function stopEcho(server:Null<sys.io.Process>):Void {
+		if (server == null)
+			return;
+		for (v in ['WS', 'WT', 'HASH'])
+			Sys.putEnv('WGF_FEATURE_ECHO_$v', '');
+		try server.stdin.close() catch (_) {}
+		server.exitCode();
+		server.close();
 	}
 
 	function stepInit():Bool {
