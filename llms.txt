@@ -247,7 +247,8 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Http](src/wgf/Http.hx): HTTP requests: a leaderboard, a login, a web service.
 - [HttpTask](src/wgf/HttpTask.hx): An HTTP task: what a request returns, polled until it isn't PENDING.
 - [Websocket](src/wgf/Websocket.hx): WebSockets: a connection to a server that stays open, for messages each way as a game runs.
-- Enums: [HttpTaskStatus](src/wgf/HttpTaskStatus.hx), [WebsocketStatus](src/wgf/WebsocketStatus.hx).
+- [Webtransport](src/wgf/Webtransport.hx): WebTransport: a session with a server over HTTP/3, for a fast game's traffic.
+- Enums: [HttpTaskStatus](src/wgf/HttpTaskStatus.hx), [WebsocketStatus](src/wgf/WebsocketStatus.hx), [WebtransportStatus](src/wgf/WebtransportStatus.hx).
 
 ## Testing and debugging without watching
 

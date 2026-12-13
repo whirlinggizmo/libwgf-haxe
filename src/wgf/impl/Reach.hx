@@ -1640,6 +1640,20 @@ class Reach {
 		"wgf_websocket_pop_message",
 		"wgf_websocket_send_data",
 		"wgf_websocket_send_text",
+		"wgf_webtransport_create",
+		"wgf_webtransport_destroy",
+		"wgf_webtransport_get_close_code",
+		"wgf_webtransport_get_close_reason",
+		"wgf_webtransport_get_data",
+		"wgf_webtransport_get_data_size",
+		"wgf_webtransport_get_datagram_count",
+		"wgf_webtransport_get_max_datagram_size",
+		"wgf_webtransport_get_message_count",
+		"wgf_webtransport_get_status",
+		"wgf_webtransport_pop_datagram",
+		"wgf_webtransport_pop_message",
+		"wgf_webtransport_send_datagram",
+		"wgf_webtransport_send_message",
 		"wgf_window_can_fullscreen",
 		"wgf_window_can_lock_orientation",
 		"wgf_window_get_flags",
@@ -1695,7 +1709,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1686) 0];
+	static final counts:Array<Int> = [for (_ in 0...1700) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

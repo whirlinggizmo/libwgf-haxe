@@ -293,6 +293,27 @@ class Main {
 		expect(!socket.isNone() && socket.getStatus() == WebsocketStatus.CONNECTING && !socket.sendText("hello")
 			&& !socket.sendData(haxe.io.Bytes.ofString("hi")) && socket.getMessageCount() == 0 && !socket.popMessage(),
 			"a WebSocket connecting: nothing sent or received yet");
+		webTransport();
+	}
+
+	/**
+		A WebTransport session to the same port, read before it opens and destroyed then. Its
+		result isn't awaited: a session without MsQuic, or under node, is CLOSED at once, and one
+		that isn't answered is given up only after 10 seconds.
+	**/
+	static function webTransport():Void {
+		expect(Webtransport.create("http://127.0.0.1:9/", null).isNone(), "a WebTransport session refused an http URL");
+		final session = Webtransport.create("https://127.0.0.1:9/", null);
+		final status = session.getStatus();
+		expect(!session.isNone() && (status == WebtransportStatus.CONNECTING || status == WebtransportStatus.CLOSED),
+			"a WebTransport session made, connecting or closed");
+		expect(!session.sendDatagram(haxe.io.Bytes.ofString("hi")) && !session.sendMessage(haxe.io.Bytes.ofString("hello"))
+			&& session.getMaxDatagramSize() == 0, "a WebTransport session that isn't open: nothing sent");
+		expect(session.getDatagramCount() == 0 && session.getMessageCount() == 0 && !session.popDatagram() && !session.popMessage()
+			&& session.getDataSize() == 0 && session.getData().length == 0, "a WebTransport session without traffic");
+		expect(status == WebtransportStatus.CLOSED || session.getCloseCode() == 0, "a close code only once CLOSED");
+		session.getCloseReason();
+		expect(session.destroy() && !session.isAlive(), "a WebTransport session destroyed");
 	}
 
 	/** The request and the WebSocket, once each isn't waiting: their results read, then destroyed. **/

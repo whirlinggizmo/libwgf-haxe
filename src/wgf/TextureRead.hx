@@ -73,7 +73,8 @@ import wgf.impl.Raw;
 	/**
 	    Saves a DONE read's pixels as a PNG file at `path`.
 
-	    With wgf_render_read_screen, this takes a screenshot.
+	    With wgf_render_read_screen, this takes a screenshot: the read is requested in one frame,
+	    and saved here in a later one, once it is DONE.
 
 	    - The path works as for wgf_fs_write: the file is the application's own, in its data
 	      directory, with its directories created, and a read by the same path finds it. On the
