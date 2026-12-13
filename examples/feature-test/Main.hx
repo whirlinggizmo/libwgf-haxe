@@ -1,4 +1,5 @@
 import wgf.*;
+using StringTools;
 
 /**
 	The feature test: one test reaching every call of libwgf's public API through the
@@ -84,6 +85,14 @@ class Main {
 	static var echoSession:Webtransport = 0;
 	static var echoed = {text: false, data: false, datagram: false, message: false, socketClosed: false, sessionClosed: false};
 	static var echoFinished = true;
+	// the server's side: listeners in this process, with clients of the binding's own
+	static var wsListener:NetListener = 0;
+	static var wsClient:Websocket = 0;
+	static var wsRefused:Websocket = 0;
+	static var wtListener:NetListener = 0;
+	static var wtClient:Webtransport = 0;
+	static var served = {wsClosed: 0, wsWelcomed: false, wsDone: true, wtClosed: 0, wtWelcomed: false, wtDone: true};
+	static var listenFinished = true;
 
 	static function expect(ok:Bool, what:String, ?pos:haxe.PosInfos):Void {
 		if (!ok) {
@@ -319,6 +328,138 @@ class Main {
 		expect(status == WebtransportStatus.CLOSED || session.getCloseCode() == 0, "a close code only once CLOSED");
 		session.getCloseReason();
 		expect(session.destroy() && !session.isAlive(), "a WebTransport session destroyed");
+	}
+
+	/**
+		Every call of a listener without an event or a session: a listener just made (`live`) or
+		none. Each reads none, and nothing is answered or sent.
+	**/
+	static function idle(listener:NetListener, live:Bool):Void {
+		expect(listener.update() == live && !listener.popEvent() && listener.getEventType() == NetEventType.NONE
+			&& listener.getEventSession().isNone(), (live ? "a listener" : "none") + ": updated, without an event");
+		expect(listener.getData().length == 0 && listener.getDataSize() == 0 && !listener.isEventText()
+			&& listener.getEventCloseCode() == 0 && listener.getEventCloseReason() == "", "an event's getters, without one");
+		final none:NetSession = 0;
+		expect(!listener.acceptSession(none) && !listener.rejectSession(none, 403) && listener.getSessionKind(none) == NetSessionKind.NONE
+			&& listener.getSessionPath(none) == "" && listener.getSessionOrigin(none) == "" && listener.getSessionAddress(none) == ""
+			&& listener.getSessionStat(none, NetStat.RTT) == NetListener.STAT_NONE, "a session's calls, on none");
+		expect(!listener.sendMessage(none, haxe.io.Bytes.ofString("hi"), true) && !listener.sendDatagram(none, haxe.io.Bytes.ofString("hi"))
+			&& listener.getMaxDatagramSize(none) == 0 && !listener.closeSession(none, 4000, null), "nothing sent to none");
+	}
+
+	/**
+		The server's side: a listener of each kind on a free port, each with a client of the
+		binding's own as its other end, in this process. A WebTransport listener is made where the
+		check names a certificate (WGF_FEATURE_CERT, WGF_FEATURE_KEY, and WGF_FEATURE_CERT_HASH,
+		its SHA-256). Under node a listener isn't made: the listener is native systems' alone.
+	**/
+	static function listen():Void {
+		#if js
+		final none = NetListener.createWebsocket(NetListener.PORT_ANY, null, null);
+		expect(none.isNone() && NetListener.createWebtransport(NetListener.PORT_ANY, "cert.pem", "key.pem").isNone(),
+			"a listener refused under node");
+		expect(!none.destroy() && none.getPort() == 0 && none.getKind() == NetSessionKind.NONE, "none: not a listener");
+		idle(none, false);
+		#else
+		expect(NetListener.createWebsocket(NetListener.PORT_ANY, "cert.pem", "key.pem").isNone(),
+			"a WebSocket listener refused a certificate: wss:// isn't served yet");
+		expect(NetListener.createWebtransport(NetListener.PORT_ANY, null, null).isNone(), "a WebTransport listener refused without a certificate");
+		wsListener = NetListener.createWebsocket(NetListener.PORT_ANY, null, null);
+		expect(!wsListener.isNone() && wsListener.getPort() > 0 && wsListener.getKind() == NetSessionKind.WEBSOCKET,
+			"a WebSocket listener on a free port");
+		idle(wsListener, true);
+		final at = 'ws://127.0.0.1:${wsListener.getPort()}';
+		wsClient = Websocket.create('$at/play?token=abc');
+		wsRefused = Websocket.create('$at/play?token=bad');
+		final cert = env("WGF_FEATURE_CERT"), key = env("WGF_FEATURE_KEY");
+		if (cert != "") {
+			wtListener = NetListener.createWebtransport(NetListener.PORT_ANY, cert, key);
+			expect(!wtListener.isNone() && wtListener.getKind() == NetSessionKind.WEBTRANSPORT, "a WebTransport listener with a certificate");
+			wtClient = Webtransport.create('https://127.0.0.1:${wtListener.getPort()}/play?token=abc',
+				env("WGF_FEATURE_CERT_HASH").split(":").join(""));
+		}
+		served.wsDone = wsListener.isNone();
+		served.wtDone = wtListener.isNone();
+		listenFinished = served.wsDone && served.wtDone;
+		#end
+	}
+
+	/**
+		A listener's events: a request with the token accepted, one without it rejected with 403;
+		"welcome" sent to the session opened, and once the client answers "hello", the session is
+		closed with `code` "done". Returns the count of sessions CLOSED so far.
+	**/
+	static function serve(listener:NetListener, kind:NetSessionKind, code:Int, closed:Int):Int {
+		final web = kind == NetSessionKind.WEBSOCKET;
+		listener.update();
+		while (listener.popEvent()) {
+			final session = listener.getEventSession();
+			switch listener.getEventType() {
+				case NetEventType.REQUEST:
+					final path = listener.getSessionPath(session);
+					// a WebSocket of libwgf's doesn't send an origin; its WebTransport sends its own
+					expect(listener.getSessionKind(session) == kind && (listener.getSessionOrigin(session) == "") == web
+						&& listener.getSessionAddress(session).startsWith("127.0.0.1:"), 'a request: its kind, origin, and address ($path: ${listener.getSessionKind(session)}, "${listener.getSessionOrigin(session)}", ${listener.getSessionAddress(session)})');
+					expect(!listener.sendMessage(session, haxe.io.Bytes.ofString("early"), true), "nothing sent to a request");
+					if (path == "/play?token=abc")
+						expect(listener.acceptSession(session), "a request with the token accepted");
+					else
+						expect(path == "/play?token=bad" && !listener.rejectSession(session, 200) && listener.rejectSession(session, 403),
+							"a request without the token rejected: 403, not 200");
+				case NetEventType.OPEN:
+					expect(listener.sendMessage(session, haxe.io.Bytes.ofString("welcome"), true), "a message sent to an open session");
+					expect(listener.sendDatagram(session, haxe.io.Bytes.ofString("ping")) == !web
+						&& (listener.getMaxDatagramSize(session) > 0) == !web, "a datagram sent to WebTransport's alone");
+					expect((listener.getSessionStat(session, NetStat.PACKETS_SENT) == NetListener.STAT_NONE) == web
+						&& listener.getSessionStat(session, NetStat.BYTES_SENT) >= 0, "an open session's statistics");
+				case NetEventType.MESSAGE:
+					expect(popped(listener.getData(), listener.getDataSize()) == "hello" && listener.isEventText() == web,
+						"the client's message, text on a WebSocket");
+					expect(listener.closeSession(session, code, "done"), "a session closed by the server");
+				case NetEventType.DATAGRAM:
+					listener.getData();
+				case NetEventType.CLOSED:
+					final how = listener.getEventCloseCode();
+					expect(how == code && listener.getEventCloseReason() == "done" || how != NetListener.CLOSE_LOST,
+						'a session CLOSED ($how "${listener.getEventCloseReason()}")');
+					closed++;
+				case _:
+			}
+		}
+		return closed;
+	}
+
+	/** The listeners and their clients, a frame at a time, until each session is CLOSED at both ends. **/
+	static function listenDone():Bool {
+		if (!served.wsDone) {
+			served.wsClosed = serve(wsListener, NetSessionKind.WEBSOCKET, 4001, served.wsClosed);
+			if (!served.wsWelcomed && wsClient.popMessage()) {
+				expect(wsClient.getText() == "welcome" && wsClient.sendText("hello"), "the listener's message, answered");
+				served.wsWelcomed = true;
+			}
+			if (served.wsClosed == 2 && wsClient.getStatus() == WebsocketStatus.CLOSED && wsRefused.getStatus() == WebsocketStatus.CLOSED) {
+				expect(served.wsWelcomed && wsClient.getCloseCode() == 4001 && wsClient.getCloseReason() == "done",
+					'the client closed by the listener: 4001 "done" (${wsClient.getCloseCode()})');
+				expect(wsClient.destroy() && wsRefused.destroy() && wsListener.destroy() && !wsListener.isAlive(), "a WebSocket listener destroyed");
+				served.wsDone = true;
+			}
+		}
+		if (!served.wtDone) {
+			served.wtClosed = serve(wtListener, NetSessionKind.WEBTRANSPORT, 9, served.wtClosed);
+			while (wtClient.popDatagram()) {}
+			if (!served.wtWelcomed && wtClient.popMessage()) {
+				expect(popped(wtClient.getData(), wtClient.getDataSize()) == "welcome" && wtClient.sendMessage(haxe.io.Bytes.ofString("hello")),
+					"the listener's message, answered");
+				served.wtWelcomed = true;
+			}
+			if (served.wtClosed == 1 && wtClient.getStatus() == WebtransportStatus.CLOSED) {
+				expect(served.wtWelcomed && wtClient.getCloseCode() == 9 && wtClient.getCloseReason() == "done",
+					'the client closed by the listener: 9 "done" (${wtClient.getCloseCode()})');
+				expect(wtClient.destroy() && wtListener.destroy(), "a WebTransport listener destroyed");
+				served.wtDone = true;
+			}
+		}
+		return served.wsDone && served.wtDone;
 	}
 
 	/** Returns the environment's value of `name`, or "": under node, its process's. **/
@@ -1642,12 +1783,15 @@ class Main {
 		if (frames == 1) {
 			network();
 			echo();
+			listen();
 		}
 		if (frames > 1 && !networkFinished)
 			networkFinished = networkDone();
 		if (frames > 1 && !echoFinished)
 			echoFinished = echoDone();
-		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && !reported
+		if (frames > 1 && !listenFinished)
+			listenFinished = listenDone();
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && listenFinished && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1658,7 +1802,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed)');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed, listeners $served)');
 			finish();
 		}
 	}

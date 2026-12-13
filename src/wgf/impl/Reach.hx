@@ -1023,6 +1023,31 @@ class Reach {
 		"wgf_mouse_request_lock",
 		"wgf_mouse_set_cursor",
 		"wgf_mouse_set_cursor_visible",
+		"wgf_net_listener_accept_session",
+		"wgf_net_listener_close_session",
+		"wgf_net_listener_create_websocket",
+		"wgf_net_listener_create_webtransport",
+		"wgf_net_listener_destroy",
+		"wgf_net_listener_get_data",
+		"wgf_net_listener_get_data_size",
+		"wgf_net_listener_get_event_close_code",
+		"wgf_net_listener_get_event_close_reason",
+		"wgf_net_listener_get_event_session",
+		"wgf_net_listener_get_event_type",
+		"wgf_net_listener_get_kind",
+		"wgf_net_listener_get_max_datagram_size",
+		"wgf_net_listener_get_port",
+		"wgf_net_listener_get_session_address",
+		"wgf_net_listener_get_session_kind",
+		"wgf_net_listener_get_session_origin",
+		"wgf_net_listener_get_session_path",
+		"wgf_net_listener_get_session_stat",
+		"wgf_net_listener_is_event_text",
+		"wgf_net_listener_pop_event",
+		"wgf_net_listener_reject_session",
+		"wgf_net_listener_send_datagram",
+		"wgf_net_listener_send_message",
+		"wgf_net_listener_update",
 		"wgf_physics2d_cast_circle",
 		"wgf_physics2d_cast_ray",
 		"wgf_physics2d_draw_bodies",
@@ -1709,7 +1734,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1700) 0];
+	static final counts:Array<Int> = [for (_ in 0...1725) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

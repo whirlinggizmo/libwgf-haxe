@@ -248,12 +248,13 @@ class Check {
 	/**
 		Starts libwgf's test server (bin/<os>-<cpu>/wgf-echo, its WebSocket and its WebTransport on
 		one port, with its test certificate), and puts its addresses in the environment the feature
-		test reads: WGF_FEATURE_ECHO_WS, WGF_FEATURE_ECHO_WT, and WGF_FEATURE_ECHO_HASH. Returns null,
-		with them empty, where WGF_HOME doesn't stage one or it doesn't start.
+		test reads: WGF_FEATURE_ECHO_WS, WGF_FEATURE_ECHO_WT, and WGF_FEATURE_ECHO_HASH. Its test
+		certificate is put there too, for the test's own WebTransport listener: WGF_FEATURE_CERT,
+		WGF_FEATURE_KEY, and WGF_FEATURE_CERT_HASH. Returns null, with them empty, where WGF_HOME
+		doesn't stage one or it doesn't start.
 	**/
 	function echo(name:String):Null<sys.io.Process> {
-		for (v in ['WS', 'WT', 'HASH'])
-			Sys.putEnv('WGF_FEATURE_ECHO_$v', '');
+		clearEcho();
 		final os = switch Sys.systemName() {
 			case 'Windows': 'windows-x64';
 			case 'Mac': 'macos-arm64';
@@ -273,6 +274,12 @@ class Check {
 			if (address.length > 2 && address[2].startsWith('https://')) {
 				Sys.putEnv('WGF_FEATURE_ECHO_WT', address[2]);
 				Sys.putEnv('WGF_FEATURE_ECHO_HASH', certificate[certificate.length - 1]);
+				final dir = FileSystem.absolutePath(Path.directory(exe));
+				if (FileSystem.exists(Path.join([dir, 'wgf-echo-cert.pem'])) && FileSystem.exists(Path.join([dir, 'wgf-echo-key.pem']))) {
+					Sys.putEnv('WGF_FEATURE_CERT', Path.join([dir, 'wgf-echo-cert.pem']));
+					Sys.putEnv('WGF_FEATURE_KEY', Path.join([dir, 'wgf-echo-key.pem']));
+					Sys.putEnv('WGF_FEATURE_CERT_HASH', certificate[certificate.length - 1]);
+				}
 			}
 			return p;
 		} catch (_) {
@@ -282,12 +289,17 @@ class Check {
 		}
 	}
 
+	/** Empties the environment the test server's addresses and certificate are put in. **/
+	static function clearEcho():Void {
+		for (v in ['ECHO_WS', 'ECHO_WT', 'ECHO_HASH', 'CERT', 'KEY', 'CERT_HASH'])
+			Sys.putEnv('WGF_FEATURE_$v', '');
+	}
+
 	/** Stops the test server `server` started: its stdin ended, which ends it. **/
 	static function stopEcho(server:Null<sys.io.Process>):Void {
 		if (server == null)
 			return;
-		for (v in ['WS', 'WT', 'HASH'])
-			Sys.putEnv('WGF_FEATURE_ECHO_$v', '');
+		clearEcho();
 		try server.stdin.close() catch (_) {}
 		server.exitCode();
 		server.close();

@@ -297,21 +297,31 @@ class Gen {
 		final typeNames = [for (k in b.kindList) k.haxe].concat([for (o in over) o.haxe]).concat(order);
 		for (c in b.api.constants) {
 			var haxe:String = null;
-			if (c.call != null)
+			var prefix:String = null;
+			for (p => t in Mapping.CONSTANT_TYPES)
+				if (c.name.startsWith(p)) {
+					haxe = t;
+					prefix = p;
+				}
+			if (prefix != null) {} else if (c.call != null)
 				haxe = b.place(b.api.fnNamed[c.call]).haxe;
 			else
 				for (t in typeNames)
 					if (c.name.startsWith('WGF_' + upper(t) + '_') && (haxe == null || t.length > haxe.length))
 						haxe = t;
-			if (haxe == null || !c.name.startsWith('WGF_' + upper(haxe) + '_'))
+			if (prefix == null)
+				prefix = 'WGF_' + (haxe == null ? '' : upper(haxe)) + '_';
+			if (haxe == null || !c.name.startsWith(prefix))
 				throw new MapError('constant ${c.name} isn\'t named for a type of the binding');
-			final short = c.name.substr(('WGF_' + upper(haxe) + '_').length);
+			final short = c.name.substr(prefix.length);
 			final key = haxe + '.' + short;
 			if (seen.exists(key))
 				throw new MapError('${c.name} and ${seen[key]} would both be $key');
 			seen[key] = c.name;
 			if (c.call == null) {
-				add(haxe, '\t/** ${c.name}. **/\n\tpublic static inline final $short:Int = ${c.value};\n');
+				final number = c.type == 'double' || c.type == 'float';
+				final value = number ? (Std.string(c.value).indexOf('.') < 0 ? Std.string(c.value) + '.0' : Std.string(c.value)) : Std.string(Std.int(c.value));
+				add(haxe, '\t/** ${c.name}. **/\n\tpublic static inline final $short:${number ? 'Float' : 'Int'} = $value;\n');
 				continue;
 			}
 			final f = b.api.fnNamed[c.call];

@@ -63,7 +63,7 @@ class Api {
 	public var purposes:Map<String, String> = [];
 	public var indexGroups:Array<String> = [];
 	/** The constants (format 3): a number (`value`), or a call and its arguments (`call`, `args`). **/
-	public var constants:Array<{name:String, type:String, ?value:Int, ?call:String, ?args:Array<Dynamic>}> = [];
+	public var constants:Array<{name:String, type:String, ?value:Float, ?call:String, ?args:Array<Dynamic>}> = [];
 	public var how:Array<{task:String, how:String, calls:Array<String>, example:String}> = [];
 
 	function new() {}

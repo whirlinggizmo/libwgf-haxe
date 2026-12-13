@@ -710,6 +710,47 @@ enum abstract MouseButton(Int) { LEFT; RIGHT; MIDDLE; }
 enum abstract MouseCursor(Int) { DEFAULT; ARROW; IBEAM; CROSSHAIR; HAND; RESIZE_EW; RESIZE_NS; RESIZE_NWSE;
 	RESIZE_NESW; RESIZE_ALL; NOT_ALLOWED; }
 
+enum abstract NetEventType(Int) { NONE; REQUEST; OPEN; MESSAGE; DATAGRAM; CLOSED; }
+
+abstract NetListener(Int) {
+	static function createWebsocket(port:Int, certificate_path:String, key_path:String):NetListener;
+	static function createWebtransport(port:Int, certificate_path:String, key_path:String):NetListener;
+	function destroy():Bool;
+	function getPort():Int;
+	function getKind():NetSessionKind;
+	function update():Bool;
+	function popEvent():Bool;
+	function getEventType():NetEventType;
+	function getEventSession():NetSession;
+	function getData():haxe.io.Bytes;
+	function getDataSize():Int;
+	function isEventText():Bool;
+	function getEventCloseCode():Int;
+	function getEventCloseReason():String;
+	function acceptSession(session:NetSession):Bool;
+	function rejectSession(session:NetSession, status:Int):Bool;
+	function getSessionKind(session:NetSession):NetSessionKind;
+	function getSessionPath(session:NetSession):String;
+	function getSessionOrigin(session:NetSession):String;
+	function getSessionAddress(session:NetSession):String;
+	function getSessionStat(session:NetSession, stat:NetStat):Float;
+	function sendMessage(session:NetSession, data:haxe.io.Bytes, text:Bool):Bool;
+	function sendDatagram(session:NetSession, data:haxe.io.Bytes):Bool;
+	function getMaxDatagramSize(session:NetSession):Int;
+	function closeSession(session:NetSession, code:Int, reason:String):Bool;
+	static final PORT_ANY:Int;
+	static final CLOSE_LOST:Int;
+	static final STAT_NONE:Float;
+}
+
+abstract NetSession(Int) {
+}
+
+enum abstract NetSessionKind(Int) { NONE; WEBSOCKET; WEBTRANSPORT; }
+
+enum abstract NetStat(Int) { RTT; RTT_MIN; RTT_VARIANCE; PACKETS_SENT; PACKETS_LOST; BYTES_SENT;
+	BYTES_RECEIVED; }
+
 enum abstract PlayState(Int) { STOPPED; PLAYING; PAUSED; COMPLETE; }
 
 abstract Pointer(Actor) from Actor to Actor {

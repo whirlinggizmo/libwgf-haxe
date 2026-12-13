@@ -253,13 +253,14 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [TextureRead](src/wgf/TextureRead.hx): A texture read back: its pixels in memory.
 - Enums: [AssetCacheMode](src/wgf/AssetCacheMode.hx), [AssetEnsureFlag](src/wgf/AssetEnsureFlag.hx), [AssetTaskStatus](src/wgf/AssetTaskStatus.hx), [FsTaskStatus](src/wgf/FsTaskStatus.hx), [ResourceStatus](src/wgf/ResourceStatus.hx), [TextureFilter](src/wgf/TextureFilter.hx), [TextureReadStatus](src/wgf/TextureReadStatus.hx), [TextureWrap](src/wgf/TextureWrap.hx).
 
-## The network: web services, online play
+## The network: web services, online play, a server
 
 - [Http](src/wgf/Http.hx): HTTP requests: a leaderboard, a login, a web service.
 - [HttpTask](src/wgf/HttpTask.hx): An HTTP task: what a request returns, polled until it isn't PENDING.
+- [NetListener](src/wgf/NetListener.hx): A listener and a session are objects: handles of kind "net.listener" and "net.session".
 - [Websocket](src/wgf/Websocket.hx): WebSockets: a connection to a server that stays open, for messages each way as a game runs.
 - [Webtransport](src/wgf/Webtransport.hx): WebTransport: a session with a server over HTTP/3, for a fast game's traffic.
-- Enums: [HttpTaskStatus](src/wgf/HttpTaskStatus.hx), [WebsocketStatus](src/wgf/WebsocketStatus.hx), [WebtransportStatus](src/wgf/WebtransportStatus.hx).
+- Enums: [HttpTaskStatus](src/wgf/HttpTaskStatus.hx), [NetEventType](src/wgf/NetEventType.hx), [NetSessionKind](src/wgf/NetSessionKind.hx), [NetStat](src/wgf/NetStat.hx), [WebsocketStatus](src/wgf/WebsocketStatus.hx), [WebtransportStatus](src/wgf/WebtransportStatus.hx).
 
 ## Testing and debugging without watching
 
