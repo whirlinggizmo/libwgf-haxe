@@ -28,7 +28,8 @@ import wgf.impl.Raw;
 	/**
 	    Creates a clip of no size: everything under it is clipped away until it has one.
 
-	    Returns 0 if there isn't room for another actor.
+	    Returns 0 if clips aren't enabled (wgf_app_enable_clips), or if there isn't room for another
+	    actor.
 	**/
 	public static inline function create():Clip2d
 		return ((Raw.wgf_clip2d_create() : Actor) : Clip2d);

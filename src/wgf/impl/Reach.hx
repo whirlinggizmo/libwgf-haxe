@@ -90,6 +90,7 @@ class Reach {
 		"wgf_app_enable_autopilot",
 		"wgf_app_enable_bitmap_fonts",
 		"wgf_app_enable_characters",
+		"wgf_app_enable_clips",
 		"wgf_app_enable_emitters",
 		"wgf_app_enable_environments",
 		"wgf_app_enable_gltf",
@@ -106,6 +107,7 @@ class Reach {
 		"wgf_app_is_autopilot_enabled",
 		"wgf_app_is_bitmap_fonts_enabled",
 		"wgf_app_is_characters_enabled",
+		"wgf_app_is_clips_enabled",
 		"wgf_app_is_emitters_enabled",
 		"wgf_app_is_environments_enabled",
 		"wgf_app_is_gltf_enabled",
@@ -1740,7 +1742,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1731) 0];
+	static final counts:Array<Int> = [for (_ in 0...1733) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

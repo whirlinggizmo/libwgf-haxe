@@ -105,6 +105,8 @@ class App {
 	static function isBitmapFontsEnabled():Bool;
 	static function enableCharacters():Bool;
 	static function isCharactersEnabled():Bool;
+	static function enableClips():Bool;
+	static function isClipsEnabled():Bool;
 	static function enableEmitters():Bool;
 	static function isEmittersEnabled():Bool;
 	static function enableEnvironments():Bool;

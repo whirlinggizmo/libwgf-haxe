@@ -155,15 +155,16 @@ class Main {
 	static function enables():Void {
 		expect(!App.isEmittersEnabled() && Emitter2d.create().isNone(), "an emitter refused before its enable");
 		expect(!App.isPhysics3dEnabled() && !Physics3d.setGravity(0, -9.81, 0), "physics refused before its enable");
+		expect(!App.isClipsEnabled() && Clip2d.create().isNone(), "a clip refused before its enable");
 		expect(!App.isArcade2dEnabled() && !App.isArcade3dEnabled() && !App.isBitmapFontsEnabled() && !App.isCharactersEnabled()
 			&& !App.isEnvironmentsEnabled() && !App.isGltfEnabled() && !App.isPhysics2dEnabled() && !App.isShadowsEnabled()
 			&& !App.isVehiclesEnabled(), "every optional part off at the start");
 		expect(App.enableArcade2d() && App.enableArcade3d() && App.enableBitmapFonts() && App.enableCharacters() && App.enableEmitters()
 			&& App.enableEnvironments() && App.enableGltf() && App.enablePhysics2d() && App.enablePhysics3d() && App.enableShadows()
-			&& App.enableVehicles(), "the optional parts enabled");
+			&& App.enableVehicles() && App.enableClips(), "the optional parts enabled");
 		expect(App.isArcade2dEnabled() && App.isArcade3dEnabled() && App.isBitmapFontsEnabled() && App.isCharactersEnabled()
 			&& App.isEmittersEnabled() && App.isEnvironmentsEnabled() && App.isGltfEnabled() && App.isPhysics2dEnabled()
-			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled(), "each reported as enabled");
+			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled() && App.isClipsEnabled(), "each reported as enabled");
 	}
 
 	static function collide2d():Void {
