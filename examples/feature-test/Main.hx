@@ -786,6 +786,8 @@ class Main {
 		expect(layer3d.setTonemap(Layer3dTonemap.ACES, 0.5) && layer3d.getTonemap() == Layer3dTonemap.ACES
 			&& layer3d.getExposure() == 0.5 && layer3d.setTonemap(Layer3dTonemap.NEUTRAL, 0), "its tone mapping");
 		expect(layer3d.setCulling(false) && !layer3d.isCulling() && layer3d.setCulling(true), "its culling");
+		expect(!layer3d.isDepthCleared() && layer3d.setDepthCleared(true) && layer3d.isDepthCleared() && layer3d.setDepthCleared(false),
+			"its depth cleared before it draws: off as made, then on");
 		final sky:Environment = Environment.create("textures/tiles.png"); // any image is a panorama
 		expect(!sky.isNone() && layer3d.setEnvironment(sky, 0.5, 1) && layer3d.getEnvironment() == sky
 			&& layer3d.getEnvironmentIntensity() == 0.5 && layer3d.getEnvironmentRotation() == 1, "its environment");
@@ -1016,6 +1018,7 @@ class Main {
 		if (frames == 2) meshes();
 		if (frames == 2) makeLayer();
 		if (frames >= 2) layer3d.draw();
+		if (frames == 3) Render.clearDepth(); // in a frame: the 3D drawn after it is over the layer's
 		if (frames == 2) renderTarget();
 		expect(Draw.begin3d(camera3d), "3D immediate mode");
 		Draw.grid(4, 1, Color.get(ColorStock.GRAY));

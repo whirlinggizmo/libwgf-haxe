@@ -632,6 +632,8 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function getBackgroundBlur():Float;
 	function setCulling(culling:Bool):Bool;
 	function isCulling():Bool;
+	function setDepthCleared(cleared:Bool):Bool;
+	function isDepthCleared():Bool;
 }
 
 enum abstract Layer3dTonemap(Int) { NONE; NEUTRAL; ACES; }
@@ -778,6 +780,7 @@ class Render {
 	static function addEffect(material:Material):Bool;
 	static function clearEffects():Void;
 	static function getEffectCount():Int;
+	static function clearDepth():Void;
 	static function pushClip(x:Float, y:Float, width:Float, height:Float):Void;
 	static function popClip():Void;
 }

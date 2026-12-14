@@ -311,4 +311,27 @@ import wgf.impl.Raw;
 	**/
 	public inline function isCulling():Bool
 		return Raw.wgf_layer3d_is_culling(this);
+
+	/**
+	    Sets or gets whether the depth buffer is cleared before the layer draws (default: off).
+
+	    Its models then draw over the 3D drawn before it in the frame, whatever their distance: a
+	    held weapon on a layer of its own, with its own camera and lights, over the world, so the
+	    barrel doesn't sink into a wall the camera walks up to. It is wgf_render_clear_depth's
+	    clear, at the start of each of the layer's draws (wgf_layer3d_draw and _draw_with), under
+	    the clip.
+
+	    At a 3D scale (wgf_render_set_3d_scale), each view is drawn into a target of its own
+	    already, so layers don't hide each other's models then either way.
+	**/
+	public inline function setDepthCleared(cleared:Bool):Bool
+		return Raw.wgf_layer3d_set_depth_cleared(this, cleared);
+
+	/**
+	    Sets or gets whether the depth buffer is cleared before the layer draws (default: off).
+
+	    See Layer3d.setDepthCleared for the rest.
+	**/
+	public inline function isDepthCleared():Bool
+		return Raw.wgf_layer3d_is_depth_cleared(this);
 }

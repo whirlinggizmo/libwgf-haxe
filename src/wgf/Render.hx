@@ -258,6 +258,21 @@ import wgf.impl.Raw;
 		return Raw.wgf_render_get_effect_count();
 
 	/**
+	    Clears the depth buffer at this point in the frame, so the 3D drawn after it draws over the
+	    3D drawn before it: a held weapon over the world, a 3D HUD over the scene.
+
+	    - It clears under the clip (wgf_render_push_clip), and only there.
+	    - Inside a render target, it clears the target's depth.
+	    - Between wgf_draw_begin_3d and its end, it clears the visible area, and 3D immediate mode
+	      goes on as it was.
+	    - A 3D layer can clear the depth itself before it draws (wgf_layer3d_set_depth_cleared).
+
+	    Outside a frame it doesn't do anything (warned).
+	**/
+	public static inline function clearDepth():Void
+		Raw.wgf_render_clear_depth();
+
+	/**
 	    Clips drawing to a rectangle until the matching pop.
 
 	    - The rectangle is in logical pixels from the top-left. Inside a render target, it is in
