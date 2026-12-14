@@ -10,7 +10,7 @@ Every link is a file of the haxelib itself, relative to this file's folder, whic
 
 Three things are read before code is written:
 
-1. **The calls:** [core](docs/sig/core.hx), with what the game draws with: [2d](docs/sig/2d.hx) or [3d](docs/sig/3d.hx), and [physics](docs/sig/physics.hx) or [scenes](docs/sig/scenes.hx) where it uses them. They list every call with its parameters, without the docs, so a type's whole file isn't required.
+1. **The calls:** [core](docs/sig/core.hx), with what the game draws with: [2d](docs/sig/2d.hx) or [3d](docs/sig/3d.hx), and [physics](docs/sig/physics.hx), [scenes](docs/sig/scenes.hx), or [net](docs/sig/net.hx), a server's side of the network, where it uses them. They list every call with its parameters, without the docs, so a type's whole file isn't required.
 2. **How an application fits together:** the skeleton below, and "What Haxe changes".
 3. **One example** close to the game, from "Examples" and "Games" at the end of this file.
 

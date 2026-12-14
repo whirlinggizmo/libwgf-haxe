@@ -18,7 +18,8 @@ using StringTools;
 	  testing, and math, with the 2D section's types that any game's HUD uses (SHARED);
 	- 2d and 3d: what a game draws with;
 	- physics: collisions and physics;
-	- scenes: scene files and stages, and what moves things over time.
+	- scenes: scene files and stages, and what moves things over time;
+	- net: the server's side of the network (SERVER), which most games don't have.
 	A type goes to the subject of the first section that links it; one no section links, to core.
 **/
 class Sigs {
@@ -32,11 +33,15 @@ class Sigs {
 		{name: '2d', what: 'drawing in 2D: sprites, shapes, tile maps, 2D cameras, and particles', sections: ['Draw in 2D']},
 		{name: '3d', what: 'drawing in 3D: models, meshes, materials, lights, shadows, and 3D cameras', sections: ['Draw in 3D']},
 		{name: 'physics', what: 'collisions and physics, 2D and 3D', sections: ['Collisions']},
-		{name: 'scenes', what: 'scene files, prefabs, the stage, and tweens and curves', sections: ['Scenes', 'Move things']}
+		{name: 'scenes', what: 'scene files, prefabs, the stage, and tweens and curves', sections: ['Scenes', 'Move things']},
+		{name: 'net', what: 'the server\'s side of the network: listeners and their sessions, and the network without libwgf\'s frame', sections: []}
 	];
 
 	/** The 2D section's types that any game uses, a 3D game's HUD too: in core. **/
 	static final SHARED = ['Texture', 'Image', 'Font', 'Color', 'ColorStock', 'Draw'];
+
+	/** The network section's types that only a server uses: in net. NetStat stays in core, as a client's statistics are read with it too. **/
+	static final SERVER = ['Net', 'NetListener', 'NetSession', 'NetEventType', 'NetSessionKind'];
 
 	/** Public members that are the binding's machinery, not a game's calls. **/
 	static final HIDDEN = ['dispatch', 'isNone', 'isAlive'];
@@ -64,6 +69,8 @@ class Sigs {
 		}
 		for (name in SHARED)
 			subjectOf[name] = 'core';
+		for (name in SERVER)
+			subjectOf[name] = 'net';
 		final names = [for (name in sources.keys()) name];
 		names.sort(Reflect.compare);
 		final out = [];
