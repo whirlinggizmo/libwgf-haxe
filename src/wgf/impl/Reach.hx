@@ -319,6 +319,9 @@ class Reach {
 		"wgf_camera3d_set_ortho_height",
 		"wgf_camera3d_set_orthographic",
 		"wgf_camera3d_world_to_screen",
+		"wgf_clip2d_create",
+		"wgf_clip2d_get_size",
+		"wgf_clip2d_set_size",
 		"wgf_collide2d_circle_circle",
 		"wgf_collide2d_circle_polygon",
 		"wgf_collide2d_circle_rect",
@@ -411,6 +414,7 @@ class Reach {
 		"wgf_document_set_visible",
 		"wgf_draw_arc",
 		"wgf_draw_begin_3d",
+		"wgf_draw_border",
 		"wgf_draw_capsule_wires",
 		"wgf_draw_circle",
 		"wgf_draw_circle_3d",
@@ -1736,7 +1740,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1727) 0];
+	static final counts:Array<Int> = [for (_ in 0...1731) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

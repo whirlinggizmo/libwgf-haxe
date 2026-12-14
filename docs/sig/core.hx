@@ -90,7 +90,7 @@ abstract Actor(Int) {
 enum abstract ActorDestroy(Int) { DESTROY_CHILDREN; KEEP_CHILDREN; }
 
 enum abstract ActorKind(Int) { NONE; PLAIN; LAYER2D; SPRITE; CAMERA2D; TEXT; SHAPE2D; EMITTER2D; CAMERA3D;
-	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; }
+	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; CLIP2D; }
 
 class App {
 	static function step():Bool;
@@ -345,6 +345,7 @@ class Draw {
 	static function rectangleLines(x:Float, y:Float, width:Float, height:Float, thickness:Float, color:Int):Void;
 	static function rectangleRounded(x:Float, y:Float, width:Float, height:Float, radius:Float, segments:Int, color:Int):Void;
 	static function rectangleRoundedLines(x:Float, y:Float, width:Float, height:Float, radius:Float, segments:Int, thickness:Float, color:Int):Void;
+	static function border(x:Float, y:Float, width:Float, height:Float, left:Float, top:Float, right:Float, bottom:Float, radius_top_left:Float, radius_top_right:Float, radius_bottom_right:Float, radius_bottom_left:Float, color:Int):Void;
 	static function line(x0:Float, y0:Float, x1:Float, y1:Float, thickness:Float, color:Int):Void;
 	static function circle(center_x:Float, center_y:Float, radius:Float, color:Int):Void;
 	static function circleLines(center_x:Float, center_y:Float, radius:Float, thickness:Float, color:Int):Void;

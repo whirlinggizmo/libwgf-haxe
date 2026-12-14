@@ -61,9 +61,23 @@ import wgf.impl.Raw;
 		Raw.wgf_draw_rectangle_rounded_lines(x, y, width, height, radius, segments, thickness, color);
 
 	/**
-	    Draws a rectangle with rounded corners, filled or outlined, such as a panel or a button.
+	    Draws a border just inside the rectangle, as CSS draws one: each side its own width, each outer
+	    corner its own radius, such as a frame around a panel or a tab rounded on top alone.
 
-	    See Draw.rectangleRounded for the rest.
+	    - Each outer radius is clamped to half the rectangle's shorter side; 0 or less is square.
+	    - Each inner corner is rounded by its outer radius less the wider of the two sides meeting there,
+	      square where that is 0 or less.
+	    - A width below 0 counts as 0. Sides wider than the rectangle fill it.
+	    - Nothing is drawn for a rectangle with no area, or with every side 0.
+	**/
+	public static inline function border(x:Float, y:Float, width:Float, height:Float, left:Float, top:Float, right:Float, bottom:Float, radius_top_left:Float, radius_top_right:Float, radius_bottom_right:Float, radius_bottom_left:Float, color:Int):Void
+		Raw.wgf_draw_border(x, y, width, height, left, top, right, bottom, radius_top_left, radius_top_right, radius_bottom_right, radius_bottom_left, color);
+
+	/**
+	    Draws a border just inside the rectangle, as CSS draws one: each side its own width, each outer
+	    corner its own radius, such as a frame around a panel or a tab rounded on top alone.
+
+	    See Draw.border for the rest.
 	**/
 	public static inline function line(x0:Float, y0:Float, x1:Float, y1:Float, thickness:Float, color:Int):Void
 		Raw.wgf_draw_line(x0, y0, x1, y1, thickness, color);

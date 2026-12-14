@@ -10,6 +10,12 @@ abstract Camera2d(Actor) from Actor to Actor {
 	function getZoom():Float;
 }
 
+abstract Clip2d(Actor) from Actor to Actor {
+	static function create():Clip2d;
+	function setSize(width:Float, height:Float):Bool;
+	function getSize(?into:Vec2):Vec2;
+}
+
 enum abstract DrawFill(Int) { LEFT_TO_RIGHT; BOTTOM_TO_TOP; CLOCKWISE; }
 
 abstract Emitter2d(Actor) from Actor to Actor {

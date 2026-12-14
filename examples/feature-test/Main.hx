@@ -1685,7 +1685,19 @@ class Main {
 		expect(over.getHoverState() != InputState.PRESSED || Pointer.getHovered() == (target : Actor), "its hover state");
 		expect(over.getPressState() == InputState.UP && !over.isClicked(), "no press, no click without input");
 		expect(pointer.setInteractive(false) && !pointer.isInteractive(), "and taken off");
-		target.destroy(ActorDestroy.DESTROY_CHILDREN);
+		// a clip over its top-left corner: the target spans 590 to 610 across and down, the clip 590 to 602
+		final clip = Clip2d.create();
+		expect(!clip.isNone() && (clip : Actor).getKind() == ActorKind.CLIP2D && near(clip.getSize().x, 0), "a clip, of no size as made");
+		expect(clip.setSize(12, -1) && near(clip.getSize().x, 12) && near(clip.getSize().y, 0), "a size below 0 is 0");
+		expect(clip.setSize(12, 12) && near(clip.getSize().y, 12), "its size");
+		clip.setPosition(590, 290, 0);
+		clip.setParent(hud);
+		target.setPosition(10, 10, 0);
+		target.setParent(clip);
+		expect(hud.pick(595, 295, hit) == (target : Actor), "a 2D pick inside a clip");
+		expect(hud.pick(605, 307, hit) == 0, "a 2D pick outside the clip, on the actor under it: nothing");
+		expect(!(target : Clip2d).setSize(1, 1) && near((target : Clip2d).getSize().x, 0), "a shape isn't a clip");
+		clip.destroy(ActorDestroy.DESTROY_CHILDREN);
 	}
 
 	static function tick():Void {}
@@ -1700,6 +1712,7 @@ class Main {
 		Draw.rectangleLines(4, 20, 20, 10, 1, Color.get(ColorStock.GREEN));
 		Draw.rectangleRounded(30, 4, 30, 16, 6, 0, Color.get(ColorStock.RED));
 		Draw.rectangleRoundedLines(30, 24, 30, 16, 6, 4, 2, Color.get(ColorStock.GREEN));
+		Draw.border(64, 4, 40, 30, 1, 2, 3, 4, 0, 6, 8, 2, Color.get(ColorStock.BLUE));
 		Draw.line(0, 0, 30, 30, 2, Color.get(ColorStock.BLUE));
 		Draw.circle(50, 50, 5, Color.get(ColorStock.YELLOW));
 		Draw.circleLines(70, 50, 5, 1, Color.get(ColorStock.ORANGE));

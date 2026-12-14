@@ -144,6 +144,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 ## Draw in 2D: sprites, shapes, text, tile maps, particles
 
 - [Camera2d](src/wgf/Camera2d.hx) (on an actor): A 2D camera: an actor whose position is the point a 2D layer shows at the frame's center.
+- [Clip2d](src/wgf/Clip2d.hx) (on an actor): A 2D clip: an actor on a 2D layer that clips everything under it to a rectangle, such as a panel's inside or a scrolling list (move a child under it to scroll).
 - [Color](src/wgf/Color.hx): A color: 8-bit RGBA packed as 0xRRGGBBAA.
 - [Draw](src/wgf/Draw.hx): Immediate mode 2D drawing: each call draws once, in the frame it is made in, and doesn't retain anything.
 - [Emitter2d](src/wgf/Emitter2d.hx) (on an actor): A 2D particle emitter: an actor that owns many particles, on a 2D layer.
