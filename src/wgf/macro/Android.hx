@@ -25,6 +25,8 @@ using StringTools;
 	  packing finds it. Without one, the APK is packed without it, and a session is CLOSED;
 	- the application's assets/, as the APK's assets/assets/. On Android libwgf's root is the
 	  APK's own files, so `assets` is read as on the desktop;
+	- libwgf's notices, as assets/libwgf-THIRD_PARTY_NOTICES.md, where libwgf's own packing puts
+	  them: an application ships them;
 	- with `-D wgf_autopilot`, the application's autopilot/ too, as assets/autopilot/: an
 	  autopilot is named by the intent's `autopilot` extra, read from the APK
 	  (`--es autopilot autopilot/<file>`).
@@ -128,6 +130,13 @@ class Android {
 		// a build an autopilot may fly: its autopilot files, which the intent names
 		if (Context.defined("wgf_autopilot") && FileSystem.exists("autopilot") && FileSystem.isDirectory("autopilot")) {
 			copyTree("autopilot", Path.join([files, "autopilot"]));
+			hasAssets = true;
+		}
+		// libwgf's notices, which an application ships: in the APK, as libwgf's own packing puts them
+		final notices = Path.join([dir, "libwgf-THIRD_PARTY_NOTICES.md"]);
+		if (FileSystem.exists(notices)) {
+			FileSystem.createDirectory(files);
+			File.copy(notices, Path.join([files, "libwgf-THIRD_PARTY_NOTICES.md"]));
 			hasAssets = true;
 		}
 		// aapt2 writes the APK's files to a folder (its zip's padded extra fields aren't haxe.zip's

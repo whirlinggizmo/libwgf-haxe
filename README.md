@@ -42,8 +42,9 @@ Asteroids' release folder is about 220 KB gzipped this way (the host 210 KB, its
 where a debug build's is over 1 MB.
 
 `libwgf-THIRD_PARTY_NOTICES.md` is put beside each build's application, a copy of libwgf's
-`THIRD_PARTY_NOTICES.md`. It credits the code libwgf vendors, and some of those licenses
-require their notice with every copy: it is shipped with the application.
+`THIRD_PARTY_NOTICES.md`, and an APK carries it in its `assets/`. It credits the code libwgf
+vendors, and some of those licenses require their notice with every copy: it is shipped with the
+application.
 
 A desktop application that makes a WebTransport session (`Webtransport`) is given MsQuic
 beside it, as a player's machine doesn't have it: `libmsquic.so` on Linux, `msquic.dll` on
