@@ -211,6 +211,11 @@ class Reach {
 		"wgf_behavior_get_param_number",
 		"wgf_behavior_has_param",
 		"wgf_behavior_set_param",
+		"wgf_blend_space_add",
+		"wgf_blend_space_create",
+		"wgf_blend_space_get_animation",
+		"wgf_blend_space_get_count",
+		"wgf_blend_space_get_point",
 		"wgf_body2d_add_impulse",
 		"wgf_body2d_get_bounce",
 		"wgf_body2d_get_collision_layer",
@@ -952,6 +957,7 @@ class Reach {
 		"wgf_mesh_create_sphere",
 		"wgf_mesh_create_torus",
 		"wgf_mesh_create_triangles",
+		"wgf_mesh_get_animation_event",
 		"wgf_mesh_get_bounds_max",
 		"wgf_mesh_get_bounds_min",
 		"wgf_mesh_get_colors",
@@ -961,6 +967,7 @@ class Reach {
 		"wgf_mesh_get_positions",
 		"wgf_mesh_get_uvs",
 		"wgf_mesh_get_vertex_count",
+		"wgf_mesh_set_animation_event",
 		"wgf_mesh_set_colors",
 		"wgf_mesh_set_normals",
 		"wgf_mesh_set_positions",
@@ -977,6 +984,8 @@ class Reach {
 		"wgf_model_get_animation_time",
 		"wgf_model_get_animation_weight",
 		"wgf_model_get_animations",
+		"wgf_model_get_blend_position",
+		"wgf_model_get_blend_space",
 		"wgf_model_get_bounds_max",
 		"wgf_model_get_bounds_min",
 		"wgf_model_get_instance_value",
@@ -993,12 +1002,15 @@ class Reach {
 		"wgf_model_pause_animation",
 		"wgf_model_pick_ray",
 		"wgf_model_play_animation",
+		"wgf_model_play_blend_space",
 		"wgf_model_play_layer_animation",
+		"wgf_model_pop_animation_events",
 		"wgf_model_resume_animation",
 		"wgf_model_set_animation_loop",
 		"wgf_model_set_animation_speed",
 		"wgf_model_set_animation_time",
 		"wgf_model_set_animations",
+		"wgf_model_set_blend_position",
 		"wgf_model_set_instance_value",
 		"wgf_model_set_material",
 		"wgf_model_set_mesh",
@@ -1747,7 +1759,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1738) 0];
+	static final counts:Array<Int> = [for (_ in 0...1750) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

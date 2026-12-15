@@ -6,6 +6,14 @@
 
 enum abstract AlphaMode(Int) { OPAQUE; MASK; BLEND; ADD; MULTIPLY; PREMULTIPLIED; }
 
+abstract BlendSpace(Int) {
+	static function create():BlendSpace;
+	function add(animation:String, x:Float, y:Float):Bool;
+	function getCount():Int;
+	function getAnimation(index:Int):String;
+	function getPoint(index:Int, ?into:Vec2):Vec2;
+}
+
 abstract Camera3d(Actor) from Actor to Actor {
 	static function create():Camera3d;
 	function setFov(radians:Float):Bool;
@@ -213,6 +221,8 @@ abstract Mesh(Int) {
 	function getMaterial(slot:Int):Material;
 	function getBoundsMin(?into:Vec3):Vec3;
 	function getBoundsMax(?into:Vec3):Vec3;
+	function setAnimationEvent(animation:Int, time:Float, event:Int):Bool;
+	function getAnimationEvent(animation:Int, time:Float):Int;
 }
 
 abstract Model(Actor) from Actor to Actor {
@@ -257,6 +267,11 @@ abstract Model(Actor) from Actor to Actor {
 	function findNode(name:String):Actor;
 	function setAnimations(clips:Mesh):Bool;
 	function getAnimations():Mesh;
+	function playBlendSpace(space:BlendSpace, fade:Float):Bool;
+	function getBlendSpace():BlendSpace;
+	function setBlendPosition(x:Float, y:Float):Bool;
+	function getBlendPosition(?into:Vec2):Vec2;
+	function popAnimationEvents(out:Array<Int>):Int;
 	function getBoundsMin(?into:Vec3):Vec3;
 	function getBoundsMax(?into:Vec3):Vec3;
 	function pickRay(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Bool;

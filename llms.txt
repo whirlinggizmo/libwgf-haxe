@@ -166,6 +166,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 ## Draw in 3D: models, materials, lights, shadows
 
+- [BlendSpace](src/wgf/BlendSpace.hx): Blend spaces: a model's animations blended by where a position is among them, as Godot's 2D blend space.
 - [Camera3d](src/wgf/Camera3d.hx) (on an actor): A 3D camera: an actor the world is seen from (see wgf_draw_begin_3d).
 - [Cubemap](src/wgf/Cubemap.hx): A cubemap: six square images on the GPU, one for each direction (+X, -X, +Y, -Y, +Z, -Z).
 - [Emitter3d](src/wgf/Emitter3d.hx) (on an actor): A 3D particle emitter: an actor that owns many particles, on a 3D layer.

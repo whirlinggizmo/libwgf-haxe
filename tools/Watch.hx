@@ -16,7 +16,7 @@ using StringTools;
 
 	where RUN is the run read, by default one made here:
 
-	    [--web] [--base FILE] [--from F] [--frames N] [--every K] [--no-build]
+	    [--web] [--base FILE] [--from F] [--frames N] [--every K] [--no-build] [-- OPTION...]
 	    --log FILE            a run's log already saved (bin/watch.log is the last run's)
 
 	The project in the folder it is run from is built for a headless run, natively
@@ -24,7 +24,8 @@ using StringTools;
 	run under node (`haxe build.web.hxml -debug -D wgf_headless`), and flown by an autopilot that
 	flies --base meanwhile (its own end, dumps, and screenshots left out) and dumps the world
 	after each frame watched: N frames from F (default 120 from 0), one of every K.
-	`inspect` dumps the single frame --frame (default 0). The autopilot is written as
+	`inspect` dumps the single frame --frame (default 0). Natively, what follows `--` is passed to
+	the application (`-- --script=1`). The autopilot is written as
 	bin/watch.autopilot and the run's log as bin/watch.log, which --log reads again.
 
 	`watch` sums up each KEY over the frames dumped: first, last, min, max, mean, when it changed,
@@ -49,6 +50,7 @@ class Watch {
 		var base:Null<String> = null, log:Null<String> = null, untilText:Null<String> = null;
 		var start = 0, count = 120, every = 1, rows = 10, frame:Null<Int> = null, limit = 20;
 		final rest = [];
+		var passed:Array<String> = [];
 		var i = 0;
 		function value():String {
 			final v = args[++i];
@@ -65,6 +67,9 @@ class Watch {
 		}
 		while (i < args.length) {
 			switch args[i] {
+				case '--':
+					passed = args.slice(i + 1); // the application's own options, natively
+					break;
 				case '-h' | '--help':
 					Sys.println(usage(inspect));
 					return 0;
@@ -105,7 +110,9 @@ class Watch {
 			if (base != null && !FileSystem.exists(base))
 				throw new ToolError('$name: no $base');
 			final frames = inspect ? [frame == null ? start : frame] : [for (f in 0...count) if (f % every == 0) start + f];
-			output = flight(web, build, base == null ? null : File.getContent(base), frames, expressions);
+			if (web && passed.length > 0)
+				throw new ToolError('$name: options after -- are passed to a native run alone');
+			output = flight(web, build, base == null ? null : File.getContent(base), frames, expressions, passed);
 		}
 
 		final found = Dumps.worlds(output);
@@ -134,7 +141,7 @@ class Watch {
 	}
 
 	static function usage(inspect:Bool):String {
-		final runs = '[--web] [--base FILE] [--from F] [--no-build] | --log FILE';
+		final runs = '[--web] [--base FILE] [--from F] [--no-build] [-- OPTION...] | --log FILE';
 		return inspect ? 'haxelib run libwgf inspect [$runs] SELECTOR [--frame N] [--limit N]'
 			: 'haxelib run libwgf watch [$runs] [--frames N] [--every K] SELECTOR KEY... [--until "KEY OP VALUE"] [--rows N]\n'
 			+ 'Keys: <component>.<field>[.x|.y|.z|.w|.<n>], count, up[.x|.y|.z], tilt, speed, js:<expression> (--web).\n'
@@ -142,7 +149,7 @@ class Watch {
 	}
 
 	/** Returns the log of the project here, built and flown by an autopilot dumping at `frames`. **/
-	static function flight(web:Bool, build:Bool, base:Null<String>, frames:Array<Int>, expressions:Array<String>):String {
+	static function flight(web:Bool, build:Bool, base:Null<String>, frames:Array<Int>, expressions:Array<String>, passed:Array<String>):String {
 		final dir = Tool.userDir;
 		final hxml = Path.join([dir, web ? 'build.web.hxml' : 'build.native.hxml']);
 		if (!FileSystem.exists(hxml))
@@ -160,9 +167,10 @@ class Watch {
 				throw new ToolError('watch: the build failed');
 			}
 		}
+		final log = Path.join([bin, 'watch.log']);
 		Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
 		Sys.putEnv('WGF_WATCH_JS', expressions.length > 0 ? haxe.Json.stringify(expressions) : '');
-		final ran = if (web) {
+		if (web) {
 			final program = Path.join([dir, option(hxml, '--js', 'bin/web/Main.js')]);
 			final out = Path.directory(program);
 			final args = [Path.join([Gen.root(), 'tools', 'node.mjs']), Path.join([out, 'wgf-host.js']), Path.join([out, 'wgf.js']), program];
@@ -171,20 +179,33 @@ class Watch {
 			for (path in args.slice(1, 4))
 				if (!FileSystem.exists(path))
 					throw new ToolError('watch: no $path: built with `haxe build.web.hxml -debug -D wgf_headless`?');
-			Tool.run('node', args, dir);
+			logged('node', args, dir, log);
 		} else {
 			final main = option(hxml, '--main', 'Main').split('.').pop();
 			final exe = Path.join([dir, option(hxml, '--cpp', 'bin/native'), main + '-debug' + (Sys.systemName() == 'Windows' ? '.exe' : '')]);
 			if (!FileSystem.exists(exe))
 				throw new ToolError('watch: no $exe: built with `haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot`?');
-			Tool.run(exe, [], dir);
+			logged(exe, passed, dir, log);
 		}
 		Sys.putEnv('LIBWGF_AUTOPILOT', '');
 		Sys.putEnv('WGF_WATCH_JS', '');
-		final log = Path.join([bin, 'watch.log']);
-		File.saveContent(log, ran.output);
 		Sys.println('watch: the run\'s log is ${Path.join(['bin', 'watch.log'])} (--log reads it again)');
-		return ran.output;
+		return File.getContent(log);
+	}
+
+	/**
+		Runs `command` in `dir` with its output, both streams, written to the file `log`. The system's shell redirects it (sh's
+		and cmd's `> file 2>&1` alike): a long log read through pipes stalls Haxe's interpreter, whose thread draining one pipe
+		falls behind while the other is read, until the application blocks on a full pipe.
+	**/
+	static function logged(command:String, args:Array<String>, dir:String, log:String):Int {
+		final here = Sys.getCwd();
+		Sys.setCwd(dir);
+		final line = [for (a in [command].concat(args)) '"$a"'].join(' ') + ' > "$log" 2>&1';
+		// cmd strips the line's first and last quote unless the whole line is quoted again
+		final code = Sys.command(Sys.systemName() == 'Windows' ? '"$line"' : line);
+		Sys.setCwd(here);
+		return code;
 	}
 
 	/** Returns the value of `flag` in an hxml file or the files it includes, or `fallback`. **/

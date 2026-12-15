@@ -487,6 +487,76 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_get_animations(this);
 
 	/**
+	    Plays a blend space on the model's base (wgf_blend_space.h): its clips blended by a position,
+	    under the model's layers, as play_animation plays one clip.
+
+	    - The blend fades in over `fade` seconds from the pose that shows now. Playing a clip
+	      (play_animation) fades back from it the same way.
+	    - The model retains a reference to the space until it plays something else.
+	    - set_blend_position places the blend: each frame, as the character turns or speeds up. It
+	      starts at (0, 0).
+	    - Its clips play in step, the blend moving through its length (its clips' lengths averaged by
+	      their weights) at the model's speed. Pause, resume, stop, loop, and state work as they do for
+	      a clip. The time (set_animation_time, get_animation_time) is the blend's, in seconds of that
+	      length.
+	    - get_animation returns the clip weighed most now.
+	    - sync_animation copies the space, its position, and its phase, so a modular character's parts
+	      blend as one.
+
+	    play_blend_space returns false if the model isn't a file's root, if its file FAILED, if `space`
+	    isn't a blend space, or if `fade` isn't finite.
+	**/
+	public inline function playBlendSpace(space:BlendSpace, fade:Float):Bool
+		return Raw.wgf_model_play_blend_space(this, space, fade);
+
+	/**
+	    Plays a blend space on the model's base (wgf_blend_space.h): its clips blended by a position,
+	    under the model's layers, as play_animation plays one clip.
+
+	    See Model.playBlendSpace for the rest.
+	**/
+	public inline function getBlendSpace():BlendSpace
+		return Raw.wgf_model_get_blend_space(this);
+
+	/**
+	    Plays a blend space on the model's base (wgf_blend_space.h): its clips blended by a position,
+	    under the model's layers, as play_animation plays one clip.
+
+	    See Model.playBlendSpace for the rest.
+	**/
+	public inline function setBlendPosition(x:Float, y:Float):Bool
+		return Raw.wgf_model_set_blend_position(this, x, y);
+
+	/**
+	    Plays a blend space on the model's base (wgf_blend_space.h): its clips blended by a position,
+	    under the model's layers, as play_animation plays one clip.
+
+	    See Model.playBlendSpace for the rest.
+	**/
+	public inline function getBlendPosition(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_model_get_blend_position(this, into);
+
+	/**
+	    Pops the events the model's clips passed as they played (wgf_mesh_set_animation_event).
+
+	    - The events are written into `out`, oldest first, as many as fit in `count`. Popped events
+	      are removed; the rest wait for the next call. A model keeps 32 at most: past it, the newest
+	      are dropped.
+	    - The base clip's events and each layer's are passed, in the order they were reached. A layer
+	      fading out doesn't pass its events.
+	    - In a blend space, the events of the clip weighed most alone are passed, so two runs blended
+	      don't both pass a footstep.
+	    - An event at a clip's start is passed as it starts to play, and each loop's events again.
+	      Setting the time (set_animation_time) doesn't pass the events it skips.
+
+	    Returns how many events it wrote, or 0 for a model that isn't a file's root.
+
+	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
+	**/
+	public inline function popAnimationEvents(out:Array<Int>):Int
+		return Raw.wgf_model_pop_animation_events(this, out);
+
+	/**
 	    Returns the box around every model at and under `actor`: its least and greatest corner.
 
 	    Each mesh's box is placed as the model is now, in the tree's root's space. Use it to place

@@ -2096,6 +2096,31 @@ class Main {
 			&& robot.stopAnimation() && robot.getAnimationState() == PlayState.STOPPED, "paused, resumed, stopped");
 		expect(robot.setAnimations(robot.getMesh()) && robot.getAnimations() == robot.getMesh() && robot.getAnimationCount() == 14
 			&& robot.setAnimations(cast 0), "clips from a file by its nodes' names, and its own again");
+		{
+			// a blend space: clips by name at points, played on the base and blended by a position
+			final space = BlendSpace.create();
+			expect(!space.isNone() && space.getCount() == 0 && (space : Handle).getKindName() == "gfx.blend_space", "a blend space, empty");
+			expect(space.add("Robot_Dance", 0, 1) && space.add("Robot_Wave", 0, -1) && space.add("nope", 1, 0)
+				&& !space.add("", 0, 0) && !space.add("Robot_Dance", Math.NaN, 0) && space.getCount() == 3,
+				"its points, a clip's name each (a name the file doesn't have left out as it plays)");
+			final point = space.getPoint(1);
+			expect(space.getAnimation(1) == "Robot_Wave" && point.x == 0 && point.y == -1, "a point read back");
+			expect(robot.playBlendSpace(space, 0) && robot.getBlendSpace() == space && robot.setBlendPosition(0, 0.5)
+				&& robot.getBlendPosition().y == 0.5 && !robot.playBlendSpace(cast 0, 0), "played on the model, its position set");
+			final twin:Model = Model.create(robot.getMesh());
+			expect(twin.syncAnimation(robot) && twin.getBlendSpace() == space && twin.getBlendPosition().y == 0.5,
+				"a model synced to it blends as one");
+			(twin : Actor).destroy(ActorDestroy.DESTROY_CHILDREN);
+			expect(robot.stopAnimation(), "stopped");
+			Resource.release(space);
+			// an event: the game's number at a time in a clip, passed to a model playing it
+			final mesh = robot.getMesh(), dance = robot.findAnimation("Robot_Dance");
+			expect(mesh.setAnimationEvent(dance, 0.5, 7) && mesh.getAnimationEvent(dance, 0.5) == 7 && mesh.getAnimationEvent(dance, 0.6) == 0
+				&& !mesh.setAnimationEvent(dance, 99, 1) && !mesh.setAnimationEvent(dance, 0.5, -1), "an event at a clip's time");
+			final out = [0, 0, 0, 0];
+			expect(robot.popAnimationEvents(out) >= 0 && mesh.setAnimationEvent(dance, 0.5, 0) && mesh.getAnimationEvent(dance, 0.5) == 0,
+				"its events popped, and the event removed");
+		}
 	}
 
 	static function finish():Void {
