@@ -34,3 +34,17 @@ LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug
 
 The run logs `wgf_autopilot: PASS`, or `FAIL` with each expectation that failed. An autopilot
 file is extended with the game: a new feature publishes a probe, and a line expects on it.
+
+Why something happened is measured before it is guessed from screenshots. `haxelib run libwgf
+watch` runs the game headless and sums up values over its frames, from its own log:
+
+```sh
+haxelib run libwgf watch ship transform.rotation.z probe.flips --frames 120 --every 10
+haxelib run libwgf watch --web ship js:wgfInspect.flips --until "js:wgfInspect.flips >= 1" --base autopilot/smoke.autopilot
+haxelib run libwgf inspect --log bin/watch.log ship --frame 60
+```
+
+A key is a component's field (`transform.position.x`), `count`, `up.y`, `tilt`, `speed`, a
+probe (`probe.<name>`), or with `--web` the game's own state (`js:wgfInspect.<field>`, `Main`'s
+static fields). `--until "<key> <op> <value>"` finds the first frame a condition holds, and `inspect --frame N`
+shows an actor then. `haxelib run libwgf watch --help` lists the rest.

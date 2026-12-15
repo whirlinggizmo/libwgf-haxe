@@ -24,7 +24,8 @@ using StringTools;
 	                  on port 47431, and the test's WebSocket, and natively its WebTransport
 	                  session, are echoed by it
 	  init            `haxelib run libwgf init` writes a project, its build files build it for
-	                  both targets, and libwgf's notices are put beside each
+	                  both targets, and libwgf's notices are put beside each; its run is
+	                  watched by `watch` on each, and inspected by `inspect`
 	  examples        each of examples/ (but the feature test) built by its build.web.hxml and
 	                  build.native.hxml, its playthrough flown under node and natively
 	  games           the same for each of games/, and each game's own tools' --check (its
@@ -178,7 +179,7 @@ class Check {
 		final built = compile(source, ['--js', program], ['js-es=6', 'wgf_headless'].concat(defines));
 		if (built.code != 0)
 			return {ok: false, output: built.output};
-		final args = [Path.join([root, 'test', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program];
+		final args = [Path.join([root, 'tools', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program];
 		if (assets != null)
 			args.push('$assets=/assets');
 		final done = Tool.run('node', args, dir);
@@ -321,6 +322,12 @@ class Check {
 			final web = Path.join([dir, 'bin', 'web']);
 			ok = show('init (web: haxe build.web.hxml, its page and libwgf\'s notices beside it)', js.code == 0
 				&& FileSystem.exists(Path.join([web, 'index.html'])) && FileSystem.exists(Path.join([web, NOTICES])), js.output) && ok;
+			// its run watched under node, the game's own state read as js: keys beside its probes
+			final watched = Tool.run('haxelib', ['run', 'libwgf', 'watch', '--web', '--no-build', '--base', 'autopilot/smoke.autopilot',
+				'--every', '20', 'ship', 'js:wgfInspect.flips', 'probe.flips', '--until', 'js:wgfInspect.flips >= 1'], dir);
+			ok = show('init (web: haxelib run libwgf watch, a js: key)', watched.code == 0
+				&& watched.output.indexOf('until js:wgfInspect.flips >= 1: first at frame 60') >= 0
+				&& watched.output.indexOf('probe.flips:\n  present in 6 of 6') >= 0, watched.output) && ok;
 		}
 		final why = needs('init', 'hxcpp');
 		if (why != null)
@@ -338,6 +345,14 @@ class Check {
 			Sys.putEnv('LIBWGF_AUTOPILOT', '');
 			ok = show('init (desktop: its smoke autopilot flown)', flown.code == 0 && verdict(flown.output, 'wgf_autopilot: ') != null
 				&& verdict(flown.output, 'wgf_autopilot: ').startsWith('PASS'), flown.output) && ok;
+			// its run watched: the ship's spin turned around by the smoke autopilot's space at frame 60
+			final watched = Tool.run('haxelib', ['run', 'libwgf', 'watch', '--no-build', '--base', 'autopilot/smoke.autopilot',
+				'--every', '10', 'ship', 'transform.rotation.z', 'probe.flips', '--rows', '0'], dir);
+			final inspected = Tool.run('haxelib', ['run', 'libwgf', 'inspect', '--log', 'bin/watch.log', 'ship', '--frame', '60'], dir);
+			ok = show('init (desktop: haxelib run libwgf watch and inspect)', watched.code == 0
+				&& watched.output.indexOf('changed 1 time(s): 60: 0 -> 1') >= 0
+				&& watched.output.indexOf('max 1.22 at 60') >= 0 && inspected.code == 0
+				&& inspected.output.indexOf('frame 60: 1 of 1 actor(s) match ship') >= 0, watched.output + inspected.output) && ok;
 		}
 		return ok;
 	}
@@ -403,7 +418,7 @@ class Check {
 					final program = Path.join([dir, 'bin', 'web', '$name.js']);
 					Sys.putEnv('LIBWGF_AUTOPILOT', autopilot);
 					final run = Tool.run('node', [
-						Path.join([root, 'test', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program,
+						Path.join([root, 'tools', 'node.mjs']), Path.join([web, 'wgf-host.js']), Path.join([home, 'js', 'wgf.js']), program,
 						Path.join([dir, 'assets']) + '=/assets'
 					], dir);
 					Sys.putEnv('LIBWGF_AUTOPILOT', '');

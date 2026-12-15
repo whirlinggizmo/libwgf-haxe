@@ -140,6 +140,39 @@ class Main {
   actor (an actor may have several), told of its actor's triggers, and ended with it or its
   actor.
 
+## Watching a run
+
+A run's values over frames are read from its own log, in place of guessing from screenshots.
+`haxelib run libwgf watch`, from a project's folder, builds it for a headless run, flies it by
+an autopilot that dumps the world and the probes after each frame watched, and sums up each key
+named:
+
+```sh
+haxelib run libwgf watch ship transform.rotation.z probe.flips --frames 120 --every 10
+haxelib run libwgf watch --web ship js:wgfInspect.frames --until "js:wgfInspect.frames >= 60"
+haxelib run libwgf inspect --log bin/watch.log ship --frame 60
+```
+
+- **What is read:** a selector names actors as a scene file does: a path (`world/ship`), a
+  pattern (`world/rock*`), `@<behavior>`, or `*`. A key is a component's field
+  (`transform.position.x`, `motion.velocity`), `count`, `up`, `tilt`, `speed`, a probe
+  (`probe.<name>`), or on the web a JavaScript expression (`js:<expression>`).
+- **What is printed:** each key's first and last values, its min, max, and mean, when it
+  changed, and a table of frames (`--rows`). `--until "<key> <op> <value>"` adds the first frame
+  the condition holds. `inspect` shows an actor's dump at a frame.
+- **The run:** natively by default, on the web under node with `--web`. `--frames N` frames
+  from `--from F` (120 from 0) are watched, one of every `--every K`. `--base FILE` flies an
+  autopilot meanwhile (its own end, dumps, and screenshots left out). The autopilot is written
+  as `bin/watch.autopilot`, and the log as `bin/watch.log`, which `--log` reads again without
+  another run. `--no-build` runs the last build.
+- **The application's own state:** on the web, a `js:` key is evaluated on the global object at
+  each frame dumped. The template's `Main` puts itself there as `wgfInspect`
+  (`js.Lib.global.wgfInspect = Main`), so `js:wgfInspect.frames` reads `Main.frames`. An inline
+  field doesn't exist in the JavaScript, so it can't be read. Natively, only the probes and the
+  world are read.
+
+The dump format is libwgf's, and the tool is a port of libwgf's own (`tools/dumps.py`).
+
 ## Android
 
 `haxe build.android.hxml` (`-D android -D HXCPP_ARM64`) is built for 64-bit ARM, Android 8.0
@@ -226,7 +259,7 @@ They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or fro
   - the generated files are current, and the pin is `WGF_HOME`'s API;
   - the binding's test (`test/`) and the feature test (`examples/feature-test/`, by which
     every call is reached), under node and on hxcpp;
-  - a project written by `init`, built both ways;
+  - a project written by `init`, built both ways, and its run watched by `watch` on each;
   - every example and game, built with its `build.web.hxml` and `build.native.hxml`, its
     playthrough flown under node and natively, and the games' tools run with `--check`;
   - with libwgf's Android variant and the SDK, each game's APK, built and verified; with one
@@ -236,6 +269,7 @@ They are Haxe, run on Haxe's interpreter: `haxelib run libwgf <command>`, or fro
   The binding's own builds are put in `build/check/`, with a haxelib repository of their own
   there. The projects are built into their own `bin/`.
 - `init`: above.
+- `watch`, `inspect`: above, "Watching a run" (`tools/Watch.hx`, `tools/Dumps.hx`).
 
 ## Moving to a new libwgf
 
@@ -261,8 +295,8 @@ files and autopilot files, copied by `--pin`) are committed together.
   worked lines are libwgf's own (`libwgf-api.json`'s `index`); "Start here" is the template's
   application, and "What Haxe changes" is `tools/llms.head.md`, written by hand.
 - `project/Build.xml`: hxcpp's link of the staged archive.
-- `test/`: the binding's test, and `node.mjs`, by which an application built for JS is run
-  under node.
+- `test/`: the binding's test. `tools/node.mjs`: the runner by which an application built for
+  JS is run under node, by the check and by `watch --web`.
 - `examples/`: examples, the feature test and the game rung among them. `games/`: Asteroids,
   the racer, and Wardens, the binding's showcase. Each is built with `haxe build.web.hxml`,
   `haxe build.native.hxml`, and `haxe build.android.hxml` (`-debug` for libwgf's debug

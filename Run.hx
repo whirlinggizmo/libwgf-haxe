@@ -7,6 +7,8 @@ import tools.Tool;
 	    init <dir>              a new project: build.web.hxml (the web), build.native.hxml (the desktop), src/Main.hx
 	    gen [--pin] [--check]   the binding's generated files, from the pinned libwgf-api.json
 	    check                   the binding's check: its tests, examples, and games, on node and hxcpp
+	    watch SELECTOR KEY...   the project here run headless, and values over its frames summed up
+	    inspect SELECTOR        the project here run headless, and the actors at a frame shown
 
 	gen --pin and check use the libwgf WGF_HOME names: an unpacked release of libwgf, or a
 	libwgf checkout's dist/.
@@ -25,10 +27,12 @@ class Run {
 			case 'init': tools.Init.run(args);
 			case 'gen': tools.Gen.run(args);
 			case 'check': tools.Check.run(args);
+			case 'watch': tools.Watch.run(args, false);
+			case 'inspect': tools.Watch.run(args, true);
 			case null | '-h' | '--help' | 'help':
-				Sys.println('haxelib run libwgf (init|gen|check) ...: `haxelib run libwgf <command> --help` for each');
+				Sys.println('haxelib run libwgf (init|gen|check|watch|inspect) ...: `haxelib run libwgf <command> --help` for each');
 				0;
-			case other: throw new ToolError('libwgf: no command $other (init, gen, check)');
+			case other: throw new ToolError('libwgf: no command $other (init, gen, check, watch, inspect)');
 		}));
 	}
 }

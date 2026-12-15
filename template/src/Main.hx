@@ -17,6 +17,9 @@ class Main {
 	}
 
 	static function init() {
+		#if js
+		js.Lib.global.wgfInspect = Main; // the game's state, read by `haxelib run libwgf watch --web` (js:wgfInspect.frames)
+		#end
 		Asset.setHost("assets"); // the game's files, beside its application everywhere
 		Render.setClearColor(Color.make(12, 14, 22, 255));
 		world = Layer2d.create();

@@ -39,6 +39,8 @@ haxe build.native.hxml -debug -D wgf_autopilot -D wgf_headless
 LIBWGF_AUTOPILOT=autopilot/smoke.autopilot bin/native/Main-debug     # logs "wgf_autopilot: PASS", or FAIL and each expectation that failed
 ```
 
+Why something happened is measured, not guessed from screenshots: `haxelib run libwgf watch ship transform.rotation.z probe.flips --until "probe.flips >= 1"` runs the game headless and sums up each value over its frames, and `inspect ship --frame 60` shows an actor then. With `--web`, `js:wgfInspect.<field>` reads `Main`'s static fields (`--help` lists the keys).
+
 ## What Haxe changes
 
 These are the rules that the C names don't state. Each one stops a build or a run when it is missed.
