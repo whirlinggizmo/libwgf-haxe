@@ -70,6 +70,91 @@ import wgf.impl.Raw;
 		return Raw.wgf_arcade3d_get_size(this, into);
 
 	/**
+	    Sets the body to a capsule, `radius` around an upright line, `height` from its bottom to its top
+	    (at least twice its radius), centered on the actor's position. Its radius is scaled by the
+	    actor's x and z scale, the greater of them, and its height by the y scale. set_size sets it
+	    back to a box.
+
+	    A capsule body walks a level as a character does, Godot's CharacterBody3D or Gyre's Body3d:
+	    - It is stopped by mesh colliders (wgf_collider_set_mesh), box colliders, and the parent's grid
+	      of solid cells, each met as triangles, and it slides along them.
+	    - Ground no steeper than its max slope holds it, and it walks up and down it without sliding.
+	      Anything steeper is a wall.
+	    - It steps up onto a ledge no higher than its step height as it walks into it, and steps down
+	      off one as it walks on, staying grounded on stairs.
+	    - It is carried by the box collider it stood on, as a box body is.
+
+	    Its move depends only on what is solid and its own place and velocity, not on other bodies,
+	    which don't stop it.
+
+	    get_capsule returns its radius and height, or 0, 0 for a box. set_capsule returns false for a
+	    radius not above 0, a height under twice it, or a number that isn't finite.
+	**/
+	public inline function setCapsule(radius:Float, height:Float):Bool
+		return Raw.wgf_arcade3d_set_capsule(this, radius, height);
+
+	/**
+	    Sets the body to a capsule, `radius` around an upright line, `height` from its bottom to its top
+	    (at least twice its radius), centered on the actor's position. Its radius is scaled by the
+	    actor's x and z scale, the greater of them, and its height by the y scale. set_size sets it
+	    back to a box.
+
+	    See Arcade3d.setCapsule for the rest.
+	**/
+	public inline function getCapsule(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_arcade3d_get_capsule(this, into);
+
+	/**
+	    Sets the body to a capsule, `radius` around an upright line, `height` from its bottom to its top
+	    (at least twice its radius), centered on the actor's position. Its radius is scaled by the
+	    actor's x and z scale, the greater of them, and its height by the y scale. set_size sets it
+	    back to a box.
+
+	    See Arcade3d.setCapsule for the rest.
+	**/
+	public inline function getShape():Arcade3dShape
+		return Raw.wgf_arcade3d_get_shape(this);
+
+	/**
+	    Sets or gets the highest ledge a capsule body steps up onto, and down off, as it walks
+	    (default: 0, none), in the parent's units. A box body doesn't step. Returns false for a height
+	    below 0, or one that isn't finite.
+	**/
+	public inline function setStepHeight(height:Float):Bool
+		return Raw.wgf_arcade3d_set_step_height(this, height);
+
+	/**
+	    Sets or gets the highest ledge a capsule body steps up onto, and down off, as it walks
+	    (default: 0, none), in the parent's units. A box body doesn't step. Returns false for a height
+	    below 0, or one that isn't finite.
+	**/
+	public inline function getStepHeight():Float
+		return Raw.wgf_arcade3d_get_step_height(this);
+
+	/**
+	    Sets or gets the steepest ground a capsule body stands and walks on, in radians from level
+	    (default: 45 degrees, about 0.785). Steeper ground is a wall. Returns false for an angle outside
+	    0 to a quarter turn, or one that isn't finite.
+	**/
+	public inline function setMaxSlope(radians:Float):Bool
+		return Raw.wgf_arcade3d_set_max_slope(this, radians);
+
+	/**
+	    Sets or gets the steepest ground a capsule body stands and walks on, in radians from level
+	    (default: 45 degrees, about 0.785). Steeper ground is a wall. Returns false for an angle outside
+	    0 to a quarter turn, or one that isn't finite.
+	**/
+	public inline function getMaxSlope():Float
+		return Raw.wgf_arcade3d_get_max_slope(this);
+
+	/**
+	    Returns the way the ground under a capsule body faces, a unit vector, as it stood at its last
+	    tick: 0, 1, 0 on level ground. Returns 0, 0, 0 while it isn't grounded, and for a box body.
+	**/
+	public inline function getGroundNormal(?into:wgf.Vec3):wgf.Vec3
+		return Raw.wgf_arcade3d_get_ground_normal(this, into);
+
+	/**
 	    Sets or gets the velocity, in units a second, positive y up. The setter also returns false for
 	    numbers that aren't finite.
 	**/

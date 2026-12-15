@@ -100,6 +100,23 @@ import wgf.impl.Raw;
 		return Raw.wgf_collider_get_box(this, into);
 
 	/**
+	    Sets the collider to a mesh: the triangles of the models at and under its actor, such as a level
+	    made of a kit's pieces. A 3D arcade body with a capsule (wgf_arcade3d_set_capsule) walks on it
+	    and is stopped by it, and cast_ray and overlap_sphere meet it.
+
+	    - The triangles are placed in the parent's space where the models are when they are made, and
+	      don't move after: a mesh collider is static. Set it again after moving its actor.
+	    - They are made again, once a tick at most, while a model's file is still loading, and when the
+	      models under it change (a file loaded again). A game doesn't wait for the files to load
+	      before setting it.
+	    - It doesn't meet other colliders as a trigger, and a box arcade body isn't stopped by it.
+
+	    Returns false for an actor without a collider.
+	**/
+	public inline function setMesh():Bool
+		return Raw.wgf_collider_set_mesh(this);
+
+	/**
 	    Sets the shape to a convex polygon of `points`, about the actor's position.
 
 	    `points` contains x and y in turn: `count` floats, for 3 to WGF_COLLIDER_POLYGON_MAX points.

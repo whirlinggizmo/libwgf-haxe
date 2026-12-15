@@ -144,20 +144,28 @@ class Reach {
 		"wgf_arcade3d_clear_grid",
 		"wgf_arcade3d_get_air_time",
 		"wgf_arcade3d_get_blocked",
+		"wgf_arcade3d_get_capsule",
 		"wgf_arcade3d_get_gravity",
 		"wgf_arcade3d_get_grid_cell",
+		"wgf_arcade3d_get_ground_normal",
 		"wgf_arcade3d_get_max_fall_speed",
+		"wgf_arcade3d_get_max_slope",
+		"wgf_arcade3d_get_shape",
 		"wgf_arcade3d_get_size",
 		"wgf_arcade3d_get_solid_mask",
+		"wgf_arcade3d_get_step_height",
 		"wgf_arcade3d_get_velocity",
 		"wgf_arcade3d_is_grounded",
+		"wgf_arcade3d_set_capsule",
 		"wgf_arcade3d_set_gravity",
 		"wgf_arcade3d_set_grid",
 		"wgf_arcade3d_set_grid_cell",
 		"wgf_arcade3d_set_grid_from_heights",
 		"wgf_arcade3d_set_max_fall_speed",
+		"wgf_arcade3d_set_max_slope",
 		"wgf_arcade3d_set_size",
 		"wgf_arcade3d_set_solid_mask",
+		"wgf_arcade3d_set_step_height",
 		"wgf_arcade3d_set_velocity",
 		"wgf_asset_add_redirect",
 		"wgf_asset_add_to_group",
@@ -374,6 +382,7 @@ class Reach {
 		"wgf_collider_set_box",
 		"wgf_collider_set_collision_layer",
 		"wgf_collider_set_collision_mask",
+		"wgf_collider_set_mesh",
 		"wgf_collider_set_offset",
 		"wgf_collider_set_polygon",
 		"wgf_collider_set_radius",
@@ -1759,7 +1768,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1750) 0];
+	static final counts:Array<Int> = [for (_ in 0...1759) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

@@ -50,4 +50,5 @@ enum abstract ColliderShape(Int) from Int to Int {
 	var POLYGON = 2;
 	var SEGMENT = 3;
 	var BOX = 4;
+	var MESH = 5;
 }

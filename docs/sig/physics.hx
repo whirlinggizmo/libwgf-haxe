@@ -30,6 +30,14 @@ abstract Arcade2d(Actor) from Actor to Actor {
 abstract Arcade3d(Actor) from Actor to Actor {
 	function setSize(width:Float, height:Float, depth:Float):Bool;
 	function getSize(?into:Vec3):Vec3;
+	function setCapsule(radius:Float, height:Float):Bool;
+	function getCapsule(?into:Vec2):Vec2;
+	function getShape():Arcade3dShape;
+	function setStepHeight(height:Float):Bool;
+	function getStepHeight():Float;
+	function setMaxSlope(radians:Float):Bool;
+	function getMaxSlope():Float;
+	function getGroundNormal(?into:Vec3):Vec3;
 	function setVelocity(x:Float, y:Float, z:Float):Bool;
 	function getVelocity(?into:Vec3):Vec3;
 	function setGravity(gravity:Float):Bool;
@@ -47,6 +55,8 @@ abstract Arcade3d(Actor) from Actor to Actor {
 	function getGridCell(column:Int, row:Int, level:Int):Int;
 	function setGridCell(column:Int, row:Int, level:Int, value:Int):Bool;
 }
+
+enum abstract Arcade3dShape(Int) { BOX; CAPSULE; }
 
 abstract Body2d(Actor) from Actor to Actor {
 	function setType(type:Body2dType):Bool;
@@ -180,6 +190,7 @@ abstract Collider(Actor) from Actor to Actor {
 	function getSize(?into:Vec2):Vec2;
 	function setBox(width:Float, height:Float, depth:Float):Bool;
 	function getBox(?into:Vec3):Vec3;
+	function setMesh():Bool;
 	function setPolygon(points:Array<Float>):Bool;
 	function setSegment(x0:Float, y0:Float, x1:Float, y1:Float):Bool;
 	function getShape():ColliderShape;
@@ -198,7 +209,7 @@ abstract Collider(Actor) from Actor to Actor {
 	static final POLYGON_MAX:Int;
 }
 
-enum abstract ColliderShape(Int) { CIRCLE; RECTANGLE; POLYGON; SEGMENT; BOX; }
+enum abstract ColliderShape(Int) { CIRCLE; RECTANGLE; POLYGON; SEGMENT; BOX; MESH; }
 
 abstract Joint2d(Actor) from Actor to Actor {
 	function setType(type:Joint2dType):Bool;

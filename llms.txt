@@ -231,7 +231,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Physics2d](src/wgf/Physics2d.hx): Physics in 2D: rigid bodies on actors (wgf_body2d.h), on Box2D.
 - [Physics3d](src/wgf/Physics3d.hx): Physics in 3D: rigid bodies on actors (wgf_body3d.h), and wheeled vehicles (wgf_vehicle.h).
 - [Vehicle](src/wgf/Vehicle.hx) (on an actor): A wheeled vehicle (WGF_COMPONENT_VEHICLE, wgf_component.h), on an actor with a dynamic body (wgf_body3d.h).
-- Enums: [Body2dShape](src/wgf/Body2dShape.hx), [Body2dType](src/wgf/Body2dType.hx), [Body3dShape](src/wgf/Body3dShape.hx), [Body3dType](src/wgf/Body3dType.hx), [ColliderShape](src/wgf/ColliderShape.hx), [Joint2dType](src/wgf/Joint2dType.hx), [VehicleDrive](src/wgf/VehicleDrive.hx).
+- Enums: [Arcade3dShape](src/wgf/Arcade3dShape.hx), [Body2dShape](src/wgf/Body2dShape.hx), [Body2dType](src/wgf/Body2dType.hx), [Body3dShape](src/wgf/Body3dShape.hx), [Body3dType](src/wgf/Body3dType.hx), [ColliderShape](src/wgf/ColliderShape.hx), [Joint2dType](src/wgf/Joint2dType.hx), [VehicleDrive](src/wgf/VehicleDrive.hx).
 
 ## UI: menus, HUD, health bars, skinned widgets
 

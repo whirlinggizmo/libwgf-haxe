@@ -1401,6 +1401,18 @@ class Main {
 			expect(level.setGrid([0, 1, 1, 1], 2, 2, 1, 0, 0, 0) && level.getGridCell(1, 0, 0) == 1 && level.setGridCell(0, 0, 0, 1)
 				&& level.setGridFromHeights([1, 2, 0, 1], 2, 1, 0, 0, 0) && level.getGridCell(1, 0, 1) == 1 && level.clearGrid(),
 				"a 3D grid, and one from heights");
+			// a character's capsule, its step and slope, over a mesh collider of the models under an actor
+			expect(body.setCapsule(0.35, 1.8) && body.getShape() == Arcade3dShape.CAPSULE && near(body.getCapsule().x, 0.35)
+				&& near(body.getCapsule().y, 1.8), "a capsule body");
+			expect(body.setStepHeight(0.4) && near(body.getStepHeight(), 0.4) && body.setMaxSlope(0.8) && near(body.getMaxSlope(), 0.8)
+				&& !body.setStepHeight(-1), "its step height and steepest slope");
+			expect(body.getGroundNormal().y == 0, "no ground under it yet");
+			final floor = Actor.create();
+			floor.setParent(room);
+			final slab = Model.create(Mesh.createCube(4, 0.2, 4));
+			slab.setParent(floor);
+			expect(floor.addComponent(Component.COLLIDER) && (floor : Collider).setMesh() && (floor : Collider).getShape() == ColliderShape.MESH,
+				"a mesh collider, of the models under it");
 			room.destroy(ActorDestroy.DESTROY_CHILDREN);
 		}
 		expect(ship.isCollidable() && ship.setCollidable(false) && !ship.isCollidable() && ship.setCollidable(true),
