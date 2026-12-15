@@ -322,12 +322,13 @@ class Check {
 			final web = Path.join([dir, 'bin', 'web']);
 			ok = show('init (web: haxe build.web.hxml, its page and libwgf\'s notices beside it)', js.code == 0
 				&& FileSystem.exists(Path.join([web, 'index.html'])) && FileSystem.exists(Path.join([web, NOTICES])), js.output) && ok;
-			// its run watched under node, the game's own state read as js: keys beside its probes
+			// its run watched under node, the game's own state read as js: keys beside its world
 			final watched = Tool.run('haxelib', ['run', 'libwgf', 'watch', '--web', '--no-build', '--base', 'autopilot/smoke.autopilot',
-				'--every', '20', 'ship', 'js:wgfInspect.flips', 'probe.flips', '--until', 'js:wgfInspect.flips >= 1'], dir);
+				'--every', '20', 'ship', 'js:wgfInspect.flips', 'motion.spin.z', '--until', 'js:wgfInspect.flips >= 1'], dir);
 			ok = show('init (web: haxelib run libwgf watch, a js: key)', watched.code == 0
 				&& watched.output.indexOf('until js:wgfInspect.flips >= 1: first at frame 60') >= 0
-				&& watched.output.indexOf('probe.flips:\n  present in 6 of 6') >= 0, watched.output) && ok;
+				&& watched.output.indexOf('js:wgfInspect.flips:\n  present in 6 of 6') >= 0
+				&& watched.output.indexOf('changed 1 time(s): 60: 1.2 -> -1.2') >= 0, watched.output) && ok;
 		}
 		final why = needs('init', 'hxcpp');
 		if (why != null)
@@ -347,10 +348,10 @@ class Check {
 				&& verdict(flown.output, 'wgf_autopilot: ').startsWith('PASS'), flown.output) && ok;
 			// its run watched: the ship's spin turned around by the smoke autopilot's space at frame 60
 			final watched = Tool.run('haxelib', ['run', 'libwgf', 'watch', '--no-build', '--base', 'autopilot/smoke.autopilot',
-				'--every', '10', 'ship', 'transform.rotation.z', 'probe.flips', '--rows', '0'], dir);
+				'--every', '10', 'ship', 'transform.rotation.z', 'motion.spin.z', '--rows', '0'], dir);
 			final inspected = Tool.run('haxelib', ['run', 'libwgf', 'inspect', '--log', 'bin/watch.log', 'ship', '--frame', '60'], dir);
 			ok = show('init (desktop: haxelib run libwgf watch and inspect)', watched.code == 0
-				&& watched.output.indexOf('changed 1 time(s): 60: 0 -> 1') >= 0
+				&& watched.output.indexOf('changed 1 time(s): 60: 1.2 -> -1.2') >= 0
 				&& watched.output.indexOf('max 1.22 at 60') >= 0 && inspected.code == 0
 				&& inspected.output.indexOf('frame 60: 1 of 1 actor(s) match ship') >= 0, watched.output + inspected.output) && ok;
 		}

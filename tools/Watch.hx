@@ -22,8 +22,8 @@ using StringTools;
 	The project in the folder it is run from is built for a headless run, natively
 	(`haxe build.native.hxml -debug -D wgf_headless -D wgf_autopilot`) or with --web for the web,
 	run under node (`haxe build.web.hxml -debug -D wgf_headless`), and flown by an autopilot that
-	flies --base meanwhile (its own end, dumps, and screenshots left out) and dumps the world and
-	the probes after each frame watched: N frames from F (default 120 from 0), one of every K.
+	flies --base meanwhile (its own end, dumps, and screenshots left out) and dumps the world
+	after each frame watched: N frames from F (default 120 from 0), one of every K.
 	`inspect` dumps the single frame --frame (default 0). The autopilot is written as
 	bin/watch.autopilot and the run's log as bin/watch.log, which --log reads again.
 
@@ -34,7 +34,7 @@ using StringTools;
 
 	A selector is an actor's path (world/ship), a pattern (world/goblin*), @<behavior>, or *. A
 	key is a component's field (transform.position.x, motion.velocity, shape2d.polygon.3), count,
-	up, up.x, up.y, up.z, tilt (degrees from upright), speed (units a second), probe.<name>, or,
+	up, up.x, up.y, up.z, tilt (degrees from upright), speed (units a second), or,
 	with --web, js:<expression>: JavaScript evaluated at each frame dumped, on the global object
 	(the template's Main puts itself there as wgfInspect, so js:wgfInspect.frames reads Main.frames;
 	an inline field doesn't exist in the JavaScript).
@@ -137,7 +137,7 @@ class Watch {
 		final runs = '[--web] [--base FILE] [--from F] [--no-build] | --log FILE';
 		return inspect ? 'haxelib run libwgf inspect [$runs] SELECTOR [--frame N] [--limit N]'
 			: 'haxelib run libwgf watch [$runs] [--frames N] [--every K] SELECTOR KEY... [--until "KEY OP VALUE"] [--rows N]\n'
-			+ 'Keys: <component>.<field>[.x|.y|.z|.w|.<n>], count, up[.x|.y|.z], tilt, speed, probe.<name>, js:<expression> (--web).\n'
+			+ 'Keys: <component>.<field>[.x|.y|.z|.w|.<n>], count, up[.x|.y|.z], tilt, speed, js:<expression> (--web).\n'
 			+ 'The doc comment of the binding\'s tools/Watch.hx says more.';
 	}
 

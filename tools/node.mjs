@@ -7,7 +7,7 @@
 // wasm's, so an application's ../assets is /assets).
 // When LIBWGF_AUTOPILOT names an autopilot file, the host flies it, as a native build does.
 // When WGF_WATCH_JS is a JSON list of JavaScript expressions, each is evaluated, on the global
-// object, as a line with "wgf_autopilot: DUMP probes BEGIN at frame " is logged, and logged after
+// object, as a line with "wgf_autopilot: DUMP ecs BEGIN at frame " is logged, and logged after
 // it as "wgf_autopilot: DUMP js| <the expression as a JSON string> <its value as JSON>" (an
 // exception as !<why>), for `haxelib run libwgf watch`'s js: keys.
 // The binding's check (tools/Check.hx) and `haxelib run libwgf watch` run it.
@@ -20,8 +20,8 @@ const createWgfHost = (await import(pathToFileURL(resolve(hostPath)).href)).defa
 // the headless host reads LIBWGF_AUTOPILOT from its own environment, set before it starts
 const autopilot = process.env.LIBWGF_AUTOPILOT;
 const watched = process.env.WGF_WATCH_JS ? JSON.parse(process.env.WGF_WATCH_JS) : [];
-const MARK = 'wgf_autopilot: DUMP probes BEGIN at frame ';
-// Writes a line to `stream`, then each watched expression's value after a probes dump's start.
+const MARK = 'wgf_autopilot: DUMP ecs BEGIN at frame ';
+// Writes a line to `stream`, then each watched expression's value after a world dump's start.
 const logTo = (stream) => (line) => {
     stream.write(line + '\n');
     if (watched.length === 0 || !String(line).includes(MARK))

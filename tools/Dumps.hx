@@ -37,14 +37,15 @@ class World {
 	<component>.<field> (transform.position), a number of a list by .x .y .z .w or its index
 	(transform.position.x, shape2d.polygon.3), count (how many actors matched), up, up.x, up.y,
 	up.z (the actor's up direction from its rotation), tilt (degrees between its up and the
-	world's), speed (units a second between samples, 60 frames a second), probe.<name>, or
-	js:<expression> (a JS run's).
+	world's), speed (units a second between samples, 60 frames a second), or js:<expression> (a
+	JS run's, evaluated as each world dump starts). probe.<name> reads a probe from a log of a
+	libwgf whose dumps logged the probes.
 **/
 class Dumps {
 	static inline final DUMP = 'wgf_autopilot: DUMP ecs';
 	static inline final PROBES = 'wgf_autopilot: DUMP probes';
 	static inline final JS = 'wgf_autopilot: DUMP js| ';
-	/** The marker a JS runner evaluates its expressions at. **/
+	/** A probes dump's start, which libwgf's autopilot logged before its dumps were the world alone. **/
 	public static inline final PROBES_BEGIN = 'wgf_autopilot: DUMP probes BEGIN at frame ';
 	static final OPS = ['==', '!=', '<', '<=', '>', '>='];
 	static final AXES = ['x' => 0, 'y' => 1, 'z' => 2, 'w' => 3];

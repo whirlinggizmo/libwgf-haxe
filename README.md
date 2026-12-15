@@ -144,19 +144,19 @@ class Main {
 
 A run's values over frames are read from its own log, in place of guessing from screenshots.
 `haxelib run libwgf watch`, from a project's folder, builds it for a headless run, flies it by
-an autopilot that dumps the world and the probes after each frame watched, and sums up each key
+an autopilot that dumps the world after each frame watched, and sums up each key
 named:
 
 ```sh
-haxelib run libwgf watch ship transform.rotation.z probe.flips --frames 120 --every 10
+haxelib run libwgf watch ship transform.rotation.z motion.spin.z --frames 120 --every 10
 haxelib run libwgf watch --web ship js:wgfInspect.frames --until "js:wgfInspect.frames >= 60"
 haxelib run libwgf inspect --log bin/watch.log ship --frame 60
 ```
 
 - **What is read:** a selector names actors as a scene file does: a path (`world/ship`), a
   pattern (`world/rock*`), `@<behavior>`, or `*`. A key is a component's field
-  (`transform.position.x`, `motion.velocity`), `count`, `up`, `tilt`, `speed`, a probe
-  (`probe.<name>`), or on the web a JavaScript expression (`js:<expression>`).
+  (`transform.position.x`, `motion.velocity`), `count`, `up`, `tilt`, `speed`, or on the web
+  a JavaScript expression (`js:<expression>`), evaluated as each frame's dump starts.
 - **What is printed:** each key's first and last values, its min, max, and mean, when it
   changed, and a table of frames (`--rows`). `--until "<key> <op> <value>"` adds the first frame
   the condition holds. `inspect` shows an actor's dump at a frame.
@@ -168,8 +168,7 @@ haxelib run libwgf inspect --log bin/watch.log ship --frame 60
 - **The application's own state:** on the web, a `js:` key is evaluated on the global object at
   each frame dumped. The template's `Main` puts itself there as `wgfInspect`
   (`js.Lib.global.wgfInspect = Main`), so `js:wgfInspect.frames` reads `Main.frames`. An inline
-  field doesn't exist in the JavaScript, so it can't be read. Natively, only the probes and the
-  world are read.
+  field doesn't exist in the JavaScript, so it can't be read. Natively, only the world is read.
 
 The dump format is libwgf's, and the tool is a port of libwgf's own (`tools/dumps.py`).
 
