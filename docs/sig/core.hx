@@ -780,6 +780,8 @@ class Render {
 	static function addEffect(material:Material):Bool;
 	static function clearEffects():Void;
 	static function getEffectCount():Int;
+	static function setPlaceholder(texture:Texture):Bool;
+	static function getPlaceholder():Texture;
 	static function clearDepth():Void;
 	static function pushClip(x:Float, y:Float, width:Float, height:Float):Void;
 	static function popClip():Void;

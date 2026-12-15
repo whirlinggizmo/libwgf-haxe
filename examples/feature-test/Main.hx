@@ -1073,6 +1073,9 @@ class Main {
 		expect(Color.getRed(Color.makeFloat(1, 0, 0, 1)) == 255 && Color.getRed(Color.lerp(0xFF0000FF, 0x000000FF, 0.5)) > 100,
 			"colors from floats, and between two");
 		tiles = Texture.create("textures/tiles.png");
+		expect(Render.getPlaceholder().isNone() && Render.setPlaceholder(tiles) && Render.getPlaceholder() == tiles,
+			"a failed texture's placeholder: the built-in checker as made, then the game's own");
+		expect(Render.setPlaceholder(cast 0) && Render.getPlaceholder().isNone(), "and the checker again");
 		font = Font.create("fonts/JetBrainsMono/JetBrainsMono-Regular.ttf");
 		expect(Font.getDefault().isNone() && font.setDefault() && Font.getDefault() == font, "the default font");
 		expect(font.measure("feature", 16).x > 0, "text measured");
