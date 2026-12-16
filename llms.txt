@@ -276,10 +276,10 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 ## Testing and debugging without watching
 
-- [Debug](src/wgf/Debug.hx): For an application under development: a frame-rate overlay, and each frame's stats, read as they are or recorded over a run.
+- [Debug](src/wgf/Debug.hx): For an application under development: a frame-rate overlay, each frame's stats, read as they are or recorded over a run, and the parts of the last frame's work, timed.
 - [Probe](src/wgf/Probe.hx): Probes: named numbers or text that an application publishes about itself, such as "score", "lives", or the screen it is on.
 - [Replay](src/wgf/Replay.hx): Input that the application records and plays back itself, as it runs: a demo, an attract mode, a ghost, or a bug report's steps.
-- Enums: [FrameStat](src/wgf/FrameStat.hx).
+- Enums: [FramePart](src/wgf/FramePart.hx), [FrameStat](src/wgf/FrameStat.hx).
 
 ## Math and random numbers
 

@@ -4,8 +4,8 @@ package wgf;
 import wgf.impl.Raw;
 
 /**
-    For an application under development: a frame-rate overlay, and each frame's stats, read as
-    they are or recorded over a run.
+    For an application under development: a frame-rate overlay, each frame's stats, read as
+    they are or recorded over a run, and the parts of the last frame's work, timed.
 **/
 @:dce class Debug {
 	/**
@@ -133,4 +133,21 @@ import wgf.impl.Raw;
 	**/
 	public static inline function getRecordedFrameTimes(out:Array<Float>, costs:Bool):Int
 		return Raw.wgf_debug_get_recorded_frame_times(out, costs);
+
+	/**
+	    Returns the seconds the last frame spent in `part`: read in a callback, the frame before's.
+
+	    Parts are timed from the frame after the first call of this, so an application that never calls
+	    it doesn't read the clock for them. Calls return 0 until a frame timed has ended: in the frame
+	    of the first call and the next. Returns 0 for a value of `part` that isn't a part.
+	**/
+	public static inline function getFramePartTime(part:FramePart):Float
+		return Raw.wgf_debug_get_frame_part_time(part);
+
+	/**
+	    Returns the ticks the last frame ran (wgf_loop_set_tick_rate): 0, 1, or more, as the frames'
+	    time requires. Read in a callback, the frame before's.
+	**/
+	public static inline function getFrameTicks():Int
+		return Raw.wgf_debug_get_frame_ticks();
 }

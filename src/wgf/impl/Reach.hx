@@ -411,7 +411,9 @@ class Reach {
 		"wgf_debug_get_fps_font",
 		"wgf_debug_get_fps_position",
 		"wgf_debug_get_fps_size",
+		"wgf_debug_get_frame_part_time",
 		"wgf_debug_get_frame_stat",
+		"wgf_debug_get_frame_ticks",
 		"wgf_debug_get_recorded_frame_stat",
 		"wgf_debug_get_recorded_frame_times",
 		"wgf_debug_is_fps_visible",
@@ -1773,7 +1775,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1764) 0];
+	static final counts:Array<Int> = [for (_ in 0...1766) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

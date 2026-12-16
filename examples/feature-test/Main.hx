@@ -1813,7 +1813,13 @@ class Main {
 			expect(Debug.getFrameStat(FrameStat.FRAMES) == 0, "frames counted from the first ask");
 			Debug.startFrameRecording();
 			expect(Debug.isFrameRecording(), "the frames recorded");
+			expect(Debug.getFramePartTime(FramePart.APP) == 0, "a frame part's time 0 at the first ask");
 		}
+		if (frames == 5)
+			expect(Debug.getFramePartTime(FramePart.APP) > 0 && Debug.getFramePartTime(FramePart.DRAW) > 0
+				&& Debug.getFramePartTime(FramePart.PHYSICS) >= 0 && Debug.getFramePartTime(FramePart.ANIMATION) >= 0
+				&& Debug.getFramePartTime(FramePart.SKINNING) >= 0 && Debug.getFramePartTime(cast 99) == 0
+				&& Debug.getFrameTicks() >= 0, "the frame parts timed from the frame after the first ask, and its ticks");
 		if (frames == 3) {
 			picking();
 			targetReadBack();

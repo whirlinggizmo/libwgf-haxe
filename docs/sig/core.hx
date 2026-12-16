@@ -327,6 +327,8 @@ class Debug {
 	static function isFrameRecording():Bool;
 	static function getRecordedFrameStat(stat:FrameStat):Float;
 	static function getRecordedFrameTimes(out:Array<Float>, costs:Bool):Int;
+	static function getFramePartTime(part:FramePart):Float;
+	static function getFrameTicks():Int;
 }
 
 abstract Document(Int) {
@@ -459,6 +461,8 @@ abstract Font(Int) {
 	static function getDefault():Font;
 	function measure(text:String, size:Float, ?into:Vec2):Vec2;
 }
+
+enum abstract FramePart(Int) { PHYSICS; ANIMATION; SKINNING; DRAW; APP; }
 
 enum abstract FrameStat(Int) { FRAMES; FPS; TIME_MEAN; TIME_MEDIAN; TIME_P95; TIME_P99; TIME_SLOWEST;
 	COST_MEAN; COST_P95; COST_SLOWEST; }
