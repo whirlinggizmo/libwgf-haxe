@@ -1820,6 +1820,12 @@ class Main {
 				&& Debug.getFramePartTime(FramePart.PHYSICS) >= 0 && Debug.getFramePartTime(FramePart.ANIMATION) >= 0
 				&& Debug.getFramePartTime(FramePart.SKINNING) >= 0 && Debug.getFramePartTime(cast 99) == 0
 				&& Debug.getFrameTicks() >= 0, "the frame parts timed from the frame after the first ask, and its ticks");
+		if (frames == 5) {
+			var parts = 0.0;
+			for (part in [FramePart.PHYSICS, FramePart.ANIMATION, FramePart.SKINNING, FramePart.DRAW, FramePart.APP])
+				parts += Debug.getFramePartTime(part);
+			expect(parts <= Loop.getFrameCost(), 'the parts within the frame\'s cost, none counted twice ($parts s of ${Loop.getFrameCost()} s)');
+		}
 		if (frames == 3) {
 			picking();
 			targetReadBack();

@@ -3,8 +3,10 @@ package wgf;
 
 /**
     The parts of a frame's work that are timed, on the main thread, as a benchmark reports them.
-    Each is a share of the frame's cost (wgf_loop_get_frame_cost); what isn't in a part (the other
-    components' systems, the UI, sounds) is counted in the cost alone.
+    Each is a share of the frame's cost (wgf_loop_get_frame_cost), and no time is counted in two: a
+    part run inside another (a layer drawn in the frame callback, a skin placed as a layer is drawn)
+    counts in its own, and is taken out of the other. What isn't in a part (the other components'
+    systems, the UI, sounds) is counted in the cost alone.
 **/
 enum abstract FramePart(Int) from Int to Int {
 	var PHYSICS = 0;
