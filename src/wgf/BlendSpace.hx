@@ -31,7 +31,9 @@ import wgf.impl.Raw;
     - Points that all lie on one line blend the two either side of the position. A single point
       plays its animation alone.
     - Its animations play in step: each at the same fraction of its own length, so two runs'
-      footfalls stay together. The blend's length is their lengths averaged by their weights.
+      footfalls stay together. The blend's length is their lengths averaged by their weights. A
+      point's offset (wgf_blend_space_set_offset) moves its animation ahead of the others, for clips
+      that don't start on the same foot.
     - An animation may be placed at several points. A model's file without an animation it
       names leaves that point out.
 
@@ -87,4 +89,26 @@ import wgf.impl.Raw;
 	**/
 	public inline function getPoint(index:Int, ?into:wgf.Vec2):wgf.Vec2
 		return Raw.wgf_blend_space_get_point(this, index, into);
+
+	/**
+	    Sets how far the `index`th point's animation is ahead of the blend: `fraction` of its own
+	    length, at the blend's 0, so clips that don't start on the same foot step together (a run
+	    starting on the right foot is set 0.5 ahead of one starting on the left). It is wrapped into
+	    [0, 1), and is 0 as a point is added. The events passed are the heaviest clip's at its own
+	    place, so they wrap with it, also in a blend that doesn't loop. Setting it changes what each
+	    model playing the space poses, from its next frame.
+
+	    Returns false if:
+	    - `space` isn't a blend space.
+	    - `index` isn't one of its points.
+	    - `fraction` isn't finite.
+	**/
+	public inline function setOffset(index:Int, fraction:Float):Bool
+		return Raw.wgf_blend_space_set_offset(this, index, fraction);
+
+	/**
+	    Returns the `index`th point's offset, in [0, 1); 0 outside them.
+	**/
+	public inline function getOffset(index:Int):Float
+		return Raw.wgf_blend_space_get_offset(this, index);
 }

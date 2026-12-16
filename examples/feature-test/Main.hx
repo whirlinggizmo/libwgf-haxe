@@ -2160,6 +2160,9 @@ class Main {
 				"its points, a clip's name each (a name the file doesn't have left out as it plays)");
 			final point = space.getPoint(1);
 			expect(space.getAnimation(1) == "Robot_Wave" && point.x == 0 && point.y == -1, "a point read back");
+			expect(space.getOffset(1) == 0 && space.setOffset(1, 0.5) && near(space.getOffset(1), 0.5) && space.setOffset(1, -0.25)
+				&& near(space.getOffset(1), 0.75) && !space.setOffset(7, 0.5) && !space.setOffset(1, Math.NaN) && space.getOffset(7) == 0,
+				"a point's phase offset, wrapped into [0, 1) (a point that isn't one, and NaN, refused)");
 			expect(robot.playBlendSpace(space, 0) && robot.getBlendSpace() == space && robot.setBlendPosition(0, 0.5)
 				&& robot.getBlendPosition().y == 0.5 && !robot.playBlendSpace(cast 0, 0), "played on the model, its position set");
 			final twin:Model = Model.create(robot.getMesh());

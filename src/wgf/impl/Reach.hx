@@ -223,7 +223,9 @@ class Reach {
 		"wgf_blend_space_create",
 		"wgf_blend_space_get_animation",
 		"wgf_blend_space_get_count",
+		"wgf_blend_space_get_offset",
 		"wgf_blend_space_get_point",
+		"wgf_blend_space_set_offset",
 		"wgf_body2d_add_impulse",
 		"wgf_body2d_get_bounce",
 		"wgf_body2d_get_collision_layer",
@@ -1775,7 +1777,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1766) 0];
+	static final counts:Array<Int> = [for (_ in 0...1768) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

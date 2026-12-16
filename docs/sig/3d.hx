@@ -12,6 +12,8 @@ abstract BlendSpace(Int) {
 	function getCount():Int;
 	function getAnimation(index:Int):String;
 	function getPoint(index:Int, ?into:Vec2):Vec2;
+	function setOffset(index:Int, fraction:Float):Bool;
+	function getOffset(index:Int):Float;
 }
 
 abstract Camera3d(Actor) from Actor to Actor {
