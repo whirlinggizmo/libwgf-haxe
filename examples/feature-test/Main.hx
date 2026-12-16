@@ -70,6 +70,8 @@ class Main {
 	static var instantiated = false;
 	static var whole:Scene;
 	static var wholeBuilt = false;
+	static var nav:Navmesh = 0;
+	static var navFound = false;
 	static var tasks:Array<FsTask> = [];
 	static var ensure:AssetTask;
 	static var group:AssetTask;
@@ -147,6 +149,7 @@ class Main {
 		gfx();
 		images();
 		ecs();
+		navmesh();
 		physics();
 		physics2d();
 	}
@@ -1441,6 +1444,32 @@ class Main {
 		expect(doomed.getKind() == ActorKind.NONE && !doomed.hasComponent(Component.LIFETIME), "an actor destroyed");
 	}
 
+	// a navmesh for an agent, built from a floor's model; its path is found once it is built (frame)
+	static function navmesh():Void {
+		nav = Navmesh.create();
+		expect(!nav.isNone() && (nav : Handle).getKindName() == "nav.navmesh" && Resource.getStatus(nav) == ResourceStatus.READY,
+			"a navmesh, READY without an actor");
+		expect(nav.setAgent(0.4, 1.8, 0.4, 45) && near(nav.getAgent().x, 0.4) && near(nav.getAgent().w, 45)
+			&& !nav.setAgent(0, 1.8, 0.4, 45) && !nav.setAgent(0.4, 1.8, 0.4, 91), "its agent, a zero radius and a slope past 90 refused");
+		expect(nav.findPath(-3, 0.1, -3, 3, 0.1, 3, [for (_ in 0...9) 0.0]) == 0, "a path not found before it is built");
+		final ground = Actor.create();
+		Model.create(Mesh.createCube(8, 0.2, 8)).setParent(ground);
+		expect(nav.addActor(ground) && nav.addActor(ground) && !nav.addActor(0), "a floor added, a second time as once, none refused");
+	}
+
+	static function navmeshDone():Bool {
+		if (Resource.getStatus(nav) == ResourceStatus.PENDING)
+			return false;
+		final points = [for (_ in 0...3 * 8) 0.0];
+		final count = nav.findPath(-3, 0.1, -3, 3, 0.1, 3, points);
+		final last = 3 * (count - 1);
+		expect(Resource.getStatus(nav) == ResourceStatus.READY && count >= 2 && near(points[0], -3) && near(points[last], 3)
+			&& near(points[last + 2], 3), 'a path across the floor, corner to corner ($count corners)');
+		expect(nav.findPath(-3, 0.1, -3, 3, 0.1, 3, [0.0, 0.0]) == 0, "a path not written into fewer than three floats");
+		expect(Resource.release(nav), "the navmesh released");
+		return true;
+	}
+
 	static function physics():Void {
 		expect(Physics3d.setGravity(0, -9.81, 0) && near(Physics3d.getGravity().y, -9.81), "physics started, its gravity");
 		final floor = Actor.create();
@@ -1830,9 +1859,11 @@ class Main {
 			networkFinished = networkDone();
 		if (frames > 1 && !echoFinished)
 			echoFinished = echoDone();
+		if (frames > 1 && !navFound)
+			navFound = navmeshDone();
 		if (frames > 1 && !listenFinished)
 			listenFinished = listenDone();
-		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && listenFinished && !reported
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && listenFinished && navFound && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1843,7 +1874,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed, listeners $served)');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed, listeners $served, navmesh ${Resource.getStatus(nav)})');
 			finish();
 		}
 	}

@@ -233,6 +233,10 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Vehicle](src/wgf/Vehicle.hx) (on an actor): A wheeled vehicle (WGF_COMPONENT_VEHICLE, wgf_component.h), on an actor with a dynamic body (wgf_body3d.h).
 - Enums: [Arcade3dShape](src/wgf/Arcade3dShape.hx), [Body2dShape](src/wgf/Body2dShape.hx), [Body2dType](src/wgf/Body2dType.hx), [Body3dShape](src/wgf/Body3dShape.hx), [Body3dType](src/wgf/Body3dType.hx), [ColliderShape](src/wgf/ColliderShape.hx), [Joint2dType](src/wgf/Joint2dType.hx), [VehicleDrive](src/wgf/VehicleDrive.hx).
 
+## Finding a way: paths around walls, click to move
+
+- [Navmesh](src/wgf/Navmesh.hx): Navmeshes: the floors, ramps, and stairs of a level that an agent may walk, and paths found on them, as a click-to-move hero or a monster chasing it requires.
+
 ## UI: menus, HUD, health bars, skinned widgets
 
 - [Document](src/wgf/Document.hx): Documents: menus written as files, in RML (HTML-like markup) styled with RCSS (CSS-like style sheets), as RmlUi reads them.

@@ -1052,6 +1052,11 @@ class Reach {
 		"wgf_mouse_request_lock",
 		"wgf_mouse_set_cursor",
 		"wgf_mouse_set_cursor_visible",
+		"wgf_navmesh_add_actor",
+		"wgf_navmesh_create",
+		"wgf_navmesh_find_path",
+		"wgf_navmesh_get_agent",
+		"wgf_navmesh_set_agent",
 		"wgf_net_listener_accept_session",
 		"wgf_net_listener_close_session",
 		"wgf_net_listener_create_websocket",
@@ -1768,7 +1773,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1759) 0];
+	static final counts:Array<Int> = [for (_ in 0...1764) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;
