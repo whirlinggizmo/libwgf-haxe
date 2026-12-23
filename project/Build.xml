@@ -7,6 +7,9 @@
 
 	<files id="haxe">
 		<compilerflag value="-I${wgf_home}/include"/>
+		<!-- A multiply and an add aren't fused, as an ARM compiler does by default: a fused pair is rounded once, so a
+		     simulation's bits would differ from another target's. libwgf compiles its C applications so (wgf_app.cmake). -->
+		<compilerflag value="-ffp-contract=off" unless="MSVC_VER"/>
 	</files>
 	<files id="__main__">
 		<compilerflag value="-I${wgf_home}/include"/>

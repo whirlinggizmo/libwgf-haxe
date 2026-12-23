@@ -43,6 +43,8 @@ class Hinge extends Behavior {
 }
 
 class Main {
+	// made before the run, as a game's constants are
+	static final early = Quat.fromEuler(new Vec3(0.1, 0.2, -0.3));
 	static var failures = 0;
 	static var frames = 0;
 	static var world:Layer2d;
@@ -141,6 +143,7 @@ class Main {
 		expect(!App.step() && !App.stop(), "a step and a stop refused inside the run's callbacks");
 		enables();
 		core();
+		rotations();
 		collide2d();
 		tweens();
 		platform();
@@ -281,6 +284,66 @@ class Main {
 		tasks.push(Fs.list("feature"));
 		tasks.push(Fs.write("feature/a.txt", haxe.io.Bytes.ofString("feature")));
 		expect(Resource.setLoadBudget(4) && near(Resource.getLoadBudget(), 4), "the load budget");
+	}
+
+	/** The binding's own rotations (Quat), against what wgf_quat.h's calls return for the same arguments. **/
+	static function rotations():Void {
+		function is(q:Quat, x:Float, y:Float, z:Float, w:Float, what:String, ?pos:haxe.PosInfos)
+			expect(Math.abs(q.x - x) < 1e-5 && Math.abs(q.y - y) < 1e-5 && Math.abs(q.z - z) < 1e-5 && Math.abs(q.w - w) < 1e-5,
+				'$what: $q', pos);
+		function at(v:Vec3, x:Float, y:Float, z:Float, what:String, ?pos:haxe.PosInfos)
+			expect(Math.abs(v.x - x) < 1e-5 && Math.abs(v.y - y) < 1e-5 && Math.abs(v.z - z) < 1e-5, '$what: $v', pos);
+		final up = new Vec3(0, 1, 0);
+		final a = Quat.fromAxisAngle(new Vec3(1, 2, -2), 1.1), b = Quat.fromEuler(new Vec3(0.4, -0.9, 2.5));
+		final n = new Quat(-b.x, -b.y, -b.z, -b.w); // b's turn, the long way round
+		is(new Quat(), 0, 0, 0, 1, "a new rotation is the identity");
+		is(Quat.identity(), 0, 0, 0, 1, "the identity");
+		is(a, 0.1742291, 0.3484582, -0.3484582, 0.8525245, "a turn about an axis");
+		is(Quat.fromAxisAngle(new Vec3(), 1), 0, 0, 0, 1, "a turn about no axis");
+		is(b, 0.460956, 0.03534462, 0.8647255, 0.1962655, "a rotation from angles");
+		at(b.toEuler(), 0.4, -0.9, 2.5, "its angles");
+		at(Quat.fromEuler(new Vec3(0.3, Math.PI / 2, 0.5)).toEuler(), 0, 1.570796, -0.2, "gimbal lock's angles, y up");
+		at(Quat.fromEuler(new Vec3(0.3, -Math.PI / 2, 0.5)).toEuler(), 0, -1.570796, -0.8, "gimbal lock's angles, y down");
+		is(a.mul(b), 0.7408082, -0.2127617, 0.5143436, 0.3760138, "b, then a");
+		expect(Math.abs(a.dot(b) + 0.04137142) < 1e-5, "the dot product");
+		is(a.conjugate(), -0.1742291, -0.3484582, 0.3484582, 0.8525245, "the inverse");
+		is(new Quat(1, -2, 3, 4).normalize(), 0.1825742, -0.3651484, 0.5477225, 0.7302967, "length 1");
+		is(new Quat(0, 0, 0, 0).normalize(), 0, 0, 0, 1, "a zero quaternion normalized");
+		at(a.rotate(new Vec3(3, -1, 2)), 1.772792, -3.194418, -0.8080223, "a vector rotated");
+		is(a.slerp(b, 0.3), -0.05131549, 0.2903609, -0.6893381, 0.6617177, "slerp");
+		is(a.slerp(n, 0.8), -0.3813, 0.07175957, -0.9188268, 0.07223691, "slerp, the shorter arc");
+		is(a.slerp(Quat.fromAxisAngle(new Vec3(1, 2, -2), 1.12), 0.5), 0.1756478, 0.3512956, -0.3512956, 0.8499004, "slerp, nearly the same");
+		is(a.nlerp(b, 0.3), -0.02112359, 0.3018722, -0.6512327, 0.6959332, "nlerp");
+		is(a.nlerp(n, 0.3), -0.02112359, 0.3018722, -0.6512327, 0.6959332, "nlerp, the shorter arc");
+		is(Quat.lookRotation(new Vec3(1, -1, -2), up), -0.2031377, -0.2246927, -0.04795431, 0.9518134, "looking ahead");
+		is(Quat.lookRotation(new Vec3(0.1, 0.2, 3), up), -0.0005540947, 0.999308, -0.03325491, -0.01665051, "looking behind");
+		is(Quat.lookRotation(new Vec3(0.1, 0.2, 3), new Vec3(0, -1, 0)), 0.999308, 0.0005540947, -0.01665051, 0.03325491,
+			"looking behind, upside down");
+		is(Quat.lookRotation(new Vec3(0.1, 0.2, -3), new Vec3(0, -1, 0)), -0.01665051, -0.03325491, 0.999308, -0.0005540947,
+			"looking ahead, upside down");
+		is(Quat.lookRotation(new Vec3(0, 2, 0), up), 0, 0, 0, 1, "looking along up");
+		is(Quat.lookRotation(new Vec3(), up), 0, 0, 0, 1, "looking nowhere");
+		is(Quat.fromTo(new Vec3(1, 2, 3), new Vec3(-2, 1, 4)), 0.1581523, -0.3163046, 0.1581523, 0.9219149, "one direction to another");
+		is(Quat.fromTo(new Vec3(0, 2, 1), new Vec3(0, -4, -2)), 0, -0.4472136, 0.8944272, 0, "to the opposite direction");
+		is(Quat.fromTo(new Vec3(2, 0, 0), new Vec3(-1, 0, 0)), 0, 0, -1, 0, "to the opposite direction, along x");
+		is(Quat.fromTo(new Vec3(), up), 0, 0, 0, 1, "from no direction");
+		// the one filled may be one of the call's own
+		final into = new Quat(a.x, a.y, a.z, a.w), v = new Vec3(3, -1, 2);
+		expect(into.mul(b, into) == into && a.rotate(v, v) == v, "the ones passed are filled");
+		is(into, 0.7408082, -0.2127617, 0.5143436, 0.3760138, "a product filled in place");
+		at(v, 1.772792, -3.194418, -0.8080223, "a vector rotated in place");
+		// the same bits on every target: a turn, eased and multiplied over and over, ends on these very numbers
+		final q = new Quat(), step = Quat.fromEuler(early.toEuler());
+		for (i in 0...1000)
+			q.mul(step, q).slerp(Quat.fromAxisAngle(new Vec3(1, i % 7, -2), i * 0.37), 0.3, q);
+		expect(q.x == 0.06075455104527742 && q.y == 0.4232063605460936 && q.z == -0.2723429087593296 && q.w == -0.8619945481087014,
+			'the same bits as every other target: $q');
+		// an actor's angles are the ones fromEuler accepts: its -z turned the same way
+		final actor = Actor.create();
+		actor.setRotation(0.4, -0.9, 2.5);
+		final ahead = b.rotate(new Vec3(0, 0, -1));
+		at(actor.getWorldDirection(0, 0, -1), ahead.x, ahead.y, ahead.z, "an actor turned by the same angles");
+		actor.destroy(ActorDestroy.DESTROY_CHILDREN);
 	}
 
 	/** Audio effects on a bus: a filter, a delay, and a reverb, each set and read back. **/

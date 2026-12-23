@@ -59,7 +59,8 @@ class Llms {
 		},
 		{name: 'Vec2', beside: 'wgf_vec2.h', purpose: '2 floats: what a getter of a 2D vector returns.'},
 		{name: 'Vec3', beside: 'wgf_vec3.h', purpose: '3 floats: what a getter of a 3D vector returns.'},
-		{name: 'Vec4', beside: 'wgf_vec4.h', purpose: '4 floats: what a getter of a rectangle, a color\'s parts, or a quaternion returns.'}
+		{name: 'Vec4', beside: 'wgf_vec4.h', purpose: '4 floats: what a getter of a rectangle, a color\'s parts, or a quaternion returns.'},
+		{name: 'Quat', beside: 'wgf_quat.h', purpose: 'Rotations: made from angles, an axis, or directions, multiplied, blended, and turned back into an actor\'s angles.'}
 	];
 
 	static final VERBS = ['Returns', 'Sets', 'Gets', 'Shows', 'Creates', 'Adds', 'Marks', 'Draws', 'Reads', 'Writes'];

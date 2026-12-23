@@ -771,6 +771,29 @@ class Probe {
 	static function getName(index:Int):String;
 }
 
+class Quat {
+	var x:Float;
+	var y:Float;
+	var z:Float;
+	var w:Float;
+	function new(x:Float = 0, y:Float = 0, z:Float = 0, w:Float = 1);
+	function set(x:Float, y:Float, z:Float, w:Float):Quat;
+	static function identity(?into:Quat):Quat;
+	static function fromAxisAngle(axis:Vec3, radians:Float, ?into:Quat):Quat;
+	static function fromEuler(radians:Vec3, ?into:Quat):Quat;
+	static function lookRotation(forward:Vec3, up:Vec3, ?into:Quat):Quat;
+	static function fromTo(from:Vec3, to:Vec3, ?into:Quat):Quat;
+	function toEuler(?into:Vec3):Vec3;
+	function mul(b:Quat, ?into:Quat):Quat;
+	function dot(b:Quat):Float;
+	function conjugate(?into:Quat):Quat;
+	function normalize(?into:Quat):Quat;
+	function rotate(v:Vec3, ?into:Vec3):Vec3;
+	function slerp(b:Quat, t:Float, ?into:Quat):Quat;
+	function nlerp(b:Quat, t:Float, ?into:Quat):Quat;
+	function toString():String;
+}
+
 class Render {
 	static function setClearColor(color:Int):Void;
 	static function getClearColor():Int;

@@ -283,6 +283,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 
 ## Math and random numbers
 
+- [Quat](src/wgf/Quat.hx): Rotations: made from angles, an axis, or directions, multiplied, blended, and turned back into an actor's angles.
 - [Rng](src/wgf/Rng.hx): Random numbers from seeded generators, so a run can be repeated.
 - [Trig](src/wgf/Trig.hx): Trigonometry with the same bits on every target, so a simulation started from the same numbers runs the same natively and in a browser.
 - [Vec2](src/wgf/Vec2.hx): 2 floats: what a getter of a 2D vector returns.
