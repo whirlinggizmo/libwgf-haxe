@@ -254,8 +254,8 @@ abstract Model(Actor) from Actor to Actor {
 	function resumeAnimation():Bool;
 	function stopAnimation():Bool;
 	function getAnimationState():PlayState;
-	function setAnimationSpeed(speed:Float):Bool;
-	function getAnimationSpeed():Float;
+	function setAnimationTimeScale(time_scale:Float):Bool;
+	function getAnimationTimeScale():Float;
 	function setAnimationLoop(loop:Bool):Bool;
 	function isAnimationLoop():Bool;
 	function setAnimationTime(seconds:Float):Bool;
@@ -265,6 +265,10 @@ abstract Model(Actor) from Actor to Actor {
 	function getLayerAnimation(index:Int):Int;
 	function getLayerState(index:Int):PlayState;
 	function getLayerWeight(index:Int):Float;
+	function setLayerTimeScale(index:Int, time_scale:Float):Bool;
+	function getLayerTimeScale(index:Int):Float;
+	function setLayerTime(index:Int, seconds:Float):Bool;
+	function getLayerTime(index:Int):Float;
 	function syncAnimation(from:Actor):Bool;
 	function findNode(name:String):Actor;
 	function setAnimations(clips:Mesh):Bool;

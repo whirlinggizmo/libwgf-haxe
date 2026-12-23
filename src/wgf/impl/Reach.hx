@@ -992,9 +992,9 @@ class Reach {
 		"wgf_model_get_animation_count",
 		"wgf_model_get_animation_duration",
 		"wgf_model_get_animation_name",
-		"wgf_model_get_animation_speed",
 		"wgf_model_get_animation_state",
 		"wgf_model_get_animation_time",
+		"wgf_model_get_animation_time_scale",
 		"wgf_model_get_animation_weight",
 		"wgf_model_get_animations",
 		"wgf_model_get_blend_position",
@@ -1004,6 +1004,8 @@ class Reach {
 		"wgf_model_get_instance_value",
 		"wgf_model_get_layer_animation",
 		"wgf_model_get_layer_state",
+		"wgf_model_get_layer_time",
+		"wgf_model_get_layer_time_scale",
 		"wgf_model_get_layer_weight",
 		"wgf_model_get_material",
 		"wgf_model_get_mesh",
@@ -1020,11 +1022,13 @@ class Reach {
 		"wgf_model_pop_animation_events",
 		"wgf_model_resume_animation",
 		"wgf_model_set_animation_loop",
-		"wgf_model_set_animation_speed",
 		"wgf_model_set_animation_time",
+		"wgf_model_set_animation_time_scale",
 		"wgf_model_set_animations",
 		"wgf_model_set_blend_position",
 		"wgf_model_set_instance_value",
+		"wgf_model_set_layer_time",
+		"wgf_model_set_layer_time_scale",
 		"wgf_model_set_material",
 		"wgf_model_set_mesh",
 		"wgf_model_set_shadow_casting",
@@ -1303,8 +1307,8 @@ class Reach {
 		"wgf_sprite_get_clip",
 		"wgf_sprite_get_clip_facing",
 		"wgf_sprite_get_clip_frame",
-		"wgf_sprite_get_clip_speed",
 		"wgf_sprite_get_clip_state",
+		"wgf_sprite_get_clip_time_scale",
 		"wgf_sprite_get_depth_offset",
 		"wgf_sprite_get_facing",
 		"wgf_sprite_get_material",
@@ -1322,7 +1326,7 @@ class Reach {
 		"wgf_sprite_resume_clip",
 		"wgf_sprite_set_alpha_mode",
 		"wgf_sprite_set_clip_facing",
-		"wgf_sprite_set_clip_speed",
+		"wgf_sprite_set_clip_time_scale",
 		"wgf_sprite_set_depth_offset",
 		"wgf_sprite_set_facing",
 		"wgf_sprite_set_material",
@@ -1777,7 +1781,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1768) 0];
+	static final counts:Array<Int> = [for (_ in 0...1772) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

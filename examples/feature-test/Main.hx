@@ -1248,7 +1248,7 @@ class Main {
 		expect(flipbook.setSheet(sheet) && flipbook.getSheet() == sheet && flipbook.playClip("spin", true)
 			&& flipbook.getClip() == "spin" && flipbook.getClipFrame() == 0 && flipbook.getClipState() == PlayState.PLAYING,
 			"a sprite playing it");
-		expect(flipbook.setClipSpeed(2) && near(flipbook.getClipSpeed(), 2) && flipbook.pauseClip() && flipbook.resumeClip()
+		expect(flipbook.setClipTimeScale(2) && near(flipbook.getClipTimeScale(), 2) && flipbook.pauseClip() && flipbook.resumeClip()
 			&& flipbook.stopClip(), "its speed, paused, resumed, stopped");
 		flipbook.destroy(ActorDestroy.DESTROY_CHILDREN);
 		Resource.release(sheet);
@@ -2198,12 +2198,15 @@ class Main {
 		expect(robot.playAnimation(dance, 0) && robot.getAnimation() == dance && robot.getAnimationWeight() == 1,
 			"played, cut to");
 		expect(robot.setAnimationTime(1.5) && near(robot.getAnimationTime(), 1.5), "its time set");
-		expect(robot.setAnimationSpeed(0.5) && robot.getAnimationSpeed() == 0.5, "its speed");
+		expect(robot.setAnimationTimeScale(0.5) && robot.getAnimationTimeScale() == 0.5, "its time scale");
 		expect(robot.setAnimationLoop(false) && !robot.isAnimationLoop() && robot.setAnimationLoop(true), "looping");
 		expect(robot.playAnimation(wave, 0.25) && robot.getAnimationWeight() == 0, "crossfaded into another");
+		expect(robot.setLayerTimeScale(0, 1.5) && near(robot.getLayerTimeScale(0), 1.5) && !robot.setLayerTimeScale(0, -1)
+			&& near(robot.getLayerTimeScale(0), 1.5), "a layer's time scale, one below 0 refused");
 		expect(robot.playLayerAnimation(0, dance, "Torso", 0, true) && robot.getLayerAnimation(0) == dance
-			&& robot.getLayerState(0) == PlayState.PLAYING && robot.getLayerWeight(0) == 1 && robot.stopLayerAnimation(0, 0),
-			"a layer from the torso up, and stopped");
+			&& robot.getLayerState(0) == PlayState.PLAYING && robot.getLayerWeight(0) == 1 && near(robot.getLayerTimeScale(0), 1.5)
+			&& robot.setLayerTime(0, 1) && near(robot.getLayerTime(0), 1) && robot.setLayerTimeScale(0, 1) && robot.stopLayerAnimation(0, 0),
+			"a layer from the torso up, its time scale kept, its time set, and stopped");
 		{
 			final twin:Model = Model.create(robot.getMesh());
 			expect(twin.syncAnimation(robot) && twin.getAnimation() == robot.getAnimation(), "a model synced to another");

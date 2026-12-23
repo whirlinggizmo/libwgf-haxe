@@ -224,7 +224,8 @@ import wgf.impl.Raw;
 	      count, name, find, duration  the file's animations: how many there are (0 until it is
 	                       READY), one's name ("" for none), the first one so named (-1 for
 	                       none), and its length in seconds (its last key's time; 0 for none)
-	      play             plays `animation` from its start (from its end with a negative speed),
+	      play             plays `animation` from its start (from its end with a negative time
+	                       scale),
 	                       PLAYING, from any state. It is posed at once. A `fade` > 0 crossfades
 	                       into it over that many seconds, from what shows now: the clip that was
 	                       playing, still moving, or the pose held (a crossfade's middle, or a
@@ -247,8 +248,9 @@ import wgf.impl.Raw;
 	      state            COMPLETE when an animation that isn't looping has run to the end it
 	                       runs toward, and is held there. Also COMPLETE when its file FAILED
 	                       while it played
-	      speed            1 is normal (the default). Negative plays backwards. 0 holds, still
-	                       PLAYING. Returns false for a speed that isn't finite
+	      time_scale       how fast its time runs: 1 is normal (the default). Negative plays
+	                       backwards. 0 holds, still PLAYING. Returns false for a time scale
+	                       that isn't finite
 	      loop             wraps at the end (the default), or holds the last pose and becomes
 	                       COMPLETE
 	      time             where it is, in seconds from its start. set_time poses it there at
@@ -258,7 +260,7 @@ import wgf.impl.Raw;
 	    Each call returns false (or 0, -1, or "") for a model that isn't a file's root.
 
 	    Because the frame moves an animation on, an animation is for what is seen. For what a game
-	    decides by (a hit frame, a replay), drive it by hand: set speed 0, and call set_time from
+	    decides by (a hit frame, a replay), drive it by hand: set its time scale to 0, and call set_time from
 	    the game's fixed tick.
 
 	    A custom material (wgf_material_create_custom) on a skinned part draws it posed too. Its
@@ -352,16 +354,16 @@ import wgf.impl.Raw;
 
 	    See Model.getAnimationCount for the rest.
 	**/
-	public inline function setAnimationSpeed(speed:Float):Bool
-		return Raw.wgf_model_set_animation_speed(this, speed);
+	public inline function setAnimationTimeScale(time_scale:Float):Bool
+		return Raw.wgf_model_set_animation_time_scale(this, time_scale);
 
 	/**
 	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
 
 	    See Model.getAnimationCount for the rest.
 	**/
-	public inline function getAnimationSpeed():Float
-		return Raw.wgf_model_get_animation_speed(this);
+	public inline function getAnimationTimeScale():Float
+		return Raw.wgf_model_get_animation_time_scale(this);
 
 	/**
 	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
@@ -436,9 +438,41 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_get_layer_weight(this, index);
 
 	/**
+	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
+
+	    See Model.getAnimationCount for the rest.
+	**/
+	public inline function setLayerTimeScale(index:Int, time_scale:Float):Bool
+		return Raw.wgf_model_set_layer_time_scale(this, index, time_scale);
+
+	/**
+	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
+
+	    See Model.getAnimationCount for the rest.
+	**/
+	public inline function getLayerTimeScale(index:Int):Float
+		return Raw.wgf_model_get_layer_time_scale(this, index);
+
+	/**
+	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
+
+	    See Model.getAnimationCount for the rest.
+	**/
+	public inline function setLayerTime(index:Int, seconds:Float):Bool
+		return Raw.wgf_model_set_layer_time(this, index, seconds);
+
+	/**
+	    Plays a glTF file's animations on its root: a model of wgf_mesh_create's mesh.
+
+	    See Model.getAnimationCount for the rest.
+	**/
+	public inline function getLayerTime(index:Int):Float
+		return Raw.wgf_model_get_layer_time(this, index);
+
+	/**
 	    Sets `model` playing as `from` plays now.
 
-	    It copies the animation, time, speed, loop, and state, and the layers (each layer's bone
+	    It copies the animation, time, time scale, loop, and state, and the layers (each layer's bone
 	    found again by name). A crossfade running in `from` ends at its clip.
 
 	    Use it for a part of a character put on while the others play, so it doesn't start its clip
@@ -496,7 +530,7 @@ import wgf.impl.Raw;
 	    - set_blend_position places the blend: each frame, as the character turns or speeds up. It
 	      starts at (0, 0).
 	    - Its clips play in step, the blend moving through its length (its clips' lengths averaged by
-	      their weights) at the model's speed. Pause, resume, stop, loop, and state work as they do for
+	      their weights) at the model's time scale. Pause, resume, stop, loop, and state work as they do for
 	      a clip. The time (set_animation_time, get_animation_time) is the blend's, in seconds of that
 	      length.
 	    - get_animation returns the clip weighed most now.

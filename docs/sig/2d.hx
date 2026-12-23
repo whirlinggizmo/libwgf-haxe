@@ -182,8 +182,8 @@ abstract Sprite(Actor) from Actor to Actor {
 	function getClipState():PlayState;
 	function getClip():String;
 	function getClipFrame():Int;
-	function setClipSpeed(speed:Float):Bool;
-	function getClipSpeed():Float;
+	function setClipTimeScale(time_scale:Float):Bool;
+	function getClipTimeScale():Float;
 	function popClipEvents(out:Array<Int>):Int;
 	function setClipFacing(facing:String):Bool;
 	function getClipFacing():String;

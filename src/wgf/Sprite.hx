@@ -310,8 +310,8 @@ import wgf.impl.Raw;
 	    - set_sheet sets the sheet, and makes the sheet's texture the sprite's.
 	    - play_clip plays the clip named `name` from its start, looping or once. If that clip is
 	      already playing, it goes on.
-	    - The clip steps each frame by the frame's time times its speed. The speed defaults to 1,
-	      and 0 holds the clip still.
+	    - The clip steps each frame by the frame's time times its time scale. The time scale
+	      defaults to 1, and 0 holds the clip still; one below 0 is taken as 0.
 
 	    The clip's state is one of these:
 	    - PLAYING.
@@ -391,15 +391,15 @@ import wgf.impl.Raw;
 	    Returns the name of the clip playing ("" for none), and which of its frames shows (0 is its
 	    first, -1 for none).
 	**/
-	public inline function setClipSpeed(speed:Float):Bool
-		return Raw.wgf_sprite_set_clip_speed(this, speed);
+	public inline function setClipTimeScale(time_scale:Float):Bool
+		return Raw.wgf_sprite_set_clip_time_scale(this, time_scale);
 
 	/**
 	    Returns the name of the clip playing ("" for none), and which of its frames shows (0 is its
 	    first, -1 for none).
 	**/
-	public inline function getClipSpeed():Float
-		return Raw.wgf_sprite_get_clip_speed(this);
+	public inline function getClipTimeScale():Float
+		return Raw.wgf_sprite_get_clip_time_scale(this);
 
 	/**
 	    Pops the events the sprite's clip raised as its frames came (wgf_sheet_set_clip_event).
