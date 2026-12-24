@@ -86,6 +86,9 @@ class Main {
 	static var wholeBuilt = false;
 	static var nav:Navmesh = 0;
 	static var navFound = false;
+	static final followers:Array<NavAgent> = [];
+	static var walked = false;
+	static var agentsArrived = false;
 	static var tasks:Array<FsTask> = [];
 	static var ensure:AssetTask;
 	static var group:AssetTask;
@@ -1542,7 +1545,49 @@ class Main {
 		expect(Resource.getStatus(nav) == ResourceStatus.READY && count >= 2 && near(points[0], -3) && near(points[last], 3)
 			&& near(points[last + 2], 3), 'a path across the floor, corner to corner ($count corners)');
 		expect(nav.findPath(-3, 0.1, -3, 3, 0.1, 3, [0.0, 0.0]) == 0, "a path not written into fewer than three floats");
-		expect(Resource.release(nav), "the navmesh released");
+		agents();
+		expect(Resource.release(nav), "the navmesh released, its agents retaining it");
+		return true;
+	}
+
+	// three agents on the navmesh: two follow the first, which isn't steered (their arrival: frame)
+	static function agents():Void {
+		final plain:NavAgent = Actor.create();
+		expect(!plain.add(0) && !plain.setSpeed(3) && plain.getSpeed() == 0 && !plain.remove(), "an actor without an agent");
+		plain.destroy(ActorDestroy.DESTROY_CHILDREN);
+		for (x in [0.0, -3, -3.5]) {
+			final actor = Actor.create();
+			actor.setPosition(x, 0.9, x);
+			actor.addComponent(Component.ARCADE3D);
+			(actor : Arcade3d).setCapsule(0.4, 1.8);
+			followers.push(actor);
+		}
+		final first = followers[0], second = followers[1];
+		expect(first.add(nav) && first.isSteered() && first.setSteered(false) && !first.isSteered(), "an agent, not steered");
+		expect(second.add(nav) && near(second.getSpeed(), 3.5) && near(second.getReach(), 0.5) && second.getTargetActor().isNone(),
+			"an agent's defaults");
+		expect(second.setTarget(1, 0, 2) && near(second.getTarget().x, 1) && near(second.getTarget().z, 2) && second.clearTarget()
+			&& second.getTarget().z == 0, "an agent's place to walk to, set and cleared");
+		expect(!second.setSpeed(-1) && !second.setReach(-1) && !second.setTargetActor(second), "a speed and a reach below 0 and itself refused");
+		followers[2].add(nav);
+		for (agent in [second, followers[2]])
+			expect(agent.setSpeed(4) && agent.setReach(1.5) && agent.setTargetActor(first) && agent.getTargetActor() == first
+				&& !agent.hasArrived(), "an agent following another");
+	}
+
+	static function agentsDone():Bool {
+		final a = followers[1], b = followers[2];
+		if (a.getVelocity().x > 0.5)
+			walked = true;
+		if (!a.hasArrived() || !b.hasArrived())
+			return false;
+		final at = a.getPosition(), to = b.getPosition(), still = followers[0].getPosition();
+		final apart = Math.sqrt((at.x - to.x) * (at.x - to.x) + (at.z - to.z) * (at.z - to.z));
+		expect(walked && apart > 0.75 && Math.sqrt(at.x * at.x + at.z * at.z) < 1.7 && still.x == 0 && still.z == 0,
+			'two agents arrived around the one they follow, $apart apart, and it not moved');
+		expect(a.remove() && !a.hasArrived() && !a.remove(), "an agent removed");
+		for (agent in followers)
+			agent.destroy(ActorDestroy.DESTROY_CHILDREN);
 		return true;
 	}
 
@@ -1949,9 +1994,11 @@ class Main {
 			echoFinished = echoDone();
 		if (frames > 1 && !navFound)
 			navFound = navmeshDone();
+		else if (navFound && !agentsArrived)
+			agentsArrived = agentsDone();
 		if (frames > 1 && !listenFinished)
 			listenFinished = listenDone();
-		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && listenFinished && navFound && !reported
+		if (frames >= 30 && instantiated && wholeBuilt && step > 3 && menuDone && networkFinished && echoFinished && listenFinished && agentsArrived && !reported
 			&& Resource.getStatus(robot.getMesh()) != ResourceStatus.PENDING
 			&& Resource.getStatus(gems) != ResourceStatus.PENDING && Resource.getStatus(island) != ResourceStatus.PENDING
 			&& Resource.getStatus(pixelFont) != ResourceStatus.PENDING && Resource.getStatus(picture) != ResourceStatus.PENDING) {
@@ -1962,7 +2009,7 @@ class Main {
 			finish();
 		}
 		if (frames > 600 && !reported) {
-			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed, listeners $served, navmesh ${Resource.getStatus(nav)})');
+			expect(false, 'still waiting at frame 600 (scene ${Resource.getStatus(scene)}, whole scene built $wholeBuilt, storage step $step, network done $networkFinished, http ${http.getStatus()} ${http.getError()}, socket ${socket.getStatus()}, echo $echoed, listeners $served, navmesh found $navFound, agents arrived $agentsArrived)');
 			finish();
 		}
 	}

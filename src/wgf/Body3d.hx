@@ -10,7 +10,7 @@ import wgf.impl.Raw;
     character. A kinematic body touches dynamic bodies and characters, but not static or kinematic
     ones.
     - CONTACT_BEGIN is reported to each, with the other's layer.
-    - CONTACT_END is reported when they stop touching, or one is destroyed.
+    - CONTACT_END is reported when they stop touching, or one is destroyed or disabled.
     - A behavior hears it as onContactBegin.
 
     A sensor reports overlaps, as a collider does (wgf_collider.h).
@@ -57,6 +57,14 @@ import wgf.impl.Raw;
 	    The body's place is in its 3D layer's space, and the actor may be anywhere in the layer's
 	    tree.
 
+	    An actor stopped, or one above it (wgf_actor.h), stops its body from the next tick:
+	    - Paused, the body stays where it is, and stays solid: others rest on it and are stopped by it,
+	      and nothing moves it but your game placing its actor. Its contacts and overlaps go on.
+	    - Disabled, the body is out of the world: it doesn't meet anything, and a query doesn't find it.
+	      Its contacts and overlaps end, and begin again as it is enabled, where its actor is by then.
+	    Either way it retains its velocity and spin, which can be set meanwhile, and goes on with them
+	    after, with any impulse added meanwhile.
+
 	    The calls return false (or 0) for an actor without a body.
 	**/
 	public inline function setType(type:Body3dType):Bool
@@ -92,6 +100,14 @@ import wgf.impl.Raw;
 
 	    The body's place is in its 3D layer's space, and the actor may be anywhere in the layer's
 	    tree.
+
+	    An actor stopped, or one above it (wgf_actor.h), stops its body from the next tick:
+	    - Paused, the body stays where it is, and stays solid: others rest on it and are stopped by it,
+	      and nothing moves it but your game placing its actor. Its contacts and overlaps go on.
+	    - Disabled, the body is out of the world: it doesn't meet anything, and a query doesn't find it.
+	      Its contacts and overlaps end, and begin again as it is enabled, where its actor is by then.
+	    Either way it retains its velocity and spin, which can be set meanwhile, and goes on with them
+	    after, with any impulse added meanwhile.
 
 	    The calls return false (or 0) for an actor without a body.
 	**/

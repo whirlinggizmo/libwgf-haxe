@@ -719,6 +719,24 @@ enum abstract MouseButton(Int) { LEFT; RIGHT; MIDDLE; }
 enum abstract MouseCursor(Int) { DEFAULT; ARROW; IBEAM; CROSSHAIR; HAND; RESIZE_EW; RESIZE_NS; RESIZE_NWSE;
 	RESIZE_NESW; RESIZE_ALL; NOT_ALLOWED; }
 
+abstract NavAgent(Actor) from Actor to Actor {
+	function add(nav:Navmesh):Bool;
+	function remove():Bool;
+	function setSpeed(speed:Float):Bool;
+	function getSpeed():Float;
+	function setReach(distance:Float):Bool;
+	function getReach():Float;
+	function setTarget(x:Float, y:Float, z:Float):Bool;
+	function setTargetActor(target:Actor):Bool;
+	function getTarget(?into:Vec3):Vec3;
+	function getTargetActor():Actor;
+	function clearTarget():Bool;
+	function hasArrived():Bool;
+	function setSteered(steered:Bool):Bool;
+	function isSteered():Bool;
+	function getVelocity(?into:Vec3):Vec3;
+}
+
 abstract Navmesh(Int) {
 	static function create():Navmesh;
 	function setAgent(radius:Float, height:Float, step_height:Float, max_slope:Float):Bool;
