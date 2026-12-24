@@ -390,4 +390,81 @@ import wgf.impl.Raw;
 	**/
 	public inline function getAnimationEvent(animation:Int, time:Float):Int
 		return Raw.wgf_mesh_get_animation_event(this, animation, time);
+
+	/**
+	    Finds a file's animation by name (-1 for none), and returns its length in seconds (0 for none):
+	    what wgf_model_find_animation and wgf_model_get_animation_duration return, without a model.
+	**/
+	public inline function findAnimation(name:String):Int
+		return Raw.wgf_mesh_find_animation(this, name);
+
+	/**
+	    Finds a file's animation by name (-1 for none), and returns its length in seconds (0 for none):
+	    what wgf_model_find_animation and wgf_model_get_animation_duration return, without a model.
+	**/
+	public inline function getAnimationDuration(animation:Int):Float
+		return Raw.wgf_mesh_get_animation_duration(this, animation);
+
+	/**
+	    Sets or gets the node whose movement is the travel of a file's animations, by name: "root" in a
+	    file whose clips step ahead. Until it is set, or set to "", it is the top joint of the file's
+	    first skin, or in a file without a skin, the top node its animations move. A file loaded again
+	    (wgf_asset_reload) keeps it.
+
+	    set returns false if `mesh` isn't a READY file, or it doesn't have a node named `node`. get
+	    returns "" for a file without one.
+	**/
+	public inline function setRootNode(node:String):Bool
+		return Raw.wgf_mesh_set_root_node(this, node);
+
+	/**
+	    Sets or gets the node whose movement is the travel of a file's animations, by name: "root" in a
+	    file whose clips step ahead. Until it is set, or set to "", it is the top joint of the file's
+	    first skin, or in a file without a skin, the top node its animations move. A file loaded again
+	    (wgf_asset_reload) keeps it.
+
+	    See Mesh.setRootNode for the rest.
+	**/
+	public inline function getRootNode():String
+		return Raw.wgf_mesh_get_root_node(this);
+
+	/**
+	    Returns the root motion of `animation` by `seconds` from its start: how far it carries the model
+	    across its own space, and how far it turns it about up, in radians (-pi to pi, counterclockwise
+	    seen from above).
+
+	    It is worked out from the clip's data alone. It doesn't depend on what a model plays, a blend, a
+	    fade, or the frame rate, and it doesn't require a model: a server that doesn't draw anything and
+	    a client predicting it work out the same movement.
+
+	    The game moves the actor itself. Each tick, move its body by the difference from the last tick's
+	    motion, turned as the actor is and scaled as the model is, and play the clip with its root held
+	    (wgf_model_set_root_motion_held), so it isn't moved twice:
+
+	        wgf_vec3_t now = wgf_mesh_get_root_motion(clips, lunge, time);
+	        wgf_vec3_t step = wgf_vec3_sub(now, last);
+
+	    - `seconds` is clamped to the clip's length. A clip that loops travels its whole motion again
+	      each time through: add the motion at its end as it wraps.
+	    - y is the root's change of height. A held root still plays its height, so move the body by x and
+	      z alone.
+	    - In a clip that turns, the motion is the model's own, about its origin: moved by it and turned by
+	      the turn, with its root held, the model shows what the clip does.
+	    - The nodes above the root are taken at rest.
+
+	    Both return 0 if `mesh` isn't a READY file, `animation` isn't one of its clips, or `seconds`
+	    isn't finite.
+	**/
+	public inline function getRootMotion(animation:Int, seconds:Float, ?into:wgf.Vec3):wgf.Vec3
+		return Raw.wgf_mesh_get_root_motion(this, animation, seconds, into);
+
+	/**
+	    Returns the root motion of `animation` by `seconds` from its start: how far it carries the model
+	    across its own space, and how far it turns it about up, in radians (-pi to pi, counterclockwise
+	    seen from above).
+
+	    See Mesh.getRootMotion for the rest.
+	**/
+	public inline function getRootTurn(animation:Int, seconds:Float):Float
+		return Raw.wgf_mesh_get_root_turn(this, animation, seconds);
 }

@@ -225,6 +225,12 @@ abstract Mesh(Int) {
 	function getBoundsMax(?into:Vec3):Vec3;
 	function setAnimationEvent(animation:Int, time:Float, event:Int):Bool;
 	function getAnimationEvent(animation:Int, time:Float):Int;
+	function findAnimation(name:String):Int;
+	function getAnimationDuration(animation:Int):Float;
+	function setRootNode(node:String):Bool;
+	function getRootNode():String;
+	function getRootMotion(animation:Int, seconds:Float, ?into:Vec3):Vec3;
+	function getRootTurn(animation:Int, seconds:Float):Float;
 }
 
 abstract Model(Actor) from Actor to Actor {
@@ -233,6 +239,8 @@ abstract Model(Actor) from Actor to Actor {
 	function getMesh():Mesh;
 	function setTint(color:Int):Bool;
 	function getTint():Int;
+	function setMaskTint(color:Int):Bool;
+	function getMaskTint():Int;
 	function setInstanceValue(value:Float):Bool;
 	function getInstanceValue():Float;
 	function setMaterial(slot:Int, material:Material):Bool;
@@ -273,6 +281,8 @@ abstract Model(Actor) from Actor to Actor {
 	function findNode(name:String):Actor;
 	function setAnimations(clips:Mesh):Bool;
 	function getAnimations():Mesh;
+	function setRootMotionHeld(held:Bool):Bool;
+	function isRootMotionHeld():Bool;
 	function playBlendSpace(space:BlendSpace, fade:Float):Bool;
 	function getBlendSpace():BlendSpace;
 	function setBlendPosition(x:Float, y:Float):Bool;

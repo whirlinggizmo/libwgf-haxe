@@ -39,6 +39,10 @@ import wgf.impl.Raw;
     actors that aren't suspendable tick while the game is suspended, and skips the game's own
     tick then (wgf_loop_is_suspended_now).
 
+    Nor does a behavior whose actor is disabled in the tree (wgf_actor_is_enabled_in_tree is false),
+    as every update passes it by. So a behavior can't enable its own actor again: something else
+    does, such as what spawns it.
+
     A behavior is named by its actor and its id. The id is a number from 1 that the actor assigns
     it when it is added. The behavior retains it until it is removed, and the actor never assigns it
     to another of its behaviors.
@@ -331,9 +335,11 @@ import wgf.impl.Raw;
 	    Each flag is the actor's own, and reads back as it was set.
 
 	      enabled   off: the actor and every actor under it are skipped altogether, by drawing and
-	                by every update, as if they weren't in the tree. An emitter under it isn't
-	                moved on. Use it to switch off a part of the game for now. Their own flags are
-	                retained, so enabling the actor again restores each as it was set.
+	                by every update, as if they weren't in the tree. Their components' systems and
+	                tweens leave them, their animations, clips, and particles hold where they are, and
+	                their colliders don't meet anything (a trigger they were in is exited). Use it
+	                to switch off a part of the game for now. Their own flags are retained, so
+	                enabling the actor again restores each as it was set.
 	      visible   off: the actor's own output is off. A sprite, shape, text, or emitter isn't
 	                drawn. The actor is still placed, and its children are as they are. A glTF
 	                file's root (wgf_model.h) doesn't draw anything itself, and stands for its file:

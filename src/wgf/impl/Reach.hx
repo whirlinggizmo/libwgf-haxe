@@ -970,6 +970,8 @@ class Reach {
 		"wgf_mesh_create_sphere",
 		"wgf_mesh_create_torus",
 		"wgf_mesh_create_triangles",
+		"wgf_mesh_find_animation",
+		"wgf_mesh_get_animation_duration",
 		"wgf_mesh_get_animation_event",
 		"wgf_mesh_get_bounds_max",
 		"wgf_mesh_get_bounds_min",
@@ -978,12 +980,16 @@ class Reach {
 		"wgf_mesh_get_material_count",
 		"wgf_mesh_get_normals",
 		"wgf_mesh_get_positions",
+		"wgf_mesh_get_root_motion",
+		"wgf_mesh_get_root_node",
+		"wgf_mesh_get_root_turn",
 		"wgf_mesh_get_uvs",
 		"wgf_mesh_get_vertex_count",
 		"wgf_mesh_set_animation_event",
 		"wgf_mesh_set_colors",
 		"wgf_mesh_set_normals",
 		"wgf_mesh_set_positions",
+		"wgf_mesh_set_root_node",
 		"wgf_mesh_set_uvs",
 		"wgf_model_create",
 		"wgf_model_find_animation",
@@ -1007,11 +1013,13 @@ class Reach {
 		"wgf_model_get_layer_time",
 		"wgf_model_get_layer_time_scale",
 		"wgf_model_get_layer_weight",
+		"wgf_model_get_mask_tint",
 		"wgf_model_get_material",
 		"wgf_model_get_mesh",
 		"wgf_model_get_shadow_shape",
 		"wgf_model_get_tint",
 		"wgf_model_is_animation_loop",
+		"wgf_model_is_root_motion_held",
 		"wgf_model_is_shadow_casting",
 		"wgf_model_is_shadow_receiving",
 		"wgf_model_pause_animation",
@@ -1029,8 +1037,10 @@ class Reach {
 		"wgf_model_set_instance_value",
 		"wgf_model_set_layer_time",
 		"wgf_model_set_layer_time_scale",
+		"wgf_model_set_mask_tint",
 		"wgf_model_set_material",
 		"wgf_model_set_mesh",
+		"wgf_model_set_root_motion_held",
 		"wgf_model_set_shadow_casting",
 		"wgf_model_set_shadow_receiving",
 		"wgf_model_set_shadow_shape",
@@ -1781,7 +1791,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1772) 0];
+	static final counts:Array<Int> = [for (_ in 0...1782) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

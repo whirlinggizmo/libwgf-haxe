@@ -286,18 +286,22 @@ class Behavior {
 	}
 
 	/** Each tick and each frame: every live behavior, but those on an actor paused in the tree (it or
-		one above it paused, as a scene under the top one; or the game suspended, and it suspendable). **/
+		one above it paused, as a scene under the top one; or the game suspended, and it suspendable) or
+		disabled in it. So a behavior can't enable its own actor again. **/
 	public static function tickAll(dt:Float):Void {
 		poll();
 		for (behavior in order.copy())
-			if (liveNow(behavior) && !behavior.actor.isPausedInTree())
+			if (liveNow(behavior) && runs(behavior.actor))
 				behavior.onTick(dt);
 	}
+
+	static inline function runs(actor:Actor):Bool
+		return !actor.isPausedInTree() && actor.isEnabledInTree();
 
 	public static function frameAll(dt:Float):Void {
 		poll();
 		for (behavior in order.copy())
-			if (liveNow(behavior) && !behavior.actor.isPausedInTree())
+			if (liveNow(behavior) && runs(behavior.actor))
 				behavior.onFrame(dt);
 	}
 

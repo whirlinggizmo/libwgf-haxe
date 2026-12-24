@@ -21,6 +21,18 @@ class Rock extends Behavior {
 		hits++;
 }
 
+class Sleeper extends Behavior {
+	public static var ticks = 0;
+	public static var drawn = 0;
+	public static var subject:Actor;
+
+	override function onTick(dt:Float)
+		ticks++;
+
+	override function onFrame(dt:Float)
+		drawn++;
+}
+
 class Title extends Behavior {
 	public static var entered = 0;
 	public static var exited = 0;
@@ -1083,6 +1095,7 @@ class Main {
 		}
 		if (frames == 2) meshes();
 		if (frames == 2) makeLayer();
+		sleeping();
 		if (frames >= 2) layer3d.draw();
 		if (frames == 3) Render.clearDepth(); // in a frame: the 3D drawn after it is over the layer's
 		if (frames == 2) renderTarget();
@@ -2187,6 +2200,22 @@ class Main {
 		}
 	}
 
+	/** A behavior isn't ticked while its actor is disabled, and is again once it is enabled. **/
+	static function sleeping():Void {
+		if (frames == 3) {
+			Behavior.register("Sleeper", Sleeper.new);
+			Sleeper.subject = Actor.create();
+			Sleeper.subject.addBehavior("Sleeper");
+			Sleeper.subject.setEnabled(false);
+		} else if (frames == 12) {
+			expect(Sleeper.ticks == 0 && Sleeper.drawn == 0, 'a disabled actor\'s behavior not ticked (${Sleeper.ticks}, ${Sleeper.drawn})');
+			Sleeper.subject.setEnabled(true);
+		} else if (frames == 24) {
+			expect(Sleeper.ticks > 0 && Sleeper.drawn > 0, "and ticked once enabled");
+			Sleeper.subject.destroy(ActorDestroy.DESTROY_CHILDREN);
+		}
+	}
+
 	/** A skinned glTF file's animations, played on its root, once it has loaded. **/
 	static function skinning():Void {
 		expect(Resource.getStatus(robot.getMesh()) == ResourceStatus.READY && robot.getAnimationCount() == 14,
@@ -2207,6 +2236,20 @@ class Main {
 			&& robot.getLayerState(0) == PlayState.PLAYING && robot.getLayerWeight(0) == 1 && near(robot.getLayerTimeScale(0), 1.5)
 			&& robot.setLayerTime(0, 1) && near(robot.getLayerTime(0), 1) && robot.setLayerTimeScale(0, 1) && robot.stopLayerAnimation(0, 0),
 			"a layer from the torso up, its time scale kept, its time set, and stopped");
+		{
+			// root motion, from the clips' file alone: these clips stay in place
+			final file = robot.getMesh(), clip = file.findAnimation("Robot_Dance");
+			expect(clip == dance && file.findAnimation("nope") == -1 && near(file.getAnimationDuration(clip), 3.3333333), "a clip found in its file");
+			final root = file.getRootNode();
+			expect(root != "" && !file.setRootNode("nope") && file.getRootNode() == root && file.setRootNode(root), 'its root ($root)');
+			final gone = file.getRootMotion(clip, 0);
+			expect(gone.x == 0 && gone.y == 0 && gone.z == 0 && file.getRootTurn(clip, 0) == 0, "no travel or turn at a clip's start");
+			final far = file.getRootMotion(clip, 100), end = file.getRootMotion(clip, 3.3333333);
+			expect(near(far.x, end.x) && near(far.z, end.z), "a time past its end is its end");
+			expect(!robot.isRootMotionHeld() && robot.setRootMotionHeld(true) && robot.isRootMotionHeld() && robot.setRootMotionHeld(false), "its root held");
+			expect(robot.setMaskTint(Color.make(10, 200, 30, 255)) && robot.getMaskTint() == Color.make(10, 200, 30, 255)
+				&& robot.setMaskTint(Color.make(255, 255, 255, 255)), "a tint for the masked part");
+		}
 		{
 			final twin:Model = Model.create(robot.getMesh());
 			expect(twin.syncAnimation(robot) && twin.getAnimation() == robot.getAnimation(), "a model synced to another");
