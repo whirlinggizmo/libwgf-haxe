@@ -1530,6 +1530,8 @@ class Main {
 			"a navmesh, READY without an actor");
 		expect(nav.setAgent(0.4, 1.8, 0.4, 45) && near(nav.getAgent().x, 0.4) && near(nav.getAgent().w, 45)
 			&& !nav.setAgent(0, 1.8, 0.4, 45) && !nav.setAgent(0.4, 1.8, 0.4, 91), "its agent, a zero radius and a slope past 90 refused");
+		expect(near(nav.getCrowding(), 1) && nav.setCrowding(2) && near(nav.getCrowding(), 2) && !nav.setCrowding(-1) && near(nav.getCrowding(), 2),
+			"its crowding, 1 at first, one below 0 refused");
 		expect(nav.findPath(-3, 0.1, -3, 3, 0.1, 3, [for (_ in 0...9) 0.0]) == 0, "a path not found before it is built");
 		final ground = Actor.create();
 		Model.create(Mesh.createCube(8, 0.2, 8)).setParent(ground);

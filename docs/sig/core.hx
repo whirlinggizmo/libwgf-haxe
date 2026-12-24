@@ -741,6 +741,8 @@ abstract Navmesh(Int) {
 	static function create():Navmesh;
 	function setAgent(radius:Float, height:Float, step_height:Float, max_slope:Float):Bool;
 	function getAgent(?into:Vec4):Vec4;
+	function setCrowding(distance:Float):Bool;
+	function getCrowding():Float;
 	function addActor(actor:Actor):Bool;
 	function findPath(from_x:Float, from_y:Float, from_z:Float, to_x:Float, to_y:Float, to_z:Float, points:Array<Float>):Int;
 }
