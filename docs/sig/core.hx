@@ -90,7 +90,7 @@ abstract Actor(Int) {
 enum abstract ActorDestroy(Int) { DESTROY_CHILDREN; KEEP_CHILDREN; }
 
 enum abstract ActorKind(Int) { NONE; PLAIN; LAYER2D; SPRITE; CAMERA2D; TEXT; SHAPE2D; EMITTER2D; CAMERA3D;
-	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; CLIP2D; }
+	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; CLIP2D; TRAIL3D; }
 
 class App {
 	static function step():Bool;
@@ -119,6 +119,8 @@ class App {
 	static function isPhysics3dEnabled():Bool;
 	static function enableShadows():Bool;
 	static function isShadowsEnabled():Bool;
+	static function enableTrails():Bool;
+	static function isTrailsEnabled():Bool;
 	static function enableVehicles():Bool;
 	static function isVehiclesEnabled():Bool;
 	static function quit():Void;

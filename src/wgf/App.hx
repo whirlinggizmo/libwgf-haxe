@@ -86,6 +86,7 @@ import wgf.impl.Raw;
 	      It starts as physics2d does. Characters and vehicles are enabled apart from it, and require it.
 	    - shadows: a light that casts (wgf_light_set_shadow_casting), and a scene file's light's
 	      `shadows=true`. A light's other shadow settings are stored either way.
+	    - trails: ribbon trails (wgf_trail3d.h), and a scene file's `trail3d` lines.
 	    - vehicles: the vehicle component (wgf_vehicle.h), about 46 KB, and a scene file's `vehicle`
 	      lines.
 
@@ -265,6 +266,22 @@ import wgf.impl.Raw;
 	**/
 	public static inline function isShadowsEnabled():Bool
 		return Raw.wgf_app_is_shadows_enabled();
+
+	/**
+	    Enables one of libwgf's optional parts, or returns whether it is enabled.
+
+	    See App.enableArcade2d for the rest.
+	**/
+	public static inline function enableTrails():Bool
+		return Raw.wgf_app_enable_trails();
+
+	/**
+	    Enables one of libwgf's optional parts, or returns whether it is enabled.
+
+	    See App.enableArcade2d for the rest.
+	**/
+	public static inline function isTrailsEnabled():Bool
+		return Raw.wgf_app_is_trails_enabled();
 
 	/**
 	    Enables one of libwgf's optional parts, or returns whether it is enabled.

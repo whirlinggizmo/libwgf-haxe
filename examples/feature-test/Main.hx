@@ -177,15 +177,17 @@ class Main {
 		expect(!App.isEmittersEnabled() && Emitter2d.create().isNone(), "an emitter refused before its enable");
 		expect(!App.isPhysics3dEnabled() && !Physics3d.setGravity(0, -9.81, 0), "physics refused before its enable");
 		expect(!App.isClipsEnabled() && Clip2d.create().isNone(), "a clip refused before its enable");
+		expect(!App.isTrailsEnabled() && Trail3d.create().isNone(), "a trail refused before its enable");
 		expect(!App.isArcade2dEnabled() && !App.isArcade3dEnabled() && !App.isBitmapFontsEnabled() && !App.isCharactersEnabled()
 			&& !App.isEnvironmentsEnabled() && !App.isGltfEnabled() && !App.isPhysics2dEnabled() && !App.isShadowsEnabled()
 			&& !App.isVehiclesEnabled(), "every optional part off at the start");
 		expect(App.enableArcade2d() && App.enableArcade3d() && App.enableBitmapFonts() && App.enableCharacters() && App.enableEmitters()
 			&& App.enableEnvironments() && App.enableGltf() && App.enablePhysics2d() && App.enablePhysics3d() && App.enableShadows()
-			&& App.enableVehicles() && App.enableClips(), "the optional parts enabled");
+			&& App.enableVehicles() && App.enableClips() && App.enableTrails(), "the optional parts enabled");
 		expect(App.isArcade2dEnabled() && App.isArcade3dEnabled() && App.isBitmapFontsEnabled() && App.isCharactersEnabled()
 			&& App.isEmittersEnabled() && App.isEnvironmentsEnabled() && App.isGltfEnabled() && App.isPhysics2dEnabled()
-			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled() && App.isClipsEnabled(), "each reported as enabled");
+			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled() && App.isClipsEnabled()
+			&& App.isTrailsEnabled(), "each reported as enabled");
 	}
 
 	static function collide2d():Void {
@@ -875,6 +877,18 @@ class Main {
 		expect(layer3d.setBackground(sky, 0.25) && layer3d.getBackground() == sky && layer3d.getBackgroundBlur() == 0.25,
 			"its background");
 		Resource.release(sky); // the layer holds its own
+		final ribbon = Trail3d.create();
+		ribbon.setParent(layer3d);
+		expect(ribbon.getKind() == ActorKind.TRAIL3D && !ribbon.isEmitting() && near(ribbon.getLife(), 0.2) && near(ribbon.getEdgeEnd().y, 1)
+			&& ribbon.getStartColor() == Color.get(ColorStock.WHITE) && ribbon.getAlphaMode() == AlphaMode.ADD, "a trail's defaults");
+		expect(ribbon.setEdge(1, 2, 3, 4, 5, 6) && near(ribbon.getEdgeStart().z, 3) && near(ribbon.getEdgeEnd().x, 4)
+			&& !ribbon.setEdge(Math.NaN, 0, 0, 0, 1, 0), "its edge, one that isn't a number refused");
+		expect(ribbon.setLife(0.5) && near(ribbon.getLife(), 0.5) && !ribbon.setLife(0), "its life, none refused");
+		expect(ribbon.setColor(Color.make(255, 0, 0, 255), Color.make(0, 0, 255, 0)) && ribbon.getStartColor() == Color.make(255, 0, 0, 255)
+			&& ribbon.getEndColor() == Color.make(0, 0, 255, 0), "its colors");
+		expect(ribbon.setAlphaMode(AlphaMode.BLEND) && ribbon.getAlphaMode() == AlphaMode.BLEND && !ribbon.setAlphaMode(AlphaMode.OPAQUE),
+			"how it is drawn, opaque refused");
+		expect(ribbon.setEmitting(true) && ribbon.isEmitting() && ribbon.clear() && ribbon.isEmitting(), "emitting, and cleared");
 		final smoke = Emitter3d.create();
 		smoke.setParent(layer3d);
 		expect(smoke.setTexture(tiles) && smoke.getTexture() == tiles && smoke.setTexture(cast 0), "an emitter3d's texture, and none");
@@ -965,6 +979,10 @@ class Main {
 		expect(model.getShadowShape() == ShadowShape.MESH && model.setShadowShape(ShadowShape.BLOB)
 			&& model.getShadowShape() == ShadowShape.BLOB && !model.setShadowShape(cast 7)
 			&& model.setShadowShape(ShadowShape.MESH), "what a model casts, its meshes by default, a shape that isn't one refused");
+		expect(model.getShadowBlobRadius() == 0 && model.setShadowBlobRadius(1.5) && near(model.getShadowBlobRadius(), 1.5)
+			&& !model.setShadowBlobRadius(-1) && model.setShadowBlobRadius(0), "its blob's radius, from its size by default, a negative refused");
+		expect(near(model.getShadowBlobStrength(), 0.6) && model.setShadowBlobStrength(2) && near(model.getShadowBlobStrength(), 1)
+			&& model.setShadowBlobStrength(0.6), "its blob's strength, held to 1");
 		Resource.release(cube);
 		final car:Actor = Model.create(0);
 		car.setParent(layer3d);

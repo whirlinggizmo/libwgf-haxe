@@ -251,6 +251,10 @@ abstract Model(Actor) from Actor to Actor {
 	function isShadowReceiving():Bool;
 	function setShadowShape(shape:ShadowShape):Bool;
 	function getShadowShape():ShadowShape;
+	function setShadowBlobRadius(radius:Float):Bool;
+	function getShadowBlobRadius():Float;
+	function setShadowBlobStrength(strength:Float):Bool;
+	function getShadowBlobStrength():Float;
 	function getAnimationCount():Int;
 	function getAnimationName(animation:Int):String;
 	function findAnimation(name:String):Int;
@@ -320,3 +324,20 @@ abstract Shape3d(Actor) from Actor to Actor {
 }
 
 enum abstract Shape3dKind(Int) { NONE; CUBE; SPHERE; RECTANGLE; CIRCLE; LINE; LINE_STRIP; }
+
+abstract Trail3d(Actor) from Actor to Actor {
+	static function create():Trail3d;
+	function setEdge(start_x:Float, start_y:Float, start_z:Float, end_x:Float, end_y:Float, end_z:Float):Bool;
+	function getEdgeStart(?into:Vec3):Vec3;
+	function getEdgeEnd(?into:Vec3):Vec3;
+	function setEmitting(emitting:Bool):Bool;
+	function isEmitting():Bool;
+	function setLife(seconds:Float):Bool;
+	function getLife():Float;
+	function setColor(start:Int, end:Int):Bool;
+	function getStartColor():Int;
+	function getEndColor():Int;
+	function setAlphaMode(mode:AlphaMode):Bool;
+	function getAlphaMode():AlphaMode;
+	function clear():Bool;
+}

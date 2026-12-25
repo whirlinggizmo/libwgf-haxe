@@ -97,6 +97,7 @@ class Reach {
 		"wgf_app_enable_physics2d",
 		"wgf_app_enable_physics3d",
 		"wgf_app_enable_shadows",
+		"wgf_app_enable_trails",
 		"wgf_app_enable_vehicles",
 		"wgf_app_get_option",
 		"wgf_app_get_option_float",
@@ -115,6 +116,7 @@ class Reach {
 		"wgf_app_is_physics3d_enabled",
 		"wgf_app_is_running",
 		"wgf_app_is_shadows_enabled",
+		"wgf_app_is_trails_enabled",
 		"wgf_app_is_vehicles_enabled",
 		"wgf_app_quit",
 		"wgf_app_run",
@@ -1016,6 +1018,8 @@ class Reach {
 		"wgf_model_get_mask_tint",
 		"wgf_model_get_material",
 		"wgf_model_get_mesh",
+		"wgf_model_get_shadow_blob_radius",
+		"wgf_model_get_shadow_blob_strength",
 		"wgf_model_get_shadow_shape",
 		"wgf_model_get_tint",
 		"wgf_model_is_animation_loop",
@@ -1041,6 +1045,8 @@ class Reach {
 		"wgf_model_set_material",
 		"wgf_model_set_mesh",
 		"wgf_model_set_root_motion_held",
+		"wgf_model_set_shadow_blob_radius",
+		"wgf_model_set_shadow_blob_strength",
 		"wgf_model_set_shadow_casting",
 		"wgf_model_set_shadow_receiving",
 		"wgf_model_set_shadow_shape",
@@ -1544,6 +1550,20 @@ class Reach {
 		"wgf_touch_is_tapped",
 		"wgf_touch_set_from_mouse",
 		"wgf_touch_set_mouse_emulated",
+		"wgf_trail3d_clear",
+		"wgf_trail3d_create",
+		"wgf_trail3d_get_alpha_mode",
+		"wgf_trail3d_get_edge_end",
+		"wgf_trail3d_get_edge_start",
+		"wgf_trail3d_get_end_color",
+		"wgf_trail3d_get_life",
+		"wgf_trail3d_get_start_color",
+		"wgf_trail3d_is_emitting",
+		"wgf_trail3d_set_alpha_mode",
+		"wgf_trail3d_set_color",
+		"wgf_trail3d_set_edge",
+		"wgf_trail3d_set_emitting",
+		"wgf_trail3d_set_life",
 		"wgf_trig_acos",
 		"wgf_trig_asin",
 		"wgf_trig_atan2",
@@ -1808,7 +1828,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1799) 0];
+	static final counts:Array<Int> = [for (_ in 0...1819) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;
