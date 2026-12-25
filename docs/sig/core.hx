@@ -629,6 +629,18 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function setTonemap(tonemap:Layer3dTonemap, exposure:Float):Bool;
 	function getTonemap():Layer3dTonemap;
 	function getExposure():Float;
+	function setBloom(strength:Float):Bool;
+	function getBloom():Float;
+	function setBloomThreshold(brightness:Float):Bool;
+	function getBloomThreshold():Float;
+	function setBloomRadius(radius:Float):Bool;
+	function getBloomRadius():Float;
+	function setContrast(contrast:Float):Bool;
+	function getContrast():Float;
+	function setSaturation(saturation:Float):Bool;
+	function getSaturation():Float;
+	function setColorFilter(color:Int):Bool;
+	function getColorFilter():Int;
 	function setEnvironment(environment:Environment, intensity:Float, rotation:Float):Bool;
 	function getEnvironment():Environment;
 	function getEnvironmentIntensity():Float;

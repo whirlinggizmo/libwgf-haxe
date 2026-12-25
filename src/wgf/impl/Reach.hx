@@ -858,11 +858,17 @@ class Reach {
 		"wgf_layer3d_get_ambient_intensity",
 		"wgf_layer3d_get_background",
 		"wgf_layer3d_get_background_blur",
+		"wgf_layer3d_get_bloom",
+		"wgf_layer3d_get_bloom_radius",
+		"wgf_layer3d_get_bloom_threshold",
 		"wgf_layer3d_get_camera",
+		"wgf_layer3d_get_color_filter",
+		"wgf_layer3d_get_contrast",
 		"wgf_layer3d_get_environment",
 		"wgf_layer3d_get_environment_intensity",
 		"wgf_layer3d_get_environment_rotation",
 		"wgf_layer3d_get_exposure",
+		"wgf_layer3d_get_saturation",
 		"wgf_layer3d_get_tonemap",
 		"wgf_layer3d_is_culling",
 		"wgf_layer3d_is_depth_cleared",
@@ -870,10 +876,16 @@ class Reach {
 		"wgf_layer3d_pick_ray",
 		"wgf_layer3d_set_ambient",
 		"wgf_layer3d_set_background",
+		"wgf_layer3d_set_bloom",
+		"wgf_layer3d_set_bloom_radius",
+		"wgf_layer3d_set_bloom_threshold",
 		"wgf_layer3d_set_camera",
+		"wgf_layer3d_set_color_filter",
+		"wgf_layer3d_set_contrast",
 		"wgf_layer3d_set_culling",
 		"wgf_layer3d_set_depth_cleared",
 		"wgf_layer3d_set_environment",
+		"wgf_layer3d_set_saturation",
 		"wgf_layer3d_set_tonemap",
 		"wgf_lifetime_get_seconds",
 		"wgf_lifetime_set_seconds",
@@ -1844,7 +1856,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1835) 0];
+	static final counts:Array<Int> = [for (_ in 0...1847) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

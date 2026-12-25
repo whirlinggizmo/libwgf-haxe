@@ -868,6 +868,15 @@ class Main {
 			&& Math.abs(layer3d.getAmbientIntensity() - 0.2) < 1e-6, "its ambient light");
 		expect(layer3d.setTonemap(Layer3dTonemap.ACES, 0.5) && layer3d.getTonemap() == Layer3dTonemap.ACES
 			&& layer3d.getExposure() == 0.5 && layer3d.setTonemap(Layer3dTonemap.NEUTRAL, 0), "its tone mapping");
+		expect(layer3d.getBloom() == 0 && layer3d.getBloomThreshold() == 1 && layer3d.getBloomRadius() == 0.5 && layer3d.getContrast() == 1
+			&& layer3d.getSaturation() == 1 && layer3d.getColorFilter() == Color.get(ColorStock.WHITE), "without bloom or grading at first");
+		expect(layer3d.setBloom(0.25) && layer3d.getBloom() == 0.25 && layer3d.setBloom(-1) && layer3d.getBloom() == 0 && !layer3d.setBloom(Math.NaN)
+			&& layer3d.getBloom() == 0 && layer3d.setBloomThreshold(2) && layer3d.getBloomThreshold() == 2 && layer3d.setBloomThreshold(1)
+			&& layer3d.setBloomRadius(3) && layer3d.getBloomRadius() == 1 && layer3d.setBloomRadius(0.5), "its bloom, clamped, a NaN refused");
+		expect(layer3d.setContrast(1.25) && layer3d.getContrast() == 1.25 && layer3d.setSaturation(-1) && layer3d.getSaturation() == 0
+			&& layer3d.setColorFilter(Color.make(200, 220, 255, 255)) && layer3d.getColorFilter() == Color.make(200, 220, 255, 255)
+			&& !(camera3d : Layer3d).setContrast(2) && (camera3d : Layer3d).getContrast() == 0, "its grading, a camera refused");
+		expect(layer3d.setContrast(1) && layer3d.setSaturation(1) && layer3d.setColorFilter(Color.get(ColorStock.WHITE)), "its grading as it was");
 		expect(layer3d.setCulling(false) && !layer3d.isCulling() && layer3d.setCulling(true), "its culling");
 		expect(!layer3d.isDepthCleared() && layer3d.setDepthCleared(true) && layer3d.isDepthCleared() && layer3d.setDepthCleared(false),
 			"its depth cleared before it draws: off as made, then on");

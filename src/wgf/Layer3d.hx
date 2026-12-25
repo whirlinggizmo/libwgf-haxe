@@ -207,6 +207,111 @@ import wgf.impl.Raw;
 		return Raw.wgf_layer3d_get_exposure(this);
 
 	/**
+	    Sets or gets the layer's bloom: how strong the glow around its bright parts is (default: 0, none), such as
+	    flames, sparks, and the highlights on metal.
+
+	    - Light past the threshold (wgf_layer3d_set_bloom_threshold) is spread around it, times `strength`, and
+	      added to the picture, which is otherwise as it is without. 0.5 shows; 1 is a lot.
+	    - What glows is lit brighter than white, before the tone mapping: by a strong light, an exposure, or a
+	      material whose "emissive" is past 1. So do ADD particles, sprites, and trails where their colors add up past
+	      white. White text, a white marker, and a see-through model's own highlights don't.
+	    - A lamp glows in its light's color, though it is shown nearly white. Without tone mapping it glows as it is
+	      shown, cut at white.
+	    - It is the layer's alone: 2D, the UI, and other layers don't glow.
+	    - A layer with bloom or grading (below) is drawn into an image of its own first, which costs the GPU time by
+	      its pixels, whatever is on the layer: a smaller 3D scale (wgf_render_set_3d_scale) lowers it.
+	    - It is for a view on the screen. A layer drawn into a render target of the application's is drawn without
+	      any of these, and so is one on a GPU without such images (logged once).
+
+	    Clamped to 0 or more. set_bloom returns false for a number that isn't finite, as the rest here.
+	**/
+	public inline function setBloom(strength:Float):Bool
+		return Raw.wgf_layer3d_set_bloom(this, strength);
+
+	/**
+	    Sets or gets the layer's bloom: how strong the glow around its bright parts is (default: 0, none), such as
+	    flames, sparks, and the highlights on metal.
+
+	    See Layer3d.setBloom for the rest.
+	**/
+	public inline function getBloom():Float
+		return Raw.wgf_layer3d_get_bloom(this);
+
+	/**
+	    Sets or gets how bright light is to glow (default: 1, white after the layer's exposure). Light past it glows by
+	    how far past it is; at 0, all of it does. Clamped to 0 or more.
+	**/
+	public inline function setBloomThreshold(brightness:Float):Bool
+		return Raw.wgf_layer3d_set_bloom_threshold(this, brightness);
+
+	/**
+	    Sets or gets how bright light is to glow (default: 1, white after the layer's exposure). Light past it glows by
+	    how far past it is; at 0, all of it does. Clamped to 0 or more.
+	**/
+	public inline function getBloomThreshold():Float
+		return Raw.wgf_layer3d_get_bloom_threshold(this);
+
+	/**
+	    Sets or gets how far the glow spreads, 0..1 (default: 0.5): at 0 it is a thin rim, at 1 a wide haze. It is a
+	    share of the view, so it looks the same at any resolution. Clamped to 0..1.
+	**/
+	public inline function setBloomRadius(radius:Float):Bool
+		return Raw.wgf_layer3d_set_bloom_radius(this, radius);
+
+	/**
+	    Sets or gets how far the glow spreads, 0..1 (default: 0.5): at 0 it is a thin rim, at 1 a wide haze. It is a
+	    share of the view, so it looks the same at any resolution. Clamped to 0..1.
+	**/
+	public inline function getBloomRadius():Float
+		return Raw.wgf_layer3d_get_bloom_radius(this);
+
+	/**
+	    Sets or gets the layer's contrast (default: 1, as it is): above 1, what is dark is darker and what is bright
+	    brighter, middle gray as it was; at 0 all of it is equally bright. It changes how bright a color is, not its
+	    hue. Clamped to 0 or more. As bloom, it is drawn by an image of the layer's own (wgf_layer3d_set_bloom), and
+	    so are the two below. They change the finished picture of the layer, its glow with it.
+	**/
+	public inline function setContrast(contrast:Float):Bool
+		return Raw.wgf_layer3d_set_contrast(this, contrast);
+
+	/**
+	    Sets or gets the layer's contrast (default: 1, as it is): above 1, what is dark is darker and what is bright
+	    brighter, middle gray as it was; at 0 all of it is equally bright. It changes how bright a color is, not its
+	    hue. Clamped to 0 or more. As bloom, it is drawn by an image of the layer's own (wgf_layer3d_set_bloom), and
+	    so are the two below. They change the finished picture of the layer, its glow with it.
+	**/
+	public inline function getContrast():Float
+		return Raw.wgf_layer3d_get_contrast(this);
+
+	/**
+	    Sets or gets how colorful the layer is (default: 1, as it is): 0 is black and white, 2 vivid. Clamped to 0 or
+	    more.
+	**/
+	public inline function setSaturation(saturation:Float):Bool
+		return Raw.wgf_layer3d_set_saturation(this, saturation);
+
+	/**
+	    Sets or gets how colorful the layer is (default: 1, as it is): 0 is black and white, 2 vivid. Clamped to 0 or
+	    more.
+	**/
+	public inline function getSaturation():Float
+		return Raw.wgf_layer3d_get_saturation(this);
+
+	/**
+	    Sets or gets a color the layer's light is multiplied by, as a tinted glass before the camera (default: white,
+	    as it is): a pale blue for the night, an orange for a fire. Its alpha is ignored.
+	**/
+	public inline function setColorFilter(color:Int):Bool
+		return Raw.wgf_layer3d_set_color_filter(this, color);
+
+	/**
+	    Sets or gets a color the layer's light is multiplied by, as a tinted glass before the camera (default: white,
+	    as it is): a pale blue for the night, an orange for a fire. Its alpha is ignored.
+	**/
+	public inline function getColorFilter():Int
+		return Raw.wgf_layer3d_get_color_filter(this);
+
+	/**
 	    Sets or gets an environment (wgf_environment.h) that lights the layer's PBR models (default:
 	    none).
 
