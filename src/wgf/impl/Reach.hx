@@ -887,6 +887,7 @@ class Reach {
 		"wgf_light_get_shadow_filter",
 		"wgf_light_get_shadow_map_size",
 		"wgf_light_get_shadow_strength",
+		"wgf_light_get_specular",
 		"wgf_light_get_spot_cone",
 		"wgf_light_get_type",
 		"wgf_light_is_shadow_casting",
@@ -900,6 +901,7 @@ class Reach {
 		"wgf_light_set_shadow_filter",
 		"wgf_light_set_shadow_map_size",
 		"wgf_light_set_shadow_strength",
+		"wgf_light_set_specular",
 		"wgf_light_set_spot_cone",
 		"wgf_log_clear_history",
 		"wgf_log_get_history",
@@ -1828,7 +1830,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1819) 0];
+	static final counts:Array<Int> = [for (_ in 0...1821) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

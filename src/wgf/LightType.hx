@@ -22,7 +22,9 @@ package wgf;
       nothing at their range (0: no limit).
     - Setters store values even where they don't apply to the light's type, such as a range on
       a directional light.
-    - Directional and spot lights can cast shadows (below), turned on for each light.
+    - Any light can cast shadows (below), turned on for each light.
+    - A model is lit by the 8 lights that reach it most, of the up to 256 of its layer that reach the
+      camera's view. So give a point or spot light a range: one without a range reaches everything.
 **/
 enum abstract LightType(Int) from Int to Int {
 	var DIRECTIONAL = 0;

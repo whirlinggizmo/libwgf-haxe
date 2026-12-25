@@ -139,6 +139,8 @@ abstract Light(Actor) from Actor to Actor {
 	function getColor():Int;
 	function setIntensity(intensity:Float):Bool;
 	function getIntensity():Float;
+	function setSpecular(amount:Float):Bool;
+	function getSpecular():Float;
 	function setRange(range:Float):Bool;
 	function getRange():Float;
 	function setSpotCone(inner:Float, outer:Float):Bool;

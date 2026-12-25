@@ -56,6 +56,27 @@ import wgf.impl.Raw;
 		return Raw.wgf_light_get_intensity(this);
 
 	/**
+	    Sets or gets how much of the light's highlight shows on shiny surfaces, 0..1 (default: 1, all of it).
+
+	    The highlight is the light's reflection (specular); the rest of its light is unchanged. At 0 the
+	    light costs less on every pixel it reaches: a hall of 100 lights took an integrated GPU a sixth less
+	    time a frame with every light at 0, and a twelfth less with its torches alone at 1. A share between
+	    them costs a little more than 1 does. So for many small lights, such as candles, use 0.
+
+	    It is clamped to 0..1. set_specular returns false for a number that isn't one.
+	**/
+	public inline function setSpecular(amount:Float):Bool
+		return Raw.wgf_light_set_specular(this, amount);
+
+	/**
+	    Sets or gets how much of the light's highlight shows on shiny surfaces, 0..1 (default: 1, all of it).
+
+	    See Light.setSpecular for the rest.
+	**/
+	public inline function getSpecular():Float
+		return Raw.wgf_light_get_specular(this);
+
+	/**
 	    Sets or gets how far a point or spot light reaches, in units (default: 0, unlimited).
 
 	    The light fades to nothing at its range. A range below 0 is clamped to 0.
@@ -102,8 +123,9 @@ import wgf.impl.Raw;
 	    - Models cast and receive shadows (wgf_model_set_shadow_casting and
 	      wgf_model_set_shadow_receiving; both on by default). Their see-through parts don't cast
 	      anything.
-	    - Directional and spot lights cast. A point light doesn't: turning it on is refused (returns
-	      false, warned), since it would require six maps, one each way.
+	    - A point light casts every way from it, into six views that share its map. Each view a model is in
+	      draws the model once more, so its map costs more than a spot's. The model it hangs in, such as a
+	      lantern's, shadows it too, unless that model's casting is turned off.
 	    - Up to 4 lights cast at once: the first ones a layer's draw finds in its tree. Past that, a
 	      light lights the layer without shadowing it.
 	    - Shadows fall on the frame's first layer drawn with a casting light. A layer drawn after it
@@ -131,6 +153,7 @@ import wgf.impl.Raw;
 	      around the view and snapped to its texels (no cascades). So a shorter distance yields a
 	      sharper shadow.
 	    - A spot light covers its cone out to this distance or its range, whichever is nearer.
+	    - A point light covers every way from it, as far as a spot light does.
 
 	    set_shadow_distance returns false, and doesn't change anything, for a distance of 0 or less.
 	**/
@@ -150,7 +173,8 @@ import wgf.impl.Raw;
 
 	    The size is clamped to 256..4096 and rounded down to a power of two. Bigger is sharper and
 	    slower. The casting lights share one map, so they all receive the largest size any of them
-	    requested. get_shadow_map_size returns the size the GPU allocates.
+	    requested. A point light's six views divide its map, each a third of the size across.
+	    get_shadow_map_size returns the size the GPU allocates.
 
 	    set_shadow_map_size returns false for a size below 1.
 	**/
@@ -187,6 +211,8 @@ import wgf.impl.Raw;
 	    The samples are what a shadow costs each pixel it falls on beyond its math. On a phone's GPU,
 	    50 shadowed characters took about 2 ms a frame more at SOFTER than SOFT, and 3 ms less at
 	    HARD. Each casting light keeps its own, so a sun can be soft and a small spot hard.
+
+	    A point light's shadows are always 4 samples, apart by none of it, half a texel, or a whole one.
 
 	    set_shadow_filter returns false, and doesn't change anything, for a value not in
 	    wgf_light_shadow_filter_t.

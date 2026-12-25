@@ -953,6 +953,8 @@ class Main {
 			&& sun.getColor() == Color.get(ColorStock.GOLD), "a light's color");
 		expect(sun.setIntensity(3) && sun.getIntensity() == 3 && sun.setRange(20) && sun.getRange() == 20, "its strength");
 		expect(sun.setSpotCone(0.25, 0.5) && sun.getSpotCone().x == 0.25 && sun.getSpotCone().y == 0.5, "its cone");
+		expect(sun.getSpecular() == 1 && sun.setSpecular(0) && sun.getSpecular() == 0 && sun.setSpecular(2) && sun.getSpecular() == 1
+			&& !sun.setSpecular(Math.NaN) && sun.getSpecular() == 1, "its highlight, all of it at first, clamped to 0..1, a NaN refused");
 		sun.setParent(layer3d);
 		expect(sun.setName("sun") && layer3d.findActor("sun") == (sun : Actor), "found on its layer");
 		sun.setPosition(0, 5, 0);
