@@ -253,6 +253,14 @@ abstract Model(Actor) from Actor to Actor {
 	function isShadowReceiving():Bool;
 	function setMaxShadows(count:Int):Bool;
 	function getMaxShadows():Int;
+	function setOutline(when:Outline):Bool;
+	function getOutline():Outline;
+	function setOutlineColor(color:Int):Bool;
+	function getOutlineColor():Int;
+	function setOutlineWidth(width:Float):Bool;
+	function getOutlineWidth():Float;
+	function setOutlineFillColor(color:Int):Bool;
+	function getOutlineFillColor():Int;
 	function setShadowShape(shape:ShadowShape):Bool;
 	function getShadowShape():ShadowShape;
 	function setShadowBlobRadius(radius:Float):Bool;
@@ -301,6 +309,8 @@ abstract Model(Actor) from Actor to Actor {
 	function pickRay(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Bool;
 	static final LAYERS:Int;
 }
+
+enum abstract Outline(Int) { NONE; HIDDEN; VISIBLE; BOTH; }
 
 abstract Shader(Int) {
 	static function create(path:String):Shader;

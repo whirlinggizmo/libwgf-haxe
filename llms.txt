@@ -178,7 +178,7 @@ A lowercase receiver is a method on a value of that type (`camera3d.worldToScree
 - [Shader](src/wgf/Shader.hx): A custom shader: a shader of your own that draws a material.
 - [Shape3d](src/wgf/Shape3d.hx) (on an actor): A 3D shape: an actor that draws a simple shape on a 3D layer (wgf_layer3d.h), in one color, unlit.
 - [Trail3d](src/wgf/Trail3d.hx) (on an actor): A 3D trail: the ribbon a moving edge leaves behind it, such as a sword's as it is swung.
-- Enums: [AlphaMode](src/wgf/AlphaMode.hx), [CubemapLayout](src/wgf/CubemapLayout.hx), [LightShadowFilter](src/wgf/LightShadowFilter.hx), [LightType](src/wgf/LightType.hx), [MaterialShading](src/wgf/MaterialShading.hx), [ShadowShape](src/wgf/ShadowShape.hx), [Shape3dKind](src/wgf/Shape3dKind.hx).
+- Enums: [AlphaMode](src/wgf/AlphaMode.hx), [CubemapLayout](src/wgf/CubemapLayout.hx), [LightShadowFilter](src/wgf/LightShadowFilter.hx), [LightType](src/wgf/LightType.hx), [MaterialShading](src/wgf/MaterialShading.hx), [Outline](src/wgf/Outline.hx), [ShadowShape](src/wgf/ShadowShape.hx), [Shape3dKind](src/wgf/Shape3dKind.hx).
 
 ## Move things over time: cameras that follow, tweens, curves
 

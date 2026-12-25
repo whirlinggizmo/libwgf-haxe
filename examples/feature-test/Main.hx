@@ -965,6 +965,14 @@ class Main {
 		expect(model.getMaxShadows() == 4 && model.setMaxShadows(8) && model.getMaxShadows() == 8 && model.setMaxShadows(9) && model.getMaxShadows() == 8
 			&& model.setMaxShadows(-1) && model.getMaxShadows() == 0 && model.setMaxShadows(4) && !other.setMaxShadows(2) && other.getMaxShadows() == 0,
 			"how many lights can shadow a model, 4 at first, clamped to 0..8, a light refused");
+		expect(model.getOutline() == Outline.NONE && model.setOutline(Outline.HIDDEN) && model.getOutline() == Outline.HIDDEN
+			&& !model.setOutline((9 : Outline)) && model.getOutline() == Outline.HIDDEN && !other.setOutline(Outline.BOTH) && other.getOutline() == Outline.NONE,
+			"a model's outline, none at first, a wrong value and a light refused");
+		expect(model.getOutlineColor() == Color.get(ColorStock.WHITE) && model.setOutlineColor(Color.get(ColorStock.GOLD))
+			&& model.getOutlineColor() == Color.get(ColorStock.GOLD) && near(model.getOutlineWidth(), 2) && model.setOutlineWidth(3)
+			&& !model.setOutlineWidth(-1) && !model.setOutlineWidth(Math.NaN) && near(model.getOutlineWidth(), 3), "its color and its width");
+		expect(model.setOutlineFillColor(Color.make(255, 0, 0, 80)) && model.getOutlineFillColor() == Color.make(255, 0, 0, 80)
+			&& model.setOutline(Outline.NONE), "its fill");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))
 			&& model.getTint() == Color.get(ColorStock.WHITE), "a model");
 		final own = Material.create(MaterialShading.UNLIT);
