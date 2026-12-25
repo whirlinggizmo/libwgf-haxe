@@ -961,6 +961,10 @@ class Main {
 		final cube = Mesh.createCube(1, 1, 1);
 		final model:Model = Model.create(cube);
 		expect(model.setInstanceValue(0.5) && model.getInstanceValue() == 0.5 && model.setInstanceValue(0), "a model's instance value");
+		final other:Model = (sun : Actor);
+		expect(model.getMaxShadows() == 4 && model.setMaxShadows(8) && model.getMaxShadows() == 8 && model.setMaxShadows(9) && model.getMaxShadows() == 8
+			&& model.setMaxShadows(-1) && model.getMaxShadows() == 0 && model.setMaxShadows(4) && !other.setMaxShadows(2) && other.getMaxShadows() == 0,
+			"how many lights can shadow a model, 4 at first, clamped to 0..8, a light refused");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))
 			&& model.getTint() == Color.get(ColorStock.WHITE), "a model");
 		final own = Material.create(MaterialShading.UNLIT);

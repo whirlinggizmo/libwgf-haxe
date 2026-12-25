@@ -1019,6 +1019,7 @@ class Reach {
 		"wgf_model_get_layer_weight",
 		"wgf_model_get_mask_tint",
 		"wgf_model_get_material",
+		"wgf_model_get_max_shadows",
 		"wgf_model_get_mesh",
 		"wgf_model_get_shadow_blob_radius",
 		"wgf_model_get_shadow_blob_strength",
@@ -1045,6 +1046,7 @@ class Reach {
 		"wgf_model_set_layer_time_scale",
 		"wgf_model_set_mask_tint",
 		"wgf_model_set_material",
+		"wgf_model_set_max_shadows",
 		"wgf_model_set_mesh",
 		"wgf_model_set_root_motion_held",
 		"wgf_model_set_shadow_blob_radius",
@@ -1830,7 +1832,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1821) 0];
+	static final counts:Array<Int> = [for (_ in 0...1823) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

@@ -251,6 +251,8 @@ abstract Model(Actor) from Actor to Actor {
 	function isShadowCasting():Bool;
 	function setShadowReceiving(receiving:Bool):Bool;
 	function isShadowReceiving():Bool;
+	function setMaxShadows(count:Int):Bool;
+	function getMaxShadows():Int;
 	function setShadowShape(shape:ShadowShape):Bool;
 	function getShadowShape():ShadowShape;
 	function setShadowBlobRadius(radius:Float):Bool;
