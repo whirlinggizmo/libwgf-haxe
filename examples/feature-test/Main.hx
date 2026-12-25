@@ -955,6 +955,9 @@ class Main {
 		expect(sun.setSpotCone(0.25, 0.5) && sun.getSpotCone().x == 0.25 && sun.getSpotCone().y == 0.5, "its cone");
 		expect(sun.getSpecular() == 1 && sun.setSpecular(0) && sun.getSpecular() == 0 && sun.setSpecular(2) && sun.getSpecular() == 1
 			&& !sun.setSpecular(Math.NaN) && sun.getSpecular() == 1, "its highlight, all of it at first, clamped to 0..1, a NaN refused");
+		final layered:Light = (layer3d : Actor);
+		expect(sun.getPriority() == 0 && sun.setPriority(-5) && sun.getPriority() == -5 && sun.setPriority(2147483647) && sun.getPriority() == 2147483647
+			&& sun.setPriority(0) && !layered.setPriority(1) && layered.getPriority() == 0, "its priority, 0 at first, any whole number, a layer refused");
 		sun.setParent(layer3d);
 		expect(sun.setName("sun") && layer3d.findActor("sun") == (sun : Actor), "found on its layer");
 		sun.setPosition(0, 5, 0);
@@ -973,6 +976,8 @@ class Main {
 			&& !model.setOutlineWidth(-1) && !model.setOutlineWidth(Math.NaN) && near(model.getOutlineWidth(), 3), "its color and its width");
 		expect(model.setOutlineFillColor(Color.make(255, 0, 0, 80)) && model.getOutlineFillColor() == Color.make(255, 0, 0, 80)
 			&& model.setOutline(Outline.NONE), "its fill");
+		expect(model.getOutlinePriority() == 0 && model.setOutlinePriority(-3) && model.getOutlinePriority() == -3 && model.setOutlinePriority(0)
+			&& !other.setOutlinePriority(1) && other.getOutlinePriority() == 0, "which outlined models it shows through, a light refused");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))
 			&& model.getTint() == Color.get(ColorStock.WHITE), "a model");
 		final own = Material.create(MaterialShading.UNLIT);
