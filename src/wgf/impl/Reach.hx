@@ -657,6 +657,8 @@ class Reach {
 		"wgf_emitter3d_get_gravity",
 		"wgf_emitter3d_get_inherit_velocity",
 		"wgf_emitter3d_get_life",
+		"wgf_emitter3d_get_light_layer",
+		"wgf_emitter3d_get_lit",
 		"wgf_emitter3d_get_max",
 		"wgf_emitter3d_get_orbit",
 		"wgf_emitter3d_get_palette_color",
@@ -697,7 +699,9 @@ class Reach {
 		"wgf_emitter3d_set_gravity",
 		"wgf_emitter3d_set_inherit_velocity",
 		"wgf_emitter3d_set_life",
+		"wgf_emitter3d_set_light_layer",
 		"wgf_emitter3d_set_lingering",
+		"wgf_emitter3d_set_lit",
 		"wgf_emitter3d_set_local_space",
 		"wgf_emitter3d_set_max",
 		"wgf_emitter3d_set_orbit",
@@ -1884,7 +1888,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1875) 0];
+	static final counts:Array<Int> = [for (_ in 0...1879) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

@@ -13,8 +13,8 @@ import wgf.impl.Raw;
     it moves, how long it lives, how big it is, and how it spins. The GPU then works out where it
     is from its age, so thousands of particles cost about what spawning them does.
 
-    Particles are unlit: they draw the texture times their color. Without a texture, they are white
-    squares.
+    Particles draw the texture times their color. They are unlit until they are given the layer's light
+    (set_lit). Without a texture, they are white squares.
 
     Every emitter is advanced once a frame, by the frame's time, before the frame is drawn. It
     isn't advanced while it, or an actor above it, is disabled.
@@ -758,6 +758,51 @@ import wgf.impl.Raw;
 	**/
 	public inline function getAlphaCutoff():Float
 		return Raw.wgf_emitter3d_get_alpha_cutoff(this);
+
+	/**
+	    Sets or gets how much of the layer's light the particles have: from 0, none (the default), which draws
+	    their own colors, to 1, all of it. Lit, smoke has the color of the torch beside it, and is dark in the dark.
+
+	    - Each particle is lit as one, at its center, by the layer's lights and its ambient light, its
+	      environment's included. The lights don't cost its pixels anything.
+	    - A light reaches it from every side alike, and lights it half as much as a surface that faces the light.
+	    - The layer's exposure applies to the light. However bright that is, a particle is never brighter than its own
+	      color, so its tone mapping doesn't have anything to do.
+	    - Shadows don't fall on it.
+	    - The emitter's particles are lit by the 16 lights that reach them most, by priority (wgf_light.h). So
+	      give each part of a large place an emitter of its own, not one that throws dust all over it.
+	    - Between 0 and 1, it is a mix of the two: smoke with a glow of its own.
+
+	    Use BLEND for smoke and dust: with ADD, a dark particle isn't there. `amount` is clamped to 0..1. The
+	    setter returns false if it isn't a number.
+	**/
+	public inline function setLit(amount:Float):Bool
+		return Raw.wgf_emitter3d_set_lit(this, amount);
+
+	/**
+	    Sets or gets how much of the layer's light the particles have: from 0, none (the default), which draws
+	    their own colors, to 1, all of it. Lit, smoke has the color of the torch beside it, and is dark in the dark.
+
+	    See Emitter3d.setLit for the rest.
+	**/
+	public inline function getLit():Float
+		return Raw.wgf_emitter3d_get_lit(this);
+
+	/**
+	    Sets or gets the light layers the emitter's particles are on, as bits (default: 1): a light lights them where
+	    its mask has one of them, as a model's (wgf_model_set_light_layer). At 0, no light does. Any number is
+	    accepted.
+	**/
+	public inline function setLightLayer(layers:Int):Bool
+		return Raw.wgf_emitter3d_set_light_layer(this, layers);
+
+	/**
+	    Sets or gets the light layers the emitter's particles are on, as bits (default: 1): a light lights them where
+	    its mask has one of them, as a model's (wgf_model_set_light_layer). At 0, no light does. Any number is
+	    accepted.
+	**/
+	public inline function getLightLayer():Int
+		return Raw.wgf_emitter3d_get_light_layer(this);
 
 	/**
 	    Sets or gets where the emitter's random numbers start (default: drawn from the global generator as

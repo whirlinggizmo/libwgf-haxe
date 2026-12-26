@@ -917,6 +917,11 @@ class Main {
 		final smoke = Emitter3d.create();
 		smoke.setParent(layer3d);
 		expect(smoke.setTexture(tiles) && smoke.getTexture() == tiles && smoke.setTexture(cast 0), "an emitter3d's texture, and none");
+		expect(smoke.getLit() == 0 && smoke.setLit(0.5) && near(smoke.getLit(), 0.5) && smoke.setLit(3) && smoke.getLit() == 1 && smoke.setLit(-1)
+			&& smoke.getLit() == 0 && !smoke.setLit(Math.NaN), "how lit its particles are, held to 0 to 1");
+		expect(smoke.getLightLayer() == 1 && smoke.setLightLayer(~2) && smoke.getLightLayer() == ~2 && smoke.setLightLayer(0)
+			&& smoke.getLightLayer() == 0 && smoke.setLightLayer(1), "its light layers");
+		expect(!(ribbon : Emitter3d).setLit(1) && !(ribbon : Emitter3d).setLightLayer(1), "both refused by a trail");
 		expect(smoke.setSourceRect(0, 0, 16, 16) && near(smoke.getSourceRect().z, 16), "its source");
 		expect(smoke.setFrames(2, 2, 3, 12) && smoke.getFrameColumns() == 2 && smoke.getFrameRows() == 2 && smoke.getFrameCount() == 3
 			&& near(smoke.getFrameRate(), 12), "its flipbook");

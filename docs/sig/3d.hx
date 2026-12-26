@@ -137,6 +137,10 @@ abstract Emitter3d(Actor) from Actor to Actor {
 	function setAlphaMode(mode:AlphaMode, cutoff:Float):Bool;
 	function getAlphaMode():AlphaMode;
 	function getAlphaCutoff():Float;
+	function setLit(amount:Float):Bool;
+	function getLit():Float;
+	function setLightLayer(layers:Int):Bool;
+	function getLightLayer():Int;
 	function setSeed(seed:Int):Bool;
 	function getSeed():Int;
 	function setEnding(ending:Bool):Bool;
