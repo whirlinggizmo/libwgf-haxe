@@ -41,6 +41,25 @@ abstract Cubemap(Int) {
 enum abstract CubemapLayout(Int) { AUTO; LINE_VERTICAL; LINE_HORIZONTAL; CROSS_THREE_BY_FOUR;
 	CROSS_FOUR_BY_THREE; FACES; }
 
+abstract Decal3d(Actor) from Actor to Actor {
+	static function create(texture:Texture):Decal3d;
+	function setTexture(texture:Texture):Bool;
+	function getTexture():Texture;
+	function setSize(width:Float, height:Float, depth:Float):Bool;
+	function getSize(?into:Vec3):Vec3;
+	function setTint(color:Int):Bool;
+	function getTint():Int;
+	function setNormalTexture(texture:Texture):Bool;
+	function getNormalTexture():Texture;
+	function setRoughness(roughness:Float):Bool;
+	function getRoughness():Float;
+	function setEmissive(color:Int, intensity:Float):Bool;
+	function getEmissiveColor():Int;
+	function getEmissiveIntensity():Float;
+	function setDecalMask(mask:Int):Bool;
+	function getDecalMask():Int;
+}
+
 abstract Emitter3d(Actor) from Actor to Actor {
 	static function create():Emitter3d;
 	function setTexture(texture:Texture):Bool;
@@ -259,6 +278,10 @@ abstract Model(Actor) from Actor to Actor {
 	function getMaxShadows():Int;
 	function setLightLayer(layers:Int):Bool;
 	function getLightLayer():Int;
+	function setDecalLayer(layers:Int):Bool;
+	function getDecalLayer():Int;
+	function setMaxDecals(count:Int):Bool;
+	function getMaxDecals():Int;
 	function setOutline(outline:Outline):Bool;
 	function getOutline():Outline;
 	function setOutlineColor(color:Int):Bool;

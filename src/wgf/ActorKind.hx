@@ -20,4 +20,5 @@ enum abstract ActorKind(Int) from Int to Int {
 	var TILEMAP_LAYER = 15;
 	var CLIP2D = 16;
 	var TRAIL3D = 17;
+	var DECAL3D = 18;
 }

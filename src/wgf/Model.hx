@@ -249,6 +249,44 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_get_light_layer(this);
 
 	/**
+	    Sets or gets the decal layers the model is on, as bits (default: 1). A decal is laid on the model where its
+	    mask has one of them (wgf_decal3d_set_decal_mask), and every decal is until it is given one. At 0, none is.
+
+	    Set on a glTF file's root, it is that of each of its nodes that doesn't have its own. Any number is accepted.
+	    get_decal_layer returns 0 for a handle that isn't a model.
+	**/
+	public inline function setDecalLayer(layers:Int):Bool
+		return Raw.wgf_model_set_decal_layer(this, layers);
+
+	/**
+	    Sets or gets the decal layers the model is on, as bits (default: 1). A decal is laid on the model where its
+	    mask has one of them (wgf_decal3d_set_decal_mask), and every decal is until it is given one. At 0, none is.
+
+	    See Model.setDecalLayer for the rest.
+	**/
+	public inline function getDecalLayer():Int
+		return Raw.wgf_model_get_decal_layer(this);
+
+	/**
+	    Sets or gets how many decals each part of the model shows at once, 0..8 (default: 8): the last that reach it,
+	    which are on top. Each costs time on every pixel of the part, so fewer is for a weaker GPU.
+
+	    Set on a glTF file's root, it is that of each of its nodes that doesn't have its own. It is clamped to 0..8.
+	    get_max_decals returns 0 for a handle that isn't a model.
+	**/
+	public inline function setMaxDecals(count:Int):Bool
+		return Raw.wgf_model_set_max_decals(this, count);
+
+	/**
+	    Sets or gets how many decals each part of the model shows at once, 0..8 (default: 8): the last that reach it,
+	    which are on top. Each costs time on every pixel of the part, so fewer is for a weaker GPU.
+
+	    See Model.setMaxDecals for the rest.
+	**/
+	public inline function getMaxDecals():Int
+		return Raw.wgf_model_get_max_decals(this);
+
+	/**
 	    Sets or gets an outline around the model, in a color of its own, over what hides it (default:
 	    WGF_OUTLINE_NONE).
 

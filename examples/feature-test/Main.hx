@@ -178,16 +178,17 @@ class Main {
 		expect(!App.isPhysics3dEnabled() && !Physics3d.setGravity(0, -9.81, 0), "physics refused before its enable");
 		expect(!App.isClipsEnabled() && Clip2d.create().isNone(), "a clip refused before its enable");
 		expect(!App.isTrailsEnabled() && Trail3d.create().isNone(), "a trail refused before its enable");
+		expect(!App.isDecalsEnabled() && Decal3d.create(cast 0).isNone(), "a decal refused before its enable");
 		expect(!App.isArcade2dEnabled() && !App.isArcade3dEnabled() && !App.isBitmapFontsEnabled() && !App.isCharactersEnabled()
 			&& !App.isEnvironmentsEnabled() && !App.isGltfEnabled() && !App.isPhysics2dEnabled() && !App.isShadowsEnabled()
 			&& !App.isVehiclesEnabled(), "every optional part off at the start");
 		expect(App.enableArcade2d() && App.enableArcade3d() && App.enableBitmapFonts() && App.enableCharacters() && App.enableEmitters()
 			&& App.enableEnvironments() && App.enableGltf() && App.enablePhysics2d() && App.enablePhysics3d() && App.enableShadows()
-			&& App.enableVehicles() && App.enableClips() && App.enableTrails(), "the optional parts enabled");
+			&& App.enableVehicles() && App.enableClips() && App.enableTrails() && App.enableDecals(), "the optional parts enabled");
 		expect(App.isArcade2dEnabled() && App.isArcade3dEnabled() && App.isBitmapFontsEnabled() && App.isCharactersEnabled()
 			&& App.isEmittersEnabled() && App.isEnvironmentsEnabled() && App.isGltfEnabled() && App.isPhysics2dEnabled()
 			&& App.isPhysics3dEnabled() && App.isShadowsEnabled() && App.isVehiclesEnabled() && App.isClipsEnabled()
-			&& App.isTrailsEnabled(), "each reported as enabled");
+			&& App.isTrailsEnabled() && App.isDecalsEnabled(), "each reported as enabled");
 	}
 
 	static function collide2d():Void {
@@ -898,6 +899,21 @@ class Main {
 		expect(ribbon.setAlphaMode(AlphaMode.BLEND) && ribbon.getAlphaMode() == AlphaMode.BLEND && !ribbon.setAlphaMode(AlphaMode.OPAQUE),
 			"how it is drawn, opaque refused");
 		expect(ribbon.setEmitting(true) && ribbon.isEmitting() && ribbon.clear() && ribbon.isEmitting(), "emitting, and cleared");
+		expect(layer3d.getDecalMode() == DecalMode.FULL && layer3d.setDecalMode(DecalMode.SIMPLE) && layer3d.getDecalMode() == DecalMode.SIMPLE
+			&& !layer3d.setDecalMode(cast 9) && layer3d.setDecalMode(DecalMode.FULL), "how a layer's decals are drawn");
+		final blood = Decal3d.create(tiles);
+		blood.setParent(layer3d);
+		expect(blood.getKind() == ActorKind.DECAL3D && blood.getTexture() == tiles && blood.getSize().x == 1 && blood.getDecalMask() == -1
+			&& blood.getRoughness() == -1 && blood.getEmissiveIntensity() == 0 && blood.getNormalTexture().isNone()
+			&& blood.getTint() == Color.get(ColorStock.WHITE), "a decal's defaults");
+		expect(blood.setSize(2, 0.5, 3) && blood.getSize().y == 0.5 && blood.getSize().z == 3 && !blood.setSize(1, 0, 1) && blood.getSize().x == 2,
+			"its size, none refused");
+		expect(blood.setTint(Color.make(90, 8, 6, 128)) && blood.getTint() == Color.make(90, 8, 6, 128) && blood.setRoughness(0.25)
+			&& blood.getRoughness() == 0.25 && blood.setRoughness(2) && blood.getRoughness() == 1 && !blood.setRoughness(Math.NaN), "its tint and roughness");
+		expect(blood.setEmissive(Color.make(255, 0, 0, 255), 2) && blood.getEmissiveColor() == Color.make(255, 0, 0, 255) && blood.getEmissiveIntensity() == 2
+			&& blood.setNormalTexture(tiles) && blood.getNormalTexture() == tiles && blood.setNormalTexture(cast 0), "its light and bumps");
+		expect(blood.setDecalMask(~2) && blood.getDecalMask() == ~2 && blood.setTexture(cast 0) && blood.getTexture().isNone()
+			&& !(ribbon : Decal3d).setDecalMask(1), "what it is laid on, and a trail refused");
 		final smoke = Emitter3d.create();
 		smoke.setParent(layer3d);
 		expect(smoke.setTexture(tiles) && smoke.getTexture() == tiles && smoke.setTexture(cast 0), "an emitter3d's texture, and none");
@@ -989,6 +1005,9 @@ class Main {
 			&& model.setOutline(Outline.NONE), "its fill");
 		expect(model.getOutlinePriority() == 0 && model.setOutlinePriority(-3) && model.getOutlinePriority() == -3 && model.setOutlinePriority(0)
 			&& !other.setOutlinePriority(1) && other.getOutlinePriority() == 0, "which outlined models it shows through, a light refused");
+		expect(model.getDecalLayer() == 1 && model.setDecalLayer(2) && model.getDecalLayer() == 2 && model.setDecalLayer(1) && model.getMaxDecals() == 8
+			&& model.setMaxDecals(9) && model.getMaxDecals() == 8 && model.setMaxDecals(-1) && model.getMaxDecals() == 0 && model.setMaxDecals(8)
+			&& !other.setDecalLayer(1) && other.getMaxDecals() == 0, "its decal layers, and how many it shows, a light refused");
 		expect(model.getLightLayer() == 1 && model.setLightLayer(2 | 4) && model.getLightLayer() == 6 && model.setLightLayer(0) && model.getLightLayer() == 0
 			&& model.setLightLayer(1) && !other.setLightLayer(1) && other.getLightLayer() == 0, "its light layers, the first at first, a light refused");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))

@@ -207,6 +207,30 @@ import wgf.impl.Raw;
 		return Raw.wgf_layer3d_get_exposure(this);
 
 	/**
+	    Sets or gets how the layer's decals are drawn (default: WGF_DECAL_MODE_FULL), a game's quality to choose.
+
+	    At FULL a decal is lit as the surface is, with its own roughness and bumps: blood can be wet. Each pixel of a
+	    model that decals reach costs more, whether it is under one or not.
+
+	    At SIMPLE a decal darkens and colors what is drawn under it, and adds its own light. It has the surface's light
+	    and shadows, and costs little. Its roughness and normal map aren't used, skinned models don't show any, and a
+	    model isn't limited to 8. One that moves each frame, or is on something that does, costs CPU time in proportion
+	    to the triangles under it.
+
+	    set_decal_mode returns false if `mode` isn't a wgf_decal_mode_t.
+	**/
+	public inline function setDecalMode(mode:DecalMode):Bool
+		return Raw.wgf_layer3d_set_decal_mode(this, mode);
+
+	/**
+	    Sets or gets how the layer's decals are drawn (default: WGF_DECAL_MODE_FULL), a game's quality to choose.
+
+	    See Layer3d.setDecalMode for the rest.
+	**/
+	public inline function getDecalMode():DecalMode
+		return Raw.wgf_layer3d_get_decal_mode(this);
+
+	/**
 	    Sets or gets the layer's bloom: how strong the glow around its bright parts is (default: 0, none), such as
 	    flames, sparks, and the highlights on metal.
 

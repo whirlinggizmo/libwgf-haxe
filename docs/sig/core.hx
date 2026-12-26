@@ -90,7 +90,7 @@ abstract Actor(Int) {
 enum abstract ActorDestroy(Int) { DESTROY_CHILDREN; KEEP_CHILDREN; }
 
 enum abstract ActorKind(Int) { NONE; PLAIN; LAYER2D; SPRITE; CAMERA2D; TEXT; SHAPE2D; EMITTER2D; CAMERA3D;
-	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; CLIP2D; TRAIL3D; }
+	LAYER3D; LIGHT; MODEL; SHAPE3D; EMITTER3D; SPRITE_BATCH; TILEMAP_LAYER; CLIP2D; TRAIL3D; DECAL3D; }
 
 class App {
 	static function step():Bool;
@@ -119,7 +119,9 @@ class App {
 	static function isPhysics3dEnabled():Bool;
 	static function enableShadows():Bool;
 	static function isShadowsEnabled():Bool;
+	static function enableDecals():Bool;
 	static function enableTrails():Bool;
+	static function isDecalsEnabled():Bool;
 	static function isTrailsEnabled():Bool;
 	static function enableVehicles():Bool;
 	static function isVehiclesEnabled():Bool;
@@ -332,6 +334,8 @@ class Debug {
 	static function getFramePartTime(part:FramePart):Float;
 	static function getFrameTicks():Int;
 }
+
+enum abstract DecalMode(Int) { NONE; SIMPLE; FULL; }
 
 abstract Document(Int) {
 	static function create(path:String):Document;
@@ -629,6 +633,8 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function setTonemap(tonemap:Layer3dTonemap, exposure:Float):Bool;
 	function getTonemap():Layer3dTonemap;
 	function getExposure():Float;
+	function setDecalMode(mode:DecalMode):Bool;
+	function getDecalMode():DecalMode;
 	function setBloom(strength:Float):Bool;
 	function getBloom():Float;
 	function setBloomThreshold(brightness:Float):Bool;
