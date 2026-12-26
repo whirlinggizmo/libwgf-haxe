@@ -967,6 +967,8 @@ class Main {
 		final layered:Light = (layer3d : Actor);
 		expect(sun.getPriority() == 0 && sun.setPriority(-5) && sun.getPriority() == -5 && sun.setPriority(2147483647) && sun.getPriority() == 2147483647
 			&& sun.setPriority(0) && !layered.setPriority(1) && layered.getPriority() == 0, "its priority, 0 at first, any whole number, a layer refused");
+		expect(sun.getLightMask() == -1 && sun.setLightMask(~2) && sun.getLightMask() == ~2 && sun.setLightMask(0) && sun.getLightMask() == 0
+			&& sun.setLightMask(-1) && !layered.setLightMask(1) && layered.getLightMask() == 0, "the light layers it lights, every one at first, a layer refused");
 		sun.setParent(layer3d);
 		expect(sun.setName("sun") && layer3d.findActor("sun") == (sun : Actor), "found on its layer");
 		sun.setPosition(0, 5, 0);
@@ -987,6 +989,8 @@ class Main {
 			&& model.setOutline(Outline.NONE), "its fill");
 		expect(model.getOutlinePriority() == 0 && model.setOutlinePriority(-3) && model.getOutlinePriority() == -3 && model.setOutlinePriority(0)
 			&& !other.setOutlinePriority(1) && other.getOutlinePriority() == 0, "which outlined models it shows through, a light refused");
+		expect(model.getLightLayer() == 1 && model.setLightLayer(2 | 4) && model.getLightLayer() == 6 && model.setLightLayer(0) && model.getLightLayer() == 0
+			&& model.setLightLayer(1) && !other.setLightLayer(1) && other.getLightLayer() == 0, "its light layers, the first at first, a light refused");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))
 			&& model.getTint() == Color.get(ColorStock.WHITE), "a model");
 		final own = Material.create(MaterialShading.UNLIT);

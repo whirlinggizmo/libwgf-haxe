@@ -143,6 +143,8 @@ abstract Light(Actor) from Actor to Actor {
 	function getSpecular():Float;
 	function setPriority(priority:Int):Bool;
 	function getPriority():Int;
+	function setLightMask(mask:Int):Bool;
+	function getLightMask():Int;
 	function setRange(range:Float):Bool;
 	function getRange():Float;
 	function setSpotCone(inner:Float, outer:Float):Bool;
@@ -255,6 +257,8 @@ abstract Model(Actor) from Actor to Actor {
 	function isShadowReceiving():Bool;
 	function setMaxShadows(count:Int):Bool;
 	function getMaxShadows():Int;
+	function setLightLayer(layers:Int):Bool;
+	function getLightLayer():Int;
 	function setOutline(outline:Outline):Bool;
 	function getOutline():Outline;
 	function setOutlineColor(color:Int):Bool;

@@ -892,6 +892,7 @@ class Reach {
 		"wgf_light_create",
 		"wgf_light_get_color",
 		"wgf_light_get_intensity",
+		"wgf_light_get_light_mask",
 		"wgf_light_get_priority",
 		"wgf_light_get_range",
 		"wgf_light_get_shadow_bias",
@@ -906,6 +907,7 @@ class Reach {
 		"wgf_light_is_shadow_casting",
 		"wgf_light_set_color",
 		"wgf_light_set_intensity",
+		"wgf_light_set_light_mask",
 		"wgf_light_set_priority",
 		"wgf_light_set_range",
 		"wgf_light_set_shadow_bias",
@@ -1031,6 +1033,7 @@ class Reach {
 		"wgf_model_get_layer_time",
 		"wgf_model_get_layer_time_scale",
 		"wgf_model_get_layer_weight",
+		"wgf_model_get_light_layer",
 		"wgf_model_get_mask_tint",
 		"wgf_model_get_material",
 		"wgf_model_get_max_shadows",
@@ -1063,6 +1066,7 @@ class Reach {
 		"wgf_model_set_instance_value",
 		"wgf_model_set_layer_time",
 		"wgf_model_set_layer_time_scale",
+		"wgf_model_set_light_layer",
 		"wgf_model_set_mask_tint",
 		"wgf_model_set_material",
 		"wgf_model_set_max_shadows",
@@ -1856,7 +1860,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1847) 0];
+	static final counts:Array<Int> = [for (_ in 0...1851) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

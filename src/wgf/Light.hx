@@ -104,6 +104,34 @@ import wgf.impl.Raw;
 		return Raw.wgf_light_get_priority(this);
 
 	/**
+	    Sets or gets which models the light lights, as bits: the light layers it lights (default: -1, all of
+	    them). It lights a model where its mask has a bit of the model's light layers
+	    (wgf_model_set_light_layer).
+
+	    - The bits are as a collider's (wgf_collider_set_collision_layer and _mask), but one way: the light has a
+	      mask, and a model doesn't. To leave a layer out, clear its bit: `~2` lights all but layer 2.
+	    - A model left out still casts the light's shadows on what it does light: a wall that a hero's lamp doesn't
+	      light still blocks it.
+	    - A light doesn't count for a model it leaves out: it takes none of the places for the model's lights, or for
+	      those that shadow it, whatever its priority.
+	    - The layer's ambient light and environment aren't lights, and light every model.
+
+	    Any number is accepted. set_light_mask returns false for an actor that isn't a light, and get_light_mask 0.
+	**/
+	public inline function setLightMask(mask:Int):Bool
+		return Raw.wgf_light_set_light_mask(this, mask);
+
+	/**
+	    Sets or gets which models the light lights, as bits: the light layers it lights (default: -1, all of
+	    them). It lights a model where its mask has a bit of the model's light layers
+	    (wgf_model_set_light_layer).
+
+	    See Light.setLightMask for the rest.
+	**/
+	public inline function getLightMask():Int
+		return Raw.wgf_light_get_light_mask(this);
+
+	/**
 	    Sets or gets how far a point or spot light reaches, in units (default: 0, unlimited).
 
 	    The light fades to nothing at its range. A range below 0 is clamped to 0.
