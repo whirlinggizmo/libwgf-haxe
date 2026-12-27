@@ -53,6 +53,28 @@ import wgf.impl.Raw;
 		Raw.wgf_layer3d_draw(this);
 
 	/**
+	    Builds ahead the shaders the layer's models require, so that none is built as something first appears, which
+	    in a page can stop a frame for tens of milliseconds, and on a phone for longer.
+
+	    - They are those of every model in the layer: out of view, hidden, and disabled ones too. A model whose mesh
+	      is PENDING isn't counted yet, so call it once the files are loaded.
+	    - They are what could be required, wherever things stand and move, so more than one view requires. Set the
+	      limits a model has first, as fewer are built for it: without decals (wgf_model_set_max_decals at 0, or on
+	      other layers than the decals), or without shadows (wgf_model_set_max_shadows at 0, or not receiving them).
+	    - `flags` states what may change later, WGF_LAYER3D_CHANGE_* flags combined, and the shaders for that are
+	      built too. Each multiplies them, by up to 3 for the highlights, 4 for the shadows, and 2 for the decals: so
+	      name what the game does, not all of them.
+	    - Shadows and decals are prepared only where they are enabled (wgf_app.h).
+	    - They are built over the next frames, within the load budget (wgf_resource_set_load_budget), and
+	      wgf_render_get_waiting_count returns how many are left.
+
+	    Returns how many are to be built that weren't: 0 where all are there, for a handle that isn't a 3D layer, and
+	    before gfx runs.
+	**/
+	public inline function prepareShaders(flags:Int):Int
+		return Raw.wgf_layer3d_prepare_shaders(this, flags);
+
+	/**
 	    Draws the layer as wgf_layer3d_draw does, but through `camera` in place of its own.
 
 	    The layer's own camera is left as it is. Use it for a second view of the same layer, such as

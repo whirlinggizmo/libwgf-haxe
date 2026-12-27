@@ -280,6 +280,8 @@ abstract Model(Actor) from Actor to Actor {
 	function isShadowReceiving():Bool;
 	function setMaxShadows(count:Int):Bool;
 	function getMaxShadows():Int;
+	function setMaxLights(count:Int):Bool;
+	function getMaxLights():Int;
 	function setLightLayer(layers:Int):Bool;
 	function getLightLayer():Int;
 	function setDecalLayer(layers:Int):Bool;

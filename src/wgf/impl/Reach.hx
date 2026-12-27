@@ -897,6 +897,7 @@ class Reach {
 		"wgf_layer3d_is_depth_cleared",
 		"wgf_layer3d_pick",
 		"wgf_layer3d_pick_ray",
+		"wgf_layer3d_prepare_shaders",
 		"wgf_layer3d_set_ambient",
 		"wgf_layer3d_set_background",
 		"wgf_layer3d_set_bloom",
@@ -1062,6 +1063,7 @@ class Reach {
 		"wgf_model_get_mask_tint",
 		"wgf_model_get_material",
 		"wgf_model_get_max_decals",
+		"wgf_model_get_max_lights",
 		"wgf_model_get_max_shadows",
 		"wgf_model_get_mesh",
 		"wgf_model_get_outline",
@@ -1097,6 +1099,7 @@ class Reach {
 		"wgf_model_set_mask_tint",
 		"wgf_model_set_material",
 		"wgf_model_set_max_decals",
+		"wgf_model_set_max_lights",
 		"wgf_model_set_max_shadows",
 		"wgf_model_set_mesh",
 		"wgf_model_set_outline",
@@ -1245,6 +1248,7 @@ class Reach {
 		"wgf_render_get_placeholder",
 		"wgf_render_get_target_clear_color",
 		"wgf_render_get_triangle_count",
+		"wgf_render_get_waiting_count",
 		"wgf_render_get_width",
 		"wgf_render_is_context_lost",
 		"wgf_render_is_context_restored",
@@ -1269,9 +1273,11 @@ class Reach {
 		"wgf_replay_start_recording",
 		"wgf_replay_stop",
 		"wgf_replay_stop_recording",
+		"wgf_resource_get_failed_count",
 		"wgf_resource_get_load_budget",
 		"wgf_resource_get_owner",
 		"wgf_resource_get_path",
+		"wgf_resource_get_pending_count",
 		"wgf_resource_get_status",
 		"wgf_resource_release",
 		"wgf_resource_set_load_budget",
@@ -1888,7 +1894,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1879) 0];
+	static final counts:Array<Int> = [for (_ in 0...1885) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

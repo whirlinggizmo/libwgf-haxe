@@ -621,6 +621,7 @@ abstract Layer2d(Actor) from Actor to Actor {
 abstract Layer3d(Actor) from Actor to Actor {
 	static function create():Layer3d;
 	function draw():Void;
+	function prepareShaders(flags:Int):Int;
 	function drawWith(camera:Actor):Void;
 	function setCamera(camera:Actor):Bool;
 	function getCamera():Actor;
@@ -659,6 +660,8 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function setDepthCleared(cleared:Bool):Bool;
 	function isDepthCleared():Bool;
 }
+
+enum abstract Layer3dChangeFlag(Int) { NONE; HIGHLIGHTS; SHADOWS; DECALS; }
 
 enum abstract Layer3dTonemap(Int) { NONE; NEUTRAL; ACES; }
 
@@ -845,6 +848,7 @@ class Render {
 	static function getDrawCalls():Int;
 	static function getTriangleCount():Float;
 	static function getGpuBytes():Float;
+	static function getWaitingCount():Int;
 	static function isContextLost():Bool;
 	static function isContextRestored():Bool;
 	static function beginTarget(target:Texture):Bool;
@@ -885,6 +889,8 @@ class Resource {
 	static function release(resource:Handle):Bool;
 	static function setOwner(owner:Handle):Bool;
 	static function getOwner():Handle;
+	static function getPendingCount():Int;
+	static function getFailedCount():Int;
 	static function setLoadBudget(milliseconds:Float):Bool;
 	static function getLoadBudget():Float;
 }

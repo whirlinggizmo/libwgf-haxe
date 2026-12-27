@@ -302,6 +302,7 @@ class Main {
 		tasks.push(Fs.list("feature"));
 		tasks.push(Fs.write("feature/a.txt", haxe.io.Bytes.ofString("feature")));
 		expect(Resource.setLoadBudget(4) && near(Resource.getLoadBudget(), 4), "the load budget");
+		expect(Resource.getPendingCount() >= 0 && Resource.getFailedCount() >= 0, "how many are loading, and how many failed");
 	}
 
 	/** The binding's own rotations (Quat), against what wgf_quat.h's calls return for the same arguments. **/
@@ -1013,6 +1014,11 @@ class Main {
 		expect(model.getDecalLayer() == 1 && model.setDecalLayer(2) && model.getDecalLayer() == 2 && model.setDecalLayer(1) && model.getMaxDecals() == 8
 			&& model.setMaxDecals(9) && model.getMaxDecals() == 8 && model.setMaxDecals(-1) && model.getMaxDecals() == 0 && model.setMaxDecals(8)
 			&& !other.setDecalLayer(1) && other.getMaxDecals() == 0, "its decal layers, and how many it shows, a light refused");
+		expect(model.getMaxLights() == 8 && model.setMaxLights(2) && model.getMaxLights() == 2 && model.setMaxLights(9) && model.getMaxLights() == 8
+			&& model.setMaxLights(-1) && model.getMaxLights() == 0 && model.setMaxLights(8) && !other.setMaxLights(2) && other.getMaxLights() == 0,
+			"how many lights light it, clamped, a light refused");
+		expect(layer3d.prepareShaders(Layer3dChangeFlag.HIGHLIGHTS | Layer3dChangeFlag.SHADOWS | Layer3dChangeFlag.DECALS) >= 0 && (other : Layer3d).prepareShaders(Layer3dChangeFlag.NONE) == 0
+			&& Render.getWaitingCount() >= 0, "the layer's shaders built ahead, how many wait, a light refused");
 		expect(model.getLightLayer() == 1 && model.setLightLayer(2 | 4) && model.getLightLayer() == 6 && model.setLightLayer(0) && model.getLightLayer() == 0
 			&& model.setLightLayer(1) && !other.setLightLayer(1) && other.getLightLayer() == 0, "its light layers, the first at first, a light refused");
 		expect(model.getMesh() == cube && model.setMesh(cube) && model.setTint(Color.get(ColorStock.WHITE))
