@@ -9,4 +9,5 @@ enum abstract Layer3dChangeFlag(Int) from Int to Int {
 	var HIGHLIGHTS = 1;
 	var SHADOWS = 2;
 	var DECALS = 4;
+	var FOG = 8;
 }

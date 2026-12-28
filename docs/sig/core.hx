@@ -648,6 +648,24 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function getSaturation():Float;
 	function setColorFilter(color:Int):Bool;
 	function getColorFilter():Int;
+	function setLinearFog(color:Int, start:Float, end:Float):Bool;
+	function getLinearFogColor():Int;
+	function getLinearFogStart():Float;
+	function getLinearFogEnd():Float;
+	function setLinearFogEnabled(enabled:Bool):Bool;
+	function isLinearFogEnabled():Bool;
+	function setExponentialFog(color:Int, density:Float):Bool;
+	function getExponentialFogColor():Int;
+	function getExponentialFogDensity():Float;
+	function setExponentialFogEnabled(enabled:Bool):Bool;
+	function isExponentialFogEnabled():Bool;
+	function setFloorFog(color:Int, density:Float, height:Float, falloff:Float):Bool;
+	function getFloorFogColor():Int;
+	function getFloorFogDensity():Float;
+	function getFloorFogHeight():Float;
+	function getFloorFogFalloff():Float;
+	function setFloorFogEnabled(enabled:Bool):Bool;
+	function isFloorFogEnabled():Bool;
 	function setEnvironment(environment:Environment, intensity:Float, rotation:Float):Bool;
 	function getEnvironment():Environment;
 	function getEnvironmentIntensity():Float;
@@ -661,7 +679,7 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function isDepthCleared():Bool;
 }
 
-enum abstract Layer3dChangeFlag(Int) { NONE; HIGHLIGHTS; SHADOWS; DECALS; }
+enum abstract Layer3dChangeFlag(Int) { NONE; HIGHLIGHTS; SHADOWS; DECALS; FOG; }
 
 enum abstract Layer3dTonemap(Int) { NONE; NEUTRAL; ACES; }
 

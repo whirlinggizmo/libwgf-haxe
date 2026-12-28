@@ -879,6 +879,19 @@ class Main {
 			&& layer3d.setColorFilter(Color.make(200, 220, 255, 255)) && layer3d.getColorFilter() == Color.make(200, 220, 255, 255)
 			&& !(camera3d : Layer3d).setContrast(2) && (camera3d : Layer3d).getContrast() == 0, "its grading, a camera refused");
 		expect(layer3d.setContrast(1) && layer3d.setSaturation(1) && layer3d.setColorFilter(Color.get(ColorStock.WHITE)), "its grading as it was");
+		expect(!layer3d.isLinearFogEnabled() && !layer3d.isExponentialFogEnabled() && !layer3d.isFloorFogEnabled()
+			&& Math.abs(layer3d.getExponentialFogDensity() - 0.02) < 1e-6, "without fog at first");
+		final mist = Color.make(40, 60, 80, 255);
+		expect(layer3d.setLinearFog(mist, 2, 10) && layer3d.getLinearFogColor() == mist && layer3d.getLinearFogStart() == 2 && layer3d.getLinearFogEnd() == 10
+			&& !layer3d.isLinearFogEnabled() && layer3d.setLinearFogEnabled(true) && layer3d.isLinearFogEnabled() && layer3d.setLinearFogEnabled(false),
+			"its linear fog, set and then enabled");
+		expect(layer3d.setExponentialFog(mist, 0.25) && layer3d.getExponentialFogColor() == mist && layer3d.getExponentialFogDensity() == 0.25
+			&& layer3d.setExponentialFog(mist, -1) && layer3d.getExponentialFogDensity() == 0 && layer3d.setExponentialFogEnabled(true)
+			&& layer3d.isExponentialFogEnabled() && layer3d.setExponentialFogEnabled(false), "its exponential fog, clamped");
+		expect(layer3d.setFloorFog(mist, 0.5, 1.5, 2) && layer3d.getFloorFogColor() == mist && layer3d.getFloorFogDensity() == 0.5
+			&& layer3d.getFloorFogHeight() == 1.5 && layer3d.getFloorFogFalloff() == 2 && layer3d.setFloorFogEnabled(true) && layer3d.isFloorFogEnabled()
+			&& layer3d.setFloorFogEnabled(false) && !(camera3d : Layer3d).setFloorFog(mist, 0.5, 1.5, 2) && !(camera3d : Layer3d).isFloorFogEnabled()
+			&& layer3d.prepareShaders(Layer3dChangeFlag.FOG) >= 0, "its floor fog, a camera refused, its shaders built ahead");
 		expect(layer3d.setCulling(false) && !layer3d.isCulling() && layer3d.setCulling(true), "its culling");
 		expect(!layer3d.isDepthCleared() && layer3d.setDepthCleared(true) && layer3d.isDepthCleared() && layer3d.setDepthCleared(false),
 			"its depth cleared before it draws: off as made, then on");

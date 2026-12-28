@@ -890,11 +890,23 @@ class Reach {
 		"wgf_layer3d_get_environment",
 		"wgf_layer3d_get_environment_intensity",
 		"wgf_layer3d_get_environment_rotation",
+		"wgf_layer3d_get_exponential_fog_color",
+		"wgf_layer3d_get_exponential_fog_density",
 		"wgf_layer3d_get_exposure",
+		"wgf_layer3d_get_floor_fog_color",
+		"wgf_layer3d_get_floor_fog_density",
+		"wgf_layer3d_get_floor_fog_falloff",
+		"wgf_layer3d_get_floor_fog_height",
+		"wgf_layer3d_get_linear_fog_color",
+		"wgf_layer3d_get_linear_fog_end",
+		"wgf_layer3d_get_linear_fog_start",
 		"wgf_layer3d_get_saturation",
 		"wgf_layer3d_get_tonemap",
 		"wgf_layer3d_is_culling",
 		"wgf_layer3d_is_depth_cleared",
+		"wgf_layer3d_is_exponential_fog_enabled",
+		"wgf_layer3d_is_floor_fog_enabled",
+		"wgf_layer3d_is_linear_fog_enabled",
 		"wgf_layer3d_pick",
 		"wgf_layer3d_pick_ray",
 		"wgf_layer3d_prepare_shaders",
@@ -910,6 +922,12 @@ class Reach {
 		"wgf_layer3d_set_decal_mode",
 		"wgf_layer3d_set_depth_cleared",
 		"wgf_layer3d_set_environment",
+		"wgf_layer3d_set_exponential_fog",
+		"wgf_layer3d_set_exponential_fog_enabled",
+		"wgf_layer3d_set_floor_fog",
+		"wgf_layer3d_set_floor_fog_enabled",
+		"wgf_layer3d_set_linear_fog",
+		"wgf_layer3d_set_linear_fog_enabled",
 		"wgf_layer3d_set_saturation",
 		"wgf_layer3d_set_tonemap",
 		"wgf_lifetime_get_seconds",
@@ -1894,7 +1912,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1885) 0];
+	static final counts:Array<Int> = [for (_ in 0...1903) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;
