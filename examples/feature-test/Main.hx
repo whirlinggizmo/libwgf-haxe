@@ -1005,6 +1005,15 @@ class Main {
 		expect(sun.getLightMask() == -1 && sun.setLightMask(~2) && sun.getLightMask() == ~2 && sun.setLightMask(0) && sun.getLightMask() == 0
 			&& sun.setLightMask(-1) && !layered.setLightMask(1) && layered.getLightMask() == 0, "the light layers it lights, every one at first, a layer refused");
 		sun.setParent(layer3d);
+		expect(!sun.isBaked() && sun.setBaked(true) && sun.isBaked() && sun.setBaked(false) && !sun.isBaked() && !layered.setBaked(true)
+			&& !layered.isBaked(), "not baked at first, set and read back, a layer refused");
+		final volume = LightVolume.create(4, 2, 4, 0.5);
+		expect(!volume.isNone() && (volume : Actor).getKind() == ActorKind.LIGHT_VOLUME && volume.setParent(layer3d), "a light volume, an actor of its kind");
+		expect(LightVolume.create(0, 2, 4, 0.5).isNone() && LightVolume.create(4, 2, 4, 0).isNone() && LightVolume.create(4, Math.NaN, 4, 0.5).isNone()
+			&& LightVolume.create(200, 2, 4, 0.5).isNone(), "a size or a cell of 0, a NaN and more than 256 cells along a side refused");
+		expect(!((sun : Actor) : LightVolume).bake(), "a bake refused for a light");
+		volume.bake();
+		volume.destroy(ActorDestroy.DESTROY_CHILDREN);
 		expect(sun.setName("sun") && layer3d.findActor("sun") == (sun : Actor), "found on its layer");
 		sun.setPosition(0, 5, 0);
 		final cube = Mesh.createCube(1, 1, 1);

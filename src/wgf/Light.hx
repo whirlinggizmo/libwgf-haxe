@@ -138,6 +138,23 @@ import wgf.impl.Raw;
 		return Raw.wgf_light_get_light_mask(this);
 
 	/**
+	    Sets or gets whether a light volume's bake has the light (wgf_light_volume.h; default: not).
+
+	    What is in the volume is lit by its cells once it is baked, and not by the light itself, so any number of still
+	    lights, a hall's torches, costs what one does. Until the bake, and without a volume, it doesn't change anything.
+	**/
+	public inline function setBaked(baked:Bool):Bool
+		return Raw.wgf_light_set_baked(this, baked);
+
+	/**
+	    Sets or gets whether a light volume's bake has the light (wgf_light_volume.h; default: not).
+
+	    See Light.setBaked for the rest.
+	**/
+	public inline function isBaked():Bool
+		return Raw.wgf_light_is_baked(this);
+
+	/**
 	    Sets or gets how far a point or spot light reaches, in units (default: 0, unlimited).
 
 	    The light fades to nothing at its range. A range below 0 is clamped to 0.

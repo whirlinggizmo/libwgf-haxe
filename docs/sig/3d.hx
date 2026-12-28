@@ -168,6 +168,8 @@ abstract Light(Actor) from Actor to Actor {
 	function getPriority():Int;
 	function setLightMask(mask:Int):Bool;
 	function getLightMask():Int;
+	function setBaked(baked:Bool):Bool;
+	function isBaked():Bool;
 	function setRange(range:Float):Bool;
 	function getRange():Float;
 	function setSpotCone(inner:Float, outer:Float):Bool;
@@ -191,6 +193,11 @@ abstract Light(Actor) from Actor to Actor {
 enum abstract LightShadowFilter(Int) { HARD; SOFT; SOFTER; }
 
 enum abstract LightType(Int) { DIRECTIONAL; POINT; SPOT; }
+
+abstract LightVolume(Actor) from Actor to Actor {
+	static function create(width:Float, height:Float, depth:Float, cell:Float):LightVolume;
+	function bake():Bool;
+}
 
 abstract Material(Int) {
 	static function create(shading:MaterialShading):Material;
