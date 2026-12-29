@@ -1067,6 +1067,11 @@ class Main {
 			&& !model.setShadowBlobRadius(-1) && model.setShadowBlobRadius(0), "its blob's radius, from its size by default, a negative refused");
 		expect(near(model.getShadowBlobStrength(), 0.6) && model.setShadowBlobStrength(2) && near(model.getShadowBlobStrength(), 1)
 			&& model.setShadowBlobStrength(0.6), "its blob's strength, held to 1");
+		final lighter = Mesh.createSphere(1, 8, 16);
+		expect(model.getShadowMesh().isNone() && model.setShadowMesh(lighter) && model.getShadowMesh() == lighter
+			&& !model.setShadowMesh(cast sun) && model.getShadowMesh() == lighter && !(cast sun : Model).setShadowMesh(lighter)
+			&& model.setShadowMesh(cast 0) && model.getShadowMesh().isNone() && Resource.release(lighter),
+			"the mesh a model casts in place of its own, its own at first, a light refused as either");
 		Resource.release(cube);
 		final car:Actor = Model.create(0);
 		car.setParent(layer3d);

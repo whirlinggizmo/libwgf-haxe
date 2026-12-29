@@ -305,6 +305,8 @@ abstract Model(Actor) from Actor to Actor {
 	function getOutlineFillColor():Int;
 	function setOutlinePriority(priority:Int):Bool;
 	function getOutlinePriority():Int;
+	function setShadowMesh(mesh:Mesh):Bool;
+	function getShadowMesh():Mesh;
 	function setShadowShape(shape:ShadowShape):Bool;
 	function getShadowShape():ShadowShape;
 	function setShadowBlobRadius(radius:Float):Bool;
