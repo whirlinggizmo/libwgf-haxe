@@ -7190,11 +7190,11 @@ class Raw {
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_get_animation_duration") #else Raw.binding["wgf_model_get_animation_duration"] #end(model, animation);
 		return value;
 	}
-	public static function wgf_model_play_animation(model:Int, animation:Int, fade:Float):Bool {
+	public static function wgf_model_play_animation(model:Int, animation:Int, fade:Float, loop:Bool):Bool {
 		#if wgf_reach
 		Reach.hit(1097);
 		#end
-		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_play_animation") #else Raw.binding["wgf_model_play_animation"] #end(model, animation, fade);
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_play_animation") #else Raw.binding["wgf_model_play_animation"] #end(model, animation, fade, loop);
 		return value;
 	}
 	public static function wgf_model_get_animation(model:Int):Int {

@@ -107,8 +107,7 @@ class Character {
 
 	public function play(clip:Int, fade:Float, loop:Bool) {
 		for (p in parts) {
-			p.setAnimationLoop(loop);
-			p.playAnimation(clip, fade);
+			p.playAnimation(clip, fade, loop);
 		}
 	}
 

@@ -1135,7 +1135,7 @@ class Main {
 		Resource.release(robotFile);
 		expect(robot.getAnimationCount() == 0 && robot.findAnimation("Robot_Dance") == -1 && robot.getAnimation() == -1
 			&& robot.getAnimationState() == PlayState.STOPPED, "no animations while a skinned file loads");
-		expect(robot.playAnimation(0, 0) && robot.getAnimationState() == PlayState.PLAYING,
+		expect(robot.playAnimation(0, 0, true) && robot.getAnimationState() == PlayState.PLAYING,
 			"an animation played while it loads");
 		final material = cube.getMaterial(0);
 		expect(material.getShading() == MaterialShading.PBR && material.getFloat("metallic") == 0, "the mesh's material");
@@ -2380,12 +2380,12 @@ class Main {
 		expect(dance >= 0 && robot.getAnimationName(dance) == "Robot_Dance" && robot.findAnimation("nope") == -1,
 			"animations found by name");
 		expect(near(robot.getAnimationDuration(dance), 3.3333333), "an animation's length");
-		expect(robot.playAnimation(dance, 0) && robot.getAnimation() == dance && robot.getAnimationWeight() == 1,
-			"played, cut to");
+		expect(robot.playAnimation(dance, 0, false) && robot.getAnimation() == dance && robot.getAnimationWeight() == 1 && !robot.isAnimationLoop(),
+			"played once, cut to");
 		expect(robot.setAnimationTime(1.5) && near(robot.getAnimationTime(), 1.5), "its time set");
 		expect(robot.setAnimationTimeScale(0.5) && robot.getAnimationTimeScale() == 0.5, "its time scale");
-		expect(robot.setAnimationLoop(false) && !robot.isAnimationLoop() && robot.setAnimationLoop(true), "looping");
-		expect(robot.playAnimation(wave, 0.25) && robot.getAnimationWeight() == 0, "crossfaded into another");
+		expect(robot.setAnimationLoop(true) && robot.isAnimationLoop() && robot.setAnimationLoop(false) && !robot.isAnimationLoop(), "looping, changed for what plays");
+		expect(robot.playAnimation(wave, 0.25, true) && robot.getAnimationWeight() == 0 && robot.isAnimationLoop(), "crossfaded into another, looping");
 		expect(robot.setLayerTimeScale(0, 1.5) && near(robot.getLayerTimeScale(0), 1.5) && !robot.setLayerTimeScale(0, -1)
 			&& near(robot.getLayerTimeScale(0), 1.5), "a layer's time scale, one below 0 refused");
 		expect(robot.playLayerAnimation(0, dance, "Torso", 0, true) && robot.getLayerAnimation(0) == dance

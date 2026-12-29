@@ -7635,11 +7635,11 @@ package wgf.impl;
 		final value:Float = untyped __cpp__("(double)::wgf_model_get_animation_duration((wgf_actor_t){0}, (int){1})", model, animation);
 		return value;
 	}
-	public static function wgf_model_play_animation(model:Int, animation:Int, fade:Float):Bool {
+	public static function wgf_model_play_animation(model:Int, animation:Int, fade:Float, loop:Bool):Bool {
 		#if wgf_reach
 		Reach.hit(1097);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_model_play_animation((wgf_actor_t){0}, (int){1}, (float){2})", model, animation, fade);
+		final value:Bool = untyped __cpp__("(bool)::wgf_model_play_animation((wgf_actor_t){0}, (int){1}, (float){2}, (bool){3})", model, animation, fade, loop);
 		return value;
 	}
 	public static function wgf_model_get_animation(model:Int):Int {

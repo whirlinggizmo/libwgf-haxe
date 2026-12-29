@@ -138,7 +138,7 @@ class Main {
 			turns++;
 		if (!started && Resource.getStatus(robot.getMesh()) == ResourceStatus.READY) {
 			final dance = robot.findAnimation("Robot_Dance");
-			robot.playAnimation(dance >= 0 ? dance : 0, 0);
+			robot.playAnimation(dance >= 0 ? dance : 0, 0, true);
 			started = true;
 		}
 		if (Keyboard.isPressed(KeyboardKey.P))

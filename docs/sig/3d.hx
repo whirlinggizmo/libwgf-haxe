@@ -317,7 +317,7 @@ abstract Model(Actor) from Actor to Actor {
 	function getAnimationName(animation:Int):String;
 	function findAnimation(name:String):Int;
 	function getAnimationDuration(animation:Int):Float;
-	function playAnimation(animation:Int, fade:Float):Bool;
+	function playAnimation(animation:Int, fade:Float, loop:Bool):Bool;
 	function getAnimation():Int;
 	function getAnimationWeight():Float;
 	function pauseAnimation():Bool;

@@ -86,13 +86,13 @@ class Main {
 		clip = robot.findAnimation("Robot_Idle");
 		if (clip < 0)
 			clip = 0;
-		robot.playAnimation(clip, 0); // cut straight to it
+		robot.playAnimation(clip, 0, true); // cut straight to it
 		started = true;
 	}
 
 	static function nextClip() {
 		clip = (clip + 1) % robot.getAnimationCount();
-		robot.playAnimation(clip, FADE); // plays from any state, so a paused robot plays again
+		robot.playAnimation(clip, FADE, true); // plays from any state, so a paused robot plays again
 		paused = false;
 		since = 0;
 	}

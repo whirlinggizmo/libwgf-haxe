@@ -169,12 +169,12 @@ class Main {
 		if (idle < 0 && hero.getAnimationCount() > 0) {
 			idle = hero.findAnimation("idle-loop");
 			run = hero.findAnimation("run-loop");
-			hero.playAnimation(idle, 0);
+			hero.playAnimation(idle, 0, true);
 		}
 		final moving = mx * mx + mz * mz > 0.01;
 		if (idle >= 0 && moving != running) {
 			running = moving;
-			hero.playAnimation(running ? run : idle, 0.2);
+			hero.playAnimation(running ? run : idle, 0.2, true);
 		}
 		if (!clipAdded && gem.getFrameCount() > 0) {
 			clipAdded = spark.playClip("spin", true) || gem.addClip("spin", [for (i in 0...gem.getFrameCount()) i], 0.8,
