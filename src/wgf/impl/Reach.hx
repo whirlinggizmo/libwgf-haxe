@@ -1378,18 +1378,19 @@ class Reach {
 		"wgf_shape3d_set_rectangle",
 		"wgf_shape3d_set_sphere",
 		"wgf_sheet_add_clip",
+		"wgf_sheet_add_clip_event",
 		"wgf_sheet_create",
 		"wgf_sheet_create_grid",
 		"wgf_sheet_find_clip",
 		"wgf_sheet_find_frame",
 		"wgf_sheet_get_clip_count",
-		"wgf_sheet_get_clip_event",
 		"wgf_sheet_get_clip_name",
 		"wgf_sheet_get_frame",
 		"wgf_sheet_get_frame_count",
 		"wgf_sheet_get_frame_name",
 		"wgf_sheet_get_texture",
-		"wgf_sheet_set_clip_event",
+		"wgf_sheet_remove_clip_event",
+		"wgf_sheet_remove_clip_events",
 		"wgf_sound_add_segment",
 		"wgf_sound_create",
 		"wgf_sound_create_from_samples",
@@ -1445,7 +1446,7 @@ class Reach {
 		"wgf_sprite_get_tint",
 		"wgf_sprite_pause_clip",
 		"wgf_sprite_play_clip",
-		"wgf_sprite_pop_clip_events",
+		"wgf_sprite_pop_clip_event",
 		"wgf_sprite_resume_clip",
 		"wgf_sprite_set_alpha_mode",
 		"wgf_sprite_set_clip_facing",
@@ -1918,7 +1919,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1909) 0];
+	static final counts:Array<Int> = [for (_ in 0...1910) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

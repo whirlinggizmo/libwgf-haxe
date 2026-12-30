@@ -2465,11 +2465,15 @@ class Main {
 				&& gems.getFrameName(0) == "gem_1.png" && gems.findFrame("gem_3.png") == 2, "an atlas read: its frames by name");
 			expect(gems.getClipCount() == 1 && gems.getClipName(0) == "gem" && gems.findClip("gem") == 0,
 				"its numbered run, a clip");
-			expect(gems.setClipEvent("gem", 0, 5) && gems.getClipEvent("gem", 0) == 5, "an event on its first frame");
+			expect(gems.addClipEvent("gem", 0, "shine") && gems.addClipEvent("gem", 0, "ring") && gems.addClipEvent("gem", 0, "shine")
+				&& gems.addClipEvent("gem", 0, "gone") && gems.removeClipEvent("gem", 0, "gone"), "events on its first frame (one added again is the one there)");
+			expect(!gems.addClipEvent("gem", 99, "shine") && !gems.addClipEvent("gem", 0, "") && !gems.addClipEvent("none", 0, "shine"),
+				"an event outside the clip, without a name, and of no clip refused");
 			final gem = Sprite.create(cast 0);
-			final taken:Array<Int> = [0, 0];
-			expect(gem.setSheet(gems) && gem.playClip("gem", true) && gem.popClipEvents(taken) == 1 && taken[0] == 5,
-				"played: its first frame's event");
+			expect(gem.setSheet(gems) && gem.popClipEvent() == "" && gem.playClip("gem", true), "a sprite plays it, without an event before");
+			expect(gem.popClipEvent() == "shine" && gem.popClipEvent() == "ring" && gem.popClipEvent() == "", "played: its first frame's events, in order");
+			expect(gems.removeClipEvents("gem") && !gems.removeClipEvents("none") && gem.playClip("gem", true) && gem.popClipEvent() == "",
+				"its events removed (of no clip refused)");
 			expect(gem.setClipFacing("left") && gem.getClipFacing() == "left" && gem.getClip() == "gem", "a facing it doesn't have a clip for");
 			gem.destroy(ActorDestroy.DESTROY_CHILDREN);
 			Resource.release(gems);

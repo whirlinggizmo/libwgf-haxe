@@ -142,8 +142,9 @@ abstract Sheet(Int) {
 	function getClipCount():Int;
 	function getClipName(index:Int):String;
 	function findClip(name:String):Int;
-	function setClipEvent(clip:String, place:Int, event:Int):Bool;
-	function getClipEvent(clip:String, place:Int):Int;
+	function addClipEvent(clip_name:String, clip_frame:Int, event_name:String):Bool;
+	function removeClipEvent(clip_name:String, clip_frame:Int, event_name:String):Bool;
+	function removeClipEvents(clip_name:String):Bool;
 }
 
 enum abstract SheetDirection(Int) { FORWARD; BACKWARD; PING_PONG; PING_PONG_BACKWARD; }
@@ -184,7 +185,7 @@ abstract Sprite(Actor) from Actor to Actor {
 	function getClipFrame():Int;
 	function setClipTimeScale(time_scale:Float):Bool;
 	function getClipTimeScale():Float;
-	function popClipEvents(out:Array<Int>):Int;
+	function popClipEvent():String;
 	function setClipFacing(facing:String):Bool;
 	function getClipFacing():String;
 }

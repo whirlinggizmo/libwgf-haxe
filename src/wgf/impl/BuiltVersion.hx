@@ -7,7 +7,7 @@ class BuiltVersion {
 	public static inline final MINOR = 1;
 	public static inline final PATCH = 0;
 	/** The digest of its exported calls and enums, which the library reports (wgf_version_headers). **/
-	public static inline final HEADERS = "f991fe8c62ecdd7e";
+	public static inline final HEADERS = "0e1adeb7b57cae1c";
 	/** libwgf-api.json's api_digest: what a build compares with a staged libwgf's. **/
-	public static inline final API_DIGEST = "8de3a8ac71ca8a8a";
+	public static inline final API_DIGEST = "9470cd5d295e9c8d";
 }

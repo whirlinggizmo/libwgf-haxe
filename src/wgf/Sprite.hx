@@ -402,17 +402,17 @@ import wgf.impl.Raw;
 		return Raw.wgf_sprite_get_clip_time_scale(this);
 
 	/**
-	    Pops the events the sprite's clip raised as its frames came (wgf_sheet_set_clip_event).
+	    Pops an event the sprite's clips passed as their frames came, by its name
+	    (wgf_sheet_add_clip_event).
 
-	    The events are written into `out`, oldest first, as many as fit in `count`. Popped events
-	    are gone, so a second call doesn't return them again. At most the last 16 are retained.
+	    Each call returns the oldest not popped yet, and removes it. Call it until it returns "", each
+	    frame. A sprite keeps 32 at most: past it, the newest are dropped.
 
-	    Returns how many events it wrote, or 0 for a sprite without a sheet.
-
-	    Here `out` is an array, and its length is the count: size it first. An empty array stays empty.
+	    Returns "" when none is left, or for a sprite without a sheet. The name is valid as long as the
+	    application runs.
 	**/
-	public inline function popClipEvents(out:Array<Int>):Int
-		return Raw.wgf_sprite_pop_clip_events(this, out);
+	public inline function popClipEvent():String
+		return Raw.wgf_sprite_pop_clip_event(this);
 
 	/**
 	    Sets or gets a facing for the sprite's clips: a direction a character faces, such as "up"

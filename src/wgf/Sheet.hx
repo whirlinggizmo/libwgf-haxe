@@ -37,7 +37,8 @@ import wgf.impl.Raw;
     An atlas loads again in place (wgf_asset_reload) when its file is saved:
     - The sheet has the new file's frames and clips, and its image.
     - A clip added in code (wgf_sheet_add_clip) is retained, also over the file's clip of that
-      name. An event set on a file's clip is retained on the clip of that name, by place.
+      name. An event added to a file's clip is retained on the clip of that name, at
+      the same clip frame, unless the clip no longer has that many frames.
     - A sprite playing a clip goes on in the clip of that name, from the same place. It stops
       if the sheet no longer has the clip.
     - A sprite showing a frame without playing retains the region it had.
@@ -120,7 +121,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_sheet_find_frame(this, name);
 
 	/**
-	    Adds a clip named `name`, replacing any clip of that name.
+	    Adds a clip named `name`, replacing any clip of that name and its events. A sprite
+	    playing that clip goes on in the new one, from the same place, or its start if it is shorter.
 
 	    - `frames` lists the sheet's frames by index, `count` of them.
 	    - Each frame shows for `seconds`. With 0, each frame shows for its own duration, as an
@@ -141,7 +143,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_sheet_add_clip(this, name, frames, seconds, direction);
 
 	/**
-	    Adds a clip named `name`, replacing any clip of that name.
+	    Adds a clip named `name`, replacing any clip of that name and its events. A sprite
+	    playing that clip goes on in the new one, from the same place, or its start if it is shorter.
 
 	    See Sheet.addClip for the rest.
 	**/
@@ -149,7 +152,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_sheet_get_clip_count(this);
 
 	/**
-	    Adds a clip named `name`, replacing any clip of that name.
+	    Adds a clip named `name`, replacing any clip of that name and its events. A sprite
+	    playing that clip goes on in the new one, from the same place, or its start if it is shorter.
 
 	    See Sheet.addClip for the rest.
 	**/
@@ -157,7 +161,8 @@ import wgf.impl.Raw;
 		return Raw.wgf_sheet_get_clip_name(this, index);
 
 	/**
-	    Adds a clip named `name`, replacing any clip of that name.
+	    Adds a clip named `name`, replacing any clip of that name and its events. A sprite
+	    playing that clip goes on in the new one, from the same place, or its start if it is shorter.
 
 	    See Sheet.addClip for the rest.
 	**/
@@ -165,23 +170,46 @@ import wgf.impl.Raw;
 		return Raw.wgf_sheet_find_clip(this, name);
 
 	/**
-	    Sets or gets an event on a clip's frame: a footstep's sound, or an attack's hit frame.
+	    Adds an event to one frame of a clip, or removes its events: a footstep, the moment an attack
+	    hits. Each time a sprite playing the clip comes to that frame, it passes the event's name
+	    (wgf_sprite_pop_clip_event).
 
-	    `event` (above 0) is raised each time the clip comes to its `place`th frame. Places count
-	    from 0, the first frame, by place in the clip as it was added. An `event` of 0 removes the
-	    event. The sprite playing the clip reads the events (wgf_sprite_pop_clip_events).
+	    - `clip_frame` is a frame's place in the clip, from 0 (wgf_sprite_get_clip_frame), not its
+	      index in the sheet. So another clip showing the same picture doesn't have the event.
+	    - `event_name` is 63 bytes at most. A frame may have several events, passed in the order they
+	      were added, and a clip the same event on several frames. One added again to the same frame is
+	      the one already there.
+	    - The events are the sheet's, so each sprite playing the clip passes them. A facing's clip
+	      ("run_left") is a clip of its own, with its own events.
+	    - An atlas doesn't have its clips until it is READY.
 
-	    The setter returns false for a clip the sheet doesn't have, a `place` outside the clip, or
-	    an `event` below 0.
+	    remove_clip_event removes the one named `event_name` from the frame, and returns true if there
+	    wasn't one. remove_clip_events removes each of the clip's events.
+
+	    All three return false for a clip the sheet doesn't have. add_clip_event and remove_clip_event
+	    return false too for a `clip_frame` outside the clip, or an `event_name` that is NULL, empty, or
+	    longer than 63 bytes.
 	**/
-	public inline function setClipEvent(clip:String, place:Int, event:Int):Bool
-		return Raw.wgf_sheet_set_clip_event(this, clip, place, event);
+	public inline function addClipEvent(clip_name:String, clip_frame:Int, event_name:String):Bool
+		return Raw.wgf_sheet_add_clip_event(this, clip_name, clip_frame, event_name);
 
 	/**
-	    Sets or gets an event on a clip's frame: a footstep's sound, or an attack's hit frame.
+	    Adds an event to one frame of a clip, or removes its events: a footstep, the moment an attack
+	    hits. Each time a sprite playing the clip comes to that frame, it passes the event's name
+	    (wgf_sprite_pop_clip_event).
 
-	    See Sheet.setClipEvent for the rest.
+	    See Sheet.addClipEvent for the rest.
 	**/
-	public inline function getClipEvent(clip:String, place:Int):Int
-		return Raw.wgf_sheet_get_clip_event(this, clip, place);
+	public inline function removeClipEvent(clip_name:String, clip_frame:Int, event_name:String):Bool
+		return Raw.wgf_sheet_remove_clip_event(this, clip_name, clip_frame, event_name);
+
+	/**
+	    Adds an event to one frame of a clip, or removes its events: a footstep, the moment an attack
+	    hits. Each time a sprite playing the clip comes to that frame, it passes the event's name
+	    (wgf_sprite_pop_clip_event).
+
+	    See Sheet.addClipEvent for the rest.
+	**/
+	public inline function removeClipEvents(clip_name:String):Bool
+		return Raw.wgf_sheet_remove_clip_events(this, clip_name);
 }
