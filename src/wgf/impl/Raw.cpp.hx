@@ -7042,56 +7042,56 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_create_plane(width:Float, length:Float, subdivisions:Int):Int {
 		#if wgf_reach
-		Reach.hit(1026);
+		Reach.hit(1027);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_plane((float){0}, (float){1}, (int){2})", width, length, subdivisions);
 		return value;
 	}
 	public static function wgf_mesh_create_cube(width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(1022);
+		Reach.hit(1023);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cube((float){0}, (float){1}, (float){2})", width, height, length);
 		return value;
 	}
 	public static function wgf_mesh_create_sphere(radius:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1027);
+		Reach.hit(1028);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_sphere((float){0}, (int){1}, (int){2})", radius, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_cylinder(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1023);
+		Reach.hit(1024);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cylinder((float){0}, (float){1}, (int){2})", radius, height, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_cone(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1021);
+		Reach.hit(1022);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_cone((float){0}, (float){1}, (int){2})", radius, height, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_capsule(radius:Float, height:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1020);
+		Reach.hit(1021);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_capsule((float){0}, (float){1}, (int){2}, (int){3})", radius, height, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_torus(radius:Float, thickness:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1028);
+		Reach.hit(1029);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_torus((float){0}, (float){1}, (int){2}, (int){3})", radius, thickness, rings, segments);
 		return value;
 	}
 	public static function wgf_mesh_create_triangles(positions:Array<Float>, normals:Array<Float>, uvs:Array<Float>, indices:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1029);
+		Reach.hit(1030);
 		#end
 		final positionsFloats = Host.floats(positions, true);
 		final normalsFloats = Host.floats(normals, true);
@@ -7105,7 +7105,7 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_create_heightmap(heights:Array<Float>, columns:Int, width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(1024);
+		Reach.hit(1025);
 		#end
 		final heightsFloats = Host.floats(heights, true);
 		final arg1 = heights == null ? 0 : heights.length;
@@ -7197,14 +7197,14 @@ package wgf.impl;
 	}
 	public static function wgf_mesh_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1019);
+		Reach.hit(1020);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create(({0}.raw_ptr() ? {0}.utf8_str() : (const char *)0))", path);
 		return value;
 	}
 	public static function wgf_mesh_create_merged(meshes:Array<Int>, skeleton:Int):Int {
 		#if wgf_reach
-		Reach.hit(1025);
+		Reach.hit(1026);
 		#end
 		final arg1 = meshes == null ? 0 : meshes.length;
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_create_merged(({0}.mPtr ? (const wgf_mesh_t *){0}->getBase() : (const wgf_mesh_t *)0), (int){1}, (wgf_mesh_t){2})", meshes, arg1, skeleton);
@@ -7246,30 +7246,30 @@ package wgf.impl;
 		out.z = value.z;
 		return out;
 	}
-	public static function wgf_mesh_set_animation_event(mesh:Int, animation:Int, time:Float, event:Int):Bool {
+	public static function wgf_mesh_add_animation_event(mesh:Int, animation:Int, time:Float, name:String):Bool {
+		#if wgf_reach
+		Reach.hit(1019);
+		#end
+		final value:Bool = untyped __cpp__("(bool)::wgf_mesh_add_animation_event((wgf_mesh_t){0}, (int){1}, (float){2}, ({3}.raw_ptr() ? {3}.utf8_str() : (const char *)0))", mesh, animation, time, name);
+		return value;
+	}
+	public static function wgf_mesh_remove_animation_events(mesh:Int, animation:Int, name:String):Bool {
 		#if wgf_reach
 		Reach.hit(1045);
 		#end
-		final value:Bool = untyped __cpp__("(bool)::wgf_mesh_set_animation_event((wgf_mesh_t){0}, (int){1}, (float){2}, (int){3})", mesh, animation, time, event);
-		return value;
-	}
-	public static function wgf_mesh_get_animation_event(mesh:Int, animation:Int, time:Float):Int {
-		#if wgf_reach
-		Reach.hit(1032);
-		#end
-		final value:Int = untyped __cpp__("(int)::wgf_mesh_get_animation_event((wgf_mesh_t){0}, (int){1}, (float){2})", mesh, animation, time);
+		final value:Bool = untyped __cpp__("(bool)::wgf_mesh_remove_animation_events((wgf_mesh_t){0}, (int){1}, ({2}.raw_ptr() ? {2}.utf8_str() : (const char *)0))", mesh, animation, name);
 		return value;
 	}
 	public static function wgf_mesh_find_animation(mesh:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1030);
+		Reach.hit(1031);
 		#end
 		final value:Int = untyped __cpp__("(int)::wgf_mesh_find_animation((wgf_mesh_t){0}, ({1}.raw_ptr() ? {1}.utf8_str() : (const char *)0))", mesh, name);
 		return value;
 	}
 	public static function wgf_mesh_get_animation_duration(mesh:Int, animation:Int):Float {
 		#if wgf_reach
-		Reach.hit(1031);
+		Reach.hit(1032);
 		#end
 		final value:Float = untyped __cpp__("(double)::wgf_mesh_get_animation_duration((wgf_mesh_t){0}, (int){1})", mesh, animation);
 		return value;
@@ -7862,12 +7862,11 @@ package wgf.impl;
 		out.y = value.y;
 		return out;
 	}
-	public static function wgf_model_pop_animation_events(model:Int, out:Array<Int>):Int {
+	public static function wgf_model_pop_animation_event(model:Int):String {
 		#if wgf_reach
 		Reach.hit(1100);
 		#end
-		final arg2 = out == null ? 0 : out.length;
-		final value:Int = untyped __cpp__("(int)::wgf_model_pop_animation_events((wgf_actor_t){0}, ({1}.mPtr ? (int *){1}->getBase() : (int *)0), (int){2})", model, out, arg2);
+		final value:String = untyped __cpp__("::String(::wgf_model_pop_animation_event((wgf_actor_t){0}))", model);
 		return value;
 	}
 	public static function wgf_model_get_bounds_min(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {

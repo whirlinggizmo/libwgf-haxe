@@ -6639,63 +6639,63 @@ class Raw {
 	}
 	public static function wgf_mesh_create_plane(width:Float, length:Float, subdivisions:Int):Int {
 		#if wgf_reach
-		Reach.hit(1026);
+		Reach.hit(1027);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_plane") #else Raw.binding["wgf_mesh_create_plane"] #end(width, length, subdivisions);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_cube(width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(1022);
+		Reach.hit(1023);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_cube") #else Raw.binding["wgf_mesh_create_cube"] #end(width, height, length);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_sphere(radius:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1027);
+		Reach.hit(1028);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_sphere") #else Raw.binding["wgf_mesh_create_sphere"] #end(radius, rings, segments);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_cylinder(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1023);
+		Reach.hit(1024);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_cylinder") #else Raw.binding["wgf_mesh_create_cylinder"] #end(radius, height, segments);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_cone(radius:Float, height:Float, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1021);
+		Reach.hit(1022);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_cone") #else Raw.binding["wgf_mesh_create_cone"] #end(radius, height, segments);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_capsule(radius:Float, height:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1020);
+		Reach.hit(1021);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_capsule") #else Raw.binding["wgf_mesh_create_capsule"] #end(radius, height, rings, segments);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_torus(radius:Float, thickness:Float, rings:Int, segments:Int):Int {
 		#if wgf_reach
-		Reach.hit(1028);
+		Reach.hit(1029);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_torus") #else Raw.binding["wgf_mesh_create_torus"] #end(radius, thickness, rings, segments);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_triangles(positions:Array<Float>, normals:Array<Float>, uvs:Array<Float>, indices:Array<Int>):Int {
 		#if wgf_reach
-		Reach.hit(1029);
+		Reach.hit(1030);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_triangles") #else Raw.binding["wgf_mesh_create_triangles"] #end(positions, normals, uvs, indices);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_heightmap(heights:Array<Float>, columns:Int, width:Float, height:Float, length:Float):Int {
 		#if wgf_reach
-		Reach.hit(1024);
+		Reach.hit(1025);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_heightmap") #else Raw.binding["wgf_mesh_create_heightmap"] #end(heights, columns, width, height, length);
 		return (value : Int) | 0;
@@ -6765,14 +6765,14 @@ class Raw {
 	}
 	public static function wgf_mesh_create(path:String):Int {
 		#if wgf_reach
-		Reach.hit(1019);
+		Reach.hit(1020);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create") #else Raw.binding["wgf_mesh_create"] #end(path);
 		return (value : Int) | 0;
 	}
 	public static function wgf_mesh_create_merged(meshes:Array<Int>, skeleton:Int):Int {
 		#if wgf_reach
-		Reach.hit(1025);
+		Reach.hit(1026);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_create_merged") #else Raw.binding["wgf_mesh_create_merged"] #end(meshes, skeleton);
 		return (value : Int) | 0;
@@ -6805,30 +6805,30 @@ class Raw {
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_get_bounds_max") #else Raw.binding["wgf_mesh_get_bounds_max"] #end(mesh, Host.vector);
 		return Host.vec3(into);
 	}
-	public static function wgf_mesh_set_animation_event(mesh:Int, animation:Int, time:Float, event:Int):Bool {
+	public static function wgf_mesh_add_animation_event(mesh:Int, animation:Int, time:Float, name:String):Bool {
+		#if wgf_reach
+		Reach.hit(1019);
+		#end
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_add_animation_event") #else Raw.binding["wgf_mesh_add_animation_event"] #end(mesh, animation, time, name);
+		return value;
+	}
+	public static function wgf_mesh_remove_animation_events(mesh:Int, animation:Int, name:String):Bool {
 		#if wgf_reach
 		Reach.hit(1045);
 		#end
-		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_set_animation_event") #else Raw.binding["wgf_mesh_set_animation_event"] #end(mesh, animation, time, event);
-		return value;
-	}
-	public static function wgf_mesh_get_animation_event(mesh:Int, animation:Int, time:Float):Int {
-		#if wgf_reach
-		Reach.hit(1032);
-		#end
-		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_get_animation_event") #else Raw.binding["wgf_mesh_get_animation_event"] #end(mesh, animation, time);
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_remove_animation_events") #else Raw.binding["wgf_mesh_remove_animation_events"] #end(mesh, animation, name);
 		return value;
 	}
 	public static function wgf_mesh_find_animation(mesh:Int, name:String):Int {
 		#if wgf_reach
-		Reach.hit(1030);
+		Reach.hit(1031);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_find_animation") #else Raw.binding["wgf_mesh_find_animation"] #end(mesh, name);
 		return value;
 	}
 	public static function wgf_mesh_get_animation_duration(mesh:Int, animation:Int):Float {
 		#if wgf_reach
-		Reach.hit(1031);
+		Reach.hit(1032);
 		#end
 		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_mesh_get_animation_duration") #else Raw.binding["wgf_mesh_get_animation_duration"] #end(mesh, animation);
 		return value;
@@ -7414,11 +7414,11 @@ class Raw {
 		#if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_get_blend_position") #else Raw.binding["wgf_model_get_blend_position"] #end(model, Host.vector);
 		return Host.vec2(into);
 	}
-	public static function wgf_model_pop_animation_events(model:Int, out:Array<Int>):Int {
+	public static function wgf_model_pop_animation_event(model:Int):String {
 		#if wgf_reach
 		Reach.hit(1100);
 		#end
-		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_pop_animation_events") #else Raw.binding["wgf_model_pop_animation_events"] #end(model, out);
+		final value:Dynamic = #if wgf_bundle js.Syntax.code("/*wgf:call*/wgf_model_pop_animation_event") #else Raw.binding["wgf_model_pop_animation_event"] #end(model);
 		return value;
 	}
 	public static function wgf_model_get_bounds_min(actor:Int, into:Null<wgf.Vec3>):wgf.Vec3 {

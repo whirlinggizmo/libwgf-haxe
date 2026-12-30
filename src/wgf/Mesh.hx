@@ -266,7 +266,8 @@ import wgf.impl.Raw;
 
 	    The file's skins and animations are read too: a model of the mesh poses and plays them (see
 	    wgf_model.h). Morph targets, cameras, and `extras` (a node's or the file's own data) are not
-	    read. A game's data beside its geometry is a file of its own.
+	    read, but for a clip's events (wgf_mesh_add_animation_event). A game's data beside its geometry is
+	    a file of its own.
 
 	    glTF files are an optional part, enabled with wgf_app_enable_gltf (wgf_app.h).
 
@@ -363,34 +364,41 @@ import wgf.impl.Raw;
 		return Raw.wgf_mesh_get_bounds_max(this, into);
 
 	/**
-	    Sets or gets an event at a time in one of a file's animations: a footstep, the moment an attack
-	    hits. The game numbers its events.
+	    Adds an event to one of a file's animations, or removes its events: a footstep, the moment an
+	    attack hits. Each time a model playing the clip passes `time`, it passes the event's name
+	    (wgf_model_pop_animation_event).
 
-	    - `animation` is the clip's number in the file (wgf_model_find_animation), and `time` is in
-	      seconds from its start.
-	    - `event` (above 0) is passed each time a model playing the clip passes `time`
-	      (wgf_model_pop_animation_events). An `event` of 0 removes the event at `time`.
+	    - A file has events of its own: a clip's custom properties (its `extras`) named "event." and the
+	      event's name, each a time in seconds from the clip's start, or an array of them:
+	      `"extras": {"event.hit": 0.433, "event.step": [0.133, 0.667]}`. One outside the
+	      clip is left out (logged). A name is as the file writes it: its escaped letters aren't decoded.
+	    - `animation` is the clip's number in the file (wgf_mesh_find_animation), and `time` is in seconds
+	      from its start. `name` is 63 bytes at most. A clip may have several events at one time, and
+	      the same event at several; one added again at the same time is the one already there.
 	    - The events are the file's, so each model playing its clips, or obtaining them from it
-	      (wgf_model_set_animations), passes them.
-	    - They are stored by the clip's name, so a file loaded again (wgf_asset_reload) keeps them on the
-	      clip of that name.
+	      (wgf_model_set_animations), passes them. A merged mesh has those its skeleton's clips had.
+	    - A file loaded again (wgf_asset_reload) has the events it is saved with, and keeps those added
+	      here, on the clip of the same name.
 
-	    get returns the event at exactly `time`, or 0.
+	    remove removes the clip's events named `name`, the file's own too; NULL or "" removes each of its
+	    events. It returns true if none had the name.
 
-	    set returns false if `mesh` isn't READY, if `animation` isn't one of its clips or is a clip without
-	    a name, if `time` is outside the clip's length, or if `event` is below 0.
+	    Both return false if `mesh` isn't READY, or if `animation` isn't one of its clips or is a clip
+	    without a name. add returns false too if `time` is outside the clip's length, or `name` is NULL,
+	    empty, or longer than 63 bytes.
 	**/
-	public inline function setAnimationEvent(animation:Int, time:Float, event:Int):Bool
-		return Raw.wgf_mesh_set_animation_event(this, animation, time, event);
+	public inline function addAnimationEvent(animation:Int, time:Float, name:String):Bool
+		return Raw.wgf_mesh_add_animation_event(this, animation, time, name);
 
 	/**
-	    Sets or gets an event at a time in one of a file's animations: a footstep, the moment an attack
-	    hits. The game numbers its events.
+	    Adds an event to one of a file's animations, or removes its events: a footstep, the moment an
+	    attack hits. Each time a model playing the clip passes `time`, it passes the event's name
+	    (wgf_model_pop_animation_event).
 
-	    See Mesh.setAnimationEvent for the rest.
+	    See Mesh.addAnimationEvent for the rest.
 	**/
-	public inline function getAnimationEvent(animation:Int, time:Float):Int
-		return Raw.wgf_mesh_get_animation_event(this, animation, time);
+	public inline function removeAnimationEvents(animation:Int, name:String):Bool
+		return Raw.wgf_mesh_remove_animation_events(this, animation, name);
 
 	/**
 	    Finds a file's animation by name (-1 for none), and returns its length in seconds (0 for none):

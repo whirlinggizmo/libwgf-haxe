@@ -2436,13 +2436,15 @@ class Main {
 			(twin : Actor).destroy(ActorDestroy.DESTROY_CHILDREN);
 			expect(robot.stopAnimation(), "stopped");
 			Resource.release(space);
-			// an event: the game's number at a time in a clip, passed to a model playing it
+			// an event: a name at a time in a clip, passed to a model playing it
 			final mesh = robot.getMesh(), dance = robot.findAnimation("Robot_Dance");
-			expect(mesh.setAnimationEvent(dance, 0.5, 7) && mesh.getAnimationEvent(dance, 0.5) == 7 && mesh.getAnimationEvent(dance, 0.6) == 0
-				&& !mesh.setAnimationEvent(dance, 99, 1) && !mesh.setAnimationEvent(dance, 0.5, -1), "an event at a clip's time");
-			final out = [0, 0, 0, 0];
-			expect(robot.popAnimationEvents(out) >= 0 && mesh.setAnimationEvent(dance, 0.5, 0) && mesh.getAnimationEvent(dance, 0.5) == 0,
-				"its events popped, and the event removed");
+			expect(mesh.addAnimationEvent(dance, 0.5, "step") && mesh.addAnimationEvent(dance, 0.5, "step") && mesh.addAnimationEvent(dance, 0.5, "clap"),
+				"events at a clip's time (one added again is the one there)");
+			expect(!mesh.addAnimationEvent(dance, 99, "step") && !mesh.addAnimationEvent(dance, 0.5, "") && !mesh.addAnimationEvent(-1, 0.5, "step"),
+				"an event outside the clip, without a name, and of no clip refused");
+			expect(robot.popAnimationEvent() == "", "no event of a clip that hasn't played");
+			expect(mesh.removeAnimationEvents(dance, "step") && mesh.removeAnimationEvents(dance, "") && !mesh.removeAnimationEvents(-1, "step"),
+				"the events of a name removed, then the rest (of no clip refused)");
 		}
 	}
 

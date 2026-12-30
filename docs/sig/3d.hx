@@ -259,8 +259,8 @@ abstract Mesh(Int) {
 	function getMaterial(slot:Int):Material;
 	function getBoundsMin(?into:Vec3):Vec3;
 	function getBoundsMax(?into:Vec3):Vec3;
-	function setAnimationEvent(animation:Int, time:Float, event:Int):Bool;
-	function getAnimationEvent(animation:Int, time:Float):Int;
+	function addAnimationEvent(animation:Int, time:Float, name:String):Bool;
+	function removeAnimationEvents(animation:Int, name:String):Bool;
 	function findAnimation(name:String):Int;
 	function getAnimationDuration(animation:Int):Float;
 	function setRootNode(node:String):Bool;
@@ -349,7 +349,7 @@ abstract Model(Actor) from Actor to Actor {
 	function getBlendSpace():BlendSpace;
 	function setBlendPosition(x:Float, y:Float):Bool;
 	function getBlendPosition(?into:Vec2):Vec2;
-	function popAnimationEvents(out:Array<Int>):Int;
+	function popAnimationEvent():String;
 	function getBoundsMin(?into:Vec3):Vec3;
 	function getBoundsMax(?into:Vec3):Vec3;
 	function pickRay(ox:Float, oy:Float, oz:Float, dx:Float, dy:Float, dz:Float, hit:Array<Float>):Bool;
