@@ -114,6 +114,8 @@ abstract Body3d(Actor) from Actor to Actor {
 	function setShape(shape:Body3dShape, x:Float, y:Float, z:Float):Bool;
 	function getShape():Body3dShape;
 	function getSize(?into:Vec3):Vec3;
+	function setModel(model:Actor):Bool;
+	function getModel():Actor;
 	function setOffset(x:Float, y:Float, z:Float):Bool;
 	function getOffset(?into:Vec3):Vec3;
 	function setMassOffset(x:Float, y:Float, z:Float):Bool;

@@ -281,6 +281,7 @@ class Reach {
 		"wgf_body3d_get_mass",
 		"wgf_body3d_get_mass_offset",
 		"wgf_body3d_get_max_slope",
+		"wgf_body3d_get_model",
 		"wgf_body3d_get_offset",
 		"wgf_body3d_get_shape",
 		"wgf_body3d_get_size",
@@ -298,6 +299,7 @@ class Reach {
 		"wgf_body3d_set_mass",
 		"wgf_body3d_set_mass_offset",
 		"wgf_body3d_set_max_slope",
+		"wgf_body3d_set_model",
 		"wgf_body3d_set_offset",
 		"wgf_body3d_set_shape",
 		"wgf_body3d_set_spin",
@@ -1919,7 +1921,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1910) 0];
+	static final counts:Array<Int> = [for (_ in 0...1912) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

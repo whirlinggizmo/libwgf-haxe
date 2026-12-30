@@ -27,7 +27,8 @@ package wgf;
 
     A box's, sphere's, or capsule's size isn't scaled with its actor. A convex or mesh shape is
     read from the models at and under the actor, as they are drawn. That includes the actor's
-    own scale and each model's place under it.
+    own scale and each model's place under it. wgf_body3d_set_model names one of them to be read
+    in place of them all.
 
     The body's place is in its 3D layer's space, and the actor may be anywhere in the layer's
     tree.
