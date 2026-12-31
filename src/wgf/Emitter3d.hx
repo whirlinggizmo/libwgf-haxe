@@ -261,12 +261,20 @@ import wgf.impl.Raw;
 
 	    - set_spawn_box: particles are born anywhere in a box around the position, given by its half
 	      sizes (default: a point).
-	    - set_spawn_sphere: particles are born evenly within a sphere. A radius below 0 is refused.
-	    - The box and the sphere each replace the other.
+	    - set_spawn_ellipsoid: particles are born evenly within an ellipsoid, given by its three radii: a
+	      sphere if they are equal. A radius of 0 flattens it into an ellipse. One below 0 is refused.
+	    - The box and the ellipsoid each replace the other, and each turns as its actor does.
 	    - set_velocity: particles move along (x, y, z), at its length's speed (default: still). The
 	      direction is in the emitter's own frame, so it turns as its actor does.
 	    - Each particle's direction is spread evenly within a cone of `spread` radians about it (PI:
 	      every way). Its speed is faster or slower by up to `speed_variance` (0..1) of it.
+	    - set_normal_velocity: each particle also moves at `speed` along the spawn shape's normal where it
+	      is born, faster or slower by up to `variance` (0..1) of it (default: 0). It is added to
+	      set_velocity's, so that alone it is an explosion, and with a shell and a flat ellipsoid a ring
+	      that widens in its plane. A speed below 0 moves them inward.
+	    - Inside the shape, the normal is that of the same shape made small enough to have the particle on
+	      its surface: straight from the middle in a sphere, toward a face in a box. At a point, it is any
+	      way.
 	    - set_gravity: an acceleration, in layer units a second squared, along the layer's axes
 	      (default: none).
 	**/
@@ -286,16 +294,16 @@ import wgf.impl.Raw;
 
 	    See Emitter3d.setSpawnBox for the rest.
 	**/
-	public inline function setSpawnSphere(radius:Float):Bool
-		return Raw.wgf_emitter3d_set_spawn_sphere(this, radius);
+	public inline function setSpawnEllipsoid(radius_x:Float, radius_y:Float, radius_z:Float):Bool
+		return Raw.wgf_emitter3d_set_spawn_ellipsoid(this, radius_x, radius_y, radius_z);
 
 	/**
 	    Sets or gets where particles are born, and how they move.
 
 	    See Emitter3d.setSpawnBox for the rest.
 	**/
-	public inline function getSpawnSphere():Float
-		return Raw.wgf_emitter3d_get_spawn_sphere(this);
+	public inline function getSpawnEllipsoid(?into:wgf.Vec3):wgf.Vec3
+		return Raw.wgf_emitter3d_get_spawn_ellipsoid(this, into);
 
 	/**
 	    Sets or gets where particles are born, and how they move.
@@ -334,6 +342,22 @@ import wgf.impl.Raw;
 
 	    See Emitter3d.setSpawnBox for the rest.
 	**/
+	public inline function setNormalVelocity(speed:Float, variance:Float):Bool
+		return Raw.wgf_emitter3d_set_normal_velocity(this, speed, variance);
+
+	/**
+	    Sets or gets where particles are born, and how they move.
+
+	    See Emitter3d.setSpawnBox for the rest.
+	**/
+	public inline function getNormalVelocity(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter3d_get_normal_velocity(this, into);
+
+	/**
+	    Sets or gets where particles are born, and how they move.
+
+	    See Emitter3d.setSpawnBox for the rest.
+	**/
 	public inline function setGravity(x:Float, y:Float, z:Float):Bool
 		return Raw.wgf_emitter3d_set_gravity(this, x, y, z);
 
@@ -348,7 +372,8 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets whether particles are born on the spawn shape's surface, rather than inside it
 	    (default: off).
-	    - With a sphere, they are born at its radius.
+	    - With an ellipsoid, they are born evenly over its surface. One with a radius of 0 is an ellipse,
+	      and its shell is that ellipse's outline.
 	    - With a box, they are born on its faces, with a face picked by its area.
 	    - A box with a half size of 0 is a rectangle, and its shell is that rectangle's outline.
 	**/
@@ -358,7 +383,8 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets whether particles are born on the spawn shape's surface, rather than inside it
 	    (default: off).
-	    - With a sphere, they are born at its radius.
+	    - With an ellipsoid, they are born evenly over its surface. One with a radius of 0 is an ellipse,
+	      and its shell is that ellipse's outline.
 	    - With a box, they are born on its faces, with a face picked by its area.
 	    - A box with a half size of 0 is a rectangle, and its shell is that rectangle's outline.
 	**/

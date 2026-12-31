@@ -576,6 +576,7 @@ class Reach {
 		"wgf_emitter2d_get_inherit_velocity",
 		"wgf_emitter2d_get_life",
 		"wgf_emitter2d_get_max",
+		"wgf_emitter2d_get_normal_velocity",
 		"wgf_emitter2d_get_orbit",
 		"wgf_emitter2d_get_palette_color",
 		"wgf_emitter2d_get_palette_count",
@@ -588,7 +589,7 @@ class Reach {
 		"wgf_emitter2d_get_size_variance",
 		"wgf_emitter2d_get_source_rect",
 		"wgf_emitter2d_get_spawn_box",
-		"wgf_emitter2d_get_spawn_circle",
+		"wgf_emitter2d_get_spawn_ellipse",
 		"wgf_emitter2d_get_speed_variance",
 		"wgf_emitter2d_get_spin",
 		"wgf_emitter2d_get_spread",
@@ -618,6 +619,7 @@ class Reach {
 		"wgf_emitter2d_set_lingering",
 		"wgf_emitter2d_set_local_space",
 		"wgf_emitter2d_set_max",
+		"wgf_emitter2d_set_normal_velocity",
 		"wgf_emitter2d_set_orbit",
 		"wgf_emitter2d_set_palette_blend",
 		"wgf_emitter2d_set_pulse",
@@ -626,7 +628,7 @@ class Reach {
 		"wgf_emitter2d_set_size",
 		"wgf_emitter2d_set_source_rect",
 		"wgf_emitter2d_set_spawn_box",
-		"wgf_emitter2d_set_spawn_circle",
+		"wgf_emitter2d_set_spawn_ellipse",
 		"wgf_emitter2d_set_spawn_shell",
 		"wgf_emitter2d_set_spin",
 		"wgf_emitter2d_set_stretch",
@@ -662,6 +664,7 @@ class Reach {
 		"wgf_emitter3d_get_light_layer",
 		"wgf_emitter3d_get_lit",
 		"wgf_emitter3d_get_max",
+		"wgf_emitter3d_get_normal_velocity",
 		"wgf_emitter3d_get_orbit",
 		"wgf_emitter3d_get_palette_color",
 		"wgf_emitter3d_get_palette_count",
@@ -674,7 +677,7 @@ class Reach {
 		"wgf_emitter3d_get_size_variance",
 		"wgf_emitter3d_get_source_rect",
 		"wgf_emitter3d_get_spawn_box",
-		"wgf_emitter3d_get_spawn_sphere",
+		"wgf_emitter3d_get_spawn_ellipsoid",
 		"wgf_emitter3d_get_speed_variance",
 		"wgf_emitter3d_get_spin",
 		"wgf_emitter3d_get_spread",
@@ -706,6 +709,7 @@ class Reach {
 		"wgf_emitter3d_set_lit",
 		"wgf_emitter3d_set_local_space",
 		"wgf_emitter3d_set_max",
+		"wgf_emitter3d_set_normal_velocity",
 		"wgf_emitter3d_set_orbit",
 		"wgf_emitter3d_set_palette_blend",
 		"wgf_emitter3d_set_pulse",
@@ -714,8 +718,8 @@ class Reach {
 		"wgf_emitter3d_set_size",
 		"wgf_emitter3d_set_source_rect",
 		"wgf_emitter3d_set_spawn_box",
+		"wgf_emitter3d_set_spawn_ellipsoid",
 		"wgf_emitter3d_set_spawn_shell",
-		"wgf_emitter3d_set_spawn_sphere",
 		"wgf_emitter3d_set_spin",
 		"wgf_emitter3d_set_stretch",
 		"wgf_emitter3d_set_texture",
@@ -1921,7 +1925,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1912) 0];
+	static final counts:Array<Int> = [for (_ in 0...1916) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

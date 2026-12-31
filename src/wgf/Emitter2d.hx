@@ -255,13 +255,21 @@ import wgf.impl.Raw;
 
 	    - set_spawn_box: particles are born anywhere in a box around the position, given by its half
 	      sizes (default: a point).
-	    - set_spawn_circle: particles are born evenly within a circle. A radius below 0 is refused.
-	    - The box and the circle each replace the other.
+	    - set_spawn_ellipse: particles are born evenly within an ellipse, given by its two radii: a circle
+	      if they are equal. A radius below 0 is refused.
+	    - The box and the ellipse each replace the other, and each turns as its actor does.
 	    - set_velocity: particles move along (x, y), at its length's speed (default: still). The
 	      direction is in the emitter's own frame, so it turns as its actor does. (0, -1) is up the
 	      screen for an emitter that isn't turned.
 	    - Each particle's direction is turned up to `spread` radians either way (TAU: every way). Its
 	      speed is faster or slower by up to `speed_variance` (0..1) of it.
+	    - set_normal_velocity: each particle also moves at `speed` along the spawn shape's normal where it
+	      is born, faster or slower by up to `variance` (0..1) of it (default: 0). It is added to
+	      set_velocity's, so that alone it is an explosion, and with a shell a ring that widens. A speed
+	      below 0 moves them inward.
+	    - Inside the shape, the normal is that of the same shape made small enough to have the particle on
+	      its outline: straight from the middle in a circle, toward an edge in a box. At a point, it is any
+	      way.
 	    - set_gravity: an acceleration, in layer units a second squared, along the layer's axes
 	      (default: none).
 	**/
@@ -281,16 +289,16 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setSpawnBox for the rest.
 	**/
-	public inline function setSpawnCircle(radius:Float):Bool
-		return Raw.wgf_emitter2d_set_spawn_circle(this, radius);
+	public inline function setSpawnEllipse(radius_x:Float, radius_y:Float):Bool
+		return Raw.wgf_emitter2d_set_spawn_ellipse(this, radius_x, radius_y);
 
 	/**
 	    Sets or gets where particles are born, and how they move.
 
 	    See Emitter2d.setSpawnBox for the rest.
 	**/
-	public inline function getSpawnCircle():Float
-		return Raw.wgf_emitter2d_get_spawn_circle(this);
+	public inline function getSpawnEllipse(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_spawn_ellipse(this, into);
 
 	/**
 	    Sets or gets where particles are born, and how they move.
@@ -329,6 +337,22 @@ import wgf.impl.Raw;
 
 	    See Emitter2d.setSpawnBox for the rest.
 	**/
+	public inline function setNormalVelocity(speed:Float, variance:Float):Bool
+		return Raw.wgf_emitter2d_set_normal_velocity(this, speed, variance);
+
+	/**
+	    Sets or gets where particles are born, and how they move.
+
+	    See Emitter2d.setSpawnBox for the rest.
+	**/
+	public inline function getNormalVelocity(?into:wgf.Vec2):wgf.Vec2
+		return Raw.wgf_emitter2d_get_normal_velocity(this, into);
+
+	/**
+	    Sets or gets where particles are born, and how they move.
+
+	    See Emitter2d.setSpawnBox for the rest.
+	**/
 	public inline function setGravity(x:Float, y:Float):Bool
 		return Raw.wgf_emitter2d_set_gravity(this, x, y);
 
@@ -343,7 +367,7 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets whether particles are born on the spawn shape's outline, rather than inside it
 	    (default: off).
-	    - With a circle, they are born at its radius.
+	    - With an ellipse, they are born evenly along its outline.
 	    - With a box, they are born on its edges, with an edge picked by its length.
 	    - A box with a half size of 0 is a line, and its shell is that line's ends.
 	**/
@@ -353,7 +377,7 @@ import wgf.impl.Raw;
 	/**
 	    Sets or gets whether particles are born on the spawn shape's outline, rather than inside it
 	    (default: off).
-	    - With a circle, they are born at its radius.
+	    - With an ellipse, they are born evenly along its outline.
 	    - With a box, they are born on its edges, with an edge picked by its length.
 	    - A box with a half size of 0 is a line, and its shell is that line's ends.
 	**/

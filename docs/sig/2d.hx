@@ -43,12 +43,14 @@ abstract Emitter2d(Actor) from Actor to Actor {
 	function prewarm(seconds:Float):Bool;
 	function setSpawnBox(half_width:Float, half_height:Float):Bool;
 	function getSpawnBox(?into:Vec2):Vec2;
-	function setSpawnCircle(radius:Float):Bool;
-	function getSpawnCircle():Float;
+	function setSpawnEllipse(radius_x:Float, radius_y:Float):Bool;
+	function getSpawnEllipse(?into:Vec2):Vec2;
 	function setVelocity(x:Float, y:Float, spread:Float, speed_variance:Float):Bool;
 	function getVelocity(?into:Vec2):Vec2;
 	function getSpread():Float;
 	function getSpeedVariance():Float;
+	function setNormalVelocity(speed:Float, variance:Float):Bool;
+	function getNormalVelocity(?into:Vec2):Vec2;
 	function setGravity(x:Float, y:Float):Bool;
 	function getGravity(?into:Vec2):Vec2;
 	function setSpawnShell(on:Bool):Bool;

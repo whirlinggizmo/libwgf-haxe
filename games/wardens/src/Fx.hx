@@ -30,7 +30,7 @@ class Fx {
 			e.setMax(SPARKS);
 			e.setLife(SPARK_LIFE, SPARK_LIFE);
 			e.setAlphaMode(AlphaMode.ADD, 0); // added to what is behind: they glow where they cross
-			e.setSpawnSphere(0.25);
+			e.setSpawnEllipsoid(0.25, 0.25, 0.25);
 			e.setVelocity(0, 4.5, 0, 1.3, 0.6); // out and up, every way within 75 degrees of up
 			e.setGravity(0, -12, 0); // and falling
 			e.setDrag(0.6);
