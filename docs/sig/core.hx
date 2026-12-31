@@ -864,6 +864,8 @@ class Render {
 	static function getDpiScale():Float;
 	static function set3dScale(scale:Float):Bool;
 	static function get3dScale():Float;
+	static function set3dMsaaSamples(samples:Int):Bool;
+	static function get3dMsaaSamples():Int;
 	static function getDrawCalls():Int;
 	static function getTriangleCount():Float;
 	static function getGpuBytes():Float;
@@ -875,6 +877,8 @@ class Render {
 	static function readScreen():TextureRead;
 	static function setTargetClearColor(target:Texture, color:Int):Bool;
 	static function getTargetClearColor(target:Texture):Int;
+	static function setTargetMsaaSamples(target:Texture, samples:Int):Bool;
+	static function getTargetMsaaSamples(target:Texture):Int;
 	static function addEffect(material:Material):Bool;
 	static function clearEffects():Void;
 	static function getEffectCount():Int;
@@ -1311,9 +1315,10 @@ class Window {
 	static function setFlags(flags:Int):Bool;
 	static function getFlags():Int;
 	static function isTransparent():Bool;
-	static function isHighDpi():Bool;
 	static function isVsync():Bool;
 	static function isMsaa():Bool;
+	static function setMaxDpiScale(scale:Float):Bool;
+	static function getMaxDpiScale():Float;
 	static function getMsaaSamples():Int;
 	static function openUrl(url:String):Bool;
 	static function getSafeInsetTop():Int;
@@ -1331,7 +1336,7 @@ class Window {
 	static function isWeb():Bool;
 }
 
-enum abstract WindowFlag(Int) { NONE; TRANSPARENT; MSAA; VSYNC_OFF; LOW_DPI; }
+enum abstract WindowFlag(Int) { NONE; TRANSPARENT; MSAA; VSYNC_OFF; }
 
 enum abstract WindowOrientation(Int) { ANY; LANDSCAPE; PORTRAIT; }
 

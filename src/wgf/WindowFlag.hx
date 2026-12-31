@@ -9,5 +9,4 @@ enum abstract WindowFlag(Int) from Int to Int {
 	var TRANSPARENT = 1;
 	var MSAA = 2;
 	var VSYNC_OFF = 4;
-	var LOW_DPI = 8;
 }

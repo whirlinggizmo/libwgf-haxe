@@ -82,6 +82,33 @@ import wgf.impl.Raw;
 		return Raw.wgf_render_get_3d_scale();
 
 	/**
+	    Sets or gets how many samples a pixel a 3D layer's view of the screen is drawn with, at any time: 4 smooths its
+	    edges, 1 doesn't, and 0 (the default) has the window's (WGF_WINDOW_FLAG_MSAA), which are fixed as it opens.
+
+	    - A game whose settings have smooth edges opens its window without MSAA, and sets this.
+	    - A view with other samples than the window's is drawn as one at a 3D scale is: into a target of its own, drawn
+	      back over the visible area. What set_3d_scale states of such a view is so here too, and both may be set.
+	    - 2D, text, and the UI have the window's samples, whatever this is.
+	    - With MSAA in the window as well, the window's samples are drawn and stored too, for the 2D alone.
+	    - A view drawn into a render target has the target's (wgf_render_set_target_msaa_samples).
+	    - An application that never sets it doesn't link any of this.
+
+	    The getter returns what is drawn with: the window's for 0, and 1 where the GPU can't draw with 4. The setter
+	    returns false, without changing anything, for a number that isn't 0, 1, or 4.
+	**/
+	public static inline function set3dMsaaSamples(samples:Int):Bool
+		return Raw.wgf_render_set_3d_msaa_samples(samples);
+
+	/**
+	    Sets or gets how many samples a pixel a 3D layer's view of the screen is drawn with, at any time: 4 smooths its
+	    edges, 1 doesn't, and 0 (the default) has the window's (WGF_WINDOW_FLAG_MSAA), which are fixed as it opens.
+
+	    See Render.set3dMsaaSamples for the rest.
+	**/
+	public static inline function get3dMsaaSamples():Int
+		return Raw.wgf_render_get_3d_msaa_samples();
+
+	/**
 	    Returns frame stats: the last frame's draw calls and triangles, and the bytes the GPU stores.
 
 	    - Draw calls and triangles count every pass: the layers', the shadows', the render
@@ -232,6 +259,28 @@ import wgf.impl.Raw;
 	**/
 	public static inline function getTargetClearColor(target:Texture):Int
 		return Raw.wgf_render_get_target_clear_color(target);
+
+	/**
+	    Sets or gets how many samples a pixel `target` is drawn with: 4 smooths the edges of what is drawn into it, 1
+	    doesn't, and 0 (the default) has the window's (wgf_window_get_msaa_samples).
+
+	    - Set it once the target is created. Setting another number later blanks the target, until it is drawn into again.
+	    - Its samples are stored only while it is drawn into, as its depth is (wgf_texture_create_target).
+
+	    The getter returns what is drawn with, and 0 for a texture that isn't a render target. The setter returns false
+	    for one, and for a number that isn't 0, 1, or 4.
+	**/
+	public static inline function setTargetMsaaSamples(target:Texture, samples:Int):Bool
+		return Raw.wgf_render_set_target_msaa_samples(target, samples);
+
+	/**
+	    Sets or gets how many samples a pixel `target` is drawn with: 4 smooths the edges of what is drawn into it, 1
+	    doesn't, and 0 (the default) has the window's (wgf_window_get_msaa_samples).
+
+	    See Render.setTargetMsaaSamples for the rest.
+	**/
+	public static inline function getTargetMsaaSamples(target:Texture):Int
+		return Raw.wgf_render_get_target_msaa_samples(target);
 
 	/**
 	    Adds, clears, or counts screen effects: post-processing of the finished frame.

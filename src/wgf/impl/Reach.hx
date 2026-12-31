@@ -1268,6 +1268,7 @@ class Reach {
 		"wgf_render_clear_depth",
 		"wgf_render_clear_effects",
 		"wgf_render_end_target",
+		"wgf_render_get_3d_msaa_samples",
 		"wgf_render_get_3d_scale",
 		"wgf_render_get_clear_color",
 		"wgf_render_get_dpi_scale",
@@ -1277,6 +1278,7 @@ class Reach {
 		"wgf_render_get_height",
 		"wgf_render_get_placeholder",
 		"wgf_render_get_target_clear_color",
+		"wgf_render_get_target_msaa_samples",
 		"wgf_render_get_triangle_count",
 		"wgf_render_get_waiting_count",
 		"wgf_render_get_width",
@@ -1285,10 +1287,12 @@ class Reach {
 		"wgf_render_pop_clip",
 		"wgf_render_push_clip",
 		"wgf_render_read_screen",
+		"wgf_render_set_3d_msaa_samples",
 		"wgf_render_set_3d_scale",
 		"wgf_render_set_clear_color",
 		"wgf_render_set_placeholder",
 		"wgf_render_set_target_clear_color",
+		"wgf_render_set_target_msaa_samples",
 		"wgf_replay_clear_recording",
 		"wgf_replay_get_frame_count",
 		"wgf_replay_get_frames_played",
@@ -1873,6 +1877,7 @@ class Reach {
 		"wgf_window_can_fullscreen",
 		"wgf_window_can_lock_orientation",
 		"wgf_window_get_flags",
+		"wgf_window_get_max_dpi_scale",
 		"wgf_window_get_monitor",
 		"wgf_window_get_monitor_count",
 		"wgf_window_get_monitor_height",
@@ -1896,7 +1901,6 @@ class Reach {
 		"wgf_window_is_decorated",
 		"wgf_window_is_focused",
 		"wgf_window_is_fullscreen",
-		"wgf_window_is_high_dpi",
 		"wgf_window_is_msaa",
 		"wgf_window_is_orientation_changed",
 		"wgf_window_is_resizable",
@@ -1911,6 +1915,7 @@ class Reach {
 		"wgf_window_set_decorated",
 		"wgf_window_set_flags",
 		"wgf_window_set_icon",
+		"wgf_window_set_max_dpi_scale",
 		"wgf_window_set_monitor",
 		"wgf_window_set_position",
 		"wgf_window_set_resizable",
@@ -1925,7 +1930,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1916) 0];
+	static final counts:Array<Int> = [for (_ in 0...1921) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

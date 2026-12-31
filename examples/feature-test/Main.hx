@@ -126,6 +126,7 @@ class Main {
 	static function main():Void {
 		Window.setTitle("feature-test");
 		Window.setSize(640, 360);
+		Window.setMaxDpiScale(2);
 		#if wgf_headless
 		// headless, the run is stepped by the test's own loop: wgf_app_start, then wgf_app_step
 		if (!Runtime.start(init, tick, frame, shutdown))
@@ -699,7 +700,8 @@ class Main {
 		Window.setFlags(WindowFlag.NONE);
 		Window.getFlags();
 		Window.isTransparent();
-		Window.isHighDpi();
+		expect(Window.getMaxDpiScale() == 2 && !Window.setMaxDpiScale(1) && Window.getMaxDpiScale() == 2,
+			"the most pixels to a logical one, set in main, and refused once the window is open");
 		Window.isVsync();
 		Window.isMsaa();
 		Window.getMsaaSamples();
@@ -1242,6 +1244,9 @@ class Main {
 		Render.getHeight();
 		expect(Render.set3dScale(0.75) && Render.get3dScale() == 0.75 && !Render.set3dScale(3)
 			&& Render.set3dScale(1), "the 3D scale set, one above 2 refused, and set back");
+		expect(Render.set3dMsaaSamples(1) && Render.get3dMsaaSamples() == 1 && !Render.set3dMsaaSamples(2)
+			&& Render.get3dMsaaSamples() == 1 && Render.set3dMsaaSamples(0) && Render.get3dMsaaSamples() == Window.getMsaaSamples(),
+			"the 3D layer's samples set, 2 refused, and the window's again");
 		expect(Presentation.set(PresentationMode.EXPAND, 320, 180) && Presentation.getMode() == PresentationMode.EXPAND
 			&& Presentation.getWidth() == 320 && Presentation.getHeight() == 180, "a presentation");
 		expect(Presentation.getVisible().z >= 320 && Presentation.getScale() > 0, "what it shows, and its scale");
@@ -1852,6 +1857,9 @@ class Main {
 		expect(!target.isNone() && target.getWidth() == 64, "a render target");
 		expect(Render.setTargetClearColor(target, Color.get(ColorStock.DARKGRAY))
 			&& Render.getTargetClearColor(target) == Color.get(ColorStock.DARKGRAY), "its clear color");
+		expect(Render.setTargetMsaaSamples(target, 1) && Render.getTargetMsaaSamples(target) == 1 && !Render.setTargetMsaaSamples(target, 3)
+			&& !Render.setTargetMsaaSamples(tiles, 1) && Render.getTargetMsaaSamples(tiles) == 0,
+			"its samples set, 3 refused, and a texture's that isn't a target");
 		expect(!Render.beginTarget(tiles) && Render.beginTarget(target), "a texture that isn't a target refused, a target begun");
 		expect(Render.getWidth() == 64 && Render.getHeight() == 48 && Render.getDpiScale() == 1, "inside it, its size");
 		layer3d.drawWith(camera3d);
