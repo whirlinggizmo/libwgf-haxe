@@ -211,7 +211,8 @@ import wgf.impl.Raw;
 	    A model is lit by the 8 lights that reach it most, or fewer (set_max_lights). Of those that cast shadows, the
 	    strongest `count` shadow it; the others light it without a shadow. More is closer to the truth and
 	    costs more on every pixel of the model. Pieces of one floor given different counts, or fewer than
-	    cast on them, may show a line where they meet.
+	    cast on them, may show a line where they meet. On a layer lit per pixel (wgf_layer3d_set_lighting) the count is
+	    of the lights that shadow each pixel.
 
 	    Set on a glTF file's root, it is that of each of its nodes that doesn't have its own. It is clamped
 	    to 0..8. get_max_shadows returns 0 for a handle that isn't a model.
@@ -228,21 +229,24 @@ import wgf.impl.Raw;
 		return Raw.wgf_model_get_max_shadows(this);
 
 	/**
-	    Sets or gets how many lights light the model at once, 0..8 (default: 8): those that reach it most, by their
+	    Sets or gets how many lights light the model at once, 0..16 (default: 8): those that reach it most, by their
 	    priority and then their strength there (wgf_light.h).
 
 	    Each costs time on every pixel of the model, so give a hall's many small things 2 or 3: each has the ones
 	    that matter where it lies, and nothing goes black. On a model that moves, a small count may show as one light
-	    takes another's place. The ambient light isn't counted.
+	    takes another's place. The ambient light isn't counted. On a layer lit per pixel (wgf_layer3d_set_lighting) the
+	    count is of each pixel's lights: those that reach its cell of the view most. More than 8 has an effect there alone,
+	    and costs more on the pixels that so many reach; a layer lit per model, and a custom shader on either, uses 8 at
+	    most.
 
 	    Set on a glTF file's root, it is that of each of its nodes that doesn't have its own. It is clamped
-	    to 0..8. get_max_lights returns 0 for a handle that isn't a model.
+	    to 0..16. get_max_lights returns 0 for a handle that isn't a model.
 	**/
 	public inline function setMaxLights(count:Int):Bool
 		return Raw.wgf_model_set_max_lights(this, count);
 
 	/**
-	    Sets or gets how many lights light the model at once, 0..8 (default: 8): those that reach it most, by their
+	    Sets or gets how many lights light the model at once, 0..16 (default: 8): those that reach it most, by their
 	    priority and then their strength there (wgf_light.h).
 
 	    See Model.setMaxLights for the rest.

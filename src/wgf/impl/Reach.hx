@@ -903,6 +903,7 @@ class Reach {
 		"wgf_layer3d_get_floor_fog_density",
 		"wgf_layer3d_get_floor_fog_falloff",
 		"wgf_layer3d_get_floor_fog_height",
+		"wgf_layer3d_get_lighting",
 		"wgf_layer3d_get_linear_fog_color",
 		"wgf_layer3d_get_linear_fog_end",
 		"wgf_layer3d_get_linear_fog_start",
@@ -932,6 +933,7 @@ class Reach {
 		"wgf_layer3d_set_exponential_fog_enabled",
 		"wgf_layer3d_set_floor_fog",
 		"wgf_layer3d_set_floor_fog_enabled",
+		"wgf_layer3d_set_lighting",
 		"wgf_layer3d_set_linear_fog",
 		"wgf_layer3d_set_linear_fog_enabled",
 		"wgf_layer3d_set_saturation",
@@ -1930,7 +1932,7 @@ class Reach {
 		"wgf_world_set_listener",
 	];
 
-	static final counts:Array<Int> = [for (_ in 0...1921) 0];
+	static final counts:Array<Int> = [for (_ in 0...1923) 0];
 
 	public static inline function hit(index:Int):Void
 		counts[index]++;

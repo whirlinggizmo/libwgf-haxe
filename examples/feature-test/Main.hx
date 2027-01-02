@@ -872,6 +872,10 @@ class Main {
 			&& Math.abs(layer3d.getAmbientIntensity() - 0.2) < 1e-6, "its ambient light");
 		expect(layer3d.setTonemap(Layer3dTonemap.ACES, 0.5) && layer3d.getTonemap() == Layer3dTonemap.ACES
 			&& layer3d.getExposure() == 0.5 && layer3d.setTonemap(Layer3dTonemap.NEUTRAL, 0), "its tone mapping");
+		expect(layer3d.getLighting() == Layer3dLighting.MODEL && layer3d.setLighting(Layer3dLighting.PIXEL)
+			&& layer3d.getLighting() == Layer3dLighting.PIXEL && !layer3d.setLighting(7)
+			&& layer3d.getLighting() == Layer3dLighting.PIXEL && layer3d.setLighting(Layer3dLighting.MODEL),
+			"its lighting: per model at first, per pixel, a wrong one refused, and set back");
 		expect(layer3d.getBloom() == 0 && layer3d.getBloomThreshold() == 1 && layer3d.getBloomRadius() == 0.5 && layer3d.getContrast() == 1
 			&& layer3d.getSaturation() == 1 && layer3d.getColorFilter() == Color.get(ColorStock.WHITE), "without bloom or grading at first");
 		expect(layer3d.setBloom(0.25) && layer3d.getBloom() == 0.25 && layer3d.setBloom(-1) && layer3d.getBloom() == 0 && !layer3d.setBloom(Math.NaN)
@@ -1039,7 +1043,7 @@ class Main {
 		expect(model.getDecalLayer() == 1 && model.setDecalLayer(2) && model.getDecalLayer() == 2 && model.setDecalLayer(1) && model.getMaxDecals() == 8
 			&& model.setMaxDecals(9) && model.getMaxDecals() == 8 && model.setMaxDecals(-1) && model.getMaxDecals() == 0 && model.setMaxDecals(8)
 			&& !other.setDecalLayer(1) && other.getMaxDecals() == 0, "its decal layers, and how many it shows, a light refused");
-		expect(model.getMaxLights() == 8 && model.setMaxLights(2) && model.getMaxLights() == 2 && model.setMaxLights(9) && model.getMaxLights() == 8
+		expect(model.getMaxLights() == 8 && model.setMaxLights(2) && model.getMaxLights() == 2 && model.setMaxLights(17) && model.getMaxLights() == 16
 			&& model.setMaxLights(-1) && model.getMaxLights() == 0 && model.setMaxLights(8) && !other.setMaxLights(2) && other.getMaxLights() == 0,
 			"how many lights light it, clamped, a light refused");
 		expect(layer3d.prepareShaders(Layer3dChangeFlag.HIGHLIGHTS | Layer3dChangeFlag.SHADOWS | Layer3dChangeFlag.DECALS) >= 0 && (other : Layer3d).prepareShaders(Layer3dChangeFlag.NONE) == 0

@@ -635,6 +635,8 @@ abstract Layer3d(Actor) from Actor to Actor {
 	function setTonemap(tonemap:Layer3dTonemap, exposure:Float):Bool;
 	function getTonemap():Layer3dTonemap;
 	function getExposure():Float;
+	function setLighting(lighting:Layer3dLighting):Bool;
+	function getLighting():Layer3dLighting;
 	function setDecalMode(mode:DecalMode):Bool;
 	function getDecalMode():DecalMode;
 	function setBloom(strength:Float):Bool;
@@ -681,6 +683,8 @@ abstract Layer3d(Actor) from Actor to Actor {
 }
 
 enum abstract Layer3dChangeFlag(Int) { NONE; HIGHLIGHTS; SHADOWS; DECALS; FOG; }
+
+enum abstract Layer3dLighting(Int) { MODEL; PIXEL; }
 
 enum abstract Layer3dTonemap(Int) { NONE; NEUTRAL; ACES; }
 
